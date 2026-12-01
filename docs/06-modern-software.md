@@ -75,12 +75,14 @@ It works, but it is slow to prepare and fragile. For a restoration that just nee
 
 ## The i-Droid 02 route
 
-The project wants to go beyond the remote control:
+The project will go beyond the remote control:
 
 - document the **Bluetooth protocol** (commands, responses, video streaming);
-- build an **ESP32 or Raspberry Pi bridge** that exposes the robot over Wi-Fi;
+- develop an **ESP32 or Raspberry Pi bridge** that exposes the robot over Wi-Fi;
 - add **modern vision and voice** without touching the original hardware;
 - keep everything **reversible**: the robot must be able to return to its original state.
+
+The project will develop the bridge software, local API and browser interface in this repository.
 
 Details and status in [i-Droid 02](09-i-droid-02.md).
 

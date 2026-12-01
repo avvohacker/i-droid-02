@@ -2,12 +2,12 @@
 
 ## The vision
 
-i-Droid 01 is not dead: it was simply left without software. **i-Droid 02** is the project that brings it back without betraying it.
+i-Droid 01 was left without modern software. **i-Droid 02** is the project that restores it and adds a modern bridge without replacing its hardware.
 
 Three principles:
 
 1. **Reversible.** Every modification must be undoable. No cuts, no destroyed original parts.
-2. **Documented.** Every intervention produces photos, measurements and notes. Documentation is the main product.
+2. **Documented.** Every intervention produces photos, measurements and notes. Documentation is the main deliverable.
 3. **Safe.** Batteries, power supplies and tests must be handled carefully. A burnt robot is not a restoration.
 
 ## Current status
@@ -44,6 +44,8 @@ The idea is not to replace the robot's brain but to **add a companion**. The bri
 - adds Wi-Fi, modern vision and voice;
 - can work on its own even when the robot is off.
 
+The project will develop the bridge software, local API and browser interface in this repository.
+
 ## Open questions
 
 - **Bluetooth protocol:** which commands does the robot accept? Is there public documentation or reverse engineering? The 2022 tools are the only known reference.
@@ -68,14 +70,14 @@ The idea is not to replace the robot's brain but to **add a companion**. The bri
 - **Not** promising on-board AI: the 2005 brain cannot.
 - **Not** redistributing third-party software or manuals.
 
-## How to contribute
+## Data still needed
 
-Open an issue with:
+The teardown and the bridge will need:
 
-- your unit's model and condition;
+- the unit's model and condition;
 - photos of the boards and connectors;
 - voltage and current measurements;
 - Bluetooth logs;
-- scans of issues or CDs (only if you have the rights to share them).
+- scans of issues or CDs, only where the rights allow sharing.
 
-Every verifiable data point counts. The i-Droid 01 community is small: a little goes a long way.
+The documentation records only verifiable data.

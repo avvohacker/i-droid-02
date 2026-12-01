@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>i-Droid 01 — not dead | i-Droid 02</title>
-  <meta name="description" content="History, hardware, electronics, software and restoration of i-Droid 01, the De Agostini and RoboTech partwork humanoid. An independent documentation project.">
+  <title>i-Droid 01 — technical documentation | i-Droid 02</title>
+  <meta name="description" content="Reference documentation for i-Droid 01, the De Agostini and RoboTech partwork humanoid: history, hardware, electronics, software, restoration and the i-Droid 02 plan.">
   <meta name="theme-color" content="#05080f">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.classList.add("js");</script>
@@ -56,21 +56,21 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span> Project i-Droid 02 · Documentation</p>
+          <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span> Project i-Droid 02 · technical reference</p>
           <h1 id="hero-title" class="hero-title">
             <span class="hero-line">i-Droid 01</span>
-            <span class="hero-line hero-line-accent">is not dead.</span>
+            <span class="hero-line hero-line-accent">documentation.</span>
           </h1>
           <p class="hero-lead">
-            The partwork humanoid that brought Linux, Bluetooth and a camera into the living room
-            in 2005. History, electronics, software and restoration — documented piece by piece.
+            Reference notes on the 2005 De Agostini partwork humanoid: history, hardware,
+            electronics, software, restoration and the i&#8209;Droid 02 plan.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#history">
-              Explore the history <span aria-hidden="true">↓</span>
+          <div class="hero-links">
+            <a href="https://github.com/avvohacker/i-droid-02/blob/main/docs/README.md" target="_blank" rel="noopener">
+              Documentation index <span aria-hidden="true">↗</span>
             </a>
-            <a class="button button-ghost" href="#restoration">
-              Go to restoration <span aria-hidden="true">→</span>
+            <a href="#project">
+              Project status <span aria-hidden="true">→</span>
             </a>
           </div>
           <dl class="hero-meta">
@@ -128,30 +128,20 @@
             </dl>
           </div>
 
-          <p class="plate-note">Technical summary · no photograph</p>
+          <p class="plate-note">Declared specifications · RoboTech slides, 2009</p>
         </aside>
       </div>
 
-      <div class="shell">
-        <dl class="stats-strip">
-          <div><dt>Degrees of freedom</dt><dd>8</dd></div>
-          <div><dt>Microcontrollers</dt><dd>9</dd></div>
-          <div><dt>Top speed</dt><dd>30 <small>cm/s</small></dd></div>
-          <div><dt>Camera</dt><dd>0.3 <small>MP</small></dd></div>
-          <div><dt>Autonomy</dt><dd>4 <small>hours</small></dd></div>
-          <div><dt>Mass</dt><dd>2 <small>kg</small></dd></div>
-        </dl>
-      </div>
     </section>
 
     <section class="section" id="history" aria-labelledby="history-title">
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>01</span> History</p>
-          <h2 id="history-title">From the newsstand to the workbench.</h2>
+          <h2 id="history-title">The i-Droid 01 story.</h2>
           <p class="section-lead">
-            A partwork, a university laboratory and one simple idea: put a real programmable robot
-            in the hands of anyone with €8.90 and a little patience.
+            A partwork, a university laboratory and a programmable humanoid sold on newsstands at
+            €8.90 per issue.
           </p>
         </header>
 
@@ -210,7 +200,7 @@
             <div class="timeline-year">2025</div>
             <div class="timeline-card">
               <h3>The community regroups</h3>
-              <p>A thread on r/robotics connects owners, original CDs and ISOs. The questions are always the same: how do you program it today?</p>
+              <p>A thread on r/robotics connects owners, original CDs and ISOs. The recurring question is how to program it today.</p>
             </div>
           </article>
 
@@ -218,7 +208,7 @@
             <div class="timeline-year">2026</div>
             <div class="timeline-card">
               <h3>i-Droid 02</h3>
-              <p>This project: document everything, restore the hardware and build a bridge to contemporary tools, without betraying the original.</p>
+              <p>This project: document everything, restore the hardware and build a bridge to contemporary tools, without replacing the original hardware.</p>
               <div class="tag-row"><span>Documentation</span><span>Restoration</span><span>Modern bridge</span></div>
             </div>
           </article>
@@ -230,10 +220,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>02</span> Hardware</p>
-          <h2 id="hardware-title">A humanoid on wheels, with a laboratory's ambition.</h2>
+          <h2 id="hardware-title">Hardware overview.</h2>
           <p class="section-lead">
-            It does not walk, but it moves, looks, listens and speaks. Eight actuated degrees of
-            freedom, four passive ones and serious sensing for 2005.
+            Two driven wheels and a caster; eight actuated degrees of freedom, four passive ones,
+            and a sensor set that was unusual for a consumer robot in 2005.
           </p>
         </header>
 
@@ -297,10 +287,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>03</span> Anatomy</p>
-          <h2 id="anatomy-title">Look inside.</h2>
+          <h2 id="anatomy-title">Module map.</h2>
           <p class="section-lead">
-            Six points to understand how it is built. Click the numbers on the drawing — or use
-            Tab and Enter — to read what is under the plastic. The drawing is a simplified
+            Six points describe how the robot is built. Select a numbered point on the drawing — or
+            use Tab and Enter — to read what each module contains. The drawing is a simplified
             schematic, not an engineering blueprint.
           </p>
         </header>
@@ -434,11 +424,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>04</span> Electronics</p>
-          <h2 id="electronics-title">Nine brains, one robot.</h2>
+          <h2 id="electronics-title">Nine distributed controllers.</h2>
           <p class="section-lead">
-            Distributed control over an I2C bus: every section has its own microcontroller, while
-            the ARM9 brain coordinates behaviours, vision and voice. If one part does not move, the
-            fault is local.
+            Distributed control over an I2C bus: each section has its own microcontroller, while
+            the ARM9 coordinates behaviours, vision and voice. A fault is local to the module.
           </p>
         </header>
 
@@ -515,10 +504,11 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>05</span> Software</p>
-          <h2 id="software-title">Three ways to give it a soul.</h2>
+          <h2 id="software-title">The three original programming levels.</h2>
           <p class="section-lead">
-            Inside there is Linux 2.4 on ARM9, with an on-board C compiler. Outside, three levels
-            of programming: icons, C-like and Java. And a Java GUI to talk to it over Bluetooth.
+            The robot runs Linux 2.4 on ARM9 with an on-board C compiler. The original documentation
+            describes three programming levels: icons, C-like and Java. A Java GUI communicates over
+            Bluetooth.
           </p>
         </header>
 
@@ -527,7 +517,7 @@
             <span class="level-tag">Basic</span>
             <span class="level-num">01</span>
             <h3>Visual C-like</h3>
-            <p>Icon and block programming, designed for people who have never written a line of code. The SDK translates everything into C.</p>
+            <p>Icon and block programming for users with no programming experience. The SDK translates the blocks into C.</p>
             <ul>
               <li>Graphical interface</li>
               <li>Automatic translation</li>
@@ -538,7 +528,7 @@
             <span class="level-tag">Intermediate</span>
             <span class="level-num">02</span>
             <h3>C-like</h3>
-            <p>A simplified C dialect to control sensors and actuators. The right level to really understand the robot.</p>
+            <p>A simplified C dialect for sensors and actuators; it exposes the robot's low-level behaviour.</p>
             <ul>
               <li>Sensor and motor API</li>
               <li>Compilation on PC</li>
@@ -549,7 +539,7 @@
             <span class="level-tag">Advanced</span>
             <span class="level-num">03</span>
             <h3>Java</h3>
-            <p>The robot's Java library exposes state and commands over Bluetooth. It is the route to GUIs and external applications.</p>
+            <p>The Java Robot Library exposes state and commands over Bluetooth. It is the level used for GUIs and external applications.</p>
             <ul>
               <li>Java Robot Library</li>
               <li>Bluetooth SPP</li>
@@ -567,6 +557,7 @@
         </div>
 
         <p class="section-foot reveal">
+          We will develop the i-Droid 02 bridge, local API and browser interface in this repository.
           Architecture, threads, voice and the system's limits:
           <a href="https://github.com/avvohacker/i-droid-02/blob/main/docs/04-software.md" target="_blank" rel="noopener">software documentation ↗</a>
         </p>
@@ -577,10 +568,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>06</span> Restoration</p>
-          <h2 id="restoration-title">Safety first, wonder second.</h2>
+          <h2 id="restoration-title">Procedure and safety notes.</h2>
           <p class="section-lead">
-            The first enemy is forgotten batteries. The second is haste. This is the sequence we use
-            to bring a unit back to life without burning anything.
+            The first failure point is the battery compartment; the second is haste. This is the
+            sequence used to bring a unit back without damaging the electronics.
           </p>
         </header>
 
@@ -641,10 +632,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>07</span> Software today</p>
-          <h2 id="today-title">The 2005 PC is gone. The robot is not.</h2>
+          <h2 id="today-title">Running the original software today.</h2>
           <p class="section-lead">
-            The original CDs expect Windows XP. The community responded with a Windows controller
-            and an Android app that talk directly to the robot's Bluetooth.
+            The original CDs require Windows XP. The community produced a Windows controller and an
+            Android app that communicate directly over Bluetooth.
           </p>
         </header>
 
@@ -680,10 +671,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>08</span> Resources</p>
-          <h2 id="resources-title">The sources, no smoke.</h2>
+          <h2 id="resources-title">Sources and references.</h2>
           <p class="section-lead">
-            Technical slides, archives, guides and community. Every data point on this site comes
-            from here.
+            Technical slides, archives, guides and community threads. Every data point on this site
+            is linked to a source.
           </p>
         </header>
 
@@ -732,10 +723,10 @@
       <div class="shell">
         <header class="section-head reveal">
           <p class="section-kicker"><span>09</span> Project</p>
-          <h2 id="project-title">i-Droid 02, one step at a time.</h2>
+          <h2 id="project-title">i-Droid 02: plan and status.</h2>
           <p class="section-lead">
-            Do not replace the robot: add a companion. A modern bridge that brings Wi-Fi, vision
-            and voice while leaving the original hardware intact.
+            The plan is not to replace the robot but to add a companion: a modern bridge that
+            brings Wi-Fi, vision and voice while leaving the original hardware intact.
           </p>
         </header>
 
@@ -790,17 +781,11 @@
           </li>
         </ol>
 
-        <div class="cta reveal">
-          <div>
-            <p class="cta-kicker">Documentation is the product</p>
-            <h3>Read, disassemble, measure, tell.</h3>
-            <p>Every verifiable photo, marking or Bluetooth log counts. The repository is open.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="button button-primary" href="https://github.com/avvohacker/i-droid-02" target="_blank" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
-            <a class="button button-ghost" href="https://github.com/avvohacker/i-droid-02/blob/main/docs/README.md" target="_blank" rel="noopener">Documentation index</a>
-          </div>
-        </div>
+        <p class="section-foot reveal">
+          Build notes and current documentation:
+          <a href="https://github.com/avvohacker/i-droid-02" target="_blank" rel="noopener">repository ↗</a> ·
+          <a href="https://github.com/avvohacker/i-droid-02/blob/main/docs/README.md" target="_blank" rel="noopener">documentation index</a>
+        </p>
       </div>
     </section>
   </main>

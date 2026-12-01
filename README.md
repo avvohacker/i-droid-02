@@ -1,6 +1,6 @@
 # i-droid-02
 
-**i-Droid 01 is not dead.** This repository collects the complete documentation of the partwork humanoid that De Agostini and RoboTech sold around the world from 2005 to 2011 — and the plan to bring it back with modern tools.
+**i-Droid 01** is the partwork humanoid that De Agostini and RoboTech sold around the world from 2005 to 2011. This repository collects its technical documentation and the plan to bring it back with modern tools.
 
 - **Website:** [avvohacker.github.io/i-droid-02](https://avvohacker.github.io/i-droid-02/)
 - **Documentation:** [docs/](docs/README.md)
@@ -53,4 +53,4 @@ Details in [docs/09-i-droid-02.md](docs/09-i-droid-02.md).
 
 ## Contributing
 
-Photos, measurements, scans of the partwork, Bluetooth logs and restoration reports are all welcome. Open an issue or a pull request: the documentation is the product, and every verifiable data point counts.
+Photos, measurements, scans of the partwork, Bluetooth logs and restoration reports are cited when they can be verified. Contributions go through issues or pull requests; the documentation is the main deliverable.
