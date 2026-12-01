@@ -436,7 +436,7 @@ ul, ol {
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.8fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  min-height: min(78vh, 720px);
+  min-height: clamp(480px, 58vh, 620px);
 }
 
 .eyebrow {
@@ -989,14 +989,18 @@ ul, ol {
 
 .anatomy {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.82fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
   gap: clamp(1.2rem, 3vw, 2rem);
   align-items: start;
 }
 
 .anatomy-stage {
   position: relative;
+  width: auto;
+  height: clamp(430px, 62vh, 590px);
+  max-width: 100%;
   aspect-ratio: 420 / 540;
+  margin-inline: auto;
   padding: 0.8rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
@@ -2113,8 +2117,10 @@ ul, ol {
   }
 
   .anatomy-stage {
+    width: 100%;
+    height: auto;
     aspect-ratio: 420 / 540;
-    max-width: 560px;
+    max-width: 480px;
     margin-inline: auto;
   }
 
@@ -2258,6 +2264,8 @@ ul, ol {
   }
 
   .anatomy-stage {
+    width: 100%;
+    height: auto;
     aspect-ratio: 420 / 540;
     padding: 0.3rem;
   }
