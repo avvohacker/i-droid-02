@@ -1,6 +1,8 @@
 # i-Droid 01 Documentation
 
-This is the reference documentation for the **i-Droid 01** robot — also known as the **i-Qbot 01**, **ID-01** and, in Japan, as the build featured in *Weekly My Robot*. It covers how it was born, how it works inside, how it is programmed, and how to bring it back to life almost twenty years later.
+Part of the **i-Droid 02** project.
+
+This is the reference documentation for the **i-Droid 01** robot — known in some markets as the **i-Qbot 01** or **ID-01**, and in Japan as the build featured in *Weekly My Robot*. It covers how it was born, how it works inside, how it is programmed, and how to bring it back to life almost twenty years later.
 
 ## Index
 
@@ -18,10 +20,10 @@ This is the reference documentation for the **i-Droid 01** robot — also known 
 
 | | |
 | --- | --- |
-| **Name** | i-Droid 01 (IT, ES, PT), i-Qbot 01 (NL, BE), ID-01 (JP) |
+| **Name** | i-Droid 01 (IT, PL), i-Qbot 01 (NL), ID-01 (JP); local names for ES, PT, BE and BR are not documented |
 | **Publisher** | De Agostini |
 | **Designer** | RoboTech srl, a spin-off of the Sant'Anna School of Advanced Studies in Pisa |
-| **Year** | 2005 (Italy), 2006–2008 (documented editions) |
+| **Year** | 2005 (Italy), 2006–2008 (documented launch months) |
 | **Format** | Partwork, 75 issues at €8.90 in Italy |
 | **Units** | about 100,000 (2005–2011) |
 | **Complete robot cost** | about €660 in Italy, over 75 weeks |

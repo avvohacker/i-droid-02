@@ -16,22 +16,24 @@ Behind the partwork was **RoboTech srl**, founded in 2004 as an academic spin-of
 
 RoboTech was founded with a clear mission: *edutainment robotics* — robots that educate while entertaining — and to use that credibility to fund service robotics. i-Droid 01 was its commercial debut: the bet that a programmable humanoid could reach mass retail at an accessible price, in a popular format.
 
-The industrial result was remarkable: RoboTech reports about **100,000 units** between 2005 and 2011 and lists **eight markets**. Seven of them have documented editions; **Brazil** is listed, but no launch date, issue count or local edition name is documented. In 2008, RoboTech won the **Fifth EURON/EUnited Robotics Technology Transfer Award** for i-Droid 01, a European recognition of outstanding technology transfer.
+The industrial result was remarkable: RoboTech reports about **100,000 units** between 2005 and 2011 and lists **eight markets**. Launch months are documented for seven; local edition names and issue counts are not available for every market. **Brazil** is listed, but no launch date, issue count or local edition name is documented. In 2008, RoboTech won the **Fifth EURON/EUnited Robotics Technology Transfer Award** for i-Droid 01, a European recognition of outstanding technology transfer.
 
 ## Markets and editions
 
 | Country | Name | Period | Issues | Price | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 🇮🇹 Italy | I-Droid 01 | Aug 2005, second launch Aug 2006 | 75 | €8.90 | Launch edition |
-| 🇯🇵 Japan | 週刊 マイロボット (*Weekly My Robot*), robot **ID-01** | 21 Feb 2006 – 20 Nov 2007 | 90 | — | De Agostini Japan series |
-| 🇵🇱 Poland | I-Droid 01 | Mar 2006 | 75 | 14.90 / 29.90 / 39.90 zł | Weekly from issue 7 |
-| 🇪🇸 Spain | I-Droid 01 | Sep 2006 | — | — | |
-| 🇳🇱 Netherlands | **i-Qbot 01** | Jan 2007 | — | — | Name also used in Belgium |
-| 🇵🇹 Portugal | I-Droid 01 | Mar 2007 | — | — | |
-| 🇧🇪 Belgium | i-Qbot 01 | Jan 2008 | — | — | |
+| 🇮🇹 Italy | I-Droid 01 | Aug 2005, second launch Aug 2006 | 75 | €8.90 | RoboTech 2009 (launch months); adrirobot.it (75 issues, €8.90) |
+| 🇯🇵 Japan | 週刊 マイロボット (*Weekly My Robot*), robot **ID-01** | 21 Feb 2006 – 20 Nov 2007 | 90 | — | De Agostini Japan archive (dates, 90 issues); RoboTech 2009 gives Mar 2006 |
+| 🇵🇱 Poland | I-Droid 01 | Mar 2006 | 75 | 14.90 / 29.90 / 39.90 zł | RoboTech 2009 (launch month); Robotyka.pl (75 issues, prices, weekly from issue 7) |
+| 🇪🇸 Spain | — | Sep 2006 | — | — | RoboTech 2009 (launch month); local name, issue count and price not documented in the cited sources |
+| 🇳🇱 Netherlands | **i-Qbot 01** | Jan 2007 | — | — | RoboTech 2009 (launch month); name from the 2022 Dutch-unit guide; issue count and price not documented in the cited sources |
+| 🇵🇹 Portugal | — | Mar 2007 | — | — | RoboTech 2009 (launch month); local name, issue count and price not documented in the cited sources |
+| 🇧🇪 Belgium | — | Jan 2008 | — | — | RoboTech 2009 (launch month); local name, issue count and price not documented in the cited sources |
 | 🇧🇷 Brazil | — | — | — | — | Listed by RoboTech among its markets; no launch date, issue count or local edition name is documented |
 
-The second Italian launch in August 2006 is confirmed by the RoboTech slides ("Italy — 2 launching, Aug. 2005/Aug. 2006"). Among the documented editions, Japan is the only one with a different series name and a larger run: **90 issues**, published for more than a year and a half.
+A dash means that detail is not documented in the cited sources. The notes give the source for each row; see [Resources](07-resources.md) for links.
+
+The second Italian launch in August 2006 is confirmed by the RoboTech slides ("Italy — 2 launching, Aug. 2005/Aug. 2006"). Among the documented edition names, Japan is the only one with a different series name and a larger run: **90 issues**, published for more than a year and a half.
 
 Polish press from the time describes a robot **about 41 cm tall** and **about 3 kg**, with a **200 MHz** processor — figures that do not fully match the RoboTech slides (2 kg, 150 MHz). The Polish page promises five proximity sensors, one touch sensor, two light sensors and one temperature sensor, and notes that the robot is already playable from issue 6 and follows voice commands from issue 16.
 

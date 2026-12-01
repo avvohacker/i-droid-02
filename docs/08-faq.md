@@ -42,11 +42,11 @@ About **4 hours** of typical autonomy, according to the RoboTech slides.
 
 They are the same robot; documented names per market:
 
-- **i-Droid 01** — Italy, Spain and Portugal;
-- **i-Qbot 01** — the Netherlands and Belgium;
+- **i-Droid 01** — Italy and Poland;
+- **i-Qbot 01** — the Netherlands;
 - **ID-01** — Japan, in the *Weekly My Robot* series.
 
-RoboTech also lists Brazil among its markets, but no local edition name, launch date or issue count is documented.
+For Spain, Portugal and Belgium, RoboTech's slides record launch months but no local edition name or issue count is documented. Brazil is listed among the markets, but no launch date, issue count or local edition name is documented.
 
 ### Is it the same as the Android-on-iPhone iDroid?
 
