@@ -81,7 +81,7 @@ The mechanics use wheels with optical encoders, gearmotors, plastic gears and jo
 
 ## What it is not
 
-- **It is not a biped.** Only the marketing walks; the robot moves on wheels.
+- **It is not a biped.** Only the marketing claims it walks; the robot moves on wheels.
 - **It is not open source.** The firmware and system are proprietary; the user can load programs, not rewrite the operating system without reverse engineering.
 - **It is not a ready-to-use autonomous toy.** It is a kit: without assembly, calibration and software it does nothing.
 
