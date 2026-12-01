@@ -1,102 +1,102 @@
 # 4 · Software
 
-## Un Linux in salotto
+## Linux in the living room
 
-Il cervello di i-Droid 01 è un **Freescale MC9328MXL** con architettura ARM9 a 150 MHz, 16 MB di RAM e 16 MB di flash. Sopra gira **Linux 2.4** con un compilatore **Tiny C** a bordo. Nel 2005, dentro un robot da edicola, è una configurazione che spiega da sola perché il progetto sia ancora ricordato.
+The brain of i-Droid 01 is a **Freescale MC9328MXL** with an ARM9 architecture at 150 MHz, 16 MB of RAM and 16 MB of flash. It runs **Linux 2.4** with an on-board **Tiny C** compiler. In 2005, inside a newsstand robot, that configuration alone explains why the project is still remembered.
 
-Il sistema è organizzato in due processi principali:
+The system is organised around two main processes:
 
-- **System Controller** — esegue i comportamenti del robot.
-- **User Process** — esegue i programmi caricati dall'utente.
+- **System Controller** — runs the robot's behaviours.
+- **User Process** — runs programs loaded by the user.
 
-Il controllo è **behavior-based**: ogni comportamento è un thread, e più thread girano insieme. Le slide RoboTech parlano di **9 thread concorrenti** e di una struttura globale condivisa che rappresenta lo stato del robot (sensori, attuatori, modo, umore). Accanto ai comportamenti c'è una componente a **reti neurali** per l'apprendimento e l'adattamento.
+Control is **behaviour-based**: each behaviour is a thread, and several threads run together. The RoboTech slides mention **9 concurrent threads** and a global structure shared between them that represents the robot's state (sensors, actuators, mode, mood). Alongside the behaviours there is a **neural-network** component for learning and adaptation.
 
-## I tre livelli di programmazione
+## The three programming levels
 
-| Livello | Linguaggio | Chi lo usa | Come funziona |
+| Level | Language | Intended for | How it works |
 | --- | --- | --- | --- |
-| **Basic** | Visual C-like a icone | Principianti, ragazzi | Si compone il programma graficamente, con blocchi e icone |
-| **Intermediate** | C-like | Maker e studenti | Si scrive codice in un dialetto C semplificato |
-| **Advanced** | Java | Programmatori | Si usa la libreria Java del robot, con accesso a sensori e motori |
+| **Basic** | Visual C-like with icons | Beginners, children | The program is composed graphically, with blocks and icons |
+| **Intermediate** | C-like | Makers and students | Code is written in a simplified C dialect |
+| **Advanced** | Java | Programmers | The robot's Java library gives access to sensors and motors |
 
-La pipeline è elegante: il **Visual C-like SDK** (sviluppato appositamente) traduce i programmi in C, il C viene compilato in un eseguibile e il risultato viene scaricato sul **µc5** (Brain & Vision). In alternativa, i programmi Java usano la **Java Robot Library**, che espone stato dei sensori e comandi ai motori attraverso il Bluetooth.
+The pipeline is elegant: the **Visual C-like SDK** (developed specifically) translates programs into C, the C is compiled into an executable, and the result is downloaded to **µc5** (Brain & Vision). Alternatively, Java programs use the **Java Robot Library**, which exposes sensor state and motor commands over Bluetooth.
 
 ```mermaid
 flowchart LR
-  V["Visual C-like<br/>icone"] -->|traduzione automatica| C["C-like"]
-  C -->|compilazione| EXE["Eseguibile"]
+  V["Visual C-like<br/>icons"] -->|automatic translation| C["C-like"]
+  C -->|compilation| EXE["Executable"]
   J["Java<br/>Java Robot Library"] --> BT["Bluetooth"]
-  EXE -->|download su µc5| SYS["System Controller"]
+  EXE -->|download to µc5| SYS["System Controller"]
   BT --> SYS
-  SYS --> ROBOT["Sensori e motori"]
+  SYS --> ROBOT["Sensors and motors"]
 ```
 
-## La GUI e il controllo remoto
+## The GUI and remote control
 
-Le interfacce per PC e telefono sono **basate su Java**. Il collegamento è Bluetooth, con profilo seriale (SPP). La GUI permette di:
+The PC and phone interfaces are **Java-based**. The connection is Bluetooth, using the Serial Port Profile (SPP). The GUI lets you:
 
-- muovere base, testa e braccia;
-- leggere lo stato dei sensori;
-- vedere il video della telecamera;
-- caricare e selezionare programmi utente;
-- parlare con il robot e addestrarlo alla voce.
+- move the base, head and arms;
+- read sensor state;
+- view the camera feed;
+- load and select user programs;
+- talk to the robot and train it to your voice.
 
-Sul PC l'utente deve conoscere la **porta COM** assegnata al Bluetooth; sul telefono deve prima accoppiare il robot. Sono due dettagli che sembrano banali ma sono la causa numero uno dei "non funziona".
+On a PC, the user must know the **COM port** assigned to Bluetooth; on a phone, the robot must be paired first. Two details that sound trivial but are the number-one cause of "it does not work".
 
-## Voce
+## Voice
 
-Il modulo **Sensory RSC-4128** gestisce riconoscimento e sintesi senza caricare il processore principale.
+The **Sensory RSC-4128** module handles recognition and synthesis without loading the main processor.
 
-| Voce | Valore |
+| Item | Value |
 | --- | --- |
-| Comandi speaker-independent | 84 |
-| Password biometrica speaker-dependent | 1 |
-| Frasi e suoni precaricati | 220 |
-| Messaggi registrabili | 10, da 16 secondi |
-| Wordset | 11 |
-| Lingue | italiano, giapponese, polacco, olandese, spagnolo, portoghese |
+| Speaker-independent commands | 84 |
+| Speaker-dependent biometric password | 1 |
+| Preloaded phrases and sounds | 220 |
+| Recordable messages | 10, 16 seconds each |
+| Wordsets | 11 |
+| Languages | Italian, Japanese, Polish, Dutch, Spanish, Portuguese |
 
-Il robot può anche **localizzare la direzione del suono** grazie ai quattro microfoni e al sound follower: è il comportamento che gli fa girare la testa verso chi parla.
+Thanks to the four microphones and the sound follower, the robot can also **locate the direction of a sound**: that is the behaviour that makes it turn its head towards whoever is speaking.
 
-## Comportamenti e personalità
+## Behaviours and personality
 
-Le slide RoboTech descrivono:
+The RoboTech slides describe:
 
-- espressione di **emozioni e umore** (occhi e LED, movimenti);
-- **inseguimento** di un oggetto colorato e ricerca dello stesso;
-- **evitamento degli ostacoli** con gli ultrasuoni (indicato "on request");
-- **tracking** di un oggetto in movimento (indicato "on request");
-- riconoscimento visivo e rilevamento della direzione del suono;
-- una struttura di **mood** e personalità gestita da un Mood Manager.
+- **emotion and mood expression** (eyes, LEDs, movements);
+- **tracking** a coloured object and **searching** for one;
+- **obstacle avoidance** using the ultrasonic sensors (listed as "on request");
+- **tracking** a moving object (listed as "on request");
+- visual recognition and sound-direction detection;
+- a **mood** and personality structure managed by a Mood Manager.
 
-Non aspettarti un assistente conversazionale: è un robot a comportamenti, con un'illusione di personalità costruita con LED, voce e piccoli movimenti. Ed è proprio questo il suo fascino.
+Do not expect a conversational assistant: it is a behaviour-based robot, with an illusion of personality built from LEDs, voice and small movements. That is precisely its charm.
 
-## Il software originale oggi
+## The original software today
 
-Il software fornito con l'opera è figlio del suo tempo:
+The software supplied with the partwork belongs to its time:
 
-- CD-ROM con installer per Windows XP;
-- runtime Java dell'epoca;
-- driver Bluetooth e seriale a 32 bit;
-- manuali cartacei e PDF sparsi.
+- CD-ROM installers for Windows XP;
+- the Java runtime of the era;
+- 32-bit Bluetooth and serial drivers;
+- paper manuals and scattered PDFs.
 
-Su Windows 11 o macOS moderni non funziona quasi nulla. Le strade praticabili sono tre:
+On Windows 11 or modern macOS, almost nothing works. There are three practical routes:
 
-1. **Macchina virtuale Windows XP** con i CD originali e un adattatore Bluetooth compatibile.
-2. **I tool del 2022** di Palingenesis: controller Windows e app Android che parlano direttamente il protocollo Bluetooth del robot. Vedi [Software moderno](06-software-moderno.md).
-3. **Reverse engineering** del protocollo e scrittura di un controller proprio. È la strada di i-Droid 02, ma richiede tempo e un esemplare funzionante.
+1. **A Windows XP virtual machine** with the original CDs and a compatible Bluetooth adapter.
+2. **The 2022 tools** by Palingenesis: a Windows controller and an Android app that speak the robot's Bluetooth protocol directly. See [Modern software](06-modern-software.md).
+3. **Reverse engineering** the protocol and writing your own controller. This is the i-Droid 02 route, but it takes time and a working unit.
 
-## Si può riscrivere il sistema operativo?
+## Can the operating system be rewritten?
 
-In teoria sì: il cervello è un ARM9 con Linux, e la flash contiene un sistema modificabile. In pratica servono JTAG, documentazione del bootloader, immagini del kernel e un lavoro di reverse engineering non banale. Le slide parlano di "reprogrammable" riferendosi ai **programmi utente**, non alla sostituzione del sistema.
+In theory, yes: the brain is an ARM9 running Linux, and the flash holds a modifiable system. In practice, it requires JTAG, bootloader documentation, kernel images and a non-trivial reverse-engineering effort. The slides use "reprogrammable" to mean **user programs**, not replacing the system.
 
-Per un progetto moderno la via più sensata non è sostituire il cervello, ma **affiancarlo**: un Raspberry Pi o un ESP32 che parla al robot via Bluetooth o seriale e aggiunge capacità moderne (Wi-Fi, LLM, visione). È l'architettura proposta in [i-Droid 02](09-i-droid-02.md).
+For a modern project, the sensible route is not to replace the brain but to **add a companion**: a Raspberry Pi or ESP32 that talks to the robot over Bluetooth or serial and adds modern capabilities (Wi-Fi, LLMs, vision). This is the architecture proposed in [i-Droid 02](09-i-droid-02.md).
 
-## Fonti
+## Sources
 
-- RoboTech, slide *Software Architecture* e *I-Droid 01 Programming* (2008/2009).
-- RoboTech, slide su voice control e user interfaces.
+- RoboTech, *Software Architecture* and *I-Droid 01 Programming* slides (2008/2009).
+- RoboTech, voice control and user interface slides.
 - Instructables / Palingenesis, 2022.
-- r/robotics, 2025 (limiti e aspettative dei proprietari).
+- r/robotics, 2025 (owner limitations and expectations).
 
-Vedi [Risorse](07-risorse.md).
+See [Resources](07-resources.md).

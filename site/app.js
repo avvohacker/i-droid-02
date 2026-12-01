@@ -6,14 +6,14 @@
   const $$ = (selector, scope = doc) => Array.from(scope.querySelectorAll(selector));
 
   /* ----------------------------------------------------------------------
-     Anno nel footer
+     Footer year
      ---------------------------------------------------------------------- */
 
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
   /* ----------------------------------------------------------------------
-     Header, barra di avanzamento
+     Header and scroll progress
      ---------------------------------------------------------------------- */
 
   const header = $("#site-header");
@@ -33,7 +33,7 @@
   onScroll();
 
   /* ----------------------------------------------------------------------
-     Menu mobile
+     Mobile menu
      ---------------------------------------------------------------------- */
 
   const navToggle = $("#nav-toggle");
@@ -118,7 +118,7 @@
   }
 
   /* ----------------------------------------------------------------------
-     Anatomia interattiva
+     Interactive anatomy
      ---------------------------------------------------------------------- */
 
   const HARDWARE_DOC =
@@ -127,50 +127,50 @@
   const parts = {
     head: {
       index: "01 / 06",
-      title: "Testa",
+      title: "Head",
       desc:
-        "Due assi con encoder: pan a 13 posizioni e tilt a 5. Nella testa vivono anche il sound follower e i LED che danno al robot la sua espressione.",
-      specs: ["MC68HC908AP8", "13 pan · 5 tilt", "2 encoder"],
+        "Two encoded axes: 13 pan positions and 5 tilt positions. The head also houses the sound follower and the LEDs that give the robot its expression.",
+      specs: ["MC68HC908AP8", "13 pan · 5 tilt", "2 encoders"],
       link: HARDWARE_DOC,
     },
     eyes: {
       index: "02 / 06",
-      title: "Occhi e orecchie",
+      title: "Eyes and ears",
       desc:
-        "Sei LED RGB negli occhi (tre per lato) e due barre ciano nelle orecchie. I quattro microfoni servono al riconoscimento vocale e a capire da dove arriva il suono.",
-      specs: ["6 LED occhi", "4 microfoni", "Sound follower"],
+        "Six RGB LEDs in the eyes (three per side) and two cyan bars in the ears. Four microphones handle voice recognition and work out where a sound is coming from.",
+      specs: ["6 eye LEDs", "4 microphones", "Sound follower"],
       link: HARDWARE_DOC,
     },
     camera: {
       index: "03 / 06",
-      title: "Telecamera",
+      title: "Camera",
       desc:
-        "Sensore CMOS Sino-Pro SP2030x da 0,3 megapixel. Risoluzione massima 640×480, standard 160×120: il video viaggia su Bluetooth, quindi il frame rate è quello che è.",
-      specs: ["SP2030x", "0,3 MP", "160×120 tipica"],
+        "Sino-Pro SP2030x CMOS sensor, 0.3 megapixels. Maximum resolution 640×480, standard 160×120: video travels over Bluetooth, so the frame rate is what it is.",
+      specs: ["SP2030x", "0.3 MP", "160×120 typical"],
       link: HARDWARE_DOC,
     },
     torso: {
       index: "04 / 06",
-      title: "Tronco e display",
+      title: "Trunk and display",
       desc:
-        "LCD 2×16 GDM1602H, tastiera sulla motherboard, sensore di tatto e tre punti per gli ultrasuoni. Sul retro trovano posto sei GPIO e una breadboard per circuiti personalizzati.",
-      specs: ["LCD 2×16", "6 GPIO", "Breadboard"],
+        "2×16 GDM1602H LCD, keyboard on the motherboard, touch sensor and three ultrasonic points. At the back there are six GPIO lines and a breadboard for custom circuits.",
+      specs: ["2×16 LCD", "6 GPIO", "Breadboard"],
       link: HARDWARE_DOC,
     },
     arms: {
       index: "05 / 06",
-      title: "Braccia",
+      title: "Arms",
       desc:
-        "Due spalle attuate con sedici posizioni ciascuna, gomiti passivi e una mano a due posizioni. La pinza è l'ultimo componente distribuito con l'opera.",
-      specs: ["2 DOF attuati", "16 posizioni", "Pinza 2 pos."],
+        "Two actuated shoulders with sixteen positions each, passive elbows and a two-position hand. The gripper was the last component distributed with the partwork.",
+      specs: ["2 actuated DOF", "16 positions", "2-pos. gripper"],
       link: HARDWARE_DOC,
     },
     base: {
       index: "06 / 06",
-      title: "Base e ruote",
+      title: "Base and wheels",
       desc:
-        "Due ruote motrici con encoder e una ruota posteriore passiva. Fino a 30 cm/s senza PID, 20 cm/s con PID. Tre ricevitori a ultrasuoni e due sensori infrarossi guardano avanti.",
-      specs: ["2 ruote motrici", "30 cm/s", "3 US · 2 IR"],
+        "Two driven wheels with encoders and a passive rear caster. Up to 30 cm/s without PID, 20 cm/s with PID. Three ultrasonic receivers and two infrared sensors look ahead.",
+      specs: ["2 driven wheels", "30 cm/s", "3 US · 2 IR"],
       link: HARDWARE_DOC,
     },
   };
@@ -223,7 +223,7 @@
     group.setAttribute("tabindex", "0");
     group.setAttribute("role", "button");
     group.setAttribute("aria-pressed", String(group.dataset.part === "head"));
-    group.setAttribute("aria-label", `Mostra ${parts[group.dataset.part]?.title || "modulo"}`);
+    group.setAttribute("aria-label", `Show ${parts[group.dataset.part]?.title || "module"}`);
     group.addEventListener("click", () => setPart(group.dataset.part));
     group.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -234,7 +234,7 @@
   });
 
   /* ----------------------------------------------------------------------
-     Checklist di restauro (localStorage)
+     Restoration checklist (localStorage)
      ---------------------------------------------------------------------- */
 
   const checklist = $$(".checklist input[type='checkbox']");
@@ -260,7 +260,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (error) {
-      /* storage può essere disabilitato: la checklist resta usabile */
+      /* storage may be disabled: the checklist still works */
     }
   };
 

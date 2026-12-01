@@ -1,32 +1,32 @@
 # AGENTS.md — i-droid-02
 
-Regole del progetto. Valgono per chiunque lavori in questa repo, umano o automatico.
+Project rules. They apply to anyone working in this repository, human or automated.
 
-## 1. Autori e commit puliti
+## 1. Clean authors and commits
 
-- Nessun trailer, nessuna firma, nessun `Co-Authored-By`, nessun "Generated with" e nessuna menzione di Freebuff, Codebuff, bot o assistenti nei messaggi di commit.
-- I contributor restano solo quelli reali: niente nomi inventati, niente "zio paperone", niente bot aggiunti a mano.
-- Messaggi di commit brevi, in italiano, all'infinito: cosa cambia e perché.
-- L'autore dei commit è `Avvohacker <avvohacker@gmail.com>`.
+- No trailers, signatures, `Co-Authored-By`, "Generated with", or mentions of Freebuff, Codebuff, bots or assistants in commit messages.
+- Contributors are real people only: no invented names, no "Uncle Scrooge", no bots added by hand.
+- Commit messages are short, in English, imperative: what changes and why.
+- The commit author is `Avvohacker <avvohacker@gmail.com>`.
 
-## 2. Il lavoro non si ferma
+## 2. Keep the work moving
 
-- Delega a un subagente ogni task che richiede attesa — ricerca, build lunghe, download, deploy — e continua a lavorare nel main thread.
-- Non bloccare il main agent su una singola operazione: prepara il resto, poi raccogli il risultato.
-- Preferisci batch di tool call indipendenti.
+- Delegate every task that involves waiting — research, long builds, downloads, deploys — to a subagent, and keep working in the main thread.
+- Never block the main agent on a single operation: prepare the rest, then collect the result.
+- Prefer batches of independent tool calls.
 
-## 3. Push automatico
+## 3. Automatic push
 
-- Ogni modifica significativa viene committata e pushatta su `main`: il push è parte del lavoro, non un extra.
-- Dopo il push verifica che GitHub Pages sia aggiornata.
-- Niente force push, niente riscrittura della storia.
+- Every meaningful change is committed and pushed to `main`; the push is part of the work, not an extra.
+- After pushing, verify that GitHub Pages is up to date.
+- No force pushes, no history rewrites.
 
-## Contesto
+## Context
 
-- `docs/` è la documentazione su i-Droid 01; `site/` è il sito statico pubblicato su GitHub Pages dal branch `main` con GitHub Actions.
-- La lingua del progetto è l'italiano; i termini tecnici restano in inglese quando è più chiaro.
-- Le fonti vanno citate: dati, quote e link, non "si dice in giro".
+- `docs/` holds the i-Droid 01 documentation; `site/` is the static site published to GitHub Pages from `main` via GitHub Actions.
+- The project language is English throughout.
+- Cite sources: data, quotes and links — not "I read it somewhere".
 
-## Licenza
+## License
 
-All Rights Reserved. Vedi [LICENSE](LICENSE).
+All Rights Reserved. See [LICENSE](LICENSE).

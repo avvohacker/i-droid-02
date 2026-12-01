@@ -1,58 +1,56 @@
 # i-droid-02
 
-**i-Droid 01 non è morto.** Questo repository raccoglie la documentazione completa del robot umanoide da edicola che De Agostini e RoboTech hanno venduto in tutto il mondo dal 2005 al 2011 — e il piano per riportarlo in vita con strumenti moderni.
+**i-Droid 01 is not dead.** This repository collects the complete documentation of the partwork humanoid that De Agostini and RoboTech sold around the world from 2005 to 2011 — and the plan to bring it back with modern tools.
 
-- **Sito:** [avvohacker.github.io/i-droid-02](https://avvohacker.github.io/i-droid-02/)
-- **Documentazione:** [docs/](docs/README.md)
-- **Licenza:** All Rights Reserved — vedi [LICENSE](LICENSE)
+- **Website:** [avvohacker.github.io/i-droid-02](https://avvohacker.github.io/i-droid-02/)
+- **Documentation:** [docs/](docs/README.md)
+- **License:** All Rights Reserved — see [LICENSE](LICENSE)
 
-## Cos'è i-Droid 01
+## What i-Droid 01 is
 
-Un robot umanoide in kit, venduto a fascicoli in edicola: 75 numeri a 8,90 € in Italia dal 2005, con interni Linux su ARM9, Bluetooth 2.0, telecamera CMOS, riconoscimento vocale e nove microcontrollori distribuiti. Progettato da RoboTech, spin-off della Scuola Superiore Sant'Anna di Pisa, è stato venduto in Italia, Giappone, Polonia, Spagna, Paesi Bassi, Portogallo, Belgio e Brasile per circa 100.000 esemplari.
+A humanoid robot sold as a newsstand partwork: 75 issues at €8.90 in Italy from 2005, with Linux on an ARM9, Bluetooth 2.0, a CMOS camera, voice recognition and nine distributed microcontrollers. Designed by RoboTech, an academic spin-off of the Sant'Anna School of Advanced Studies in Pisa, it sold in Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil — about 100,000 units in total.
 
-## La documentazione
+## Documentation
 
-| Documento | Contenuto |
+| Document | Contents |
 | --- | --- |
-| [Storia](docs/01-storia.md) | Origini, De Agostini, edizioni internazionali, premio, eredità |
-| [Hardware](docs/02-hardware.md) | Specifiche, gradi di libertà, sensori, alimentazione |
-| [Elettronica](docs/03-elettronica.md) | Nove microcontrollori, bus, schede, componenti |
-| [Software](docs/04-software.md) | Linux 2.4, tre livelli di programmazione, voce, comportamenti |
-| [Restauro](docs/05-restauro.md) | Batterie, LiPo, alimentazioni, guasti tipici, checklist |
-| [Software moderno](docs/06-software-moderno.md) | Controller Windows/Android, IR, Bluetooth, limiti |
-| [Risorse](docs/07-risorse.md) | Fonti, link, download, materiali della community |
-| [FAQ](docs/08-faq.md) | Domande frequenti e disambiguazione degli omonimi |
-| [i-Droid 02](docs/09-i-droid-02.md) | Visione, roadmap e architettura del progetto |
+| [History](docs/01-history.md) | Origins, De Agostini, international editions, award, legacy |
+| [Hardware](docs/02-hardware.md) | Specifications, degrees of freedom, sensors, power |
+| [Electronics](docs/03-electronics.md) | Nine microcontrollers, buses, boards, components |
+| [Software](docs/04-software.md) | Linux 2.4, three programming levels, voice, behaviours |
+| [Restoration](docs/05-restoration.md) | Batteries, LiPo, power rails, common faults, checklist |
+| [Modern software](docs/06-modern-software.md) | Windows/Android controller, IR, Bluetooth, limits |
+| [Resources](docs/07-resources.md) | Sources, links, downloads, community material |
+| [FAQ](docs/08-faq.md) | Common questions and disambiguation |
+| [i-Droid 02](docs/09-i-droid-02.md) | Vision, roadmap and architecture of this project |
 
-Tutti i dati sono ricavati da fonti primarie — le slide tecniche RoboTech del 2007–2009, l'archivio De Agostini Japan, la stampa specializzata e i resoconti dei proprietari — e sono citati documento per documento. Dove le fonti si contraddicono, la documentazione riporta entrambi i valori.
+Every data point comes from primary sources — RoboTech's 2007–2009 technical slides, the De Agostini Japan archive, contemporary specialist press and owner reports — and is cited document by document. Where sources disagree, both values are reported.
 
-## Struttura del repository
+## Repository layout
 
 ```
-docs/     documentazione in Markdown
-site/     sito statico (HTML/CSS/JS, nessuna build)
-.github/  workflow di deploy su GitHub Pages
+docs/     Markdown documentation
+site/     static site (HTML/CSS/JS, no build step)
+.github/  GitHub Pages deployment workflow
 ```
 
-## Sito e GitHub Pages
+## Website and GitHub Pages
 
-`site/` è un sito statico senza dipendenze di build. Il workflow `.github/workflows/pages.yml` lo pubblica a ogni push su `main`.
+`site/` is a static site with no build dependencies. The workflow in `.github/workflows/pages.yml` publishes it on every push to `main`.
 
-> **Prima attivazione:** in *Settings → Pages → Build and deployment → Source* va scelta una volta **GitHub Actions**. Il `GITHUB_TOKEN` non può creare il sito Pages da solo.
+## Status
 
-## Stato
-
-| Fase | Stato |
+| Phase | Status |
 | --- | --- |
-| 0 · Documentazione | ✅ completata (1 dicembre 2026) |
-| 1 · Inventario e teardown | ⏳ pianificata |
-| 2 · Alimentazione | ⏳ pianificata |
-| 3 · Comunicazioni | ⏳ pianificata |
-| 4 · Bridge moderno | ⏳ pianificata |
-| 5 · Comportamenti e AI | ⏳ pianificata |
+| 0 · Documentation | ✅ complete (1 December 2026) |
+| 1 · Inventory and teardown | ⏳ planned |
+| 2 · Power | ⏳ planned |
+| 3 · Communications | ⏳ planned |
+| 4 · Modern bridge | ⏳ planned |
+| 5 · Behaviours and AI | ⏳ planned |
 
-Dettagli in [docs/09-i-droid-02.md](docs/09-i-droid-02.md).
+Details in [docs/09-i-droid-02.md](docs/09-i-droid-02.md).
 
-## Contribuire
+## Contributing
 
-Servono foto, misure, scansioni dei fascicoli, log Bluetooth e resoconti di restauro. Apri una issue o una pull request: la documentazione è il prodotto, e ogni dato verificabile vale.
+Photos, measurements, scans of the partwork, Bluetooth logs and restoration reports are all welcome. Open an issue or a pull request: the documentation is the product, and every verifiable data point counts.

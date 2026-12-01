@@ -1,58 +1,58 @@
-# Documentazione i-Droid 01
+# i-Droid 01 Documentation
 
-Questa è la documentazione di riferimento del robot **i-Droid 01** — noto anche come **i-Qbot 01**, **ID-01** e, in Giappone, come contenuto della serie *Weekly My Robot*. Racconta com'è nato, com'è fatto dentro, come si programma e come si rimette in funzione quasi vent'anni dopo.
+This is the reference documentation for the **i-Droid 01** robot — also known as the **i-Qbot 01**, **ID-01** and, in Japan, as the build featured in *Weekly My Robot*. It covers how it was born, how it works inside, how it is programmed, and how to bring it back to life almost twenty years later.
 
-## Indice
+## Index
 
-1. [Storia](01-storia.md) — RoboTech, De Agostini, le edizioni nel mondo, il premio europeo, l'eredità.
-2. [Hardware](02-hardware.md) — telaio, gradi di libertà, sensori, visione, alimentazione.
-3. [Elettronica](03-elettronica.md) — i nove microcontrollori, il bus I2C, le schede, i componenti.
-4. [Software](04-software.md) — Linux 2.4 su ARM9, i tre livelli di programmazione, la voce, i comportamenti.
-5. [Restauro](05-restauro.md) — batterie, alimentatori, guasti tipici, procedura passo per passo.
-6. [Software moderno](06-software-moderno.md) — i tool del 2022, Bluetooth, Android, limiti e alternative.
-7. [Risorse](07-risorse.md) — fonti primarie, link, download, community.
-8. [FAQ](08-faq.md) — domande frequenti, omonimi, miti da sfatare.
-9. [i-Droid 02](09-i-droid-02.md) — la roadmap di questo repository.
+1. [History](01-history.md) — RoboTech, De Agostini, the international editions, the European award, the legacy.
+2. [Hardware](02-hardware.md) — chassis, degrees of freedom, sensors, vision, power.
+3. [Electronics](03-electronics.md) — the nine microcontrollers, the I2C bus, the boards, the components.
+4. [Software](04-software.md) — Linux 2.4 on ARM9, the three programming levels, voice, behaviours.
+5. [Restoration](05-restoration.md) — batteries, power supplies, common faults, step-by-step procedure.
+6. [Modern software](06-modern-software.md) — the 2022 tools, Bluetooth, Android, limits and alternatives.
+7. [Resources](07-resources.md) — primary sources, links, downloads, community.
+8. [FAQ](08-faq.md) — common questions, look-alikes, myths.
+9. [i-Droid 02](09-i-droid-02.md) — the roadmap of this repository.
 
-## Scheda rapida
+## Quick reference
 
 | | |
 | --- | --- |
-| **Nome** | i-Droid 01 (IT, ES, PT, BR), i-Qbot 01 (NL, BE), ID-01 (JP) |
-| **Editore** | De Agostini |
-| **Progettista** | RoboTech srl, spin-off della Scuola Superiore Sant'Anna di Pisa |
-| **Anno** | 2005 (Italia), 2006–2008 (altre edizioni) |
-| **Formato** | Opera a fascicoli, 75 numeri in Italia a 8,90 € |
-| **Esemplari** | circa 100.000 (2005–2011) |
-| **Prezzo del robot completo** | circa 660 € in Italia, in 75 settimane |
-| **Cervello** | Freescale ARM9 a 150 MHz, Linux 2.4, 16 MB RAM / 16 MB flash |
-| **Controllo** | 9 microcontrollori distribuiti su bus I2C |
-| **Mobilità** | 2 ruote motrici con encoder + ruota posteriore passiva, 30 cm/s |
-| **Sensori** | 4 microfoni, 3 ultrasuoni, 2 IR, touch, temperatura, 7 encoder |
-| **Visione** | CMOS 0,3 MP, 640×480 max, 160×120 tipica |
-| **Voce** | 84 comandi speaker-independent, 220 frasi, 6 lingue |
+| **Name** | i-Droid 01 (IT, ES, PT), i-Qbot 01 (NL, BE), ID-01 (JP) |
+| **Publisher** | De Agostini |
+| **Designer** | RoboTech srl, a spin-off of the Sant'Anna School of Advanced Studies in Pisa |
+| **Year** | 2005 (Italy), 2006–2008 (other editions) |
+| **Format** | Partwork, 75 issues at €8.90 in Italy |
+| **Units** | about 100,000 (2005–2011) |
+| **Complete robot cost** | about €660 in Italy, over 75 weeks |
+| **Brain** | Freescale ARM9 at 150 MHz, Linux 2.4, 16 MB RAM / 16 MB flash |
+| **Control** | 9 distributed microcontrollers on an I2C bus |
+| **Mobility** | 2 driven wheels with encoders + passive rear wheel, 30 cm/s |
+| **Sensors** | 4 microphones, 3 ultrasonic, 2 IR, touch, temperature, 7 encoders |
+| **Vision** | CMOS 0.3 MP, 640×480 max, 160×120 typical |
+| **Voice** | 84 speaker-independent commands, 220 phrases, 6 languages |
 | **Radio** | Bluetooth 2.0 (National LMX9830) |
-| **Alimentazione** | 8× AA, 4,5 V logica / 7,5 V motori, ~4 ore |
-| **Massa** | ~2 kg (dichiarati RoboTech), ~3 kg (stampa polacca) |
-| **Altezza** | ~41 cm (stampa polacca) |
+| **Power** | 8× AA, 4.5 V logic / 7.5 V motors, about 4 hours |
+| **Mass** | about 2 kg (RoboTech) / 3 kg (Polish press) |
+| **Height** | about 41 cm (Polish press) |
 
-## Metodo e affidabilità
+## Method and reliability
 
-La documentazione privilegia le **fonti primarie**:
+The documentation prioritises **primary sources**:
 
-- le slide tecniche RoboTech presentate al corso di Percezione Robotica della Scuola Superiore Sant'Anna (2007, 2008, 2009), conservate su didawiki;
-- l'archivio ufficiale De Agostini Japan;
-- la presentazione istituzionale RoboTech del 2015;
-- la stampa specializzata dell'epoca (Robotyka.pl, 2006);
-- i resoconti dei proprietari (Instructables 2022, Reddit 2025, Digital Playground 2009).
+- RoboTech's technical slides presented at the Robotic Perception course of the Sant'Anna School of Advanced Studies (2007, 2008, 2009), archived on didawiki;
+- the official De Agostini Japan archive;
+- RoboTech's 2015 institutional presentation;
+- contemporary specialist press (Robotyka.pl, 2006);
+- owner reports (Instructables 2022, Reddit 2025, Digital Playground 2009).
 
-Dove le fonti non concordano, il dato non viene "normalizzato" in silenzio: vengono riportate entrambe le versioni con la fonte. Esempi noti:
+Where sources disagree, the data is not silently normalised: both versions are reported with their source. Known examples:
 
-- **numero di fasi di montaggio:** 9 secondo adrirobot.it, 8 secondo Elettronica Open Source;
-- **massa:** 2 kg nelle slide RoboTech, 3 kg nella stampa polacca;
-- **clock del cervello:** 150 MHz nelle slide, 200 MHz nella stampa polacca;
-- **pile:** 8× AA in una slide, "8 AAA" in un'altra slide dello stesso periodo.
+- **number of assembly phases:** 9 according to adrirobot.it, 8 according to Elettronica Open Source;
+- **mass:** 2 kg in the RoboTech slides, 3 kg in the Polish press;
+- **brain clock:** 150 MHz in the slides, 200 MHz in the Polish press;
+- **batteries:** 8× AA in one slide, "8 AAA" in another slide from the same period.
 
-## Avvertenza
+## Disclaimer
 
-Questo è un progetto indipendente di documentazione. Non è affiliato a De Agostini o RoboTech. Le procedure di restauro — in particolare l'uso di batterie LiPo — comportano rischi: vanno eseguite da persone competenti e sotto la propria responsabilità. Vedi [LICENSE](../LICENSE).
+This is an independent documentation project. It is not affiliated with De Agostini or RoboTech. Restoration procedures — especially the use of LiPo batteries — carry risk and must be performed by competent people at their own responsibility. See [LICENSE](../LICENSE).

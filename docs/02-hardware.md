@@ -1,95 +1,95 @@
 # 2 · Hardware
 
-## In sintesi
+## At a glance
 
-i-Droid 01 è un robot su ruote con sembianze umanoidi: testa con pan e tilt, due braccia, un tronco che si alza e si abbassa, una base a due ruote motrici e una ruota posteriore passiva. Non cammina: si muove, e lo fa con una certa eleganza per l'epoca.
+i-Droid 01 is a wheeled robot with humanoid features: a pan-and-tilt head, two arms, a trunk that rises and lowers, and a base with two driven wheels and a passive rear caster. It does not walk; it moves, and for its time it moves with some elegance.
 
-| Voce | Valore |
+| Item | Value |
 | --- | --- |
-| Massa | ~2 kg (RoboTech) / ~3 kg (stampa polacca) |
-| Altezza | ~41 cm (stampa polacca) |
-| Gradi di libertà | 8 attuati + 4 passivi |
-| Velocità massima | 30 cm/s senza PID, 20 cm/s con PID |
-| Autonomia | ~4 ore (tipica) |
-| Alimentazione | 8× AA da 1,5 V |
-| Rails | 7,5 V motori, 4,5 V elettronica, 3 V logica |
-| Cervello | Freescale ARM9, 150 MHz, 16 MB RAM, 16 MB flash |
-| Sistema operativo | Linux 2.4 con compilatore Tiny C a bordo |
+| Mass | about 2 kg (RoboTech) / 3 kg (Polish press) |
+| Height | about 41 cm (Polish press) |
+| Degrees of freedom | 8 actuated + 4 passive |
+| Top speed | 30 cm/s without PID, 20 cm/s with PID |
+| Autonomy | about 4 hours (typical) |
+| Power | 8× AA, 1.5 V cells |
+| Rails | 7.5 V motors, 4.5 V electronics, 3 V logic |
+| Brain | Freescale ARM9, 150 MHz, 16 MB RAM, 16 MB flash |
+| Operating system | Linux 2.4 with an on-board Tiny C compiler |
 
-## Gradi di libertà
+## Degrees of freedom
 
-| Distretto | DOF | Movimento | Posizioni |
+| Section | DOF | Movement | Positions |
 | --- | --- | --- | --- |
-| Base | 2 | Due ruote motrici anteriori con encoder | Velocità continua |
-| Bacino | 1 | Alzata/abbassata del tronco | 2 |
-| Testa | 2 | Pan (sinistra/destra) e tilt (su/giù) | 13 pan, 5 tilt |
-| Braccia | 2 | Spalle attuate, gomiti passivi | 16 per braccio |
-| Mano | 1 | Apertura/chiusura | 2 |
+| Base | 2 | Two driven front wheels with encoders | Continuous speed |
+| Hip | 1 | Trunk raise/lower | 2 |
+| Head | 2 | Pan (left/right) and tilt (up/down) | 13 pan, 5 tilt |
+| Arms | 2 | Actuated shoulders, passive elbows | 16 per arm |
+| Hand | 1 | Open/close | 2 |
 
-I **4 DOF passivi** sono la ruota posteriore, i due gomiti e la rotazione libera della pinza. La pinza ("claw") è l'ultimo componente distribuito con l'opera: chi non l'ha ricevuta non può usarla, e infatti il software del 2022 non la implementa.
+The **4 passive DOF** are the rear wheel, the two elbows and the free rotation of the gripper. The gripper ("claw") was the last component distributed with the partwork: owners who never received it cannot use it, and the 2022 software does not implement it.
 
-## Sensori
+## Sensors
 
-| Sensore | Quantità | Dettaglio |
+| Sensor | Quantity | Detail |
 | --- | --- | --- |
-| Encoder | 7 | Ruote, testa (pan/tilt), braccia, bacino |
-| Microfoni | 4 | Riconoscimento vocale e sound follower |
-| Ultrasuoni | 3 ricevitori + 2 trasmettitori | Modelli ChinaSound CUR10G1A-40 / CUT10G1A-40 |
-| Infrarossi | 2 | Trasmettitore Vishay TSAL7600, ricevitore TSOP32238, portata 20–60 cm |
-| Touch | 1 | Su testa/tronco |
-| Temperatura | 1 | LM35, alloggiato nello "zaino" |
-| Luce | 2 | Sensori luminosi citati dalla stampa polacca |
-| Telecamera | 1 | CMOS Sino-Pro SP2030x, 0,3 MP, RGB |
+| Encoders | 7 | Wheels, head (pan/tilt), arms, hip |
+| Microphones | 4 | Voice recognition and sound follower |
+| Ultrasonic | 3 receivers + 2 transmitters | ChinaSound CUR10G1A-40 / CUT10G1A-40 |
+| Infrared | 2 | Vishay TSAL7600 transmitter, TSOP32238 receiver, 20–60 cm range |
+| Touch | 1 | On the head/trunk |
+| Temperature | 1 | LM35, housed in the "backpack" |
+| Light | 2 | Light sensors cited by the Polish press |
+| Camera | 1 | CMOS Sino-Pro SP2030x, 0.3 MP, RGB |
 
-## Visione e voce
+## Vision and voice
 
-- **Telecamera:** risoluzione massima 640×480, risoluzione standard 160×120, 0,3 megapixel. Il video viaggia su Bluetooth: non aspettarti un framerate moderno, ma su uno smartphone attuale l'interpolazione lo rende più che guardabile.
-- **Riconoscimento vocale:** 84 comandi *speaker independent* e una password biometrica *speaker dependent*.
-- **Sintesi vocale:** 220 frasi e suoni precaricati; 10 messaggi registrabili da 16 secondi ciascuno.
-- **Lingue:** italiano, giapponese, polacco, olandese, spagnolo e portoghese, organizzate in 11 wordset.
+- **Camera:** maximum resolution 640×480, standard resolution 160×120, 0.3 megapixels. Video travels over Bluetooth: do not expect a modern frame rate, but on a current smartphone the interpolation makes it more than watchable.
+- **Voice recognition:** 84 *speaker-independent* commands and one *speaker-dependent* biometric password.
+- **Speech synthesis:** 220 preloaded phrases and sounds; 10 recordable messages of 16 seconds each.
+- **Languages:** Italian, Japanese, Polish, Dutch, Spanish and Portuguese, organised into 11 wordsets.
 
-## Luci, display eInterface
+## Lighting, display and interface
 
-- **24 LED** totali: 3+3 negli occhi (rosso, verde, giallo), LED ciano nelle orecchie, LED nella base.
-- **Display LCD** 2 righe × 16 colonne, modello Xiamen Ocular GDM1602H.
-- **Tastiera** sulla motherboard, sotto il display.
-- **Speaker** per la voce e i suoni.
+- **24 LEDs** in total: 3+3 in the eyes (red, green, yellow), cyan LEDs in the ears, LEDs in the base.
+- **LCD display** 2 rows × 16 columns, model Xiamen Ocular GDM1602H.
+- **Keyboard** on the motherboard, below the display.
+- **Speaker** for voice and sounds.
 
-## Connettività e I/O
+## Connectivity and I/O
 
-| Interfaccia | Dettaglio |
+| Interface | Detail |
 | --- | --- |
-| Bluetooth | Modulo National LMX9830, Bluetooth 2.0, Serial Port Profile |
-| RS-232 | Collegamento seriale tra moduli e verso l'esterno |
-| USB | Porta USB in modalità *device* |
-| GPIO | 6 linee: 4 digitali I/O + 2 analogiche |
-| Breadboard | Area per circuiti personalizzati dell'utente |
-| Telecomando | URC a infrarossi universale, con modulo dedicato |
-| Uscita analogica | PWM filtrata passa-basso a 8 kHz dal modulo Brain & Vision |
+| Bluetooth | National LMX9830 module, Bluetooth 2.0, Serial Port Profile |
+| RS-232 | Serial link between modules and to the outside world |
+| USB | USB port in *device* mode |
+| GPIO | 6 lines: 4 digital I/O + 2 analog |
+| Breadboard | Area for the user's custom circuits |
+| Remote control | Universal infrared remote (URC), with a dedicated module |
+| Analog output | PWM low-pass filtered at 8 kHz from the Brain & Vision module |
 
-## Alimentazione
+## Power
 
-Il robot funziona con **8 pile AA** (una slide RoboTech dice "AAA": è una delle incongruenze note). Le slide indicano **4,5 V per l'elettronica** e **7,5 V per i motori**, con un'autonomia tipica di **4 ore**.
+The robot runs on **8 AA batteries** (one RoboTech slide says "AAA": one of the known inconsistencies). The slides specify **4.5 V for electronics** and **7.5 V for motors**, with a typical autonomy of **4 hours**.
 
-Il vano batterie è il punto debole storico: pile alcaline lasciate dentro per anni, contatti ossidati, molle deformate. È anche il primo intervento consigliato per qualsiasi restauro — vedi [Restauro](05-restauro.md).
+The battery compartment is the historical weak point: alkaline cells left inside for years, oxidised contacts, deformed springs. It is also the first recommended intervention for any restoration — see [Restoration](05-restoration.md).
 
-## Meccanica e montaggio
+## Mechanics and assembly
 
-La costruzione è divisa in fasi progressive. Le fonti non concordano sul numero esatto (8 o 9), ma il percorso è chiaro:base, tronco, testa, braccia, elettronica, voce, sensori, software. Le sette schede elettroniche arrivano con i fascicoli e vanno inserite in alloggiamenti precisi; il robot è pensato per essere montato con cacciavite e pazienza, senza saldatore.
+The build is divided into progressive phases. Sources disagree on the exact number (8 or 9), but the path is clear: base, trunk, head, arms, electronics, voice, sensors, software. The seven circuit boards arrive with the issues and must be fitted into precise slots; the robot is designed to be assembled with a screwdriver and patience, without a soldering iron.
 
-La meccanica usa ruote con encoder ottici, motoriduttori, ingranaggi in plastica e snodi con finecorsa. Con il tempo la plastica può diventare fragile e il grasso originale può indurirsi: prima di forzare un giunto, va pulito e reingrassato.
+The mechanics use wheels with optical encoders, gearmotors, plastic gears and joints with limit switches. Over time the plastic can become brittle and the original grease can harden: before forcing a joint, clean it and re-grease it.
 
-## Cosa non è
+## What it is not
 
-- **Non è un robot bipede.** Cammina solo la fantasia del marketing: si sposta su ruote.
-- **Non è open source.** Il firmware e il sistema sono proprietari; l'utente può caricare programmi, non riscrivere il sistema operativo senza un lavoro di reverse engineering.
-- **Non è un giocattolo autonomo pronto all'uso.** È un kit: senza montaggio, calibrazione e software non fa nulla.
+- **It is not a biped.** Only the marketing walks; the robot moves on wheels.
+- **It is not open source.** The firmware and system are proprietary; the user can load programs, not rewrite the operating system without reverse engineering.
+- **It is not a ready-to-use autonomous toy.** It is a kit: without assembly, calibration and software it does nothing.
 
-## Fonti
+## Sources
 
-- RoboTech, slide tecniche 2008/2009 (specifiche, componenti, sensori).
-- Robotyka.pl, 2006 (altezza, massa, sensori, clock).
-- Instructables / Palingenesis, 2022 (telecamera 160×120, pinza, batterie).
-- adrirobot.it, Elettronica Open Source (fasi e schede).
+- RoboTech, technical slides 2008/2009 (specifications, components, sensors).
+- Robotyka.pl, 2006 (height, mass, sensors, clock).
+- Instructables / Palingenesis, 2022 (160×120 camera, gripper, batteries).
+- adrirobot.it, Elettronica Open Source (phases and boards).
 
-Vedi [Risorse](07-risorse.md) per i link.
+See [Resources](07-resources.md) for the links.

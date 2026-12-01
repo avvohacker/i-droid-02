@@ -572,95 +572,139 @@ ul, ol {
   letter-spacing: -0.02em;
 }
 
-/* Hero art */
+/* Hero data plate */
 
-.hero-art {
+.data-plate {
   position: relative;
-}
-
-.art-frame {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+  padding: clamp(1.4rem, 3vw, 2rem);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--panel);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(94, 231, 255, 0.1), transparent 55%),
+    linear-gradient(155deg, rgba(13, 23, 40, 0.9), rgba(6, 11, 20, 0.85));
   box-shadow:
-    0 50px 90px -50px rgba(0, 0, 0, 0.95),
-    inset 0 0 80px rgba(94, 231, 255, 0.06);
+    0 50px 90px -55px rgba(0, 0, 0, 0.95),
+    inset 0 0 90px rgba(94, 231, 255, 0.045);
+  overflow: hidden;
 }
 
-.art-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 44%;
-  filter: saturate(0.92) contrast(1.06);
-  opacity: 0.94;
-}
-
-.art-frame::after {
+.data-plate::before {
   content: "";
   position: absolute;
   inset: 0;
+  background-image:
+    linear-gradient(rgba(94, 231, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 231, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, #000, transparent 78%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(5, 8, 15, 0.18) 0%, transparent 32%, rgba(5, 8, 15, 0.62) 100%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
 }
 
-.art-corner {
+.plate-corner {
   position: absolute;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-color: var(--cyan);
   border-style: solid;
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
-.art-corner-tl { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
-.art-corner-tr { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
-.art-corner-bl { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
-.art-corner-br { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+.plate-tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+.plate-tr { top: 10px; right: 10px; border-width: 1px 1px 0 0; }
+.plate-bl { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; }
+.plate-br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
 
-.art-badge {
-  position: absolute;
-  z-index: 2;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  background: rgba(5, 8, 15, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.art-badge-top { top: 1.5rem; right: 1.5rem; }
-.art-badge-bottom { bottom: 1.5rem; left: 1.5rem; }
-
-.art-badge-label {
-  display: block;
+.plate-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.56rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted-2);
 }
 
-.art-badge-value {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
+.plate-head span:last-child {
   color: var(--cyan);
 }
 
-.hero-art figcaption {
-  margin-top: 0.8rem;
+.plate-body {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.2rem;
+}
+
+.plate-number {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.4rem;
+  font-family: var(--display);
+  font-size: clamp(6rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: rgba(94, 231, 255, 0.055);
+  pointer-events: none;
+  user-select: none;
+}
+
+.plate-list {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+.plate-list > div {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.plate-list > div:last-child {
+  border-bottom: 0;
+}
+
+.plate-list dt {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.plate-list dd {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.plate-list span {
   font-family: var(--mono);
   font-size: 0.58rem;
-  letter-spacing: 0.04em;
+  color: var(--cyan);
   text-align: right;
+}
+
+.plate-note {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted-2);
 }
 
@@ -1280,7 +1324,7 @@ ul, ol {
 }
 
 .mcu-hero::after {
-  content: "cervello";
+  content: "brain";
   position: absolute;
   top: 1.2rem;
   right: 1.1rem;
@@ -2047,17 +2091,9 @@ ul, ol {
     gap: 2.5rem;
   }
 
-  .hero-art {
-    max-width: 460px;
+  .data-plate {
+    max-width: 520px;
     order: 2;
-  }
-
-  .art-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .art-frame img {
-    object-position: center 42%;
   }
 
   .stats-strip {

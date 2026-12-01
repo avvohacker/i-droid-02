@@ -1,35 +1,35 @@
 # 9 · i-Droid 02
 
-## La visione
+## The vision
 
-i-Droid 01 non è morto: è solo rimasto senza software. **i-Droid 02** è il progetto che lo riporta in vita senza tradirlo.
+i-Droid 01 is not dead: it was simply left without software. **i-Droid 02** is the project that brings it back without betraying it.
 
-Tre principi:
+Three principles:
 
-1. **Reversibile.** Ogni modifica deve poter essere annullata. Niente tagli, niente parti originali distrutte.
-2. **Documentato.** Ogni intervento produce foto, misure e note. La documentazione è il prodotto principale.
-3. **Sicuro.** Batterie, alimentazioni e prove vanno fatte con criterio. Un robot che si brucia non è un restauro.
+1. **Reversible.** Every modification must be undoable. No cuts, no destroyed original parts.
+2. **Documented.** Every intervention produces photos, measurements and notes. Documentation is the main product.
+3. **Safe.** Batteries, power supplies and tests must be handled carefully. A burnt robot is not a restoration.
 
-## Lo stato attuale
+## Current status
 
-| Fase | Stato | Cosa produce |
+| Phase | Status | Output |
 | --- | --- | --- |
-| **0 · Documentazione** | ✅ completata (1 dic 2026) | Questa documentazione e il sito |
-| **1 · Inventario e teardown** | ⏳ pianificata | Foto, sigle, schema dei connettori, stato dei pezzi |
-| **2 · Alimentazione** | ⏳ pianificata | Vano batterie sicuro, tensioni verificate, primo avvio |
-| **3 · Comunicazioni** | ⏳ pianificata | Log del protocollo Bluetooth, comandi mappati |
-| **4 · Bridge moderno** | ⏳ pianificata | ESP32/Raspberry Pi, API locale, controllo da browser |
-| **5 · Comportamenti e AI** | ⏳ pianificata | Visione, voce, comportamenti aumentati |
+| **0 · Documentation** | ✅ complete (1 Dec 2026) | This documentation and the website |
+| **1 · Inventory and teardown** | ⏳ planned | Photos, markings, connector map, condition of parts |
+| **2 · Power** | ⏳ planned | Safe battery compartment, verified rails, first boot |
+| **3 · Communications** | ⏳ planned | Bluetooth protocol logs, mapped commands |
+| **4 · Modern bridge** | ⏳ planned | ESP32/Raspberry Pi, local API, browser control |
+| **5 · Behaviours and AI** | ⏳ planned | Vision, voice, augmented behaviours |
 
-## Architettura desiderata
+## Desired architecture
 
 ```mermaid
 flowchart LR
-  ROBOT["i-Droid 01<br/>hardware originale"]
-  LINK["Link<br/>Bluetooth SPP o seriale"]
+  ROBOT["i-Droid 01<br/>original hardware"]
+  LINK["Link<br/>Bluetooth SPP or serial"]
   BRIDGE["Bridge<br/>Raspberry Pi / ESP32"]
-  WEB["Interfaccia<br/>browser / app"]
-  AI["Servizi AI<br/>voce, visione, LLM"]
+  WEB["Interface<br/>browser / app"]
+  AI["AI services<br/>voice, vision, LLM"]
 
   ROBOT <--> LINK
   LINK <--> BRIDGE
@@ -37,45 +37,45 @@ flowchart LR
   BRIDGE <--> AI
 ```
 
-L'idea è non sostituire il cervello del robot, ma **affiancarlo**. Il bridge:
+The idea is not to replace the robot's brain but to **add a companion**. The bridge:
 
-- traduce i comandi in istruzioni che il robot già capisce;
-- espone un'API locale e una UI web;
-- aggiunge Wi-Fi, visione e voce moderne;
-- può funzionare anche da solo, se il robot è spento.
+- translates commands into instructions the robot already understands;
+- exposes a local API and a web UI;
+- adds Wi-Fi, modern vision and voice;
+- can work on its own even when the robot is off.
 
-## Le domande aperte
+## Open questions
 
-- **Protocollo Bluetooth:** quali comandi accetta il robot? Ci sono documentazione o reversing pubblici? I tool del 2022 sono l'unico riferimento noto.
-- **Video:** come viene impacchettato lo stream a 160×120? Si può decodificare su un bridge?
-- **Alimentazione:** qual è il consumo reale per rail? Quanto margine c'è per un convertitore moderno?
-- **Meccanica:** quali motori e encoder sono montati? Servono part number e coppia.
-- **Flash:** si può fare un dump del sistema ARM9? Con quale interfaccia?
+- **Bluetooth protocol:** which commands does the robot accept? Is there public documentation or reverse engineering? The 2022 tools are the only known reference.
+- **Video:** how is the 160×120 stream packaged? Can it be decoded on a bridge?
+- **Power:** what is the real consumption per rail? How much margin is there for a modern converter?
+- **Mechanics:** which motors and encoders are fitted? Part numbers and torque are needed.
+- **Flash:** can the ARM9 system be dumped? Through which interface?
 
-## Cosa serve
+## What is needed
 
-- un esemplare completo e funzionante (o due, per i donatori);
-- fascicoli e CD originali;
-- un adattatore Bluetooth compatibile;
-- un alimentatore da banco current-limited;
-- un Raspberry Pi o ESP32;
-- pazienza e un banco di lavoro.
+- a complete, working unit (or two, for donors);
+- the original issues and CDs;
+- a compatible Bluetooth adapter;
+- a current-limited bench power supply;
+- a Raspberry Pi or ESP32;
+- patience and a workbench.
 
-## Non-obiettivi
+## Non-goals
 
-- **Non** trasformare i-Droid 01 in un robot bipede.
-- **Non** sostituire l'hardware originale con una replica moderna.
-- **Non** promettere AI a bordo: il cervello del 2005 non può.
-- **Non** ridistribuire software o manuali di terzi.
+- **Not** turning i-Droid 01 into a biped.
+- **Not** replacing the original hardware with a modern replica.
+- **Not** promising on-board AI: the 2005 brain cannot.
+- **Not** redistributing third-party software or manuals.
 
-## Come contribuire
+## How to contribute
 
-Apri una issue con:
+Open an issue with:
 
-- modello e stato del tuo esemplare;
-- foto delle schede e dei connettori;
-- misure di tensione e assorbimento;
-- log Bluetooth;
-- scansioni di fascicoli o CD (solo se hai i diritti per condividerli).
+- your unit's model and condition;
+- photos of the boards and connectors;
+- voltage and current measurements;
+- Bluetooth logs;
+- scans of issues or CDs (only if you have the rights to share them).
 
-Ogni dato verificabile vale. La community di i-Droid 01 è piccola: basta poco per fare la differenza.
+Every verifiable data point counts. The i-Droid 01 community is small: a little goes a long way.

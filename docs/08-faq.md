@@ -1,79 +1,79 @@
 # 8 · FAQ
 
-### Che cos'è i-Droid 01?
+### What is i-Droid 01?
 
-Un robot umanoide in kit, venduto a fascicoli da De Agostini dal 2005. Progettato da RoboTech (spin-off della Scuola Superiore Sant'Anna di Pisa), ha un cervello ARM9 con Linux, nove microcontrollori, telecamera, Bluetooth e riconoscimento vocale.
+A humanoid robot in kit form, sold as a De Agostini partwork from 2005. Designed by RoboTech (a spin-off of the Sant'Anna School of Advanced Studies in Pisa), it has an ARM9 brain running Linux, nine microcontrollers, a camera, Bluetooth and voice recognition.
 
-### Quanti esemplari sono stati venduti?
+### How many units were sold?
 
-Circa **100.000** tra il 2005 e il 2011, in Italia, Giappone, Polonia, Spagna, Paesi Bassi, Portogallo, Belgio e Brasile (fonte: RoboTech).
+About **100,000** between 2005 and 2011, in Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil (source: RoboTech).
 
-### Quanto costava?
+### How much did it cost?
 
-In Italia **8,90 € a fascicolo per 75 fascicoli**, quindi circa **660 €** per il robot completo, in un anno e mezzo. In Polonia i primi numeri costavano 14,90 e 29,90 zł, poi 39,90 zł.
+In Italy, **€8.90 per issue for 75 issues**, so about **€660** for the complete robot, over a year and a half. In Poland the first issues cost 14.90 and 29.90 zł, then 39.90 zł.
 
-### È davvero programmabile?
+### Is it really programmable?
 
-Sì, su tre livelli: **grafico a icone** (Visual C-like), **C-like** e **Java**. I programmi vengono compilati e scaricati sul modulo Brain & Vision. Non puoi riscrivere il sistema operativo senza reverse engineering, ma puoi caricare programmi utente.
+Yes, at three levels: **graphical icons** (Visual C-like), **C-like** and **Java**. Programs are compiled and downloaded to the Brain & Vision module. You cannot rewrite the operating system without reverse engineering, but you can load user programs.
 
-### Posso collegarlo a un PC moderno?
+### Can I connect it to a modern PC?
 
-Sì, con qualche compromesso. Il robot parla Bluetooth SPP. Le strade sono:
+Yes, with some compromises. The robot speaks Bluetooth SPP. The routes are:
 
-1. i tool del 2022 (Windows + Android);
-2. una VM Windows XP con i CD originali;
-3. un controller custom, se reverse engineering il protocollo.
+1. the 2022 tools (Windows + Android);
+2. a Windows XP VM with the original CDs;
+3. a custom controller, if you reverse engineer the protocol.
 
-Vedi [Software moderno](06-software-moderno.md).
+See [Modern software](06-modern-software.md).
 
-### Posso far girare ChatGPT sul robot?
+### Can I run ChatGPT on the robot?
 
-No, non direttamente. Il cervello ha **16 MB di RAM** e un ARM9 a 150 MHz: non è hardware per un modello linguistico. La soluzione sensata è un **Raspberry Pi o ESP32** che parla al robot e fa da ponte verso un servizio AI. È una delle idee di [i-Droid 02](09-i-droid-02.md).
+No, not directly. The brain has **16 MB of RAM** and a 150 MHz ARM9: it is not hardware for a language model. The sensible solution is a **Raspberry Pi or ESP32** that talks to the robot and acts as a bridge to an AI service. It is one of the ideas in [i-Droid 02](09-i-droid-02.md).
 
-### Che batterie usa?
+### What batteries does it use?
 
-**8 pile AA** (1,5 V), con 4,5 V per l'elettronica e 7,5 V per i motori. La mod LiPo documentata usa sei celle 1S e un convertitore a 5 V. Vedi [Restauro](05-restauro.md).
+**8 AA batteries** (1.5 V), with 4.5 V for electronics and 7.5 V for motors. The documented LiPo modification uses six 1S cells and a 5 V converter. See [Restoration](05-restoration.md).
 
-### Quanto dura la batteria?
+### How long does the battery last?
 
-Circa **4 ore** di autonomia tipica, secondo le slide RoboTech.
+About **4 hours** of typical autonomy, according to the RoboTech slides.
 
-### Che differenza c'è tra i-Droid 01, i-Qbot 01 e ID-01?
+### What is the difference between i-Droid 01, i-Qbot 01 and ID-01?
 
-Sono lo stesso robot, con nomi diversi per mercato:
+They are the same robot, with different names per market:
 
-- **i-Droid 01** — Italia, Spagna, Portogallo, Brasile;
-- **i-Qbot 01** — Paesi Bassi e Belgio;
-- **ID-01** — Giappone, nella serie *Weekly My Robot*.
+- **i-Droid 01** — Italy, Spain, Portugal, Brazil;
+- **i-Qbot 01** — the Netherlands and Belgium;
+- **ID-01** — Japan, in the *Weekly My Robot* series.
 
-### Allora è lo stesso iDroid di Android su iPhone?
+### Is it the same as the Android-on-iPhone iDroid?
 
-No. **iDroid** (senza trattino) è il progetto che nel 2010 portò Android su iPhone 2G/3G. **i-Droid 01** è un robot da edicola. Esiste anche un **Brando iDroid**, robot giocattolo del 2012. Sono tre cose diverse.
+No. **iDroid** (no hyphen) is the project that brought Android to the iPhone 2G/3G in 2010. **i-Droid 01** is a newsstand robot. There is also a **Brando iDroid**, a 2012 toy robot. They are three different things.
 
-### Si trovano ancora i fascicoli e i manuali?
+### Are the issues and manuals still available?
 
-Sui mercati dell'usato (eBay, Subito, forum) sì, ma con pazienza. I PDF dei fascicoli sono rari e spesso coperti da copyright: non sono ridistribuiti qui. Le slide RoboTech e le guide della community coprono la parte tecnica.
+On the second-hand market (eBay, Subito, forums), yes, but with patience. PDFs of the issues are rare and often copyrighted: they are not redistributed here. The RoboTech slides and community guides cover the technical side.
 
-### Il mio robot non si accende. Da dove comincio?
+### My robot will not power on. Where do I start?
 
-Dalle pile. Contatti ossidati e perdite sono la causa più comune. Poi interruttore, tensioni e connettori. Segui la sequenza in [Restauro](05-restauro.md).
+With the batteries. Oxidised contacts and leakage are the most common cause. Then the switch, voltages and connectors. Follow the sequence in [Restoration](05-restoration.md).
 
-### Non riconosce la voce. Perché?
+### It does not recognise my voice. Why?
 
-Controlla nell'ordine: microfoni collegati, wordset e lingua corretti, rumore ambientale, addestramento della password biometrica. Il modulo è un Sensory RSC-4128: se è morto, serve un donatore.
+Check in order: connected microphones, correct wordset and language, background noise, biometric password training. The module is a Sensory RSC-4128: if it is dead, you need a donor.
 
-### La telecamera si vede male. È normale?
+### The camera looks bad. Is that normal?
 
-Sì. La risoluzione tipica è **160×120** e il video passa su Bluetooth. Non è un problema di oggi: è il progetto del 2005.
+Yes. The typical resolution is **160×120** and the video travels over Bluetooth. It is not a problem of today: it is the 2005 design.
 
-### Posso usare un alimentatore da banco?
+### Can I use a bench power supply?
 
-Sì, ma con cautela: corrente limitata, tensioni corrette, polarità verificata, motori scollegati al primo test. Non collegare un alimentatore "a caso" per vedere se si accende.
+Yes, but carefully: limited current, correct voltages, verified polarity, motors disconnected for the first test. Do not connect a random supply "just to see if it turns on".
 
-### Vale la pena restaurarlo?
+### Is it worth restoring?
 
-Se ti piace il progetto, sì: è un pezzo di storia della robotica educational italiana, con una community piccola ma viva. Non aspettarti un investimento: il valore è affettivo e documentale, non speculativo.
+If you like the project, yes: it is a piece of Italian educational robotics history, with a small but living community. Do not expect an investment: its value is sentimental and documentary, not speculative.
 
-### Posso contribuire?
+### Can I contribute?
 
-Sì. Servono foto, misure, sigle dei motori, log Bluetooth, scansioni e resoconti di restauro. Apri una issue o una pull request.
+Yes. Photos, measurements, motor markings, Bluetooth logs, scans and restoration reports are all needed. Open an issue or a pull request.
