@@ -4,7 +4,7 @@ This is the reference documentation for the **i-Droid 01** robot — also known 
 
 ## Index
 
-1. [History](01-history.md) — RoboTech, De Agostini, the international editions, the European award, the legacy.
+1. [History](01-history.md) — RoboTech, De Agostini, the international markets and editions, the European award, the legacy.
 2. [Hardware](02-hardware.md) — chassis, degrees of freedom, sensors, vision, power.
 3. [Electronics](03-electronics.md) — the nine microcontrollers, the I2C bus, the boards, the components.
 4. [Software](04-software.md) — Linux 2.4 on ARM9, the three programming levels, voice, behaviours.
@@ -21,7 +21,7 @@ This is the reference documentation for the **i-Droid 01** robot — also known 
 | **Name** | i-Droid 01 (IT, ES, PT), i-Qbot 01 (NL, BE), ID-01 (JP) |
 | **Publisher** | De Agostini |
 | **Designer** | RoboTech srl, a spin-off of the Sant'Anna School of Advanced Studies in Pisa |
-| **Year** | 2005 (Italy), 2006–2008 (other editions) |
+| **Year** | 2005 (Italy), 2006–2008 (documented editions) |
 | **Format** | Partwork, 75 issues at €8.90 in Italy |
 | **Units** | about 100,000 (2005–2011) |
 | **Complete robot cost** | about €660 in Italy, over 75 weeks |

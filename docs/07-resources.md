@@ -7,7 +7,7 @@ All links were checked on **1 December 2026**. The web ages: if a link does not 
 | Resource | Contents |
 | --- | --- |
 | [RoboTech — Company](https://www.robotechsrl.com/company-service-robotics) | Company history, i-Droid 01 as its debut, European award |
-| [RoboTech — 2015 presentation (EN)](https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf) | 100,000 robots, eight countries, 2008 award |
+| [RoboTech — 2015 presentation (EN)](https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf) | 100,000 robots, eight markets listed, 2008 award |
 | [RoboTech — 2015 presentation (IT)](https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentazione_ITA.pdf) | Italian version |
 | [2009 slides — didawiki](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf) | Specifications, hardware and software architecture, components |
 | [2008 slides — didawiki](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf) | Earlier version, same data |

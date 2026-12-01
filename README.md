@@ -8,7 +8,7 @@
 
 ## What i-Droid 01 is
 
-A humanoid robot sold as a newsstand partwork: 75 issues at €8.90 in Italy from 2005, with Linux on an ARM9, Bluetooth 2.0, a CMOS camera, voice recognition and nine distributed microcontrollers. Designed by RoboTech, an academic spin-off of the Sant'Anna School of Advanced Studies in Pisa, it sold in Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil — about 100,000 units in total.
+A humanoid robot sold as a newsstand partwork: 75 issues at €8.90 in Italy from 2005, with Linux on an ARM9, Bluetooth 2.0, a CMOS camera, voice recognition and nine distributed microcontrollers. It was designed by RoboTech, an academic spin-off of the Sant'Anna School of Advanced Studies in Pisa. RoboTech reports about 100,000 units in total and lists Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil among its markets. For Brazil, no launch date, issue count or local edition name is documented.
 
 ## Documentation
 

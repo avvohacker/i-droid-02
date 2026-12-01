@@ -6,7 +6,7 @@ A humanoid robot in kit form, sold as a De Agostini partwork from 2005. Designed
 
 ### How many units were sold?
 
-About **100,000** between 2005 and 2011, in Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil (source: RoboTech).
+RoboTech reports about **100,000 units** between 2005 and 2011 and lists Italy, Japan, Poland, Spain, the Netherlands, Portugal, Belgium and Brazil among its markets. For Brazil, no launch date, issue count or local edition name is documented.
 
 ### How much did it cost?
 
@@ -40,11 +40,13 @@ About **4 hours** of typical autonomy, according to the RoboTech slides.
 
 ### What is the difference between i-Droid 01, i-Qbot 01 and ID-01?
 
-They are the same robot, with different names per market:
+They are the same robot; documented names per market:
 
-- **i-Droid 01** — Italy, Spain, Portugal, Brazil;
+- **i-Droid 01** — Italy, Spain and Portugal;
 - **i-Qbot 01** — the Netherlands and Belgium;
 - **ID-01** — Japan, in the *Weekly My Robot* series.
+
+RoboTech also lists Brazil among its markets, but no local edition name, launch date or issue count is documented.
 
 ### Is it the same as the Android-on-iPhone iDroid?
 

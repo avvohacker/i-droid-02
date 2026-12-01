@@ -16,9 +16,9 @@ Behind the partwork was **RoboTech srl**, founded in 2004 as an academic spin-of
 
 RoboTech was founded with a clear mission: *edutainment robotics* — robots that educate while entertaining — and to use that credibility to fund service robotics. i-Droid 01 was its commercial debut: the bet that a programmable humanoid could reach mass retail at an accessible price, in a popular format.
 
-The industrial result was remarkable: the robot sold in **eight countries**, about **100,000 units** between 2005 and 2011. In 2008, RoboTech won the **Fifth EURON/EUnited Robotics Technology Transfer Award** for i-Droid 01, a European recognition of outstanding technology transfer.
+The industrial result was remarkable: RoboTech reports about **100,000 units** between 2005 and 2011 and lists **eight markets**. Seven of them have documented editions; **Brazil** is listed, but no launch date, issue count or local edition name is documented. In 2008, RoboTech won the **Fifth EURON/EUnited Robotics Technology Transfer Award** for i-Droid 01, a European recognition of outstanding technology transfer.
 
-## Editions around the world
+## Markets and editions
 
 | Country | Name | Period | Issues | Price | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -29,9 +29,9 @@ The industrial result was remarkable: the robot sold in **eight countries**, abo
 | 🇳🇱 Netherlands | **i-Qbot 01** | Jan 2007 | — | — | Name also used in Belgium |
 | 🇵🇹 Portugal | I-Droid 01 | Mar 2007 | — | — | |
 | 🇧🇪 Belgium | i-Qbot 01 | Jan 2008 | — | — | |
-| 🇧🇷 Brazil | I-Droid 01 | — | — | — | Listed by RoboTech among its markets |
+| 🇧🇷 Brazil | — | — | — | — | Listed by RoboTech among its markets; no launch date, issue count or local edition name is documented |
 
-The second Italian launch in August 2006 is confirmed by the RoboTech slides ("Italy — 2 launching, Aug. 2005/Aug. 2006"). Japan is the only edition with a different series name and a larger run: **90 issues**, published for more than a year and a half.
+The second Italian launch in August 2006 is confirmed by the RoboTech slides ("Italy — 2 launching, Aug. 2005/Aug. 2006"). Among the documented editions, Japan is the only one with a different series name and a larger run: **90 issues**, published for more than a year and a half.
 
 Polish press from the time describes a robot **about 41 cm tall** and **about 3 kg**, with a **200 MHz** processor — figures that do not fully match the RoboTech slides (2 kg, 150 MHz). The Polish page promises five proximity sensors, one touch sensor, two light sensors and one temperature sensor, and notes that the robot is already playable from issue 6 and follows voice commands from issue 16.
 
