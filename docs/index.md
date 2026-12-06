@@ -1,0 +1,35 @@
+---
+layout: default
+title: i-Droid 02
+---
+
+# i-Droid 02
+
+i-Droid 02 brings De Agostini's i-Droid 01 build-it-yourself robot back to life. The project aims to restore the original hardware, document how it works, and explore new features using modern tools. This site collects restoration notes, experiments, and practical fixes to help other i-Droid 01 owners get their robots working again.
+
+## What we are doing
+
+- Document the i-Droid 01 hardware and software from sources we can verify.
+- Collect practical fixes (battery, control software, mechanical issues) that other owners have published.
+- Track what is still unknown and what we have not yet tested on a real robot.
+
+## Status
+
+See [Status](status.html) for the current work log and what is verified vs. unverified.
+
+## Sources collected
+
+See [Sources](sources.html) for the full bibliography with URLs and access dates.
+
+## Documentation
+
+- [Overview](research/overview.html)
+- [Hardware](research/hardware.html)
+- [Software](research/software.html)
+- [Components](research/components.html)
+- [Known issues](research/known-issues.html)
+- [Restoration notes](research/restoration.html)
+
+## Next steps
+
+See [Next steps](next-steps.html).

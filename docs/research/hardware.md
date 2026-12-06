@@ -1,0 +1,55 @@
+---
+layout: default
+title: Hardware
+---
+
+# Hardware
+
+Sources: RoboTech lecture slides [2][3][4] and RoboTech presentation [1].
+
+## Distributed control
+
+I-Droid 01 uses distributed control across 9 microcontrollers [2][3]:
+
+- Head / Sound Follower: Freescale MC68HC908AP8 (20 MHz, 8 KB) [2][3].
+- Motherboard: Freescale MC68HC908AP8 (20 MHz, 8 KB) [2][3].
+- Voice: Sensory RSC-4128, 1 MB Flash, simultaneous read/write [2][3].
+- Bluetooth: National LMX9830A [2][3].
+- Brain and Vision: Freescale MC9328MXL, ARM9, 150 MHz, 16 MB Flash, 16 MB SDRAM; operating system Embedded Linux 2.4 with C compiler (Tiny C) on board [2][3].
+- Base: Freescale MC9S08GT16 [2][3].
+- Arms: Freescale MC68HC908AP8 [2][3].
+- Hand: Freescale MC68HC908AP8 [2][3].
+- Universal Remote Controller: Freescale QG8 [2][3] (also listed as QG4 for the hand in one slide set [3]).
+
+## Buses and interfaces
+
+- I2C bus between modules [2][3].
+- RS-232 [2][3].
+- Bluetooth 2.0 module [3].
+- USB (device) [3].
+- 1 analog output (Brain and Vision module): PWM, 8 kHz low-pass [3].
+- 2 analog inputs (Arms module) [3].
+- 4 digital input/output (Arms module) [3].
+- 6 additional GPIO: 4 digital I/O, 2 analog inputs [2][3].
+- "Breadboard" area for user custom circuits [2][3].
+
+## Sensors and actuators (component-level)
+
+- CMOS camera: Sino-Pro SP2030x, RGB, 0.3 MP, max 640x480, standard 160x120 [2][3].
+- Ultrasonic sensors: ChinaSound CUR10G1A-40 (transmitter) and CUT10G1A-40 (receiver), 2 transmitters and 3 receivers [2][3].
+- IR transmitter: Vishay TSAL7600 [2][3].
+- IR receiver: Vishay TSOP32238 [2][3].
+- Temperature sensor: National LM35 [2][3].
+- LCD: Xiamen Ocular GDM1602H [2][3].
+- Motors and encoders: not specified by part number in the sources read [2][3].
+
+## Power
+
+- 8 AAA cells, 1.5 V each: 4.5 V for electronics, 7.5 V for motors, about 4 hours autonomy [2][3].
+- Community upgrade to LiPo cells has been reported (see [known-issues.md](known-issues.html)) [15].
+
+## What we do not know
+
+- No full schematic or board layout has been found in the sources read.
+- Component part numbers for motors and encoders are not given in the lecture slides [2][3].
+- We have not measured any voltage rail or signal on a real unit.

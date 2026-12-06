@@ -1,2 +1,25 @@
 # i-droid-02
-i-Droid 02 brings De Agostini’s i-Droid 01 build-it-yourself robot back to life. The project aims to restore the original hardware, document how it works, and explore new features using modern tools. This repository collects restoration notes, experiments, and practical fixes to help other i-Droid 01 owners get their robots working again.
+
+i-Droid 02 brings De Agostini's i-Droid 01 build-it-yourself robot back to life. The project aims to restore the original hardware, document how it works, and explore new features using modern tools. This repository collects restoration notes, experiments, and practical fixes to help other i-Droid 01 owners get their robots working again.
+
+## Status
+
+Work in progress. The first milestone is a verified source bibliography and a hardware/software overview built only from sources we could check. See the project site for the current status and next steps:
+
+- Project site: https://avvohacker.github.io/i-droid-02/
+- Sources: [docs/sources.md](docs/sources.md)
+- Status: [docs/status.md](docs/status.md)
+- Next steps: [docs/next-steps.md](docs/next-steps.md)
+
+## Documentation
+
+- [Overview](docs/research/overview.md)
+- [Hardware](docs/research/hardware.md)
+- [Software](docs/research/software.md)
+- [Components](docs/research/components.md)
+- [Known issues](docs/research/known-issues.md)
+- [Restoration notes](docs/research/restoration.md)
+
+## License
+
+All rights reserved. Third-party material remains under its own licence; see [docs/sources.md](docs/sources.md).
