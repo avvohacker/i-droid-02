@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Check search index freshness
+        run: python3 tools/build_search_index.py --check
+
       - name: Validate Markdown front matter and links
         run: |
           python3 - <<'PY'
