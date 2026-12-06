@@ -1,3 +1,8 @@
+---
+layout: default
+title: External link audit
+---
+
 # External link audit
 
 Scope: every external URL cited in `docs/research/` and `docs/hardware/modules/`.
