@@ -30,3 +30,13 @@ title: Known issues
 - We have not verified any of the reported fixes on hardware.
 - We do not know which fascicoli contain spare parts or replacements.
 - Issues 15, 28, and 29 of the 75 fascicoli are not hosted at win.adrirobot.it under any filename pattern we tried (HTTP 404); their subjects are unknown to us [23].
+
+## Community fixes and modifications (level L4)
+
+All entries below are third-party reports. They are not reproduced or verified by us.
+
+- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm (quadcopter size), a MH MINI 360 step-down converter set to 5 V for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us [15].
+- **Replacement control software** (level L4, sources [15][16]): Palingenesis published Windows PC and Android control software, plus IR remote control support, under GPL-3.0. The repository contains compiled binaries only; no source code is visible in the tree we retrieved [16].
+- **Android compatibility** (level L4, source [15]): Sony phones were reported to have problems with the Android app [15].
+- **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V operation, solar panels, and an autonomous control attempt. Described on the author's YouTube channel; not reproduced by us [19].
+- **Repair videos** (level L4, source [20]): the iDroid Repair channel documents repair work on i-Droid units; the procedures shown are third-party accounts [20].

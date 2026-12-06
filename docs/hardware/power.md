@@ -1,0 +1,45 @@
+---
+layout: default
+title: Power
+---
+
+# Power
+
+This page records only what the fascicoli (level L1, source [23]) state about the power system. Gaps are stated explicitly.
+
+## Battery pack
+
+- The final battery compartment holds eight cells [23] (fascicolo 14).
+- Fascicolo 14 states that the compartment "dovrà contenere otto pile di tipo AA" (must contain eight AA cells) [23].
+- Fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size [23].
+- The cells are split into two groups: three cells and five cells, feeding different voltage rails [23] (fascicolo 23).
+
+## Voltages stated by the fascicoli
+
+- For disposable AA cells, the group of three cells should provide about 4.5 V and the group of five cells about 7.5 V [23] (fascicolo 23).
+- For rechargeable cells the voltages are lower: about 3.6 V and 6 V respectively [23] (fascicolo 23).
+- The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V (disposable AA cells) [23] (fascicolo 23).
+- The power cable from the pouch to the head carries power to the Sound Follower board [23] (fascicolo 23).
+
+## Switches and charging
+
+- A general switch (interruttore generale) is located on the pouch [23] (fascicolo 23).
+- The pouch carries connectors for the battery charger [23] (fascicolo 13).
+- The charger is to be used only if rechargeable batteries are used [23] (fascicolo 11).
+- Fascicolo 11 describes a charger connector and the pouch connections for the charger cable [23].
+
+## Testing
+
+- A tester (multimeter) can be used to check the voltage of the battery compartment and of the pouch connector [23] (fascicolo 23).
+- The battery compartment has three metal plates: one ground, one grouping three cells, one grouping the remaining five [23] (fascicolo 23).
+
+## What the fascicoli do not state
+
+- Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here.
+- No regulator, converter or protection circuit is described in the fascicoli beyond the pouch connector.
+- No charging current, charging time or charger specification is given.
+- No power consumption or autonomy figure is given at level L1. Level L2 gives about 4 hours autonomy [2][3].
+
+## Source levels
+
+- Cell size disagreement: level L1 says AA cells [23]; level L2 says AAA cells [2][3]. See [methodology.md](../methodology.html).

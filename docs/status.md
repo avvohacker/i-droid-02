@@ -16,6 +16,9 @@ Last updated: 2026-12-06.
 - Bill of materials derived from the 72 hosted fascicoli: [bom.md](research/bom.html) (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli).
 - Known issues and fixes collected from Instructables and Reddit: [known-issues.md](research/known-issues.html).
 - Source hierarchy and methodology published: [methodology.md](methodology.html).
+- Module datasheets published: 7 pages under `docs/hardware/modules/`.
+- Power page published: [power.md](hardware/power.html).
+- Assembly index published: [assembly/index.md](assembly/index.html).
 - Wanted list published: [wanted.md](research/wanted.html).
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
