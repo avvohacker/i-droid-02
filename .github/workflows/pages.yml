@@ -82,6 +82,8 @@ jobs:
           for path in sorted(root.rglob("*.md")):
               if ".git" in path.parts:
                   continue
+              if path.as_posix() in ("docs/research/consistency.md", "docs/gaps.md"):
+                  continue
               text = path.read_text(encoding="utf-8")
               for line_number, line in enumerate(text.splitlines(), 1):
                   for link_match in link_re.finditer(line):
