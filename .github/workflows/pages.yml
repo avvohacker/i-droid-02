@@ -32,6 +32,17 @@ jobs:
       - name: Check search index freshness
         run: python3 tools/build_search_index.py --check
 
+      - name: Check llms.txt is up to date
+        run: python3 tools/build_llms_txt.py --check
+
+      - name: Validate CITATION.cff
+        run: ruby -e 'require "yaml"; YAML.load_file("CITATION.cff"); puts "CITATION.cff is valid YAML"'
+
+      - name: Check cite.md exists and is linked
+        run: |
+          test -s docs/cite.md
+          grep -R "cite.md" docs/ | grep -v "docs/cite.md" >/dev/null
+
       - name: Validate Markdown front matter and links
         run: |
           python3 - <<'PY'

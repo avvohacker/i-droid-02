@@ -304,6 +304,78 @@
     "page_title": "Assembly tests"
   },
   {
+    "page": "cite.html",
+    "title": "How to cite this corpus",
+    "text": "This page explains how to cite a page of the i-Droid 02 corpus in a paper, a thesis, or a legal brief. The corpus is a documentation work, not a peer-reviewed article; cite the page you read, on the date you read it.",
+    "anchor": "how-to-cite-this-corpus",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "General rule",
+    "text": "- Cite the page title and its canonical URL. - Add the date you accessed the page, because the corpus is updated. - When a fact comes from a machine-readable file, cite that file and the field or entry used. - Keep any quotation in its original language; do not translate it. - Do not remove or alter attribution to the original authors of the fascicoli or of any third-party datasheet.",
+    "anchor": "general-rule",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "Unverified data",
+    "text": "A datum that has no primary source is cited as declared, not as verified. The corpus marks such data with its source level (L1 to L4); repeat that level in your citation and do not present the datum as established fact. See Methodology and source hierarchy for the levels.",
+    "anchor": "unverified-data",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "Examples",
+    "text": "Examples",
+    "anchor": "examples",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "1. A component card",
+    "text": "> \"Motherboard\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html, accessed 6 December 2026.",
+    "anchor": "1-a-component-card",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "2. A research section",
+    "text": "> \"i-Droid 01 overview\", section \"Hardware\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/research/overview.html, accessed 6 December 2026.",
+    "anchor": "2-a-research-section",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "3. A measurement",
+    "text": "> \"Measurement sheet\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html, accessed 6 December 2026. The measured values are recorded there as taken on the bench; they are not derived from the fascicoli.",
+    "anchor": "3-a-measurement",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "Machine-readable data",
+    "text": "When you use data/fascicoli.json or repairs/parts.json, cite the file, the version field, and the row or entry: > i-Droid 02 corpus, data/fascicoli.json, version 1, entry for fascicolo 31, field \"sections\", accessed 6 December 2026.",
+    "anchor": "machine-readable-data",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
+    "page": "cite.html",
+    "title": "Repository citation",
+    "text": "The whole corpus can be cited as a dataset using CITATION.cff in the repository root. All rights reserved.",
+    "anchor": "repository-citation",
+    "area": "ricerca",
+    "page_title": "How to cite this corpus"
+  },
+  {
     "page": "coverage.html",
     "title": "Coverage of the 75 fascicoli",
     "text": "Summary: 72 of 75 fascicoli read (96.0%), 0 partially read, 3 not available. Last updated 2026-12-06. Status values: read (hosted PDF retrieved and text extracted), partially read, not available (HTTP 404 under every filename pattern tried). Sections are the pages of this site that derive from the fascicolo. Source level for availability is L1 (source [23]); the mapping to site sections is our own. | # | Topic as declared by the fascicolo | Sections derived | Status | Note | |---|---|---|---|---| | 01 | (introduction) - Work area, tools, \"robot file\"; general assembly notes | assembly/tests.md, research/bom.md | read | Hosted PDF read (text extracted); 7 component row(s) in research/bom.md. | | 02 | ASSEMBLAGGIO DELLA TESTA, 2 - First microphone, temporary battery box | research/bom.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. | | 03 | ASSEMBLAGGIO DELLA TESTA, 3 - Neck motor box | assembly/tests.md, research/bom.md | read | Hosted PDF read (text extracted); 8 component row(s) in research/bom.md. | | 04 | ASSEMBLAGGIO DELLA TESTA, 4 - Second ear with LED, battery compartment cover | research/bom.md | read | Hosted PDF read (text extracted); 7 component row(s) in research/bom.md. | | 05 | ASSEMBLAGGIO DELLA TESTA, 5 - Third microphone, second eye LED circuit | assembly/tests.md, research/bom.md | read | Hosted PDF read (text extracted); 5 component row(s) in research/bom.md. | | 06 | ASSEMBLAGGIO DELLA TESTA, 6 - Head sub-assemblies | assembly/tests.md, research/bom.md, troubleshooting.md | read | Hosted PDF read (text extracted); 5 component row(s) in research/bom.md. | | 07 | SOUND FOLLOWER, 1 - Start of Sound Follower module | research/bom.md | read | Hosted PDF read (text extracted); 3 component row(s) in research/bom.md. | | 08 | SOUND FOLLOWER, 2 - Neck motor box elements | research/bom.md | read | Hosted PDF read (text extracted); 3 component row(s) in research/bom.md. | | 09 | SOUND FOLLOWER, 3 - Neck motor box completion | research/bom.md | read | Hosted PDF read (text extracted); 3 component row(s) in research/bom.md. | | 10 | SOUND FOLLOWER, 4 - Neck motor encoder | research/bom.md | read | Hosted PDF read (text extracted); 7 component row(s) in research/bom.md. | | 11 | SOUND FOLLOWER, 5 - Pouch (marsupio), proximity sensors | hardware/power.md, research/bom.md | read | Hosted PDF read (text extracted); 3 component row(s) in research/bom.md. | | 12 | SOUND FOLLOWER, 6 - Second half of pouch box | research/bom.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. | | 13 | SOUND FOLLOWER, 7 - Electronics in pouch; module overview | hardware/power.md, methodology.md, research/bom.md, research/hardware.md | read | Hosted PDF read (text extracted); 10 component row(s) in research/bom.md. | | 14 | (no phase heading) - Seven electronic modules described | hardware/modules/arms-controller.md, hardware/modules/base-controller.md, hardware/modules/bluetooth.md, hardware/modules/brain-and-vision.md, hardware/modules/head-controller.md, hardware/modules/motherboard.md, hardware/modules/voice.md, hardware/power.md, research/bom.md, software.md, software/compatibility.md, troubleshooting.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. | | 15 | not hosted - No PDF found at any filename pattern we tried (see dead links below) | none | not available | Not hosted; HTTP 404 under every filename pattern we tried. | | 16 | SOUND FOLLOWER, 10 - Sound Follower test | assembly/tests.md, research/bom.md, troubleshooting.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. | | 17 | SOUND FOLLOWER, 11 - Torso support; end of Sound Follower phase | assembly/tests.md, research/bom.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. | | 18 | MOTHERBOARD-VOICE, 2 - Left arm motor | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md",
@@ -1946,7 +2018,7 @@
   {
     "page": "research/link-audit.html",
     "title": "External link audit",
-    "text": "Scope: every external URL cited in docs/research/ and docs/hardware/modules/. Checked: 80 unique URLs. Method: HTTP HEAD followed by GET where needed, with a 20-second timeout per URL, redirects followed.",
+    "text": "Checked on: 2026-12-06 Command: python3 tools/audit_links.py Scope: every external URL cited in any published page under docs/. Checked: 104 unique URLs. Method: HTTP HEAD followed by GET where needed, with a 20-second timeout per URL, redirects followed.",
     "anchor": "external-link-audit",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -1954,7 +2026,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Summary",
-    "text": "- Responding (HTTP 200): 78 - Redirecting: 0 - Dead or blocked: 2",
+    "text": "- Responding (HTTP 200): 97 - Redirecting: 4 - Dead or blocked: 7",
     "anchor": "summary",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -1962,7 +2034,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Dead or blocked",
-    "text": "| URL | Result | | --- | --- | | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | HTTP 403 | | https://www.vishay.com/docs/81015/tsal7600.pdf | HTTP 404 |",
+    "text": "| URL | Result | | --- | --- | | http://win.adrirobot.it/id_01/istruzioni/ | HTTP 403 | | https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf | HTTP 418 | | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | HTTP 429 | | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ | HTTP 429 | | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | HTTP 403 | | https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ | HTTP 403 | | https://www.vishay.com/docs/81015/tsal7600.pdf | HTTP 404 |",
     "anchor": "dead-or-blocked",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -1970,7 +2042,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Redirects",
-    "text": "None. No URL in the audited set redirected.",
+    "text": "| From | To | | --- | --- | | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ | | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/ | | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01 | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/ | | https://www.adrirobot.it/tag/i-droid-01 | https://www.adrirobot.it/tag/i-droid-01/ |",
     "anchor": "redirects",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -1978,7 +2050,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Responding",
-    "text": "All remaining 78 URLs returned HTTP 200. They are not listed individually here; the full set is the union of the two scopes above.",
+    "text": "All remaining 97 URLs returned HTTP 200. They are not listed individually here.",
     "anchor": "responding",
     "area": "ricerca",
     "page_title": "External link audit"

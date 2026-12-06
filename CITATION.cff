@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this corpus, please cite it as below."
+title: "i-Droid 02: documentation corpus for the i-Droid 01 robot"
+type: dataset
+authors:
+  - name: "i-Droid 02 contributors"
+version: "1"
+date-released: "2026-12-06"
+repository-code: "https://github.com/avvohacker/i-droid-02"
+abstract: "A documentation corpus for the De Agostini i-Droid 01 robot, built from the 75 fascicoli and from independent sources. It records hardware, software, assembly, measurements, gaps, and restoration notes with source levels."
+keywords:
+  - "i-Droid 01"
+  - "De Agostini"
+  - "robotics"
+  - "documentation corpus"

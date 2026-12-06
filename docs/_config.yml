@@ -4,3 +4,4 @@ description: Restoration notes, experiments, and practical fixes for De Agostini
 theme: minima
 header_pages:
   - search.md
+  - cite.md
