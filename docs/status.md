@@ -26,8 +26,8 @@ Last updated: 2026-12-06.
 - No hands-on inspection of an i-Droid 01 unit.
 - No electrical measurements, no oscilloscope captures, no firmware dumps.
 - No reproduction of the control software or of the reported fixes.
-- No review of all 75 fascicoli; only selected pages were retrieved.
-- No confirmation that GitHub Pages is configured to serve from `docs/` (we assume it is; if not, the site files are still in the repository).
+- Full index of all 75 fascicoli compiled from hosted PDFs: 72 retrieved (HTTP 200), 3 dead links (issues 15, 28, 29, HTTP 404) [23]; only the first page of each hosted PDF was read.
+- GitHub Pages is not enabled on the repository: `GET /repos/avvohacker/i-droid-02/pages` returns HTTP 404 `{"message":"Not Found","status":"404"}` and `POST /repos/avvohacker/i-droid-02/pages` with `{"source":{"branch":"main","path":"/docs"}}` returns HTTP 401 `{"message":"Requires authentication","status":"401"}`. The site files are in the repository but are not served until Pages is enabled by the repository owner.
 
 ## Blockers / decisions needed
 

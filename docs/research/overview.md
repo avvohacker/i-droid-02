@@ -31,5 +31,5 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 
 - We have not inspected a physical unit.
 - We have not verified the exact battery compartment layout or the original charger.
-- We have not confirmed which issues (1-75) contain which parts; only issues 1, 2, 5, and 6 were sampled [10][11][12][13].
+- We now have a per-issue index of all 75 fascicoli: 72 hosted PDFs were retrieved (HTTP 200) and 3 (issues 15, 28, 29) returned HTTP 404 under every filename pattern we tried [23]; see [fascicoli.md](fascicoli.html). Only the first page of each hosted PDF was read, so the subject column is a summary, not a full table of contents.
 - We have not found an official De Agostini support channel or spare-parts source. (Unknown; to be confirmed.)

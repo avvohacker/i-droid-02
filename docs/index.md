@@ -28,6 +28,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Software](research/software.html)
 - [Components](research/components.html)
 - [Known issues](research/known-issues.html)
+- [Fascicoli index](research/fascicoli.html)
 - [Restoration notes](research/restoration.html)
 
 ## Next steps

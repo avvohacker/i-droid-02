@@ -1,0 +1,96 @@
+---
+layout: default
+title: Fascicoli index
+---
+
+# Index of the 75 De Agostini fascicoli
+
+Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we requested and the HTTP status code we observed on 2026-12-06. Phase titles and subjects are short summaries of the first page of each PDF; protected text is not reproduced. Three issues are not hosted at the patterns we tried and are marked as dead links.
+
+| # | Phase / title on first page | Subject or attached parts (summary) | URL requested | HTTP |
+|---|---|---|---|---|
+| 01 | (introduction) | Work area, tools, "robot file"; general assembly notes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | 200 |
+| 02 | ASSEMBLAGGIO DELLA TESTA, 2 | First microphone, temporary battery box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf | 200 |
+| 03 | ASSEMBLAGGIO DELLA TESTA, 3 | Neck motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf | 200 |
+| 04 | ASSEMBLAGGIO DELLA TESTA, 4 | Second ear with LED, battery compartment cover | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf | 200 |
+| 05 | ASSEMBLAGGIO DELLA TESTA, 5 | Third microphone, second eye LED circuit | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf | 200 |
+| 06 | ASSEMBLAGGIO DELLA TESTA, 6 | Head sub-assemblies | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf | 200 |
+| 07 | SOUND FOLLOWER, 1 | Start of Sound Follower module | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf | 200 |
+| 08 | SOUND FOLLOWER, 2 | Neck motor box elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf | 200 |
+| 09 | SOUND FOLLOWER, 3 | Neck motor box completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf | 200 |
+| 10 | SOUND FOLLOWER, 4 | Neck motor encoder | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf | 200 |
+| 11 | SOUND FOLLOWER, 5 | Pouch (marsupio), proximity sensors | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf | 200 |
+| 12 | SOUND FOLLOWER, 6 | Second half of pouch box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf | 200 |
+| 13 | SOUND FOLLOWER, 7 | Electronics in pouch; module overview | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf | 200 |
+| 14 | (no phase heading) | Seven electronic modules described | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf | 200 |
+| 15 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
+| 16 | SOUND FOLLOWER, 10 | Sound Follower test | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf | 200 |
+| 17 | SOUND FOLLOWER, 11 | Torso support; end of Sound Follower phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf | 200 |
+| 18 | MOTHERBOARD-VOICE, 2 | Left arm motor | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf | 200 |
+| 19 | MOTHERBOARD-VOICE, 3 | Closing boxes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf | 200 |
+| 20 | (no phase heading) | Complex structure, delicate parts | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf | 200 |
+| 21 | MOTHERBOARD-VOICE, 5 | Right arm motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf | 200 |
+| 22 | MOTHERBOARD-VOICE, 6 | Right box closure | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf | 200 |
+| 23 | MOTHERBOARD-VOICE, 7 | Display | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf | 200 |
+| 24 | MOTHERBOARD-VOICE, 8 | Keypad circuit | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf | 200 |
+| 25 | MOTHERBOARD-VOICE, 9 | Torso speaker | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf | 200 |
+| 26 | MOTHERBOARD-VOICE, 10 | Three cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf | 200 |
+| 27 | MOTHERBOARD-VOICE, 11 | Arm movement and voice system | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf | 200 |
+| 28 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
+| 29 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
+| 30 | MOTHERBOARD-VOICE, 14 | Pelvis elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf | 200 |
+| 31 | (no phase heading) | First CD software, Bluetooth control | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf | 200 |
+| 32 | MOTHERBOARD-VOICE, 16 | Hip motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf | 200 |
+| 33 | MOTHERBOARD-VOICE, 17 | Voice module board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf | 200 |
+| 34 | LOCOMOZIONE-BLUETOOTH, 1 | Start Bluetooth/locomotion phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf | 200 |
+| 35 | (no phase heading) | Arm propulsor movement | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf | 200 |
+| 36 | LOCOMOZIONE-BLUETOOTH, 3 | Right front wheel LEDs | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf | 200 |
+| 37 | LOCOMOZIONE-BLUETOOTH, 4 | Right wheel encoder disk | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf | 200 |
+| 38 | LOCOMOZIONE-BLUETOOTH, 5 | Right wheel motor | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf | 200 |
+| 39 | LOCOMOZIONE-BLUETOOTH, 6 | Right transmission cover | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf | 200 |
+| 40 | LOCOMOZIONE-BLUETOOTH, 7 | Passive rear wheel | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf | 200 |
+| 41 | LOCOMOZIONE-BLUETOOTH, 8 | Rear wheel spheres/bearings | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf | 200 |
+| 42 | LOCOMOZIONE-BLUETOOTH, 9 | Bluetooth module board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf | 200 |
+| 43 | (no phase heading) | Bluetooth communication with phone/PC | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf | 200 |
+| 44 | (no phase heading) | I-Droid01 PC Control software | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf | 200 |
+| 45 | (no phase heading) | Electronic boards overview | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf | 200 |
+| 46 | (no phase heading) | Vision system, CMOS camera | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf | 200 |
+| 47 | (no phase heading) | Brain & Vision board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf | 200 |
+| 48 | LOCOMOZIONE-BRAIN & VISION, 6 | Left front wheel transmission | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf | 200 |
+| 49 | LOCOMOZIONE-BRAIN & VISION, 7 | Base composition | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf | 200 |
+| 50 | LOCOMOZIONE-BRAIN & VISION, 8 | Connection elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf | 200 |
+| 51 | LOCOMOZIONE-BRAIN & VISION, 9 | CMOS camera cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf | 200 |
+| 52 | LOCOMOZIONE-BRAIN & VISION, 10 | Brain & Vision board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf | 200 |
+| 53 | LOCOMOZIONE-BRAIN & VISION, 11 | CMOS camera in head | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf | 200 |
+| 54 | COLLAUDO DEL MODULO B&V, 1 | Brain & Vision testing | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf | 200 |
+| 55 | COLLAUDO DEL MODULO B&V, 2 | Word sets, voice recognition | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf | 200 |
+| 56 | LOCOMOZIONE-NAVIGAZIONE, 3 | Right wheel structure | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf | 200 |
+| 57 | LOCOMOZIONE-NAVIGAZIONE, 4 | Wheels completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf | 200 |
+| 58 | LOCOMOZIONE-NAVIGAZIONE, 5 | Rear torso part | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf | 200 |
+| 59 | LOCOMOZIONE-NAVIGAZIONE, 6 | Backpack first element | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf | 200 |
+| 60 | LOCOMOZIONE-NAVIGAZIONE, 7 | Base board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf | 200 |
+| 61 | LOCOMOZIONE-NAVIGAZIONE, 8 | Ultrasonic sensor cylinders | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf | 200 |
+| 62 | LOCOMOZIONE-NAVIGAZIONE, 9 | Second ultrasonic receiver | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf | 200 |
+| 63 | LOCOMOZIONE-NAVIGAZIONE, 10 | Third ultrasonic receiver | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf | 200 |
+| 64 | BREADBOARD, 1 | Start breadboard/sensor phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf | 200 |
+| 65 | BREADBOARD, 2 | Breadboard | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf | 200 |
+| 66 | BREADBOARD, 3 | Breadboard circuits | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf | 200 |
+| 67 | BREADBOARD, 4 | Connection cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf | 200 |
+| 68 | BRACCIA E HAND TOOL, 1 | Left arm board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf | 200 |
+| 69 | BRACCIA E HAND TOOL, 2 | Left arm components | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf | 200 |
+| 70 | BRACCIA E HAND TOOL, 3 | Left forearm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf | 200 |
+| 71 | BRACCIA E HAND TOOL, 4 | First hand tool (tray) | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf | 200 |
+| 72 | BRACCIA E HAND TOOL, 5 | Right arm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf | 200 |
+| 73 | BRACCIA E HAND TOOL, 6 | Right forearm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf | 200 |
+| 74 | BRACCIA E HAND TOOL, 7 | Second hand tool (torch) | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf | 200 |
+| 75 | BRACCIA E HAND TOOL, 8 | Backpack rear; body completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf | 200 |
+
+## Dead links
+
+Issues 15, 28, and 29 are not hosted at win.adrirobot.it under any filename pattern we tried (pagine_08-16, pagine_09-16, pagine_10-16, pagine_11-16, pagine_12-16, pagine_13-16, pagine_14-16, pagine_08-09, pagine_09-16, pagine_10-11, pagine_10-14, pagine_10-15, pagine_11-14, pagine_11-15, pagine_12-14, pagine_12-17, pagine_13-15, pagine_13-18, and shorter variants). Each request returned HTTP 404. Their subjects above are unknown to us. Source for the phase list of those issues: none verified.
+
+## Notes
+
+- The phase names are as printed on the first page of each PDF (for example "I-D01 LAB | SOUND FOLLOWER, 4"). Quotations are kept in the original Italian.
+- The subject column is our short summary of the first page, not a full table of contents.
+- PDFs are not copied into this repository; only links are given, because of De Agostini copyright.

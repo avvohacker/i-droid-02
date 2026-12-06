@@ -44,6 +44,10 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 21. iDroid-Project on GitHub (openiBoot etc.) is about porting iOS concepts to other devices, not the De Agostini robot. URL: https://github.com/iDroid-Project/openiBoot. Listed only to avoid confusion.
 22. GeoSn0w/iDroid-Resurrected is also unrelated. URL: https://github.com/GeoSn0w/iDroid-Resurrected.
 
+## F. win.adrirobot.it fascicoli collection
+
+23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried.
+
 ## Access note
 
 Some sources are in Italian or Polish; quotations are kept in the original language. We did not reproduce protected text; only short factual summaries and links are given.

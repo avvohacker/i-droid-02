@@ -8,12 +8,13 @@ title: Known issues
 ## Battery
 
 - Original cells are 8 AAA (1.5 V). After 16+ years, original NiMH/alkaline cells are usually dead [15].
-- Community fix: upgrade to LiPo cells, 6 cells, about 27 x 9 x 56 mm (quadcopter size), with a MH MINI 360 step-down converter for logic voltage and two 1N4001 protection diodes [15]. (Reported by one owner; not verified by us [15].)
+- Community fix: upgrade to LiPo cells, 6 cells, about 27 x 9 x 56 mm (quadcopter size), with a MH MINI 360 step-down converter set to 5 V output for logic voltage and two 1N4001 protection diodes [15]. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable [15]. (Reported by one owner; not verified by us [15].)
 
 ## Control software
 
 - Original PC software is reported as incompatible with current operating systems [15].
 - Replacement control software for Windows PC and Android, plus IR remote control support, was published by Palingenesis under GPL-3.0 [15][16]. Sony phones were reported to have problems with the Android app [15].
+- Palingenesis's GitHub repository [16] contains compiled binaries only: `Android_Application/Tims_Android_IDroid01_Controller.apk` (about 10.3 MB) and a ClickOnce Windows application under `PC_Aplication/` (`setup.exe` plus `.deploy`/`.manifest` files), plus a `README.md` and a `LICENSE` (GPL-3.0). No source code is visible in the tree we retrieved; the repository reports no primary language. Reuse therefore means running those binaries, not modifying them, unless the source is obtained separately [16].
 
 ## Mechanical
 
@@ -28,3 +29,4 @@ title: Known issues
 - We have no failure statistics and no repair manual.
 - We have not verified any of the reported fixes on hardware.
 - We do not know which fascicoli contain spare parts or replacements.
+- Issues 15, 28, and 29 of the 75 fascicoli are not hosted at win.adrirobot.it under any filename pattern we tried (HTTP 404); their subjects are unknown to us [23].

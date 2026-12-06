@@ -8,7 +8,7 @@ title: Next steps
 ## For this repository
 
 1. Obtain or borrow a physical i-Droid 01 unit and record actual hardware measurements.
-2. Read more of the 75 fascicoli (only issues 1, 2, 5, 6 sampled so far [10][11][12][13]).
+2. Read beyond the first page of the 72 hosted fascicoli PDFs; the current index is first-page only [23].
 3. Locate or reconstruct a full schematic and bill of materials.
 4. Test the community control software [15][16] on a real unit.
 5. Document a verified restoration procedure.
