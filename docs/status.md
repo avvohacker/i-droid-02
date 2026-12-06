@@ -13,8 +13,11 @@ Last updated: 2026-12-06.
 - Bibliography collected with URLs and access dates: [sources.md](sources.html).
 - Hardware and software overview drafted from RoboTech's university lecture material and RoboTech's own presentation: [hardware.md](research/hardware.html), [software.md](research/software.html).
 - Component list drafted from the same lecture material: [components.md](research/components.html).
-- Bill of materials derived from the 72 hosted fascicoli: [bom.md](research/bom.html) (297 component rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli).
+- Bill of materials derived from the 72 hosted fascicoli: [bom.md](research/bom.html) (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli).
 - Known issues and fixes collected from Instructables and Reddit: [known-issues.md](research/known-issues.html).
+- Source hierarchy and methodology published: [methodology.md](methodology.html).
+- Wanted list published: [wanted.md](research/wanted.html).
+- Scheduled workflow added to re-check the three dead fascicoli monthly.
 
 ## Verified by us
 
@@ -27,8 +30,16 @@ Last updated: 2026-12-06.
 - No hands-on inspection of an i-Droid 01 unit.
 - No electrical measurements, no oscilloscope captures, no firmware dumps.
 - No reproduction of the control software or of the reported fixes.
-- Full index of all 75 fascicoli compiled from hosted PDFs: 72 retrieved (HTTP 200), 3 dead links (issues 15, 28, 29, HTTP 404) [23]. All 72 hosted PDFs were parsed in full text with `pypdf`: 72 of 72 yielded text (0 image-only). The per-component bill of materials is in [bom.md](research/bom.html): 297 rows across 68 fascicoli; issues 47 and 53 describe one component in prose, issues 54 and 55 list no components.
-- GitHub Pages is not enabled on the repository: `GET /repos/avvohacker/i-droid-02/pages` returns HTTP 404 `{"message":"Not Found","status":"404"}` and `POST /repos/avvohacker/i-droid-02/pages` with `{"source":{"branch":"main","path":"/docs"}}` returns HTTP 401 `{"message":"Requires authentication","status":"401"}`. The site files are in the repository but are not served until Pages is enabled by the repository owner.
+- Full index of all 75 fascicoli compiled from hosted PDFs: 72 retrieved (HTTP 200), 3 dead links (issues 15, 28, 29, HTTP 404) [23]. All 72 hosted PDFs were parsed in full text with `pypdf`: 72 of 72 yielded text (0 image-only). The per-component bill of materials is in [bom.md](research/bom.html): 297 rows across 68 fascicoli plus 3 hand-tool rows; issues 47 and 53 describe one component in prose, issues 54 and 55 list no components. Missing issues are tracked in [wanted.md](research/wanted.html).
+- GitHub Pages is enabled with source "GitHub Actions". Workflow `.github/workflows/pages.yml` builds `docs/` with Jekyll and deploys it. Run 47692395494 completed with all three jobs successful; `https://avvohacker.github.io/i-droid-02/` returns HTTP 200 and `research/bom.html` returns HTTP 200.
+
+## Open items
+
+- Fascicoli 15, 28 and 29 are not hosted (HTTP 404); their subjects and component lists are unknown. Tracked in [wanted.md](research/wanted.html); a monthly workflow re-checks their URLs.
+- No manufacturer part number is stated in any fascicolo; the bill of materials records "not stated in the fascicoli" for every row.
+- Battery cell size is stated only at level L2 (8 AAA cells [2][3]); level L1 is silent.
+- Microphone count is 4 at both levels, with the functional split (3 + 1) coming from level L1 only.
+- No hands-on inspection, electrical measurement or firmware dump of a real unit.
 
 ## Blockers / decisions needed
 

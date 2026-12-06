@@ -29,6 +29,9 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Components](research/components.html)
 - [Known issues](research/known-issues.html)
 - [Fascicoli index](research/fascicoli.html)
+- [Bill of materials](research/bom.html)
+- [Wanted list](research/wanted.html)
+- [Methodology and source hierarchy](methodology.html)
 - [Restoration notes](research/restoration.html)
 
 ## Next steps

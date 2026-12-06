@@ -94,3 +94,9 @@ Issues 15, 28, and 29 are not hosted at win.adrirobot.it under any filename patt
 - The phase names are as printed on the first page of each PDF (for example "I-D01 LAB | SOUND FOLLOWER, 4"). Quotations are kept in the original Italian.
 - The subject column is our short summary of the first page, not a full table of contents.
 - PDFs are not copied into this repository; only links are given, because of De Agostini copyright.
+
+## Known gaps
+
+- Issues 15, 28 and 29 are missing from the hosted collection. Their subjects, attached parts and component lists are unknown to us (level L1 is silent). They are not included in [bom.md](bom.html).
+- The parts of the robot that these issues may cover cannot be identified from the surviving fascicoli; the missing subjects are tracked in [wanted.md](wanted.html).
+- A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any of them returns HTTP 200.

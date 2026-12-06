@@ -40,12 +40,13 @@ I-Droid 01 uses distributed control across 9 microcontrollers [2][3]:
 - IR transmitter: Vishay TSAL7600 [2][3].
 - IR receiver: Vishay TSOP32238 [2][3].
 - Temperature sensor: National LM35 [2][3].
+- Microphones: 4 in total, 3 for the Sound Follower module in the head and 1 for the Voice module [23][2][3]. The fascicoli give the functional split; the slide count of 4 agrees.
 - LCD: Xiamen Ocular GDM1602H [2][3].
 - Motors and encoders: not specified by part number in the sources read [2][3].
 
 ## Power
 
-- 8 AAA cells, 1.5 V each: 4.5 V for electronics, 7.5 V for motors, about 4 hours autonomy [2][3].
+- 8 AAA cells, 1.5 V each: 4.5 V for electronics, 7.5 V for motors, about 4 hours autonomy [2][3]. (Cell size is level L2; fascicolo 13 lists only a final compartment for eight batteries and does not state the cell size.)
 - Community upgrade to LiPo cells has been reported (see [known-issues.md](known-issues.html)) [15].
 
 ## What we do not know
