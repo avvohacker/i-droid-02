@@ -143,6 +143,11 @@ jobs:
       - name: Check llms.txt and robots.txt exist
         run: test -s docs/llms.txt && test -s docs/robots.txt
 
+      - name: Check print stylesheet is published
+        run: |
+          test -s _site/assets/print.css
+          grep -R "print.css" _site --include='*.html' >/dev/null
+
       - name: Remove stale github-pages artifacts from this run
         env:
           GITHUB_TOKEN: ${{ github.token }}

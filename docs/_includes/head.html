@@ -1,0 +1,37 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ "/assets/print.css" | relative_url }}" media="print">
+  {%- feed_meta -%}
+  {%- if jekyll.environment == 'production' and site.google_analytics -%}
+    {%- include google-analytics.html -%}
+  {%- endif -%}
+  <script>
+    (function () {
+      function adaptTables() {
+        document.querySelectorAll("table").forEach(function (table) {
+          if (table.dataset.adapted === "1") return;
+          var headers = Array.prototype.map.call(table.querySelectorAll("th"), function (th) {
+            return (th.textContent || "").trim();
+          });
+          if (!headers.length) return;
+          table.classList.add("responsive-card");
+          table.querySelectorAll("td").forEach(function (td) {
+            var index = Array.prototype.indexOf.call(td.parentNode.children, td);
+            var label = headers[index % headers.length];
+            if (label) td.setAttribute("data-label", label);
+          });
+          table.dataset.adapted = "1";
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", adaptTables);
+      } else {
+        adaptTables();
+      }
+    })();
+  </script>
+</head>
