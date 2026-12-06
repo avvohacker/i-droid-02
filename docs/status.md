@@ -24,6 +24,7 @@ Last updated: 2026-12-06.
 - Software published: [software.md](software.html) and [software/compatibility.md](software/compatibility.html).
 - Coverage published: [coverage.md](coverage.html) and [data/fascicoli.json](data/fascicoli.json).
 - Programming published: [programming.md](programming.html) and [programming/compatibility.md](programming/compatibility.html).
+- Replacements published: [repairs/replacements.md](repairs/replacements.html) and [repairs/parts.json](repairs/parts.json).
 - Wanted list published: [wanted.md](research/wanted.html).
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 

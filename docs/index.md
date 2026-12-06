@@ -47,6 +47,8 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Coverage](coverage.html)
 - [Programming](programming.html)
 - [Programming compatibility](programming/compatibility.html)
+- [Replacements](repairs/replacements.html)
+- [Parts](repairs/parts.json)
 - [Power](hardware/power.html)
 - [Modules](hardware/modules/head-controller.html)
 - [Restoration notes](research/restoration.html)

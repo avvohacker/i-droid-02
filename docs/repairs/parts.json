@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "name": "class",
+      "type": "string"
+    },
+    {
+      "name": "fascicolo_statement",
+      "type": "string"
+    },
+    {
+      "name": "replacement_criterion",
+      "type": "string"
+    },
+    {
+      "name": "level",
+      "type": "string"
+    },
+    {
+      "name": "verification_status",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "class": "electrolytic and passive components",
+      "fascicolo_statement": "Only passive value stated is '2 resistori da 10 kΩ' on the breadboard (fascicolo 66, L1). No capacitor values, voltages or types are declared.",
+      "replacement_criterion": "Match capacitance, voltage rating, ESR, temperature rating and physical size from the component or silkscreen; measure if illegible.",
+      "level": "L1",
+      "verification_status": "unverified"
+    },
+    {
+      "class": "rechargeable cells (8 AA)",
+      "fascicolo_statement": "Robot uses 'otto batterie AA (ricaricabili o non)' (fascicolo 11, L1); rechargeable cells differ in voltage, current, capacity in Ah and chemistry 'nichel e cadmio, oppure nichel e metal idruro' (fascicolo 12, L1); charger compatibility must be checked (fascicolo 12, L1).",
+      "replacement_criterion": "AA size; voltage and capacity matched to the charger present; chemistry compatible with that charger. A different chemistry changes final charge voltage and termination.",
+      "level": "L1",
+      "verification_status": "documented compatibility warning"
+    },
+    {
+      "class": "servo motors and reduction gears",
+      "fascicolo_statement": "'Alberi e ingranaggi di movimento della testa' and 'cinghia per la trasmissione del movimento alla testa' (fascicolo 03, L1). BOM lists motors and gear trains without ratios, torque or dimensions.",
+      "replacement_criterion": "Match shaft diameter, gear ratio, torque, mounting holes, backlash; for servos match stall torque, speed, voltage range and control signal.",
+      "level": "L1",
+      "verification_status": "unverified"
+    },
+    {
+      "class": "belts and transmission",
+      "fascicolo_statement": "'Cinghia di trasmissione' drives head and wheels (fascicoli 03, 07, 08, 09, 19, 22, 30, 31, 37, 38, 39, 46, 48, 49, L1). No length, pitch or width given.",
+      "replacement_criterion": "Match belt length, pitch, width, material and pulley tooth count; measure installed belt and pulley if original unavailable.",
+      "level": "L1",
+      "verification_status": "unverified"
+    },
+    {
+      "class": "microphones",
+      "fascicolo_statement": "Three microphones for sound following and voice recognition (fascicoli 02, 04, 05, 27, L1). BOM marks electrical data 'not stated in the fascicoli'.",
+      "replacement_criterion": "Match capsule diameter, sensitivity, impedance, frequency response and connector; electret capsule of same physical size is closest equivalent.",
+      "level": "L1",
+      "verification_status": "unverified"
+    },
+    {
+      "class": "connectors",
+      "fascicolo_statement": "Pouch uses connectors for battery charging and communication with body and breadboard (fascicolo 13, L1). BOM lists connectors without pitch or pin count.",
+      "replacement_criterion": "Match pitch, pin count, locking mechanism, current rating and wire gauge; crimp or solder to original wire colours.",
+      "level": "L1",
+      "verification_status": "unverified"
+    },
+    {
+      "class": "rubber and plastics",
+      "fascicolo_statement": "Front wheels use 'pneumatico della ruota, la gomma dal battistrada opportunamente zigrinato', 'di materiale plastico flessibile' with internal holes (fascicolo 55, L1). Plastic masks, supports and covers listed throughout BOM.",
+      "replacement_criterion": "Match outer diameter, width, hole pattern and hardness for tyre; match dimensions and mounting holes for plastic parts.",
+      "level": "L1",
+      "verification_status": "unverified"
+    }
+  ]
+}
