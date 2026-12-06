@@ -32,9 +32,9 @@ If the highest level that could answer a question is silent, the next level is c
 
 ### Battery cell size
 
-- L1 is silent: fascicolo 13 lists a "Vano definitivo per otto batterie" (final compartment for eight batteries) but does not state the cell size.
+- L1 states: fascicolo 14 says the compartment "dovrà contenere otto pile di tipo AA" [23]; fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size.
 - L2 states: RoboTech's lecture slides [2][3] say the robot is powered by 8 AAA cells.
-- Conclusion (level L2, sources [2][3]): the robot as designed uses 8 AAA cells. The fascicoli do not confirm the cell size, so a build that follows only the fascicoli cannot determine it from them.
+- Conclusion: the two levels disagree on the cell size (AA in fascicolo 14, AAA in the slides). The disagreement is recorded and not resolved here; a build that follows only the fascicoli reads AA, but the slides and the community report AAA.
 
 ### Number of microphones
 

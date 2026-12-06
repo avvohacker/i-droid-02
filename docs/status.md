@@ -53,3 +53,32 @@ Last updated: 2026-12-06.
 ## Blockers / decisions needed
 
 See [Next steps](next-steps.html).
+
+## Consistency audit (2026-12-06)
+
+### Facts that must agree
+- Modules: 7 electronic modules, consistent across fascicolo 14, hardware/modules/*, assembly/index.md and coverage.md.
+- Microphones: 4 in total (3 Sound Follower + 1 Voice), consistent between L1 and L2; functional split stated only at L1.
+- Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in this cantiere; the disagreement itself is retained as unresolved.
+- Cell voltages: 4.5 V (3 cells) and 7.5 V (5 cells), consistent between power.md, troubleshooting.md and assembly/tests.md.
+- Phases: 9 build phases, consistent between overview.md and sources.md.
+- Corpus counts: 75 fascicoli, 72 hosted (HTTP 200), 3 dead (15, 28, 29); 297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text. Consistent across coverage.md, bom.md, status.md and sources.md.
+- Coverage percentage: 96.0% (72 of 75), consistent.
+
+### JSON data audit
+- Files: docs/data/fascicoli.json (75 rows, 5 fields) and docs/repairs/parts.json (7 rows, 5 fields).
+- Both declare version and fields; row keys match declared fields; no nulls.
+- 3 rows in fascicoli.json have an empty sections array (issues 15, 28, 29); expected, because those fascicoli are not hosted and have no derived sections. No other empty fields.
+- JSON rows match the HTML tables of the same subject (coverage.md and repairs/replacements.md).
+
+### Navigation audit
+- Pages: 31 Markdown files under docs/.
+- Broken internal links: 0.
+- Orphans (not reachable from index.md): 0.
+- Maximum click distance from index.md: 1; every page is linked directly from the index.
+
+### Corrections made in this cantiere
+1. methodology.md: L1 is not silent on cell size; fascicolo 14 states 8 AA cells. L2 states 8 AAA cells. Disagreement retained.
+2. research/hardware.md: same correction.
+3. research/known-issues.md: original cells now reported as 8 AA (fascicolo 14) vs 8 AAA (L2/community).
+4. Added docs/path.md as a reasoned reading path.

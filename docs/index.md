@@ -45,6 +45,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Software](software.html)
 - [Software compatibility](software/compatibility.html)
 - [Coverage](coverage.html)
+- [Reading path](path.html)
 - [Programming](programming.html)
 - [Programming compatibility](programming/compatibility.html)
 - [Replacements](repairs/replacements.html)

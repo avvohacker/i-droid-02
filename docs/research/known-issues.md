@@ -7,7 +7,7 @@ title: Known issues
 
 ## Battery
 
-- Original cells are 8 AAA (1.5 V). After 16+ years, original NiMH/alkaline cells are usually dead [15].
+- Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. After 16+ years, original NiMH/alkaline cells are usually dead [15].
 - Community fix: upgrade to LiPo cells, 6 cells, about 27 x 9 x 56 mm (quadcopter size), with a MH MINI 360 step-down converter set to 5 V output for logic voltage and two 1N4001 protection diodes [15]. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable [15]. (Reported by one owner; not verified by us [15].)
 
 ## Control software
