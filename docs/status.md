@@ -27,6 +27,7 @@ Last updated: 2026-12-06.
 - Programming published: [programming.md](programming.html) and [programming/compatibility.md](programming/compatibility.html).
 - Replacements published: [repairs/replacements.md](repairs/replacements.html) and [repairs/parts.json](repairs/parts.json).
 - Wanted list published: [wanted.md](research/wanted.html).
+- Sources sweep published: [research/sources-sweep.md](research/sources-sweep.html) (25 sources checked; 20 with results; 3 empty; 1 requires access).
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
 ## Verified by us

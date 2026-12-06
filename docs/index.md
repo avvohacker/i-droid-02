@@ -38,6 +38,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Fascicoli index](research/fascicoli.html)
 - [Bill of materials](research/bom.html)
 - [Wanted list](research/wanted.html)
+- [Sources sweep](research/sources-sweep.html)
 - [Methodology and source hierarchy](methodology.html)
 - [Assembly index](assembly/index.html)
 - [Assembly tests](assembly/tests.html)
