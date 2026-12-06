@@ -124,6 +124,8 @@ def match_test_section(phase, tests):
     # tests keys like "ASSEMBLAGGIO DELLA TESTA, 2-6 - issues 02-06"
     for key, value in tests.items():
         if key.split(" - ")[0].strip() == phase.strip():
+            if "No test" in value or "No further test" in value:
+                return "No test stated in the fascicoli for this phase."
             return value
     return "No test stated in the fascicoli for this phase."
 

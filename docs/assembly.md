@@ -139,7 +139,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for issues 07-13 as a group. Issue 13 describes the pouch electronics and the module overview without a verification step.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 07, 08, 09, 10, 11, 12, 13; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -186,7 +186,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for these issues as a group.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 14, 20, 31, 35, 43, 44, 45, 46, 47; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -338,17 +338,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- **What is verified:** the three elements of the wheel motor box mesh correctly [23] (fascicolo 21, same check reused).
-- **Tool:** manual check of gear meshing.
-- **Expected result:** the three elements mesh.
-- **If it fails:** not stated in the fascicoli.
-- **Reference:** fascicoli 21, 38 [23].
-- **What is verified:** the encoder disc is near but not touching the circuit [23] (fascicolo 37).
-- **Tool:** visual inspection.
-- **Expected result:** disc close to but not in contact with the circuit.
-- **If it fails:** not stated in the fascicoli.
-- **Reference:** fascicolo 37 [23].
-- No further test in the fascicoli for the remaining issues of this phase.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 34, 36, 37, 38, 39, 40, 41, 42; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -384,7 +374,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for this phase.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 48, 49, 50, 51, 52, 53; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -429,7 +419,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for this phase.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 56, 57, 58, 59, 60, 61, 62, 63; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -450,7 +440,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for this phase.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 64, 65, 66, 67; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
@@ -514,7 +504,7 @@ Steps with a source: 12 of 12.
 
 **Before moving to the next step, check:**
 
-- No test in the fascicoli for this phase.
+- No test stated in the fascicoli for this phase.
 
 **Source:** fascicoli 68, 69, 70, 71, 72, 73, 74, 75; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
 
