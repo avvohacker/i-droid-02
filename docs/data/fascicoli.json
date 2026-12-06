@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "name": "number",
+      "type": "integer"
+    },
+    {
+      "name": "topic",
+      "type": "string"
+    },
+    {
+      "name": "sections",
+      "type": "array of string"
+    },
+    {
+      "name": "status",
+      "type": "string (read|partially read|not available)"
+    },
+    {
+      "name": "note",
+      "type": "string"
+    }
+  ],
+  "rows": [
+    {
+      "number": 1,
+      "topic": "(introduction) - Work area, tools, \"robot file\"; general assembly notes",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 7 component row(s) in research/bom.md."
+    },
+    {
+      "number": 2,
+      "topic": "ASSEMBLAGGIO DELLA TESTA, 2 - First microphone, temporary battery box",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 3,
+      "topic": "ASSEMBLAGGIO DELLA TESTA, 3 - Neck motor box",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 4,
+      "topic": "ASSEMBLAGGIO DELLA TESTA, 4 - Second ear with LED, battery compartment cover",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 7 component row(s) in research/bom.md."
+    },
+    {
+      "number": 5,
+      "topic": "ASSEMBLAGGIO DELLA TESTA, 5 - Third microphone, second eye LED circuit",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 6,
+      "topic": "ASSEMBLAGGIO DELLA TESTA, 6 - Head sub-assemblies",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md",
+        "troubleshooting.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 7,
+      "topic": "SOUND FOLLOWER, 1 - Start of Sound Follower module",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 8,
+      "topic": "SOUND FOLLOWER, 2 - Neck motor box elements",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 9,
+      "topic": "SOUND FOLLOWER, 3 - Neck motor box completion",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 10,
+      "topic": "SOUND FOLLOWER, 4 - Neck motor encoder",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 7 component row(s) in research/bom.md."
+    },
+    {
+      "number": 11,
+      "topic": "SOUND FOLLOWER, 5 - Pouch (marsupio), proximity sensors",
+      "sections": [
+        "hardware/power.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 12,
+      "topic": "SOUND FOLLOWER, 6 - Second half of pouch box",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 13,
+      "topic": "SOUND FOLLOWER, 7 - Electronics in pouch; module overview",
+      "sections": [
+        "hardware/power.md",
+        "methodology.md",
+        "research/bom.md",
+        "research/hardware.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 10 component row(s) in research/bom.md."
+    },
+    {
+      "number": 14,
+      "topic": "(no phase heading) - Seven electronic modules described",
+      "sections": [
+        "hardware/modules/arms-controller.md",
+        "hardware/modules/base-controller.md",
+        "hardware/modules/bluetooth.md",
+        "hardware/modules/brain-and-vision.md",
+        "hardware/modules/head-controller.md",
+        "hardware/modules/motherboard.md",
+        "hardware/modules/voice.md",
+        "hardware/power.md",
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md",
+        "troubleshooting.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 15,
+      "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
+      "sections": [],
+      "status": "not available",
+      "note": "Not hosted; HTTP 404 under every filename pattern we tried."
+    },
+    {
+      "number": 16,
+      "topic": "SOUND FOLLOWER, 10 - Sound Follower test",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md",
+        "troubleshooting.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 17,
+      "topic": "SOUND FOLLOWER, 11 - Torso support; end of Sound Follower phase",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 18,
+      "topic": "MOTHERBOARD-VOICE, 2 - Left arm motor",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 19,
+      "topic": "MOTHERBOARD-VOICE, 3 - Closing boxes",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 20,
+      "topic": "(no phase heading) - Complex structure, delicate parts",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 21,
+      "topic": "MOTHERBOARD-VOICE, 5 - Right arm motor box",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 22,
+      "topic": "MOTHERBOARD-VOICE, 6 - Right box closure",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 23,
+      "topic": "MOTHERBOARD-VOICE, 7 - Display",
+      "sections": [
+        "assembly/index.md",
+        "assembly/tests.md",
+        "hardware/power.md",
+        "research/bom.md",
+        "troubleshooting.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 24,
+      "topic": "MOTHERBOARD-VOICE, 8 - Keypad circuit",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 25,
+      "topic": "MOTHERBOARD-VOICE, 9 - Torso speaker",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 26,
+      "topic": "MOTHERBOARD-VOICE, 10 - Three cables",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 27,
+      "topic": "MOTHERBOARD-VOICE, 11 - Arm movement and voice system",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 7 component row(s) in research/bom.md."
+    },
+    {
+      "number": 28,
+      "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
+      "sections": [],
+      "status": "not available",
+      "note": "Not hosted; HTTP 404 under every filename pattern we tried."
+    },
+    {
+      "number": 29,
+      "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
+      "sections": [],
+      "status": "not available",
+      "note": "Not hosted; HTTP 404 under every filename pattern we tried."
+    },
+    {
+      "number": 30,
+      "topic": "MOTHERBOARD-VOICE, 14 - Pelvis elements",
+      "sections": [
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 31,
+      "topic": "(no phase heading) - First CD software, Bluetooth control",
+      "sections": [
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 32,
+      "topic": "MOTHERBOARD-VOICE, 16 - Hip motor box",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 33,
+      "topic": "MOTHERBOARD-VOICE, 17 - Voice module board",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 34,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 1 - Start Bluetooth/locomotion phase",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 35,
+      "topic": "(no phase heading) - Arm propulsor movement",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 36,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 3 - Right front wheel LEDs",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 37,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 4 - Right wheel encoder disk",
+      "sections": [
+        "assembly/tests.md",
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 38,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 5 - Right wheel motor",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 39,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 6 - Right transmission cover",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 40,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 7 - Passive rear wheel",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 41,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 8 - Rear wheel spheres/bearings",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 42,
+      "topic": "LOCOMOZIONE-BLUETOOTH, 9 - Bluetooth module board",
+      "sections": [
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 43,
+      "topic": "(no phase heading) - Bluetooth communication with phone/PC",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 44,
+      "topic": "(no phase heading) - I-Droid01 PC Control software",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 45,
+      "topic": "(no phase heading) - Electronic boards overview",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    },
+    {
+      "number": 46,
+      "topic": "(no phase heading) - Vision system, CMOS camera",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 8 component row(s) in research/bom.md."
+    },
+    {
+      "number": 47,
+      "topic": "(no phase heading) - Brain & Vision board",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 48,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 6 - Left front wheel transmission",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 49,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 7 - Base composition",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 50,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 8 - Connection elements",
+      "sections": [
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 51,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 9 - CMOS camera cables",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 52,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 10 - Brain & Vision board",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 53,
+      "topic": "LOCOMOZIONE-BRAIN & VISION, 11 - CMOS camera in head",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 54,
+      "topic": "COLLAUDO DEL MODULO B&V, 1 - Brain & Vision testing",
+      "sections": [
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); no component rows (testing or software fascicolo)."
+    },
+    {
+      "number": 55,
+      "topic": "COLLAUDO DEL MODULO B&V, 2 - Word sets, voice recognition",
+      "sections": [
+        "assembly/tests.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); no component rows (testing or software fascicolo)."
+    },
+    {
+      "number": 56,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 3 - Right wheel structure",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 57,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 4 - Wheels completion",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 58,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 5 - Rear torso part",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+    },
+    {
+      "number": 59,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 6 - Backpack first element",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 60,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 7 - Base board",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 61,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 8 - Ultrasonic sensor cylinders",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 62,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 9 - Second ultrasonic receiver",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 63,
+      "topic": "LOCOMOZIONE-NAVIGAZIONE, 10 - Third ultrasonic receiver",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 64,
+      "topic": "BREADBOARD, 1 - Start breadboard/sensor phase",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 65,
+      "topic": "BREADBOARD, 2 - Breadboard",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 66,
+      "topic": "BREADBOARD, 3 - Breadboard circuits",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 67,
+      "topic": "BREADBOARD, 4 - Connection cables",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+    },
+    {
+      "number": 68,
+      "topic": "BRACCIA E HAND TOOL, 1 - Left arm board",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+    },
+    {
+      "number": 69,
+      "topic": "BRACCIA E HAND TOOL, 2 - Left arm components",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 10 component row(s) in research/bom.md."
+    },
+    {
+      "number": 70,
+      "topic": "BRACCIA E HAND TOOL, 3 - Left forearm",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 14 component row(s) in research/bom.md."
+    },
+    {
+      "number": 71,
+      "topic": "BRACCIA E HAND TOOL, 4 - First hand tool (tray)",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+    },
+    {
+      "number": 72,
+      "topic": "BRACCIA E HAND TOOL, 5 - Right arm",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 10 component row(s) in research/bom.md."
+    },
+    {
+      "number": 73,
+      "topic": "BRACCIA E HAND TOOL, 6 - Right forearm",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 14 component row(s) in research/bom.md."
+    },
+    {
+      "number": 74,
+      "topic": "BRACCIA E HAND TOOL, 7 - Second hand tool (torch)",
+      "sections": [
+        "research/bom.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+    },
+    {
+      "number": 75,
+      "topic": "BRACCIA E HAND TOOL, 8 - Backpack rear; body completion",
+      "sections": [
+        "research/bom.md",
+        "software.md",
+        "software/compatibility.md"
+      ],
+      "status": "read",
+      "note": "Hosted PDF read (text extracted); 5 component row(s) in research/bom.md."
+    }
+  ]
+}

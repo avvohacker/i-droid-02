@@ -85,6 +85,8 @@ Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we re
 | 74 | BRACCIA E HAND TOOL, 7 | Second hand tool (torch) | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf | 200 |
 | 75 | BRACCIA E HAND TOOL, 8 | Backpack rear; body completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf | 200 |
 
+See also [Coverage](../coverage.html) and [docs/data/fascicoli.json](../data/fascicoli.json).
+
 ## Dead links
 
 Issues 15, 28, and 29 are not hosted at win.adrirobot.it under any filename pattern we tried (pagine_08-16, pagine_09-16, pagine_10-16, pagine_11-16, pagine_12-16, pagine_13-16, pagine_14-16, pagine_08-09, pagine_09-16, pagine_10-11, pagine_10-14, pagine_10-15, pagine_11-14, pagine_11-15, pagine_12-14, pagine_12-17, pagine_13-15, pagine_13-18, and shorter variants). Each request returned HTTP 404. Their subjects above are unknown to us. Source for the phase list of those issues: none verified.
