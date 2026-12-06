@@ -67,12 +67,13 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Accessibility and mobile review](https://avvohacker.github.io/i-droid-02/accessibility.html): accessibility notes.
 - [Search](https://avvohacker.github.io/i-droid-02/search.html): client-side search.
 - [Field card](https://avvohacker.github.io/i-droid-02/field-card.html): printable field card.
+- [Gaps](https://avvohacker.github.io/i-droid-02/gaps.html): every open gap in the corpus, generated from the data.
 - [How to cite this corpus](https://avvohacker.github.io/i-droid-02/cite.html): citation rules and examples.
 
 ## Machine-readable data
 
 - [Fascicoli data](https://avvohacker.github.io/i-droid-02/data/fascicoli.json): structured index of the 75 fascicoli.
-- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 311 sections.
+- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 335 sections.
 - [Parts data](https://avvohacker.github.io/i-droid-02/repairs/parts.json): parts and replacement data.
 
 ## Citation rules
