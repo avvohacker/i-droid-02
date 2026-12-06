@@ -1,5 +1,53 @@
 [
   {
+    "page": "accessibility.html",
+    "title": "Accessibility and mobile review",
+    "text": "This page records what was checked on the site, what was corrected, and what remains open. It is not a formal conformance audit and makes no compliance claim.",
+    "anchor": "accessibility-and-mobile-review",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
+    "page": "accessibility.html",
+    "title": "Scope",
+    "text": "- Pages checked: 45 Markdown pages under docs/. - One image and one SVG diagram are used on the site; both are covered below. - 18 tables are used across the pages.",
+    "anchor": "scope",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
+    "page": "accessibility.html",
+    "title": "What was checked",
+    "text": "- Images and diagrams: presence of text alternatives. - Heading order: no level was skipped (H1 to H2 to H3 in sequence). - Tables: every table uses a real header row, not bold text alone. - Links: no link uses empty or generic text such as \"here\" or \"link\". - Colour and contrast: the site uses the default minima theme colours; no custom colour was introduced except in the field card, which uses dark grey on white. - Touch targets: link and button sizes depend on the theme defaults. - Mobile layout: wide tables and the architecture SVG were checked for overflow.",
+    "anchor": "what-was-checked",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
+    "page": "accessibility.html",
+    "title": "What was corrected",
+    "text": "- The architecture diagram image now has a descriptive alternative text that states the same information as the arrows, not just \"diagram\". - The architecture SVG gained a <desc> element describing the connections and the legend. - A responsive stylesheet (assets/main.scss) was added: tables scroll horizontally instead of breaking the page, images and SVGs scale to the viewport, and page padding is reduced on small screens. - The site language was set to English in _config.yml for assistive technology.",
+    "anchor": "what-was-corrected",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
+    "page": "accessibility.html",
+    "title": "What remains open",
+    "text": "- Colour contrast was not measured with a tool; only the theme defaults and the field card colours were reviewed by inspection. - Touch target sizes were not enlarged; they rely on the minima theme. - The mobile menu behaviour is provided by the theme and was not changed. - Wide tables still require horizontal scrolling on very small screens; no data was removed or hidden to avoid that. - The print layout of the field card was not verified on paper, because no renderer was available in this environment. - No screen reader or keyboard navigation test was performed.",
+    "anchor": "what-remains-open",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
+    "page": "accessibility.html",
+    "title": "Counts",
+    "text": "- Pages checked: 45. - Problems found and corrected: 4 (1 image alternative text, 1 SVG description, 1 responsive stylesheet covering 18 tables and 1 SVG, 1 language declaration). - Problems found and not corrected: 0 new items; the open items above are limits of this review, not defects found in the pages.",
+    "anchor": "counts",
+    "area": "ricerca",
+    "page_title": "Accessibility"
+  },
+  {
     "page": "architecture.html",
     "title": "Architecture of i-Droid 01 (synthesis)",
     "text": "This page is our own synthesis of how the robot works. Every statement below is either a fact already recorded in this repository, with its level and source, or it is marked as a gap. Nothing here is measured on a real unit.",
@@ -58,7 +106,7 @@
   {
     "page": "architecture.html",
     "title": "Diagram",
-    "text": "!Architecture diagram Solid arrows show connections stated in the fascicoli or in the RoboTech slides. Dashed arrows show connections or handshakes that are not declared and are shown only as possible paths.",
+    "text": "!Architecture diagram: power pouch feeds the Motherboard, which supplies seven modules over a communication bus; the Brain and Vision module connects to the CMOS camera; Bluetooth connects wirelessly; solid arrows are declared connections and dashed arrows are undeclared possible paths Solid arrows show connections stated in the fascicoli or in the RoboTech slides. Dashed arrows show connections or handshakes that are not declared and are shown only as possible paths.",
     "anchor": "diagram",
     "area": "hardware",
     "page_title": "Architecture"
@@ -850,7 +898,7 @@
   {
     "page": "index.html",
     "title": "Documentation",
-    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Field card - Methodology and source hierarchy - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
+    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Field card - Accessibility - Methodology and source hierarchy - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
     "anchor": "documentation",
     "area": "ricerca",
     "page_title": "i-Droid 02"
@@ -2242,7 +2290,7 @@
   {
     "page": "status.html",
     "title": "Done",
-    "text": "- Initial online research on De Agostini's i-Droid 01 completed. - Bibliography collected with URLs and access dates: sources.md. - Hardware and software overview drafted from RoboTech's university lecture material and RoboTech's own presentation: hardware.md, software.md. - Component list drafted from the same lecture material: components.md. - Bill of materials derived from the 72 hosted fascicoli: bom.md (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli). - Known issues and fixes collected from Instructables and Reddit: known-issues.md. - Source hierarchy and methodology published: methodology.md. - Module datasheets published: 7 pages under docs/hardware/modules/. - Module component identification (level L2) published: docs/hardware/modules/index.md, plus identified-components sections on the seven module pages and on power.md (13 component-module pairs; 10 with public datasheets; 3 without; 2 explicitly obsolete). - Power page published: power.md. - Assembly index published: assembly/index.md. - Assembly tests published: assembly/tests.md. - Troubleshooting published: troubleshooting.md. - Software published: software.md and software/compatibility.md. - Coverage published: coverage.md and data/fascicoli.json. - Programming published: programming.md and programming/compatibility.md. - Replacements published: repairs/replacements.md and repairs/parts.json. - Wanted list published: wanted.md. - Sources sweep published: research/sources-sweep.md (25 sources checked; 20 with results; 3 empty; 1 requires access). - Architecture synthesis published: architecture.md with hand-drawn SVG diagram, signal/power table and explicit non-claims. - Gap cards published: six cards under research/gaps/, one per open question, with question, findings, sources and status. - Measurement plan and sheet published: repairs/measurement-plan.md and repairs/measurement-sheet.md, 14 measures. - Client-side search published: search.md with generated index data/search-index.json, 295 sections. - Field card published: field-card.md, one-page printable summary for bench work. - Scheduled workflow added to re-check the three dead fascicoli monthly.",
+    "text": "- Initial online research on De Agostini's i-Droid 01 completed. - Bibliography collected with URLs and access dates: sources.md. - Hardware and software overview drafted from RoboTech's university lecture material and RoboTech's own presentation: hardware.md, software.md. - Component list drafted from the same lecture material: components.md. - Bill of materials derived from the 72 hosted fascicoli: bom.md (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli). - Known issues and fixes collected from Instructables and Reddit: known-issues.md. - Source hierarchy and methodology published: methodology.md. - Module datasheets published: 7 pages under docs/hardware/modules/. - Module component identification (level L2) published: docs/hardware/modules/index.md, plus identified-components sections on the seven module pages and on power.md (13 component-module pairs; 10 with public datasheets; 3 without; 2 explicitly obsolete). - Power page published: power.md. - Assembly index published: assembly/index.md. - Assembly tests published: assembly/tests.md. - Troubleshooting published: troubleshooting.md. - Software published: software.md and software/compatibility.md. - Coverage published: coverage.md and data/fascicoli.json. - Programming published: programming.md and programming/compatibility.md. - Replacements published: repairs/replacements.md and repairs/parts.json. - Wanted list published: wanted.md. - Sources sweep published: research/sources-sweep.md (25 sources checked; 20 with results; 3 empty; 1 requires access). - Architecture synthesis published: architecture.md with hand-drawn SVG diagram, signal/power table and explicit non-claims. - Gap cards published: six cards under research/gaps/, one per open question, with question, findings, sources and status. - Measurement plan and sheet published: repairs/measurement-plan.md and repairs/measurement-sheet.md, 14 measures. - Client-side search published: search.md with generated index data/search-index.json, 295 sections. - Field card published: field-card.md, one-page printable summary for bench work. - Accessibility review published: accessibility.md, 45 pages checked, 4 corrections, no formal conformance claim. - Scheduled workflow added to re-check the three dead fascicoli monthly.",
     "anchor": "done",
     "area": "ricerca",
     "page_title": "Status"

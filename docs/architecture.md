@@ -55,7 +55,7 @@ This page is our own synthesis of how the robot works. Every statement below is 
 
 ## Diagram
 
-![Architecture diagram](assets/architecture.svg)
+![Architecture diagram: power pouch feeds the Motherboard, which supplies seven modules over a communication bus; the Brain and Vision module connects to the CMOS camera; Bluetooth connects wirelessly; solid arrows are declared connections and dashed arrows are undeclared possible paths](assets/architecture.svg)
 
 Solid arrows show connections stated in the fascicoli or in the RoboTech slides. Dashed arrows show connections or handshakes that are not declared and are shown only as possible paths.
 

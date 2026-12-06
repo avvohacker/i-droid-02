@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-label="i-Droid 01 architecture synthesis">
   <title>i-Droid 01 architecture (synthesis)</title>
+  <desc>Synthesis diagram. Power pouch connects to the Motherboard. The Motherboard connects to the communication bus. Base controller, Arms controller, Head controller, Voice module and Bluetooth module connect to the bus. Brain and Vision connects to the bus and to the CMOS camera. Bluetooth also has a dashed connection to the bus, marking an undeclared interface. Legend: solid arrows are declared, dashed arrows are undeclared possible paths.</desc>
   <style>
     .box { fill: #f4f6f8; stroke: #2b3a4b; stroke-width: 1.5; rx: 8; ry: 8; }
     .title { font: bold 13px sans-serif; fill: #1b2838; }

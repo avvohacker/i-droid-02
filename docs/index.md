@@ -42,6 +42,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Sources sweep](research/sources-sweep.html)
 - [Search](search.html)
 - [Field card](field-card.html)
+- [Accessibility](accessibility.html)
 - [Methodology and source hierarchy](methodology.html)
 - [Assembly index](assembly/index.html)
 - [Assembly tests](assembly/tests.html)
