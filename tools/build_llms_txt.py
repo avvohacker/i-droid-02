@@ -63,6 +63,8 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Modules index](https://avvohacker.github.io/i-droid-02/hardware/modules/index.html): electronic modules.
 - [Programming I-Droid 01](https://avvohacker.github.io/i-droid-02/programming.html): programming notes.
 - [Assembly index](https://avvohacker.github.io/i-droid-02/assembly/index.html): assembly index.
+- [Assembly sequence](https://avvohacker.github.io/i-droid-02/assembly.html): assembly sequence generated from the fascicoli.
+- [Consistency](https://avvohacker.github.io/i-droid-02/research/consistency.html): consistency check across the corpus.
 - [Status](https://avvohacker.github.io/i-droid-02/status.html): current project status.
 - [Accessibility and mobile review](https://avvohacker.github.io/i-droid-02/accessibility.html): accessibility notes.
 - [Search](https://avvohacker.github.io/i-droid-02/search.html): client-side search.
@@ -73,7 +75,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 ## Machine-readable data
 
 - [Fascicoli data](https://avvohacker.github.io/i-droid-02/data/fascicoli.json): structured index of the 75 fascicoli.
-- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 342 sections.
+- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 356 sections.
 - [Parts data](https://avvohacker.github.io/i-droid-02/repairs/parts.json): parts and replacement data.
 
 ## Citation rules

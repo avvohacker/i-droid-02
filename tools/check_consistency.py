@@ -109,6 +109,11 @@ def render():
     lines.append("")
     lines.append(f"Fact families compared: {len(FAMILIES)}. Occurrences scanned: {all_hits}.")
     lines.append("")
+    lines.append("Families compared:")
+    lines.append("")
+    for family in FAMILIES:
+        lines.append(f"- {family['name']}")
+    lines.append("")
     lines.append(f"Unexplained contradictions: {len(unexplained)}.")
     lines.append("")
     if not unexplained:
