@@ -2018,7 +2018,7 @@
   {
     "page": "research/link-audit.html",
     "title": "External link audit",
-    "text": "Checked on: 2026-12-06 Command: python3 tools/audit_links.py Scope: every external URL cited in any published page under docs/. Checked: 104 unique URLs. Method: HTTP HEAD followed by GET where needed, with a 20-second timeout per URL, redirects followed.",
+    "text": "Checked on: 2026-12-06 Command: python3 tools/audit_links.py Scope: every external URL cited in any published page under docs/. Checked: 107 unique URLs. Method: HTTP HEAD followed by GET where needed, with a 20-second timeout per URL, redirects followed.",
     "anchor": "external-link-audit",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -2026,7 +2026,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Summary",
-    "text": "- Responding (HTTP 200): 97 - Redirecting: 4 - Dead or blocked: 7",
+    "text": "- Responding (HTTP 200): 100 - Redirecting: 3 - Dead or blocked: 7",
     "anchor": "summary",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -2042,7 +2042,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Redirects",
-    "text": "| From | To | | --- | --- | | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ | | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/ | | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01 | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/ | | https://www.adrirobot.it/tag/i-droid-01 | https://www.adrirobot.it/tag/i-droid-01/ |",
+    "text": "| From | To | | --- | --- | | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/ | | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01 | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/ | | https://www.adrirobot.it/tag/i-droid-01 | https://www.adrirobot.it/tag/i-droid-01/ |",
     "anchor": "redirects",
     "area": "ricerca",
     "page_title": "External link audit"
@@ -2050,7 +2050,7 @@
   {
     "page": "research/link-audit.html",
     "title": "Responding",
-    "text": "All remaining 97 URLs returned HTTP 200. They are not listed individually here.",
+    "text": "All remaining 100 URLs returned HTTP 200. They are not listed individually here.",
     "anchor": "responding",
     "area": "ricerca",
     "page_title": "External link audit"
