@@ -1944,6 +1944,46 @@
     "page_title": "Known issues"
   },
   {
+    "page": "research/link-audit.html",
+    "title": "External link audit",
+    "text": "Scope: every external URL cited in docs/research/ and docs/hardware/modules/. Checked: 80 unique URLs. Method: HTTP HEAD followed by GET where needed, with a 20-second timeout per URL, redirects followed.",
+    "anchor": "external-link-audit",
+    "area": "ricerca",
+    "page_title": "link-audit"
+  },
+  {
+    "page": "research/link-audit.html",
+    "title": "Summary",
+    "text": "- Responding (HTTP 200): 78 - Redirecting: 0 - Dead or blocked: 2",
+    "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "link-audit"
+  },
+  {
+    "page": "research/link-audit.html",
+    "title": "Dead or blocked",
+    "text": "| URL | Result | | --- | --- | | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | HTTP 403 | | https://www.vishay.com/docs/81015/tsal7600.pdf | HTTP 404 |",
+    "anchor": "dead-or-blocked",
+    "area": "ricerca",
+    "page_title": "link-audit"
+  },
+  {
+    "page": "research/link-audit.html",
+    "title": "Redirects",
+    "text": "None. No URL in the audited set redirected.",
+    "anchor": "redirects",
+    "area": "ricerca",
+    "page_title": "link-audit"
+  },
+  {
+    "page": "research/link-audit.html",
+    "title": "Responding",
+    "text": "All remaining 78 URLs returned HTTP 200. They are not listed individually here; the full set is the union of the two scopes above.",
+    "anchor": "responding",
+    "area": "ricerca",
+    "page_title": "link-audit"
+  },
+  {
     "page": "research/overview.html",
     "title": "i-Droid 01 overview",
     "text": "i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork (\"fascicoli\") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, an academic spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].",

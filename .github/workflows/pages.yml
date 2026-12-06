@@ -124,6 +124,12 @@ jobs:
       - name: Check colour contrast
         run: python3 tools/check_contrast.py --check --css _site/assets/main.css
 
+      - name: Check sitemap is up to date
+        run: python3 tools/build_sitemap.py --check
+
+      - name: Check llms.txt and robots.txt exist
+        run: test -s docs/llms.txt && test -s docs/robots.txt
+
       - name: Remove stale github-pages artifacts from this run
         env:
           GITHUB_TOKEN: ${{ github.token }}
