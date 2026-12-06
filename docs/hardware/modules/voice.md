@@ -18,6 +18,12 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 - Based on a microcontroller specific to voice applications and an external 1 MB Flash memory [23] (fascicolo 14).
 
+## Identified components (level L2)
+
+Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
+
+- Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB Flash Simultaneous R/W". The device integrates a microphone preamplifier, a 16-bit ADC, a 10-bit DAC, 24 GPIO lines, 4 timers and 1 MB flash (datasheet). Datasheet: public via a third-party archive, radioradar.net, 49 pages; manufacturer page not found (https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html). Restoration data: VDD 2.7-3.6 V, 26 mA typical at 3 V, sleep under 20 uA, 14 MHz system clock from a 3.57 MHz crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
+
 ## Mounting location
 
 - Not stated in the fascicoli.

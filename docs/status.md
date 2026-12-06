@@ -17,6 +17,7 @@ Last updated: 2026-12-06.
 - Known issues and fixes collected from Instructables and Reddit: [known-issues.md](research/known-issues.html).
 - Source hierarchy and methodology published: [methodology.md](methodology.html).
 - Module datasheets published: 7 pages under `docs/hardware/modules/`.
+- Module component identification (level L2) published: `docs/hardware/modules/index.md`, plus identified-components sections on the seven module pages and on `power.md` (13 component-module pairs; 10 with public datasheets; 3 without; 2 explicitly obsolete).
 - Power page published: [power.md](hardware/power.html).
 - Assembly index published: [assembly/index.md](assembly/index.html).
 - Assembly tests published: [assembly/tests.md](assembly/tests.html).

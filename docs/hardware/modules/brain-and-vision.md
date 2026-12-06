@@ -20,6 +20,13 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 - Operating system: embedded Linux, in particular Linux kernel 2.4 with specific extensions and some ad-hoc modifications [23] (fascicolo 14).
 - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).
 
+## Identified components (level L2)
+
+Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
+
+- Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: "Freescale MC9328MXL 150 MHz, 16 MB Flash, 16 MB SDRAM"; fascicolo 14 describes the module's behaviour but not the part number). Datasheet: public, NXP/Freescale MC9328MXL data sheet Rev. 8 (https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf). Restoration data: ARM920T core up to 200 MHz, core voltage 1.7-1.98 V, I/O voltage 1.7-3.3 V, 225/256 MAPBGA. Status: obsolete. No direct replacement stated in the slides; functional substitute criterion is an ARM-class applications processor with SDRAM and flash, an LCD controller and a camera interface, plus a Linux 2.4 board support package.
+- CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use.
+
 ## Mounting location
 
 - Not stated in the fascicoli.

@@ -17,6 +17,13 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 - Microcontroller: 8-bit, 8 KB Flash, 1 KB RAM [23] (fascicolo 14).
 
+## Identified components (level L2)
+
+Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
+
+- Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); monitors battery voltage on both rails, drives the alphanumeric display and the three-button keypad (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf). Restoration data: 5 V I/O, on-chip regulator with 100 nF bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller.
+- Xiamen Ocular GDM1602H 16x2 character LCD module. Function: alphanumeric display on the robot body (fascicolo 14, level L1; part number from level L2). No public datasheet found in this search. Status: unknown; treat as a generic 16x2 module. Functional substitute criterion: 16x2 character LCD with an HD44780-compatible interface and matching pinout and supply voltage; verify before replacement.
+
 ## Mounting location
 
 - Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23].

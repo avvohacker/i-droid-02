@@ -40,6 +40,13 @@ This page records only what the fascicoli (level L1, source [23]) state about th
 - No charging current, charging time or charger specification is given.
 - No power consumption or autonomy figure is given at level L1. Level L2 gives about 4 hours autonomy [2][3].
 
+## Identified components (level L2)
+
+Sources: RoboTech lecture slides [2][3]. No power-management integrated circuit or regulator is identified in the slides; the slides only state the cell count (8 AAA cells) and an autonomy of about 4 hours. The level L1 disagreement on cell size (AA vs AAA) is retained and not resolved here.
+
+- Identified power-related component: none beyond the battery pack, the general switch and the pouch connectors described above.
+- No public datasheet is applicable: no part number is given for any power component in the slides or in the fascicoli we read.
+
 ## Source levels
 
 - Cell size disagreement: level L1 says AA cells [23]; level L2 says AAA cells [2][3]. See [methodology.md](../methodology.html).
