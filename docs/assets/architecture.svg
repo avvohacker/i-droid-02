@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-label="i-Droid 01 architecture synthesis">
+  <title>i-Droid 01 architecture (synthesis)</title>
+  <style>
+    .box { fill: #f4f6f8; stroke: #2b3a4b; stroke-width: 1.5; rx: 8; ry: 8; }
+    .title { font: bold 13px sans-serif; fill: #1b2838; }
+    .small { font: 11px sans-serif; fill: #1b2838; }
+    .arrow { stroke: #2b3a4b; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke: #8a5a00; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow2); }
+    .legend { font: 11px sans-serif; fill: #1b2838; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#2b3a4b" />
+    </marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#8a5a00" />
+    </marker>
+  </defs>
+
+  <!-- Power -->
+  <rect class="box" x="20" y="40" width="150" height="70" />
+  <text class="title" x="30" y="60">Power (pouch)</text>
+  <text class="small" x="30" y="78">8 cells: L1 AA / L2 AAA</text>
+  <text class="small" x="30" y="94">3 cells ~4.5 V, 5 cells ~7.5 V</text>
+
+  <!-- Motherboard -->
+  <rect class="box" x="220" y="40" width="170" height="90" />
+  <text class="title" x="230" y="60">Motherboard</text>
+  <text class="small" x="230" y="78">distributes voltage</text>
+  <text class="small" x="230" y="94">monitors battery rails</text>
+  <text class="small" x="230" y="110">display + 3-key keypad</text>
+
+  <!-- Communication bus -->
+  <rect class="box" x="440" y="230" width="200" height="50" />
+  <text class="title" x="450" y="252">Communication bus</text>
+  <text class="small" x="450" y="270">L1: bus; L2: I2C (slides)</text>
+
+  <!-- Base -->
+  <rect class="box" x="40" y="180" width="170" height="90" />
+  <text class="title" x="50" y="200">Base controller</text>
+  <text class="small" x="50" y="218">wheel motors + encoders</text>
+  <text class="small" x="50" y="234">sit/stand motor</text>
+  <text class="small" x="50" y="250">5 ultrasonic sensors</text>
+
+  <!-- Arms -->
+  <rect class="box" x="40" y="300" width="170" height="90" />
+  <text class="title" x="50" y="320">Arms controller</text>
+  <text class="small" x="50" y="338">arm motors + encoders</text>
+  <text class="small" x="50" y="354">temperature sensor</text>
+  <text class="small" x="50" y="370">lights, tools, GPIO</text>
+
+  <!-- Head -->
+  <rect class="box" x="260" y="180" width="170" height="110" />
+  <text class="title" x="270" y="200">Head controller</text>
+  <text class="small" x="270" y="218">3 microphones</text>
+  <text class="small" x="270" y="234">pan/tilt motors + encoders</text>
+  <text class="small" x="270" y="250">touch sensor</text>
+  <text class="small" x="270" y="266">eye/ear LEDs</text>
+
+  <!-- Voice -->
+  <rect class="box" x="260" y="320" width="170" height="80" />
+  <text class="title" x="270" y="340">Voice module</text>
+  <text class="small" x="270" y="358">recognition + synthesis</text>
+  <text class="small" x="270" y="374">recording/playback</text>
+  <text class="small" x="270" y="390">1 MB flash, RSC-4128</text>
+
+  <!-- Brain & Vision -->
+  <rect class="box" x="690" y="150" width="200" height="110" />
+  <text class="title" x="700" y="170">Brain &amp; Vision</text>
+  <text class="small" x="700" y="188">i.MXL 150 MHz</text>
+  <text class="small" x="700" y="204">16 MB flash / 16 MB RAM</text>
+  <text class="small" x="700" y="220">embedded Linux 2.4</text>
+  <text class="small" x="700" y="236">neural network, mood</text>
+
+  <!-- Camera -->
+  <rect class="box" x="690" y="40" width="200" height="70" />
+  <text class="title" x="700" y="60">CMOS camera</text>
+  <text class="small" x="700" y="78">VGA, Pixel Plus / Sino-Pro</text>
+  <text class="small" x="700" y="94">face/hand/colour detection</text>
+
+  <!-- Bluetooth -->
+  <rect class="box" x="690" y="300" width="200" height="70" />
+  <text class="title" x="700" y="320">Bluetooth module</text>
+  <text class="small" x="700" y="338">class 2, ~30 m</text>
+  <text class="small" x="700" y="354">Bluetooth 1.2 core</text>
+
+  <!-- Arrows -->
+  <line class="arrow" x1="170" y1="75" x2="220" y2="75" />
+  <line class="arrow" x1="390" y1="85" x2="440" y2="230" />
+  <line class="arrow" x1="125" y1="180" x2="440" y2="240" />
+  <line class="arrow" x1="125" y1="300" x2="440" y2="260" />
+  <line class="arrow" x1="345" y1="180" x2="440" y2="245" />
+  <line class="arrow" x1="345" y1="320" x2="440" y2="270" />
+  <line class="arrow" x1="790" y1="110" x2="790" y2="150" />
+  <line class="arrow" x1="790" y1="260" x2="640" y2="255" />
+  <line class="dashed" x1="790" y1="300" x2="640" y2="275" />
+
+  <!-- Legend -->
+  <text class="legend" x="20" y="470">Solid arrow: connection stated in the fascicoli (L1) or slides (L2).</text>
+  <text class="legend" x="20" y="488">Dashed arrow: connection or handshake not declared; shown only as a possible path (lacuna).</text>
+  <text class="legend" x="20" y="506">No image or data from third parties is included in this diagram.</text>
+</svg>

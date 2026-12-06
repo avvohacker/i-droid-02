@@ -25,6 +25,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 
 - [Overview](research/overview.html)
 - [Hardware](research/hardware.html)
+- [Architecture](architecture.html)
 - [Software](research/software.html)
 - [Components](research/components.html)
 - [Known issues](research/known-issues.html)

@@ -28,6 +28,7 @@ Last updated: 2026-12-06.
 - Replacements published: [repairs/replacements.md](repairs/replacements.html) and [repairs/parts.json](repairs/parts.json).
 - Wanted list published: [wanted.md](research/wanted.html).
 - Sources sweep published: [research/sources-sweep.md](research/sources-sweep.html) (25 sources checked; 20 with results; 3 empty; 1 requires access).
+- Architecture synthesis published: [architecture.md](architecture.html) with hand-drawn SVG diagram, signal/power table and explicit non-claims.
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
 ## Verified by us
