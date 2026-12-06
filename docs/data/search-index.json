@@ -264,6 +264,70 @@
     "page_title": "Coverage"
   },
   {
+    "page": "field-card.html",
+    "title": "i-Droid 01 field card",
+    "text": "Print this page in A4 portrait. Keep the robot powered off while probing. <style> .field-card { font-size: 0.9rem; line-height: 1.25; } .field-card h2 { font-size: 1.05rem; margin: 0.6rem 0 0.3rem; } .field-card table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; } .field-card th, .field-card td { border: 1px solid #9aa4af; padding: 0.2rem 0.35rem; vertical-align: top; } .field-card th { background: #eef1f5; } .field-card ul { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; } .field-card .footer-urls { font-size: 0.75rem; color: #445; } @media print { .site-header, .site-footer, nav, .page-header { display: none !important; } body { margin: 0; } .field-card { font-size: 8.5pt; line-height: 1.15; } .field-card h1 { font-size: 13pt; margin: 0 0 0.3rem; } .field-card h2 { font-size: 10pt; margin: 0.4rem 0 0.2rem; } .field-card table { page-break-inside: avoid; } .field-card tr { page-break-inside: avoid; } .field-card ul { margin: 0.1rem 0 0.3rem 1rem; } a { text-decoration: none; color: #000; } } </style> <div class=\"field-card\">",
+    "anchor": "i-droid-01-field-card",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Seven modules (one line each)",
+    "text": "| Module | Function | | --- | --- | | Motherboard | Distributes power, monitors both battery rails, display and 3-key keypad | | Base controller | Wheel and sit/stand motors, their encoders, five ultrasonic sensors | | Arms controller | Arm motors and encoders, temperature sensor, lights, tools, GPIO | | Head controller | Three microphones, pan/tilt motors and encoders, touch sensor, eye/ear LEDs | | Voice | Speaker-independent recognition, synthesis, recording, playback, biometric password | | Bluetooth | Wireless link to phone, PDA or PC; class 2, about 30 m | | Brain & Vision | Behaviour and mood via neural network; camera, face/hand/colour detection |",
+    "anchor": "seven-modules-one-line-each",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Battery pack",
+    "text": "- Eight cells in two groups: three cells (about 4.5 V) and five cells (about 7.5 V); rechargeable values are about 3.6 V and 6 V [23]. - Pouch connector: pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V [23]. - Cell size is disputed between sources (AA vs AAA); record what your unit has.",
+    "anchor": "battery-pack",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Three low-risk checks (do these first)",
+    "text": "| ID | Check | Expected | | --- | --- | --- | | M1 | Continuity of the three pouch pins to the Motherboard | Continuity on all three pins | | M2 | DC voltage of the three bus lines at rest | Record the value; compare with battery group voltages | | M12 | Touch the head, wait 10-15 s, observe LEDs and motion | Record the sequence and timing |",
+    "anchor": "three-low-risk-checks-do-these-first",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "First checks in order",
+    "text": "1. Batteries inserted with correct polarity; switch ON. 2. Measure the three-cell plate (about 4.5 V) and the five-cell plate (about 7.5 V). 3. Measure the three pouch pins (ground, about 4.5 V, about 7.5 V). 4. If a pin reads zero while the plates are correct, check the contact between compartment plates and pouch elements. 5. Only then power the bus and measure M2.",
+    "anchor": "first-checks-in-order",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Six main component codes",
+    "text": "| Code | Module | | --- | --- | | MC9328MXL | Brain & Vision (150 MHz, 16 MB flash, 16 MB RAM, Linux 2.4) | | MC68HC908AP8 | Motherboard, Arms, Head (20 MHz, 8 KB) | | MC9S08GT16 | Base (40 MHz, 16 KB) | | RSC-4128 | Voice (1 MB flash) | | LMX9830 | Bluetooth (class 2) | | TSOP32238 | Head (IR receiver) |",
+    "anchor": "six-main-component-codes",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Five common faults and one-line remedies",
+    "text": "1. No power: check polarity, switch, plates and pouch pins (about 4.5 V / 7.5 V). 2. Yellow or red eye LEDs flash at start: repeat head belt, gear and encoder disc checks. 3. Touch on the head does nothing: wait 10-15 s after power, do not touch during calibration. 4. Voice locked or no response: check no biometric password is active, or reactivate with the setting voice. 5. Bluetooth will not link: reduce distance, remove obstacles, try another device.",
+    "anchor": "five-common-faults-and-one-line-remedies",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
+    "page": "field-card.html",
+    "title": "Notes",
+    "text": "- Bus level L2 (RoboTech slides): I2C with 7.5 V, 4.5 V and 3 V lines; addresses and speed not declared. - Six gaps remain open; see the gap cards and the measurement plan. <div class=\"footer-urls\"> Full pages: avvohacker.github.io/i-droid-02/modules; avvohacker.github.io/i-droid-02/hardware/power.html; avvohacker.github.io/i-droid-02/repairs/measurement-plan.html; avvohacker.github.io/i-droid-02/research/gaps/; avvohacker.github.io/i-droid-02/troubleshooting.html </div> </div>",
+    "anchor": "notes",
+    "area": "ricerca",
+    "page_title": "Field card"
+  },
+  {
     "page": "hardware/modules/arms-controller.html",
     "title": "Arms Controller",
     "text": "Level of every statement below is L1 unless marked otherwise (source [23], fascicolo 14).",
@@ -786,7 +850,7 @@
   {
     "page": "index.html",
     "title": "Documentation",
-    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Methodology and source hierarchy - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
+    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Field card - Methodology and source hierarchy - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
     "anchor": "documentation",
     "area": "ricerca",
     "page_title": "i-Droid 02"
@@ -890,7 +954,7 @@
   {
     "page": "path.html",
     "title": "Reading path for a restoration",
-    "text": "This is a reasoned index, not a summary. Read the pages in this order; each line says what you will find there. 1. Methodology — how facts are graded (L1-L4), how sources are cited, and which ambiguities are left open. 2. Research overview — what the robot is, who made it, how many were sold, and the 9 phases / 75 issues. 3. Bill of materials — 297 component rows plus 3 hand-tool rows, with phase, fascicolo number and source for each. 4. Modules — the seven electronic modules (Brain & Vision, Base Controller, Voice, Motherboard, Arms, Bluetooth, Head) and what each does. Start with brain-and-vision.md, then base-controller.md, voice.md, motherboard.md, arms-controller.md, bluetooth.md, head-controller.md. 5. Power — 8 cells, 4.5 V / 7.5 V groups, pouch connector pinout, charger, and the AA vs AAA disagreement. 6. Assembly index — assembly order by phase, with the fascicoli that cover each step. 7. Assembly tests — the tests the fascicoli prescribe for each subsystem. 8. Controls — PC and mobile control software, Bluetooth link, voice recognition, firmware versions. 9. Troubleshooting — symptoms, plausible causes stated in the fascicoli, and checks in order. 10. Replacements — what ages badly and the selection criteria for substitutes; parts.json is the machine-readable form. 10a. Measurement plan — how to close the five open gaps with a tester and an oscilloscope; measurement sheet is the recording form. 11. Programming — Logo, visual programming, C-like, Java, and the Brain & Vision operating system. 12. Coverage — which of the 75 fascicoli are read, partial or missing, with the derived sections. 13. Status — current state of the repository and the consistency audit. Supporting pages: Sources, Components, Hardware overview, Known issues, Fascicoli index, Wanted fascicoli, Next steps, Software compatibility, Programming compatibility.",
+    "text": "This is a reasoned index, not a summary. Read the pages in this order; each line says what you will find there. 1. Methodology — how facts are graded (L1-L4), how sources are cited, and which ambiguities are left open. 2. Research overview — what the robot is, who made it, how many were sold, and the 9 phases / 75 issues. 3. Bill of materials — 297 component rows plus 3 hand-tool rows, with phase, fascicolo number and source for each. 4. Modules — the seven electronic modules (Brain & Vision, Base Controller, Voice, Motherboard, Arms, Bluetooth, Head) and what each does. Start with brain-and-vision.md, then base-controller.md, voice.md, motherboard.md, arms-controller.md, bluetooth.md, head-controller.md. 5. Power — 8 cells, 4.5 V / 7.5 V groups, pouch connector pinout, charger, and the AA vs AAA disagreement. 6. Assembly index — assembly order by phase, with the fascicoli that cover each step. 7. Assembly tests — the tests the fascicoli prescribe for each subsystem. 8. Controls — PC and mobile control software, Bluetooth link, voice recognition, firmware versions. 9. Troubleshooting — symptoms, plausible causes stated in the fascicoli, and checks in order. 10. Replacements — what ages badly and the selection criteria for substitutes; parts.json is the machine-readable form. 10a. Measurement plan — how to close the five open gaps with a tester and an oscilloscope; measurement sheet is the recording form. 10b. Field card — one-page printable summary for bench work. 11. Programming — Logo, visual programming, C-like, Java, and the Brain & Vision operating system. 12. Coverage — which of the 75 fascicoli are read, partial or missing, with the derived sections. 13. Status — current state of the repository and the consistency audit. Supporting pages: Sources, Components, Hardware overview, Known issues, Fascicoli index, Wanted fascicoli, Next steps, Software compatibility, Programming compatibility.",
     "anchor": "reading-path-for-a-restoration",
     "area": "montaggio",
     "page_title": "Reading path"
@@ -1178,7 +1242,7 @@
   {
     "page": "repairs/measurement-plan.html",
     "title": "Summary table",
-    "text": "| Lacuna | Measure | Instrument | Risk | Estimated time | | --- | --- | --- | --- | --- | | Bus protocol | M1 pouch continuity | Multimeter | Low | 10 min | | Bus protocol | M2 bus voltages at rest | Multimeter or oscilloscope | Low | 10 min | | Bus protocol | M3 bus voltages under load | Multimeter or oscilloscope | Medium | 20 min | | Bus addresses and timing | M4 clock presence and frequency | Oscilloscope | Medium | 15 min | | Bus addresses and timing | M5 data activity | Oscilloscope or logic analyser | Medium | 20 min | | Bus addresses and timing | M6 I2C address scan | I2C scanner | Medium | 30 min | | Voice command subscriber | M7 voice to bus correlation | Oscilloscope or logic analyser | Medium | 30 min | | Motor electrical data | M8 base wheel motor current | Multimeter or current clamp | Medium-high | 30 min | | Motor electrical data | M9 arm motor current | Multimeter or current clamp | Medium | 20 min | | Motor electrical data | M10 head motor current | Multimeter or current clamp | Medium | 20 min | | Motor electrical data | M11 encoder signal levels | Oscilloscope | Medium | 30 min | | Neural network to motor mapping | M12 touch to motion correlation | Multimeter or oscilloscope | Low | 20 min | | Camera interface | M13 camera supply voltage | Multimeter | Medium | 15 min | | Camera interface | M14 camera data activity | Oscilloscope or logic analyser | Medium | 30 min | Total measures: 14. Low risk: 3 (M1, M2, M12). Medium or higher: 11. Estimated total time: about 5 hours, which can be split across sessions.",
+    "text": "| Lacuna | Measure | Instrument | Risk | Estimated time | | --- | --- | --- | --- | --- | | Bus protocol | M1 pouch continuity | Multimeter | Low | 10 min | | Bus protocol | M2 bus voltages at rest | Multimeter or oscilloscope | Low | 10 min | | Bus protocol | M3 bus voltages under load | Multimeter or oscilloscope | Medium | 20 min | | Bus addresses and timing | M4 clock presence and frequency | Oscilloscope | Medium | 15 min | | Bus addresses and timing | M5 data activity | Oscilloscope or logic analyser | Medium | 20 min | | Bus addresses and timing | M6 I2C address scan | I2C scanner | Medium | 30 min | | Voice command subscriber | M7 voice to bus correlation | Oscilloscope or logic analyser | Medium | 30 min | | Motor electrical data | M8 base wheel motor current | Multimeter or current clamp | Medium-high | 30 min | | Motor electrical data | M9 arm motor current | Multimeter or current clamp | Medium | 20 min | | Motor electrical data | M10 head motor current | Multimeter or current clamp | Medium | 20 min | | Motor electrical data | M11 encoder signal levels | Oscilloscope | Medium | 30 min | | Neural network to motor mapping | M12 touch to motion correlation | Multimeter or oscilloscope | Low | 20 min | | Camera interface | M13 camera supply voltage | Multimeter | Medium | 15 min | | Camera interface | M14 camera data activity | Oscilloscope or logic analyser | Medium | 30 min | Total measures: 14. Low risk: 3 (M1, M2, M12). Medium or higher: 11. Estimated total time: about 5 hours, which can be split across sessions. See also the printable field card.",
     "anchor": "summary-table",
     "area": "ricambi",
     "page_title": "Measurement plan"
@@ -2178,7 +2242,7 @@
   {
     "page": "status.html",
     "title": "Done",
-    "text": "- Initial online research on De Agostini's i-Droid 01 completed. - Bibliography collected with URLs and access dates: sources.md. - Hardware and software overview drafted from RoboTech's university lecture material and RoboTech's own presentation: hardware.md, software.md. - Component list drafted from the same lecture material: components.md. - Bill of materials derived from the 72 hosted fascicoli: bom.md (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli). - Known issues and fixes collected from Instructables and Reddit: known-issues.md. - Source hierarchy and methodology published: methodology.md. - Module datasheets published: 7 pages under docs/hardware/modules/. - Module component identification (level L2) published: docs/hardware/modules/index.md, plus identified-components sections on the seven module pages and on power.md (13 component-module pairs; 10 with public datasheets; 3 without; 2 explicitly obsolete). - Power page published: power.md. - Assembly index published: assembly/index.md. - Assembly tests published: assembly/tests.md. - Troubleshooting published: troubleshooting.md. - Software published: software.md and software/compatibility.md. - Coverage published: coverage.md and data/fascicoli.json. - Programming published: programming.md and programming/compatibility.md. - Replacements published: repairs/replacements.md and repairs/parts.json. - Wanted list published: wanted.md. - Sources sweep published: research/sources-sweep.md (25 sources checked; 20 with results; 3 empty; 1 requires access). - Architecture synthesis published: architecture.md with hand-drawn SVG diagram, signal/power table and explicit non-claims. - Gap cards published: six cards under research/gaps/, one per open question, with question, findings, sources and status. - Measurement plan and sheet published: repairs/measurement-plan.md and repairs/measurement-sheet.md, 14 measures. - Client-side search published: search.md with generated index data/search-index.json, 295 sections. - Scheduled workflow added to re-check the three dead fascicoli monthly.",
+    "text": "- Initial online research on De Agostini's i-Droid 01 completed. - Bibliography collected with URLs and access dates: sources.md. - Hardware and software overview drafted from RoboTech's university lecture material and RoboTech's own presentation: hardware.md, software.md. - Component list drafted from the same lecture material: components.md. - Bill of materials derived from the 72 hosted fascicoli: bom.md (297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text; part numbers not stated in the fascicoli). - Known issues and fixes collected from Instructables and Reddit: known-issues.md. - Source hierarchy and methodology published: methodology.md. - Module datasheets published: 7 pages under docs/hardware/modules/. - Module component identification (level L2) published: docs/hardware/modules/index.md, plus identified-components sections on the seven module pages and on power.md (13 component-module pairs; 10 with public datasheets; 3 without; 2 explicitly obsolete). - Power page published: power.md. - Assembly index published: assembly/index.md. - Assembly tests published: assembly/tests.md. - Troubleshooting published: troubleshooting.md. - Software published: software.md and software/compatibility.md. - Coverage published: coverage.md and data/fascicoli.json. - Programming published: programming.md and programming/compatibility.md. - Replacements published: repairs/replacements.md and repairs/parts.json. - Wanted list published: wanted.md. - Sources sweep published: research/sources-sweep.md (25 sources checked; 20 with results; 3 empty; 1 requires access). - Architecture synthesis published: architecture.md with hand-drawn SVG diagram, signal/power table and explicit non-claims. - Gap cards published: six cards under research/gaps/, one per open question, with question, findings, sources and status. - Measurement plan and sheet published: repairs/measurement-plan.md and repairs/measurement-sheet.md, 14 measures. - Client-side search published: search.md with generated index data/search-index.json, 295 sections. - Field card published: field-card.md, one-page printable summary for bench work. - Scheduled workflow added to re-check the three dead fascicoli monthly.",
     "anchor": "done",
     "area": "ricerca",
     "page_title": "Status"

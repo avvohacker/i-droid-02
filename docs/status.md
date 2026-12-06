@@ -32,6 +32,7 @@ Last updated: 2026-12-06.
 - Gap cards published: six cards under [research/gaps/](research/gaps/), one per open question, with question, findings, sources and status.
 - Measurement plan and sheet published: [repairs/measurement-plan.md](repairs/measurement-plan.html) and [repairs/measurement-sheet.md](repairs/measurement-sheet.html), 14 measures.
 - Client-side search published: [search.md](search.html) with generated index [data/search-index.json](data/search-index.json), 295 sections.
+- Field card published: [field-card.md](field-card.html), one-page printable summary for bench work.
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
 ## Verified by us

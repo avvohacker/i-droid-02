@@ -176,3 +176,5 @@ This page turns the five open gaps into short, repeatable measurements. It is ou
 | Camera interface | M14 camera data activity | Oscilloscope or logic analyser | Medium | 30 min |
 
 Total measures: 14. Low risk: 3 (M1, M2, M12). Medium or higher: 11. Estimated total time: about 5 hours, which can be split across sessions.
+
+See also the printable [field card](../field-card.html).
