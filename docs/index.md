@@ -48,6 +48,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Assembly sequence](assembly.html)
 - [Accessibility](accessibility.html)
 - [Methodology and source hierarchy](methodology.html)
+- [Manual](manual.html)
 - [Assembly index](assembly/index.html)
 - [Assembly tests](assembly/tests.html)
 - [Troubleshooting](troubleshooting.html)

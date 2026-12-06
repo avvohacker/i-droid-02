@@ -1162,7 +1162,7 @@
   {
     "page": "index.html",
     "title": "Documentation",
-    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Field card - Gaps - Measurement protocol - Consistency - Assembly sequence - Accessibility - Methodology and source hierarchy - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
+    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Wanted list - Sources sweep - Search - Field card - Gaps - Measurement protocol - Consistency - Assembly sequence - Accessibility - Methodology and source hierarchy - Manual - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
     "anchor": "documentation",
     "area": "ricerca",
     "page_title": "i-Droid 02"
@@ -1174,6 +1174,78 @@
     "anchor": "next-steps",
     "area": "ricerca",
     "page_title": "i-Droid 02"
+  },
+  {
+    "page": "manual.html",
+    "title": "Manual for the i-Droid 01",
+    "text": "Last updated: 2026-12-06. This manual is for a person who has the robot on the bench and does not have the 75 fascicoli. It puts the corpus in reading order. It adds no new data: every number, voltage, part name and procedure comes from the corpus, and each technical statement carries its source level. Source levels used in this manual: - L1: the De Agostini fascicoli (source [23]). - L2: RoboTech lecture slides (sources [2][3]). - M: a measurement recorded in measurements/values.yaml. - G: a gap recorded in gaps.md. Where a fact is not known, the text says so in place and points to the gap. Nothing is guessed.",
+    "anchor": "manual-for-the-i-droid-01",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "1. What the unit is",
+    "text": "The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 72 of the 75 fascicoli; fascicoli 15, 28 and 29 are not hosted and their subjects are unknown (G). The robot carries 4 microphones: 3 for the Sound Follower module in the head and 1 for the Voice module (L1 and L2 agree on the count of 4).",
+    "anchor": "1-what-the-unit-is",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "2. What you need before starting",
+    "text": "- A work area of about 1 m x 0.5 m (L1). - The tools named in each fascicolo's \"COSA TI SERVE\" section: screwdrivers and tweezers are listed among them (L1). - A multimeter for checking battery and pouch voltages (L1, fascicolo 23). - The parts bags for the phase, taken from research/bom.md. - Three 1.5 V AA cells for the temporary battery box during the head test (L1, fascicolo 06). These are not supplied with the kit. Power is stated two ways in the corpus and the disagreement is not resolved (G): L1 states 8 AA cells (fascicolo 14), L2 states 8 AAA cells (RoboTech slides). Measure a real cell before assuming either.",
+    "anchor": "2-what-you-need-before-starting",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "3. Assembly sequence",
+    "text": "Work through the 12 phases in the order printed on the fascicoli. The full sequence, with the parts needed for each phase and the check to perform before moving on, is in assembly.html. The assembly index groups the 75 fascicoli by the phase heading printed on their first page. Issues 15, 28 and 29 are not hosted, so their position in the sequence is unknown and no step has been invented for them (G).",
+    "anchor": "3-assembly-sequence",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "4. Modules, one by one",
+    "text": "- Head Controller (Sound Follower): neck motor box, microphones, ears, eyes. See hardware/modules/head-controller.html. - Motherboard: power input, bus lines at 7.5 V, 4.5 V and 3 V, motor drivers. See hardware/modules/motherboard.html. - Voice: speaker, microphone, display, keypad. See hardware/modules/voice.html. - Bluetooth Module. See hardware/modules/bluetooth.html. - Brain & Vision: CMOS camera, wheels, base board. See hardware/modules/brain-and-vision.html. - Base Controller: wheels, encoders, ultrasonic sensors. See hardware/modules/base-controller.html. - Arms Controller: arms, hand tools, backpack. See hardware/modules/arms-controller.html. Component-level data, including which parts have no public datasheet, is in research/components.html and gaps.html.",
+    "anchor": "4-modules-one-by-one",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "5. Power and verification",
+    "text": "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14). With disposable AA cells the three-cell group reads about 4.5 V and the five-cell group about 7.5 V at the battery compartment plates; at the three-pin pouch connector, pin 1 is ground, pin 2 about 4.5 V, pin 3 about 7.5 V (L1, fascicolo 23). If a pin reads zero while the compartment voltages are correct, check the contact between the compartment plates and the pouch elements, operate the switch to ON and re-measure (L1, fascicolo 23). No declared value exists for the regulated rails; record the observed value and compare it with the battery group voltages (M2). The bus voltages under load are likewise undocumented (M3). Touch sensor function is verified with 3 AA cells in the temporary battery box: the eye and ear LEDs flash and the head tilts forward (L1, fascicolo 06).",
+    "anchor": "5-power-and-verification",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "6. Commissioning",
+    "text": "Before applying power, verify continuity on every connection not covered above with the multimeter. The fascicoli do not give resistance or continuity values for those connections. The Sound Follower initialisation sequence, with 8 AA cells in the pouch, moves the head up and down to the limit and back to a middle position, then turns left to the limit and back to centre, with green eye LEDs on; yellow LEDs flash on an up/down error, red LEDs on a left/right error (L1, fascicolo 16). The measurement plan in repairs/measurement-plan.html lists 14 measurements (M1 to M14) that are still open; the protocol is in measure.html.",
+    "anchor": "6-commissioning",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "7. Troubleshooting",
+    "text": "- If the belt transmission does not move freely, check that the gears on the shafts have not shifted during handling (L1, fascicolo 03). - If the head is not straight after mounting, remove the screws and repeat the positioning (L1, fascicolo 16). - If the encoder disc touches the circuit, reposition it so it is close but not in contact (L1, fascicolo 37). - If a motor box does not mesh, check the three elements of the motor box (L1, fascicolo 21). - Further fault-finding notes are in troubleshooting.html.",
+    "anchor": "7-troubleshooting",
+    "area": "ricerca",
+    "page_title": "Manual"
+  },
+  {
+    "page": "manual.html",
+    "title": "8. What we do not know",
+    "text": "- Fascicoli 15, 28 and 29 are not hosted; their subjects and component lists are unknown (G). - Issues 54 and 55 are testing and software fascicoli with no component list (G). - The cell size (AA vs AAA) is a declared disagreement between sources, not resolved (G). - No fascicolo states a manufacturer part number for any motor, encoder, gear or sensor (G). - 345 gaps are open in total: 300 part numbers not stated, 5 components without a public datasheet, 24 empty fields in module cards, 14 measurements not yet performed, 3 fascicoli not hosted, 5 dead or blocked links (see gaps.html). - 24 measurements are still open (see measure.html). - The regulated bus rail voltages have no declared value (M2, M3). This manual introduces no values, voltages or part numbers that are not already in the corpus. PY",
+    "anchor": "8-what-we-do-not-know",
+    "area": "ricerca",
+    "page_title": "Manual"
   },
   {
     "page": "measure.html",
@@ -1978,7 +2050,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-06. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 146. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-06. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 161. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -2002,7 +2074,7 @@
   {
     "page": "research/consistency.html",
     "title": "Battery cell size",
-    "text": "Values found: 8 AA cells, 8 AAA cells. Reason: Legitimate source disagreement: level L1 (fascicolo 14) states 8 AA cells, level L2 (RoboTech slides) states 8 AAA cells. Recorded as unresolved in methodology.md, hardware/power.md and status.md. Occurrences: - hardware/power.md:38 - 8 AAA cells - - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. - hardware/power.md:45 - 8 AAA cells - Sources: RoboTech lecture slides [2][3]. No power-management integrated circuit or regulator is identified in the slides; the slides only state the cell count (8 AAA cells) and an autonomy of about 4 hours. The level L1 disagreement on cell size (AA vs AAA) is retained and not resolved here. - measure.md:362 - 8 AAA cells - ### FIELD-hardware-power.md-38 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. (ambiguous: classified as needs measurement) - measure.md:364 - 8 AAA cells - - What to measure: Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. (ambiguous: classified as needs measurement) - methodology.md:36 - 8 AAA cells - - L2 states: RoboTech's lecture slides [2][3] say the robot is powered by 8 AAA cells. - research/bom.md:414 - 8 AAA cells - 4. **Possible contradiction: battery size.** The hardware overview taken from RoboTech's lecture material says 8 AAA cells [2][3], while fascicolo 13 lists a \"Vano definitivo per otto batterie\" without stating the cell size; the cell size is not stated in the fascicoli. - research/hardware.md:49 - 8 AAA cells - - Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2][3] state 8 AAA cells, 1.5 V each, giving 4.5 V for electronics, 7.5 V for motors and about 4 hours autonomy. The two levels disagree on the cell size; the disagreement is recorded and not resolved here. - research/known-issues.md:10 - 8 AA cells - - Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. After 16+ years, original NiMH/alkaline cells are usually dead [15]. - research/known-issues.md:10 - 8 AAA cells - - Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. After 16+ years, original NiMH/alkaline cells are usually dead [15]. - status.md:57 - 8 AAA cells - - Battery cell size is stated only at level L2 (8 AAA cells [2][3]); level L1 is silent. - status.md:70 - 8 AA cells - - Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in this cantiere; the disagreement itself is retained as unresolved. - status.md:70 - 8 AAA cells - - Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in this cantiere; the disagreement itself is retained as unresolved. - status.md:89 - 8 AA cells - 1. methodology.md: L1 is not silent on cell size; fascicolo 14 states 8 AA cells. L2 states 8 AAA cells. Disagreement retained. - status.md:89 - 8 AAA cells - 1. methodology.md: L1 is not silent on cell size; fascicolo 14 states 8 AA cells. L2 states 8 AAA cells. Disagreement retained.",
+    "text": "Values found: 8 AA cells, 8 AAA cells. Reason: Legitimate source disagreement: level L1 (fascicolo 14) states 8 AA cells, level L2 (RoboTech slides) states 8 AAA cells. Recorded as unresolved in methodology.md, hardware/power.md and status.md. Occurrences: - hardware/power.md:38 - 8 AAA cells - - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. - hardware/power.md:45 - 8 AAA cells - Sources: RoboTech lecture slides [2][3]. No power-management integrated circuit or regulator is identified in the slides; the slides only state the cell count (8 AAA cells) and an autonomy of about 4 hours. The level L1 disagreement on cell size (AA vs AAA) is retained and not resolved here. - manual.md:35 - 8 AA cells - Power is stated two ways in the corpus and the disagreement is not resolved (G): L1 states 8 AA cells (fascicolo 14), L2 states 8 AAA cells (RoboTech slides). Measure a real cell before assuming either. - manual.md:35 - 8 AAA cells - Power is stated two ways in the corpus and the disagreement is not resolved (G): L1 states 8 AA cells (fascicolo 14), L2 states 8 AAA cells (RoboTech slides). Measure a real cell before assuming either. - manual.md:69 - 8 AA cells - The Sound Follower initialisation sequence, with 8 AA cells in the pouch, moves the head up and down to the limit and back to a middle position, then turns left to the limit and back to centre, with green eye LEDs on; yellow LEDs flash on an up/down error, red LEDs on a left/right error (L1, fascicolo 16). - measure.md:362 - 8 AAA cells - ### FIELD-hardware-power.md-38 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. (ambiguous: classified as needs measurement) - measure.md:364 - 8 AAA cells - - What to measure: Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. (ambiguous: classified as needs measurement) - methodology.md:36 - 8 AAA cells - - L2 states: RoboTech's lecture slides [2][3] say the robot is powered by 8 AAA cells. - research/bom.md:414 - 8 AAA cells - 4. **Possible contradiction: battery size.** The hardware overview taken from RoboTech's lecture material says 8 AAA cells [2][3], while fascicolo 13 lists a \"Vano definitivo per otto batterie\" without stating the cell size; the cell size is not stated in the fascicoli. - research/hardware.md:49 - 8 AAA cells - - Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2][3] state 8 AAA cells, 1.5 V each, giving 4.5 V for electronics, 7.5 V for motors and about 4 hours autonomy. The two levels disagree on the cell size; the disagreement is recorded and not resolved here. - research/known-issues.md:10 - 8 AA cells - - Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. After 16+ years, original NiMH/alkaline cells are usually dead [15]. - research/known-issues.md:10 - 8 AAA cells - - Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. After 16+ years, original NiMH/alkaline cells are usually dead [15]. - status.md:57 - 8 AAA cells - - Battery cell size is stated only at level L2 (8 AAA cells [2][3]); level L1 is silent. - status.md:70 - 8 AA cells - - Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in this cantiere; the disagreement itself is retained as un",
     "anchor": "battery-cell-size",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -2026,7 +2098,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 14 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 4 | | Measures in the measurement plan | \\d+ measures | 1 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 115 | | Microphone count | 4 microphones | 4 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 17 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 4 | | Measures in the measurement plan | \\d+ measures | 1 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 126 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
