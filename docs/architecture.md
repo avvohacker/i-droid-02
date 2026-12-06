@@ -66,7 +66,7 @@ Solid arrows show connections stated in the fascicoli or in the RoboTech slides.
 | Power to Motherboard | Pouch connector: ground, about 4.5 V, about 7.5 V [23] | LiPo upgrade with 5 V logic rail via step-down converter [15] | Current draw, protection, charging current and time |
 | Motherboard to modules | "Supplies the correct voltage to all other modules" [23] | None | Regulator type, per-module voltage, current limits |
 | Battery monitoring | Motherboard monitors both battery groups and publishes on the bus [23] | None | Thresholds, sampling rate |
-| Communication bus | "Communication bus"; touch, battery and ultrasonic information published [23] | None | Message format, addresses, clock speed, who initiates |
+| Communication bus | "Communication bus"; touch, battery and ultrasonic information published [23]; level L2 shows I2C with 7.5 V, 4.5 V and 3 V lines and an I2C Manager [2][3] | None | Message format, addresses, clock speed, who initiates |
 | Base controller sensors | Five ultrasonic sensors, two transmitters and three receivers [23] | None | Drive voltage, timing, range equation |
 | Head controller sensors | Three microphones, touch sensor, pan/tilt encoders [23] | None | Microphone type, pinout, signal levels |
 | Voice module | Recognition, synthesis, recording, playback; functions on the bus [23] | Replacement PC/Android software [15][16] | Electrical interface to the bus |
@@ -85,8 +85,25 @@ Solid arrows show connections stated in the fascicoli or in the RoboTech slides.
 - It does not claim that the motors or encoders have part numbers; none is stated in any source we have read.
 - It does not claim that the battery cell size is resolved; level L1 says AA, level L2 says AAA.
 
+## Gap cards
+
+Each of the six gaps listed in the counts below has a short card with the precise question, what was found, the source and whether it remains open:
+
+- [Bus protocol](research/gaps/bus-protocol.html)
+- [Voice command subscriber](research/gaps/voice-command-subscriber.html)
+- [Motor electrical data](research/gaps/motor-electrical-data.html)
+- [Bus addresses and timing](research/gaps/bus-addresses-timing.html)
+- [Neural network to motor mapping](research/gaps/neural-network-to-motor-mapping.html)
+- [Camera interface](research/gaps/camera-interface.html)
+
 ## Counts
 
 - Declared high-level steps in the power-and-behaviour path: 11.
 - Presumed steps: 0. Where a step is not declared it is listed above as a gap, not as a presumption.
-- Gaps recorded: 6 (bus protocol details; voice-to-motion subscriber; motor electrical data; I2C addresses and timing; neural-network-to-motor mapping; camera interface details).
+- Gaps recorded: 6, each with its own card under [research/gaps/](research/gaps/):
+  - [Bus protocol](research/gaps/bus-protocol.html)
+  - [Voice command subscriber](research/gaps/voice-command-subscriber.html)
+  - [Motor electrical data](research/gaps/motor-electrical-data.html)
+  - [Bus addresses and timing](research/gaps/bus-addresses-timing.html)
+  - [Neural network to motor mapping](research/gaps/neural-network-to-motor-mapping.html)
+  - [Camera interface](research/gaps/camera-interface.html)
