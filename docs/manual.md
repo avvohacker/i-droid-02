@@ -31,10 +31,11 @@ The robot has seven electronic modules: Brain & Vision, Bluetooth, Voice, Arms c
 Work area and tools:
 
 - A work area of about 1 m x 0.5 m, as the original manual recommends (L1, source [10]).
-- Screwdrivers and tweezers, listed among the tools in each fascicolo's "COSA TI SERVE" section (L1, source [23]).
+- Screwdrivers and tweezers, listed among the tools in each fascicolo's "COSA TI SERVE" (the 'what you need' section of each fascicolo) (L1, source [23]).
 - A multimeter for checking battery and pouch voltages (L1, fascicolo 23).
-- The parts bags for the phase, taken from `research/bom.md`.
+- The parts bags for the phase, taken from `research/bom.md`, filtering the bill of materials by the phase name as the assembly index states.
 - Three 1.5 V AA cells for the temporary battery box used in the head test; these are not supplied with the kit (L1, fascicolo 06).
+- A temporary battery box for the head test, used with the three AA cells above (L1, fascicolo 06).
 
 Power, before you open the box:
 
@@ -58,7 +59,7 @@ Each block below states what the module does, where it is, its connections and p
 - Microprocessor: Freescale DragonBall i.MXL at 150 MHz, with 16 MB Flash and 16 MB RAM; operating system embedded Linux, kernel 2.4 with specific extensions (L1, fascicolo 14).
 - Camera: CMOS; the fascicolo does not state the part number (L1); the Sino-Pro SP2030x designation comes from L2 (L2).
 - Mounting location: not documented (G).
-- Connections and power: directly connected to the CMOS camera; other connections, supply voltage and signal levels not documented (G).
+- Connections and power: directly connected to the CMOS camera; other connections, supply voltage and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if camera or vision functions do not work, verify the module and the camera are connected and that the software using the module is running (L1, fascicolo 14).
 - Identified components (L2): Freescale MC9328MXL (i.MXL), public datasheet (NXP); CMOS image sensor Sino-Pro SP2030x / Pixel Plus P02030NC, no public datasheet found (L2, modules index).
 - Fascicoli: 09, 14, 17, 25, 26, 33, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 57, 66, 67, 68, 70 (L1).
@@ -68,7 +69,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: allows the robot to communicate wirelessly with devices such as mobile phones, PDAs and compatible personal computers; core chip compatible with Bluetooth 1.2 Core Specification; class 2 device, intermediate power class; in practice a link between two class 2 devices in open field can be established at about thirty metres, and the actual range and link quality depend on obstacles, electromagnetic interference and the counterpart device (L1, fascicolo 14).
 - Electronics: not stated in the fascicoli beyond compatibility and class information (L1).
 - Mounting location: not documented (G).
-- Connections and power: not documented (G).
+- Connections and power: not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if a Bluetooth link cannot be established, reduce distance, remove obstacles, reduce interference, try a different counterpart device (L1, fascicolo 14).
 - Identified components (L2): National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module, public datasheet (TI) (L2, modules index).
 - Fascicoli: 09, 14, 24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 50, 51, 54, 55, 59, 66, 67, 68, 71, 72, 75 (L1).
@@ -78,7 +79,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: voice recognition, speech synthesis, and recording and playback of sound messages; voice recognition is speaker-independent; a biometric password can be configured so the robot does not respond to "stranger" users until reactivated by the person who set it (speaker verification); functions available to other modules through the bus (L1, fascicolo 14).
 - Electronics: based on a microcontroller specific to voice applications and an external 1 MB Flash memory (L1, fascicolo 14).
 - Mounting location: not documented (G).
-- Connections and power: connected to other modules through the bus; microphone and speaker connections named (microphone in issue 27, speaker in issue 25) but pinout and signal levels not documented (G).
+- Connections and power: connected to other modules through the bus; microphone and speaker connections named (microphone in issue 27, speaker in issue 25) but pinout and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if voice recognition does not work or the robot stays locked, verify no biometric password is active, or reactivate using the voice of the person who set it (L1, fascicolo 14).
 - Identified components (L2): Sensory RSC-4128 speech-recognition processor, public datasheet via third-party archive (L2, modules index).
 - Fascicoli: 09, 14, 17, 20, 25, 26, 27, 33, 34, 42, 45, 50, 51, 54, 59, 67, 68, 70, 71, 72, 75 (L1).
@@ -88,7 +89,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: manages arm motors and their optical encoders; controls temperature sensor, position lights, tools connected to the arms, and general-purpose inputs and outputs on the breadboard above the pouch (L1, fascicolo 14).
 - Electronics: 8-bit microcontroller, 8 KB Flash, 1 KB RAM (L1, fascicolo 14).
 - Mounting location: the breadboard it manages is mounted above the pouch (marsupio); the mounting position of the board itself is not documented (L1, fascicolo 14).
-- Connections and power: connected to arm motors and encoders, temperature sensor, position lights, arm tools and breadboard I/O; supply voltage, pinout and signal levels not documented (G).
+- Connections and power: connected to arm motors and encoders, temperature sensor, position lights, arm tools and breadboard I/O; supply voltage, pinout and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if arm tools, position lights or temperature sensor do not work, not documented in the fascicoli (G).
 - Identified components (L2): Freescale MC68HC908AP8, public datasheet (NXP); National / Texas Instruments LM35 temperature sensor, public datasheet (TI, active) (L2, modules index).
 - Fascicoli: 09, 14, 26, 27, 44, 54, 59, 64, 66, 67, 68, 69, 70, 72, 73, 75 (L1).
@@ -98,7 +99,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: manages the two wheel motors and their optical encoders; manages the motor that allows the robot to "stand up and sit down"; directly supervises five ultrasonic sensors (two transmitters and three receivers) and makes their information available on the bus (L1, fascicolo 14).
 - Electronics: 8-bit microcontroller, 16 KB Flash, 1 KB RAM (L1, fascicolo 14).
 - Mounting location: not documented (G).
-- Connections and power: connected to wheel motors and encoders, sit/stand motor and five ultrasonic sensors; information from sensors available on the bus; supply voltage, pinout and signal levels not documented (G).
+- Connections and power: connected to wheel motors and encoders, sit/stand motor and five ultrasonic sensors; information from sensors available on the bus; supply voltage, pinout and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if ultrasonic obstacle detection does not work, not documented in the fascicoli (G).
 - Identified components (L2): Freescale MC9S08GT16, public datasheet (NXP); ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic pair, no public datasheet found (L2, modules index).
 - Fascicoli: 09, 14 (L1).
@@ -108,7 +109,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: processes signals from three microphones placed inside the "eyes" and in the rear of the head to determine sound direction; manages pan and tilt; uses optical encoders on the two head motors; receives the touch sensor and forwards it over the bus; controls all coloured LEDs of the "eyes" and "ears" (L1, fascicolo 14).
 - Electronics: 8-bit microcontroller, 8 KB Flash, 1 KB RAM (L1, fascicolo 14).
 - Mounting location: not documented (G).
-- Connections and power: connected to other modules through the bus; connected to three microphones, two head motors and their encoders, touch sensor, eye and ear LEDs; supply voltage, pinout and signal levels not documented (G).
+- Connections and power: connected to other modules through the bus; connected to three microphones, two head motors and their encoders, touch sensor, eye and ear LEDs; supply voltage, pinout and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if the head does not tilt up and down, check the belt moves freely and is firmly connected, gears are in position, head is straight, white toothed wheel meshes with the motor box wheel, encoder disc is close but not touching the circuit, motor wire is free (L1, fascicoli 03, 16); if the head does not turn left and right, check head alignment, encoder disc, motor wire (L1, fascicolo 16); if touch on the head produces no reaction, wait 10-15 seconds after power before touching, verify connector protrusions align with slots (L1, fascicolo 06); if sound produces no reaction, check microphones and LED circuits are positioned correctly with cables oriented as shown, test with sharp sounds from front, centre-right, right, left and centre-left (L1, fascicoli 05, 16).
 - Identified components (L2): Freescale MC68HC908AP8, public datasheet (NXP); Vishay TSAL7600 IR emitter, public datasheet (Vishay), obsolete; Vishay TSOP32238 IR receiver, public datasheet (Vishay) (L2, modules index).
 - Fascicoli: 02, 04, 05, 07, 08, 09, 10, 14, 16, 17, 23, 24, 26, 27, 30, 33, 42, 45, 51, 53, 54, 67 (L1).
@@ -118,7 +119,7 @@ Each block below states what the module does, where it is, its connections and p
 - Function: supplies the correct voltage to all other modules; monitors battery voltage of both motor and electronics batteries and makes that information available over the bus; manages the alphanumeric display and the three-button keypad on the front of the body (L1, fascicolo 14).
 - Electronics: 8-bit microcontroller, 8 KB Flash, 1 KB RAM (L1, fascicolo 14).
 - Mounting location: not documented (G).
-- Connections and power: connected to all other modules over the bus; connected to battery packs, display and keypad; supply voltage, pinout and signal levels not documented (G).
+- Connections and power: connected to all other modules over the bus; connected to battery packs, display and keypad; supply voltage, pinout and signal levels not documented by the constructor; level L2 restoration data, where it exists, are on the module page (G).
 - Documented failure modes: if the robot does not power on, check batteries inserted with correct polarity, switch in ON position, poor contact between battery compartment plates and pouch elements; measure three-cell plate (about 4.5 V), five-cell plate (about 7.5 V), three pouch pins (pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V); if a pin reads zero while compartment voltages are correct, check contact and re-measure with switch ON (L1, fascicolo 23).
 - Identified components (L2): Freescale MC68HC908AP8, public datasheet (NXP); Xiamen Ocular GDM1602H 16x2 character LCD, no public datasheet found (L2, modules index).
 - Fascicoli: 09, 14, 17, 20, 24, 25, 26, 27, 33, 34, 42, 45, 50, 52, 53, 54, 60, 66, 67, 68, 72 (L1).
@@ -153,7 +154,7 @@ Each node below is a symptom described in the fascicoli. For each: the check to 
 
 5. Symptom: red "eye" LEDs flash during initialisation. Check: repeat the checks for head pan (alignment, encoder disc, motor wire). Expected: initialisation completes without red flash. Next: if no cause is found, not documented (L1, fascicolo 16).
 
-6. Symptom: touch on the head produces no reaction. Check: power the head, wait at least 10-15 seconds without touching, then touch the top of the head with the palm; verify connector protrusions correspond to the slots. Expected: "eye" and "ear" LEDs flash and the head tilts forward; touching again returns it to the initial position. Next: if no cause is found, not documented (L1, fascicolo 06).
+6. Symptom: touch on the head produces no reaction. Check: power the head through the temporary battery box with 3 AA cells, as in fascicolo 06; wait at least 10-15 seconds without touching it, then touch the top of the head with the palm; verify connector protrusions correspond to the slots. Expected: "eye" and "ear" LEDs flash and the head tilts forward; touching again returns it to the initial position. Next: if no cause is found, not documented (L1, fascicolo 06).
 
 7. Symptom: robot does not react to sound. Check: microphones and LED circuits in the positions shown with cables oriented correctly; test with a sharp sound from front, centre-right, right, left and centre-left. Expected: robot reacts to sound from the front directions. Next: if no cause is found, not documented; sound from behind the robot is not reacted to (L1, fascicoli 05, 16).
 
