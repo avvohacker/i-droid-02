@@ -38,7 +38,7 @@ Defects closed in this pass (the five from the first pass, all verified on the c
 
 New defects found in this pass: 2.
 
-- Section 5 (Power and verification): "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14)" attributes the 3 V rail to L1, but the 3 V line appears only in the level L2 bus description; minimum correction: cite L1 for the 7.5 V and 4.5 V rails and L2 for the 3 V line.
-- Section 4 (Modules): every block ends with "level L2 restoration data, where it exists, are on the module page" without naming the section; minimum correction: point to the "Identified components (level L2)" section of the module page.
+- Section 5 (Power and verification): "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14)" attributes the 3 V rail to L1, but the 3 V line appears only in the level L2 bus description; minimum correction: cite L1 for the 7.5 V and 4.5 V rails and L2 for the 3 V line. Status: applied in commit a82d85e.
+- Section 4 (Modules): every block ends with "level L2 restoration data, where it exists, are on the module page" without naming the section; minimum correction: point to the "Identified components (level L2)" section of the module page. Status: applied in commit a82d85e.
 
 Nodes 11 and 12 still report "Check: not documented"; this is a recorded gap, not a new defect introduced by the corrections.
