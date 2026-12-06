@@ -42,6 +42,8 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Assembly index](assembly/index.html)
 - [Assembly tests](assembly/tests.html)
 - [Troubleshooting](troubleshooting.html)
+- [Software](software.html)
+- [Software compatibility](software/compatibility.html)
 - [Power](hardware/power.html)
 - [Modules](hardware/modules/head-controller.html)
 - [Restoration notes](research/restoration.html)
