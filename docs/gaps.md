@@ -389,20 +389,20 @@ Counts by component type (derived from the component name in research/bom.md):
 
 | # | Missing | Where in the corpus | How to close | Status |
 | --- | --- | --- | --- | --- |
-| 1 | M1 - Continuity of the pouch connector has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 2 | M2 - Bus line voltages at rest has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 3 | M3 - Bus line voltages under load has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 4 | M4 - Clock presence and frequency on the bus has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 5 | M5 - Data activity on the bus has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 6 | M6 - I2C address scan has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 7 | M7 - Correlation between voice command and bus activity has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 8 | M8 - Motor current, base wheels has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 9 | M9 - Motor current, arms has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 10 | M10 - Motor current, head pan and tilt has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 11 | M11 - Encoder signal levels has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 12 | M12 - Touch to motion correlation has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 13 | M13 - Camera supply voltage has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
-| 14 | M14 - Camera data activity has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in repairs/measurement-sheet.md. | needs measurement |
+| 1 | M1 - Continuity of the pouch connector has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 2 | M2 - Bus line voltages at rest has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 3 | M3 - Bus line voltages under load has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 4 | M4 - Clock presence and frequency on the bus has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 5 | M5 - Data activity on the bus has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 6 | M6 - I2C address scan has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 7 | M7 - Correlation between voice command and bus activity has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 8 | M8 - Motor current, base wheels has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 9 | M9 - Motor current, arms has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 10 | M10 - Motor current, head pan and tilt has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 11 | M11 - Encoder signal levels has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 12 | M12 - Touch to motion correlation has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 13 | M13 - Camera supply voltage has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
+| 14 | M14 - Camera data activity has not been measured on a real unit. | repairs/measurement-plan.md | Perform the measurement and record the value in measurements/values.yaml. | needs measurement |
 
 ## Fascicoli not hosted (3)
 

@@ -43,6 +43,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Search](search.html)
 - [Field card](field-card.html)
 - [Gaps](gaps.html)
+- [Measurement protocol](measure.html)
 - [Consistency](research/consistency.html)
 - [Assembly sequence](assembly.html)
 - [Accessibility](accessibility.html)

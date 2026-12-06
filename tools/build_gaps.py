@@ -105,7 +105,7 @@ SOURCE_TERMS = ("mounting", "not described", "not stated in the slides", "not st
 def empty_field_gaps():
     items = []
     for path in sorted((ROOT / "docs" / "hardware").rglob("*.md")):
-        for line in path.read_text(encoding="utf-8").splitlines():
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             low = line.lower()
             if "not stated" not in low:
                 continue
@@ -125,12 +125,15 @@ def empty_field_gaps():
             else:
                 status = NEEDS_SOURCE
                 closure = "Locate the information in a source or on the physical unit."
-            items.append({
+            item = {
                 "missing": md_escape(text),
                 "location": rel,
                 "closure": closure,
                 "status": status,
-            })
+            }
+            if status == NEEDS_MEASUREMENT:
+                item["_id"] = f"FIELD-{rel.replace('/', '-')}-{lineno}"
+            items.append(item)
     return items
 
 
@@ -145,8 +148,9 @@ def measurement_gaps():
         items.append({
             "missing": f"{mid} - {title} has not been measured on a real unit.",
             "location": "repairs/measurement-plan.md",
-            "closure": "Perform the measurement and record the value in repairs/measurement-sheet.md.",
+            "closure": "Perform the measurement and record the value in measurements/values.yaml.",
             "status": NEEDS_MEASUREMENT,
+            "_id": mid,
         })
     return items
 
@@ -201,11 +205,35 @@ CATEGORIES = [
 ]
 
 
-def render():
+def load_closed_ids(values_path=None):
+    if values_path is None:
+        values_path = ROOT / "measurements" / "values.yaml"
+    values_path = Path(values_path)
+    if not values_path.exists():
+        return set()
+    try:
+        import yaml
+        data = yaml.safe_load(values_path.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    if not data:
+        return set()
+    ids = set()
+    for entry in data:
+        if isinstance(entry, dict) and entry.get("id"):
+            ids.add(str(entry["id"]))
+    return ids
+
+
+def render(values_path=None):
+    closed_ids = load_closed_ids(values_path)
     all_items = []
     category_counts = []
     for name, fn in CATEGORIES:
         items = fn()
+        for item in items:
+            if item.get("_id") and item["_id"] in closed_ids:
+                item["status"] = CLOSED
         category_counts.append((name, len(items)))
         for item in items:
             item["_category"] = name
@@ -280,9 +308,10 @@ def render():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit non-zero if gaps.md is out of date")
+    parser.add_argument("--values", default=None, help="path to measurements/values.yaml")
     args = parser.parse_args()
 
-    content = render()
+    content = render(values_path=args.values)
     if args.check:
         try:
             existing = OUTPUT.read_text(encoding="utf-8")

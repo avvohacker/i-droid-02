@@ -41,6 +41,12 @@ jobs:
       - name: Check consistency.md is up to date
         run: python3 tools/check_consistency.py --check
 
+      - name: Check assembly.md is up to date
+        run: python3 tools/build_assembly.py --check
+
+      - name: Check measure.md is up to date
+        run: python3 tools/build_measurements.py --check
+
       - name: Validate CITATION.cff
         run: ruby -e 'require "yaml"; YAML.load_file("CITATION.cff"); puts "CITATION.cff is valid YAML"'
 
@@ -82,7 +88,7 @@ jobs:
           for path in sorted(root.rglob("*.md")):
               if ".git" in path.parts:
                   continue
-              if path.as_posix() in ("docs/research/consistency.md", "docs/gaps.md", "docs/assembly.md"):
+              if path.as_posix() in ("docs/research/consistency.md", "docs/gaps.md", "docs/assembly.md", "docs/measure.md"):
                   continue
               text = path.read_text(encoding="utf-8")
               for line_number, line in enumerate(text.splitlines(), 1):

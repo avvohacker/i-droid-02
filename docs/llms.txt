@@ -36,6 +36,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Search](https://avvohacker.github.io/i-droid-02/search.html): client-side search.
 - [Field card](https://avvohacker.github.io/i-droid-02/field-card.html): printable field card.
 - [Gaps](https://avvohacker.github.io/i-droid-02/gaps.html): every open gap in the corpus, generated from the data.
+- [Measurement protocol](https://avvohacker.github.io/i-droid-02/measure.html): bench protocol for every open measurement.
 - [How to cite this corpus](https://avvohacker.github.io/i-droid-02/cite.html): citation rules and examples.
 
 ## Machine-readable data
