@@ -25,3 +25,7 @@ What are the voltage, current, torque, speed and encoder resolution of the motor
 ## Status
 
 Open. These values must be measured on a unit or recovered from the original motor markings.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measures M8, M9, M10, M11.

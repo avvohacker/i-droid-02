@@ -25,3 +25,7 @@ What is the electrical and protocol-level definition of the bus that links the s
 ## Status
 
 Partially closed at level L2 (I2C, with three voltage lines). Protocol details remain open and must be measured on a real unit.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measures M1, M2, M3.

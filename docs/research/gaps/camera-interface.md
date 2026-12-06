@@ -26,3 +26,7 @@ What is the electrical and data interface between the CMOS camera and the Brain 
 ## Status
 
 Open. The connection is confirmed to exist, but its implementation details are not documented.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measures M13, M14.

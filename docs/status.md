@@ -30,6 +30,7 @@ Last updated: 2026-12-06.
 - Sources sweep published: [research/sources-sweep.md](research/sources-sweep.html) (25 sources checked; 20 with results; 3 empty; 1 requires access).
 - Architecture synthesis published: [architecture.md](architecture.html) with hand-drawn SVG diagram, signal/power table and explicit non-claims.
 - Gap cards published: six cards under [research/gaps/](research/gaps/), one per open question, with question, findings, sources and status.
+- Measurement plan and sheet published: [repairs/measurement-plan.md](repairs/measurement-plan.html) and [repairs/measurement-sheet.md](repairs/measurement-sheet.html), 14 measures.
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
 ## Verified by us

@@ -17,6 +17,7 @@ This is a reasoned index, not a summary. Read the pages in this order; each line
 8. [Controls](software.html) — PC and mobile control software, Bluetooth link, voice recognition, firmware versions.
 9. [Troubleshooting](troubleshooting.html) — symptoms, plausible causes stated in the fascicoli, and checks in order.
 10. [Replacements](repairs/replacements.html) — what ages badly and the selection criteria for substitutes; [parts.json](repairs/parts.json) is the machine-readable form.
+10a. [Measurement plan](repairs/measurement-plan.html) — how to close the five open gaps with a tester and an oscilloscope; [measurement sheet](repairs/measurement-sheet.html) is the recording form.
 11. [Programming](programming.html) — Logo, visual programming, C-like, Java, and the Brain & Vision operating system.
 12. [Coverage](coverage.html) — which of the 75 fascicoli are read, partial or missing, with the derived sections.
 13. [Status](status.html) — current state of the repository and the consistency audit.

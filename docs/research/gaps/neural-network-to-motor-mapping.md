@@ -24,3 +24,7 @@ How does the Brain & Vision module's neural network turn a decision into a motor
 ## Status
 
 Open. This is the core of the robot's behaviour and is not documented in any source we have read.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measure M12.

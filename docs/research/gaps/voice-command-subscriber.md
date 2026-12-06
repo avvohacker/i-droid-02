@@ -24,3 +24,7 @@ Which module receives a recognised voice command from the Voice module and turns
 ## Status
 
 Open at the level of a declared fact. The Brain & Vision module is the likely subscriber, but this is an inference, not a statement from a source, and is not asserted in architecture.md.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measure M7.

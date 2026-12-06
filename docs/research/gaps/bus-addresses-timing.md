@@ -24,3 +24,7 @@ Which I2C address does each module use, and what are the timing limits (clock sp
 ## Status
 
 Open. These values can only be obtained by probing a working unit with an I2C scanner or by reading the firmware.
+
+## Measurement
+
+See [measurement plan](../../repairs/measurement-plan.html) measures M4, M5, M6.
