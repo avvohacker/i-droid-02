@@ -40,6 +40,8 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Wanted list](research/wanted.html)
 - [Methodology and source hierarchy](methodology.html)
 - [Assembly index](assembly/index.html)
+- [Assembly tests](assembly/tests.html)
+- [Troubleshooting](troubleshooting.html)
 - [Power](hardware/power.html)
 - [Modules](hardware/modules/head-controller.html)
 - [Restoration notes](research/restoration.html)

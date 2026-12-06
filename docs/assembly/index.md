@@ -7,6 +7,8 @@ title: Assembly index
 
 This page groups the 75 fascicoli by the phase heading printed on their first page. For each phase it lists the issues that compose it, how many component rows the phase contributes to [bom.md](../research/bom.html), and what to have ready before starting. Source level for the phase names and subjects is L1 (source [23]); the component counts are derived from the same source.
 
+See also [Assembly tests](tests.html) and [Troubleshooting](../troubleshooting.html).
+
 ## How to use it
 
 1. Work through the phases in the order printed on the fascicoli.

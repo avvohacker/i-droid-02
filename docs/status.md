@@ -19,6 +19,8 @@ Last updated: 2026-12-06.
 - Module datasheets published: 7 pages under `docs/hardware/modules/`.
 - Power page published: [power.md](hardware/power.html).
 - Assembly index published: [assembly/index.md](assembly/index.html).
+- Assembly tests published: [assembly/tests.md](assembly/tests.html).
+- Troubleshooting published: [troubleshooting.md](troubleshooting.html).
 - Wanted list published: [wanted.md](research/wanted.html).
 - Scheduled workflow added to re-check the three dead fascicoli monthly.
 
