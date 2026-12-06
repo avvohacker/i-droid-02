@@ -66,7 +66,8 @@ def main():
 
     ok = [row for row in rows if row[0] == "200"]
     redirects = [row for row in rows if row[1] != row[2]]
-    dead = [row for row in rows if row[0] != "200"]
+    rate_limited = [row for row in rows if row[0] == "429"]
+    dead = [row for row in rows if row[0] not in ("200", "429")]
 
     lines = [
         "---",
@@ -87,6 +88,7 @@ def main():
         "",
         f"- Responding (HTTP 200): {len(ok)}",
         f"- Redirecting: {len(redirects)}",
+        f"- Rate limited, not confirmed (HTTP 429): {len(rate_limited)}",
         f"- Dead or blocked: {len(dead)}",
         "",
         "## Dead or blocked",
@@ -97,6 +99,16 @@ def main():
         lines.append("| --- | --- |")
         for code, url, final in dead:
             lines.append(f"| {url} | HTTP {code} |")
+    else:
+        lines.append("None.")
+    lines.extend(["", "## Rate limited, not confirmed", ""])
+    if rate_limited:
+        lines.append("These hosts answered HTTP 429 during this run. They are not dead; the attempt is recorded here so a reader can repeat it.")
+        lines.append("")
+        lines.append("| URL | Result | Attempted on |")
+        lines.append("| --- | --- | --- |")
+        for code, url, final in rate_limited:
+            lines.append(f"| {url} | HTTP {code} | {date.today().isoformat()} |")
     else:
         lines.append("None.")
     lines.extend(["", "## Redirects", ""])
