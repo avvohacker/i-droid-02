@@ -11,7 +11,7 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
   .field-card { font-size: 0.9rem; line-height: 1.25; }
   .field-card h2 { font-size: 1.05rem; margin: 0.6rem 0 0.3rem; }
   .field-card table { width: 100%; border-collapse: collapse; margin: 0.3rem 0; }
-  .field-card th, .field-card td { border: 1px solid #9aa4af; padding: 0.2rem 0.35rem; vertical-align: top; }
+  .field-card th, .field-card td { border: 1px solid #595959; padding: 0.2rem 0.35rem; vertical-align: top; }
   .field-card th { background: #eef1f5; }
   .field-card ul { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; }
   .field-card .footer-urls { font-size: 0.75rem; color: #445; }

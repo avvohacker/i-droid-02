@@ -25,7 +25,7 @@ Search the whole site by word or phrase. The search runs in your browser; no ext
 </div>
 
 <style>
-  .search-filter { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.3rem 0.6rem; border: 1px solid #9aa4af; background: #f4f6f8; cursor: pointer; }
+  .search-filter { margin: 0.25rem 0.25rem 0.25rem 0; padding: 0.3rem 0.6rem; border: 1px solid #595959; background: #f4f6f8; cursor: pointer; }
   .search-filter.active { background: #2b3a4b; color: #ffffff; }
   .search-status { color: #445; }
   .search-results { list-style: none; padding-left: 0; }

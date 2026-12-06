@@ -121,6 +121,9 @@ jobs:
           source: ./docs
           destination: ./_site
 
+      - name: Check colour contrast
+        run: python3 tools/check_contrast.py --check --css _site/assets/main.css
+
       - name: Remove stale github-pages artifacts from this run
         env:
           GITHUB_TOKEN: ${{ github.token }}

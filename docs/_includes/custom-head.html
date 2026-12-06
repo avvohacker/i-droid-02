@@ -1,0 +1,51 @@
+<style>
+  @media (max-width: 600px) {
+    table.responsive-card, table.responsive-card thead, table.responsive-card tbody,
+    table.responsive-card tr, table.responsive-card th, table.responsive-card td {
+      display: block;
+    }
+    table.responsive-card thead { display: none; }
+    table.responsive-card tr {
+      margin-bottom: 0.75rem;
+      border: 1px solid #e8e8e8;
+      padding: 0.5rem;
+    }
+    table.responsive-card td {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border: 0;
+      padding: 0.15rem 0;
+    }
+    table.responsive-card td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      flex: 0 0 45%;
+    }
+  }
+</style>
+<script>
+  (function () {
+    function adaptTables() {
+      document.querySelectorAll("table").forEach(function (table) {
+        if (table.dataset.adapted === "1") return;
+        var headers = Array.prototype.map.call(table.querySelectorAll("th"), function (th) {
+          return (th.textContent || "").trim();
+        });
+        if (!headers.length) return;
+        table.classList.add("responsive-card");
+        table.querySelectorAll("td").forEach(function (td) {
+          var index = Array.prototype.indexOf.call(td.parentNode.children, td);
+          var label = headers[index % headers.length];
+          if (label) td.setAttribute("data-label", label);
+        });
+        table.dataset.adapted = "1";
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", adaptTables);
+    } else {
+      adaptTables();
+    }
+  })();
+</script>

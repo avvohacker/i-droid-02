@@ -3,6 +3,12 @@
 
 @import "minima";
 
+/* Contrast fixes for minima defaults (see tools/check_contrast.py). */
+a { color: #1a56a0; }
+a:visited { color: #174a8a; }
+blockquote, .post-meta, .footer-col-wrapper { color: #555555; }
+.site-title, .site-title:visited, .site-nav .menu-icon > svg { color: #424242; }
+
 /* Responsive tables and diagrams for small screens. */
 table {
   display: block;
@@ -23,3 +29,5 @@ svg {
     padding-right: 1rem;
   }
 }
+
+.search-filter, .field-card button { border-color: #595959; }
