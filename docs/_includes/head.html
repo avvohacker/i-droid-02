@@ -11,6 +11,7 @@
   {%- endif -%}
   <script>
     (function () {
+      document.body.dataset.page = location.pathname;
       function adaptTables() {
         document.querySelectorAll("table").forEach(function (table) {
           if (table.dataset.adapted === "1") return;

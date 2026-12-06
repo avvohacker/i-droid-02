@@ -32,6 +32,13 @@
   a, a:visited {
     color: #000000 !important;
     text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  a[href]::after {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   a[href]::after {
@@ -64,8 +71,19 @@
     max-width: 100% !important;
   }
 
+  .field-card {
+    break-before: page;
+    page-break-before: always;
+  }
+
   .page-break-before {
     break-before: page;
     page-break-before: always;
+  }
+
+  body[data-page*="bom"] table,
+  body[data-page*="bom"] th,
+  body[data-page*="bom"] td {
+    font-size: 9pt;
   }
 }
