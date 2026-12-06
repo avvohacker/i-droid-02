@@ -39,7 +39,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 ## Machine-readable data
 
 - [Fascicoli data](https://avvohacker.github.io/i-droid-02/data/fascicoli.json): structured index of the 75 fascicoli.
-- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 335 sections.
+- [Search index](https://avvohacker.github.io/i-droid-02/data/search-index.json): search index with 342 sections.
 - [Parts data](https://avvohacker.github.io/i-droid-02/repairs/parts.json): parts and replacement data.
 
 ## Citation rules

@@ -28,11 +28,26 @@ Total open gaps: 345.
 | Status | Count |
 | --- | --- |
 | needs decision | 0 |
-| needs measurement | 23 |
-| needs source | 322 |
+| needs measurement | 24 |
+| needs source | 321 |
 | closed | 0 |
 
 ## Bill of materials: part numbers not stated (300)
+
+Counts by component type (derived from the component name in research/bom.md):
+
+| Type | Count |
+| --- | --- |
+| Cables and connectors | 32 |
+| Electronics | 25 |
+| Electronics and lighting | 13 |
+| Fasteners | 66 |
+| Hand tools | 3 |
+| Motors and actuators | 20 |
+| Other | 49 |
+| Plastic and mechanical parts | 74 |
+| Power | 4 |
+| Sensors | 14 |
 
 | # | Missing | Where in the corpus | How to close | Status |
 | --- | --- | --- | --- | --- |
@@ -352,23 +367,23 @@ Total open gaps: 345.
 | # | Missing | Where in the corpus | How to close | Status |
 | --- | --- | --- | --- | --- |
 | 1 | The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. | hardware/modules/arms-controller.md | Locate the information in a source or on the physical unit. | needs source |
-| 2 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. | hardware/modules/arms-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 2 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. (ambiguous: classified as needs measurement) | hardware/modules/arms-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 3 | Not stated in the fascicoli. | hardware/modules/base-controller.md | Locate the information in a source or on the physical unit. | needs source |
-| 4 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. | hardware/modules/base-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 4 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. (ambiguous: classified as needs measurement) | hardware/modules/base-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 5 | Not stated in the fascicoli beyond the compatibility and class information above. | hardware/modules/bluetooth.md | Locate the information in a source or on the physical unit. | needs source |
 | 6 | Not stated in the fascicoli. | hardware/modules/bluetooth.md | Locate the information in a source or on the physical unit. | needs source |
-| 7 | Not stated in the fascicoli. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. | hardware/modules/bluetooth.md | Locate the information in a source or on the physical unit. | needs source |
-| 8 | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. | hardware/modules/brain-and-vision.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 7 | Not stated in the fascicoli. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | hardware/modules/bluetooth.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 8 | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 9 | Not stated in the fascicoli. | hardware/modules/brain-and-vision.md | Locate the information in a source or on the physical unit. | needs source |
-| 10 | Other connections, power supply voltage and signal levels: not stated in the fascicoli. | hardware/modules/brain-and-vision.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
-| 11 | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. | hardware/modules/head-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 10 | Other connections, power supply voltage and signal levels: not stated in the fascicoli. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 11 | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 12 | Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23]. | hardware/modules/head-controller.md | Locate the information in a source or on the physical unit. | needs source |
-| 13 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. | hardware/modules/head-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 13 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 14 | Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23]. | hardware/modules/motherboard.md | Locate the information in a source or on the physical unit. | needs source |
-| 15 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. | hardware/modules/motherboard.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 15 | Power supply voltage, pinout and signal levels: not stated in the fascicoli. (ambiguous: classified as needs measurement) | hardware/modules/motherboard.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 16 | Not stated in the fascicoli. | hardware/modules/voice.md | Locate the information in a source or on the physical unit. | needs source |
 | 17 | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated. | hardware/modules/voice.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
-| 18 | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. | hardware/power.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
+| 18 | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagrees with level L1 on the cell size; the disagreement is recorded and not resolved here. (ambiguous: classified as needs measurement) | hardware/power.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 
 ## Measurements not yet performed (14)
 

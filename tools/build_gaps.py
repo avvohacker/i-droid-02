@@ -29,6 +29,29 @@ def md_escape(text):
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
+def classify_component(name):
+    low = name.lower()
+    if any(k in low for k in ("tool", "screwdriver", "tweezers", "torch", "cacciavite", "pinzette")):
+        return "Hand tools"
+    if any(k in low for k in ("screw", "vite", "bolt", "nut", "fastener")):
+        return "Fasteners"
+    if any(k in low for k in ("motor", "servo", "gear")):
+        return "Motors and actuators"
+    if any(k in low for k in ("sensor", "ultrasonic", "microphone", "mic", "touch")):
+        return "Sensors"
+    if any(k in low for k in ("cable", "wire", "connector", "plug")):
+        return "Cables and connectors"
+    if any(k in low for k in ("battery", "cell")):
+        return "Power"
+    if any(k in low for k in ("led", "lamp", "light")):
+        return "Electronics and lighting"
+    if any(k in low for k in ("resistor", "capacitor", "pcb", "board", "circuit")):
+        return "Electronics"
+    if any(k in low for k in ("plastic", "cover", "mask", "head", "ear", "box", "casing", "support", "body", "front", "rear", "left", "right", "part")):
+        return "Plastic and mechanical parts"
+    return "Other"
+
+
 def bom_gaps():
     items = []
     path = ROOT / "docs" / "research" / "bom.md"
@@ -54,6 +77,7 @@ def bom_gaps():
             "location": "research/bom.md",
             "closure": "Identify the manufacturer part number from the module page or the physical component; if none exists, keep it recorded as not stated.",
             "status": NEEDS_SOURCE,
+            "_type": classify_component(component),
         })
     return items
 
@@ -74,6 +98,10 @@ def datasheet_gaps():
     return items
 
 
+MEASUREMENT_TERMS = ("pinout", "signal level", "voltage", "current", "tension", "connection", "interface", "chemistry", "dimensions", "size")
+SOURCE_TERMS = ("mounting", "not described", "not stated in the slides", "not stated in the fascicoli", "function", "datasheet")
+
+
 def empty_field_gaps():
     items = []
     for path in sorted((ROOT / "docs" / "hardware").rglob("*.md")):
@@ -87,9 +115,13 @@ def empty_field_gaps():
                 continue
             rel = path.relative_to(ROOT / "docs").as_posix()
             text = line.strip().lstrip("- ").rstrip()
-            if "pinout" in low or "signal level" in low or "voltage" in low or "connection" in low or "chemistry" in low:
+            has_measurement = any(term in low for term in MEASUREMENT_TERMS)
+            has_source = any(term in low for term in SOURCE_TERMS)
+            if has_measurement:
                 status = NEEDS_MEASUREMENT
                 closure = "Measure the value on a real unit and record it in repairs/measurement-sheet.md."
+                if has_source:
+                    text = text + " (ambiguous: classified as needs measurement)"
             else:
                 status = NEEDS_SOURCE
                 closure = "Locate the information in a source or on the physical unit."
@@ -221,6 +253,18 @@ def render():
             lines.append("None.")
             lines.append("")
             continue
+        if name.startswith("Bill of materials"):
+            type_counts = {}
+            for item in items:
+                t = item.get("_type", "Other")
+                type_counts[t] = type_counts.get(t, 0) + 1
+            lines.append("Counts by component type (derived from the component name in research/bom.md):")
+            lines.append("")
+            lines.append("| Type | Count |")
+            lines.append("| --- | --- |")
+            for t in sorted(type_counts):
+                lines.append(f"| {t} | {type_counts[t]} |")
+            lines.append("")
         lines.append("| # | Missing | Where in the corpus | How to close | Status |")
         lines.append("| --- | --- | --- | --- | --- |")
         for idx, item in enumerate(items, 1):

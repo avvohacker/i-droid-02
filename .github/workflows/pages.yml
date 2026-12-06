@@ -38,6 +38,9 @@ jobs:
       - name: Check gaps.md is up to date
         run: python3 tools/build_gaps.py --check
 
+      - name: Check consistency.md is up to date
+        run: python3 tools/check_consistency.py --check
+
       - name: Validate CITATION.cff
         run: ruby -e 'require "yaml"; YAML.load_file("CITATION.cff"); puts "CITATION.cff is valid YAML"'
 
