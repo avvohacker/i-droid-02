@@ -54,7 +54,7 @@ def count_fascicoli():
     if index_path.exists():
         try:
             index = json.loads(index_path.read_text(encoding="utf-8"))
-            rows = index if isinstance(index, list) else index.get("fascicoli", []) if isinstance(index, dict) else []
+            rows = index if isinstance(index, list) else (index.get("rows") or index.get("fascicoli") or []) if isinstance(index, dict) else []
             expected_total = len(rows) if rows else expected_total
             hosted = sum(1 for row in rows if isinstance(row, dict) and row.get("status") == "read")
         except (OSError, json.JSONDecodeError):
