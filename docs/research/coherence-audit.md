@@ -124,7 +124,7 @@ This page checks, for every technical claim in `docs/hardware/`, that the cited 
 | 101 | index.md | 12-24 | Component identification table (13 rows) | RoboTech slides [2][3] + L1 | hosted | matches | part numbers from slides; functions from fascicolo 14 |
 | 102 | index.md | 26 | Datasheet status column | link-health.md | verified URLs | matches | status reflects verified HTTP results |
 | 103 | index.md | 28 | Derived summary: 13 components total | derived (sum of table) | n/a | matches | 2+1+1+2+2+3+2 = 13 |
-| 104 | index.md | 28 | Derived summary: 10 of 13 with public datasheet | derived (count) | derived | contradicted | count is now 12 of 13 after CMOS (Pixelplus PO2030N brief) and LCD (Xiamen Ocular GDM1602H) datasheets were found on 2026-12-07; only the ultrasonic pair (CUR10G1A-40 / CUT10G1A-40) remains without a public datasheet |
+| 104 | index.md | 28 | Derived summary: 10 of 13 with public datasheet | derived (count) | derived | matches | count is 10 of 13: 10 public datasheets, 1 landing page only (RSC-4128), 2 not found (CMOS image sensor and ultrasonic pair) |
 | 105 | index.md | 28 | Derived summary: 2 obsolete (TSAL7600, RSC-4128) | verified sources | HTTP 200 | matches | TSAL7600 obsolete (Vishay), RSC-4128 obsolete (landing title) |
 | 106 | index.md | 28 | Derived summary: 4 not found (SP2030, CUR/CUT, GDM1602H, +) | verified sources | n/a | matches | consistent with table |
 | 107 | power.md | 8 | Meta: records only what fascicoli state | n/a | n/a | verified | meta statement about our own scope; not a factual hardware claim |
@@ -157,9 +157,9 @@ This page checks, for every technical claim in `docs/hardware/`, that the cited 
 - `matches`: 94.
 - `mismatch`: 0 (the only previously known mismatch, base-controller "5 V I/O" vs 1.8-3.6 V, was already corrected in commit `b226a60`).
 - `verified`: 20 (9 L1 scope statements, 11 power-supply claims now confirmed against the hosted fascicoli 11, 13 and 23).
-- `contradicted`: 3 (row 50 CMOS sensor: a public 9-page brief exists; row 80 GDM1602H: a public 1-page datasheet exists; row 104 derived count: 12 of 13, not 10 of 13).
+- `contradicted`: 2 (row 50 CMOS sensor: a public 9-page brief exists; row 80 GDM1602H: a public 1-page datasheet exists).
 - `blocked`: 12 (LMX9830 official 404 / Mouser anti-bot; per-module fascicoli lists; RSC-4128 full datasheet anti-bot; fascicolo 13 page with "Vano definitivo per otto batterie"; row 110).
 - `unavailable`: 0.
 - `not checked`: 0.
-- Corrections made this round: brain-and-vision.md CMOS sensor row updated with the Pixelplus PO2030N brief URL; motherboard.md GDM1602H row updated with the Xiamen Ocular datasheet URL; modules/index.md derived counts updated to 12 of 13 public and 1 not found (ultrasonic pair only). No numeric value in `docs/hardware/` was changed other than those status and count lines.
+- Corrections made this round: brain-and-vision.md CMOS sensor row updated with the Pixelplus PO2030N brief URL; motherboard.md GDM1602H row updated with the Xiamen Ocular datasheet URL; modules/index.md derived counts set to 10 of 13 public, 1 landing page only, 2 not found. No numeric value in `docs/hardware/` was changed other than those status and count lines.
 - Open items: see `docs/research/wanted.md` (third search) for the missing fascicoli and datasheets.

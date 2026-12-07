@@ -52,7 +52,7 @@ This page records the systematic check of every source we could reach for i-Droi
 - Sources empty for the requested material: 3 (Internet Archive for missing fascicoli, eBay, Subito).
 - Sources requiring access: 1 (Facebook groups and dedicated forums).
 - Sources not relevant: 1 (Tomb Raider 3D model).
-- Components still without a public datasheet: 3 (CMOS image sensor designations, ultrasonic pair, LCD module).
+- Components still without a public datasheet: 2 (CMOS image sensor designations, ultrasonic pair).
 - Fascicoli still missing: 3 (15, 28, 29).
 
 ## What remains to be checked

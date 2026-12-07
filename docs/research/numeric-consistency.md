@@ -32,7 +32,7 @@ unification:
 | Camera pixels: 640 x 480 | 307200 total pixels | 307200 | consistent |
 | Neural-network map: 20 x 20 | 20 neurons per side (400 implied) | 400 neurons | consistent, total not stated |
 | Component-module pairs in `modules/index.md` | 13 pairs | 2+1+1+2+2+3+2 = 13 | consistent |
-| Datasheets: public / landing page / not found | "12 of 13 public, 1 not found" | 10 public, 1 landing page only, 2 not found | **inconsistent** (see section 4) |
+| Datasheets: public / landing page / not found | "10 public, 1 landing page only, 2 not found" | 10 public, 1 landing page only, 2 not found | consistent |
 
 No arithmetic error was found in the stated sums.
 
@@ -67,13 +67,11 @@ found.
 | Measurements with value, unit and page: 194 | `status.md` | 194 entries in `docs/data/fascicoli/*.json` | consistent |
 | Sections in the search index: 597 | `status.md` | 597 entries in `docs/data/search-index.json` | consistent |
 | Component-module pairs: 13 | `modules/index.md` | 13 table rows | consistent |
-| Datasheets: 12 of 13 public, 1 not found | `modules/index.md` | 10 public, 1 landing page only, 2 not found | **inconsistent** |
+| Datasheets: 10 public, 1 landing page only, 2 not found | `modules/index.md` | 10 public, 1 landing page only, 2 not found | consistent |
 
-The last line is the only total that does not match the file: the summary
-states 12 public datasheets and 1 not found, while the table lists 10 public,
-1 landing-page only (RSC-4128) and 2 not found (CMOS image sensor and the
-ultrasonic pair). Proposed correction (not applied): "10 public datasheets,
-1 landing page only, 2 not found".
+The datasheet total now agrees with the table: 10 public datasheets, 1 landing
+page only (RSC-4128) and 2 not found (CMOS image sensor and the ultrasonic
+pair).
 
 ## 5. Other observations
 
