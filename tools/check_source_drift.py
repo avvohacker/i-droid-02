@@ -164,6 +164,7 @@ def render(data):
     lines.append("")
     lines.append(f"- Sources tracked: {total}.")
     lines.append(f"- Content fingerprints recorded: {tracked}.")
+    lines.append(f"- Sources without a fingerprint: {total - tracked} (dead links; no content to hash, and hashing an archived copy would mislabel it as the cited source).")
     lines.append(f"- Primary hashes verified: {primary}.")
     lines.append(f"- Changed since last check: {len(changed)}.")
     lines.append(f"- Checked on: {checked}.")
