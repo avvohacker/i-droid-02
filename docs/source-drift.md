@@ -124,14 +124,14 @@ None.
 | https://www.adrirobot.it/tag/i-droid-01/ | external | content | e97e2fe5cc46d742d1d12324854f6ecc5ad65509b7464f7060c4f028510032a9 | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 | L4 | content | a5828865bfa85cb50ed9d57a134ed65ba86024c34c9861fe33c7800009c58ef5 | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 403 |
-| https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
-| https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
-| https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
-| https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html | external | content | 849d702b48890de37545a30293a753ff14a3a95627b75676d3b0a809911ec4af | 2026-12-07 | 2026-12-07 | 200 |
+| http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
+| http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
+| http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
+| link retired, source not reachable at 2026-12-08 | external | content | 849d702b48890de37545a30293a753ff14a3a95627b75676d3b0a809911ec4af | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ | L4 | - | - | 2026-12-07 | 2026-12-07 | 403 |
 | https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf | L2 | content | e88749acb990337483f00c0f83e6a80c28bc1ebcb2d607ae2d2b9153728ddc5a | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.ti.com/lit/ds/symlink/lm35.pdf | external | content | 67a4a5fbff5410cddcfdafb13d96e0f6edf3bd0e00117fea4d547a037e3884a2 | 2026-12-07 | 2026-12-07 | 200 |
-| https://www.vishay.com/docs/81015/tsal7600.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
+| http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |
 | https://www.vishay.com/docs/82489/tsop322.pdf | external | content | 559c659f577a0f46969d78e973eb4b6ced220a017c1556be283ed584270d23a3 | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.youtube.com/@idroidrepair382/about | L4 | content | c39932d4f39fb8bb77452b6ad5e212f99a66a67857c30789f30fdd35fd02863f | 2026-12-07 | 2026-12-07 | 200 |
 | https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w | L4 | content | 465ec8136a9a24eaae5e0d76c982348b674cdab88a34c93a80d11b3eb822f51f | 2026-12-07 | 2026-12-07 | 200 |

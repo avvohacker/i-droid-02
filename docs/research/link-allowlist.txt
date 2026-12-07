@@ -1,0 +1,6 @@
+# Known-unreachable external URLs that the project has decided to accept.
+https://www.nxp.com/products/S08GB
+https://www.nxp.com/products/i.MXL
+https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html
+https://www.vishay.com/en/product/81015
+https://www.jotrin.com/product/parts/GDM1602H

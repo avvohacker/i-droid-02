@@ -104,11 +104,11 @@ Outcome column added 2026-12-07 after a second search round. States: `found` (a 
 - Outcome (2026-12-07 search round): `found`. Living mirror: https://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 200, full thread snapshot, title "Does anyone remember i-Droid 01/ i-QBot 01?").
 - Closure recognized by: the URL no longer appears in the dead or blocked list of `research/link-audit.md` and the citation in the corpus is updated.
 
-### Dead or blocked link: https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404)
+### Dead or blocked link: http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404)
 
 - Needed: a working mirror or replacement source for the Vishay TSAL7600 datasheet (the part is obsolete), or marking the citation as unverifiable (link-audit.md).
-- Outcome (2026-12-07 search round): `found`. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/20120626104957/https://www.vishay.com/docs/81015/tsal7600.pdf and https://web.archive.org/web/20170807105027/https://www.vishay.com/docs/81015/tsal7600.pdf. Additional mirrors: distyparts, octopart, advonics, avitel.com.ua, futuranet.it, mouser.
-- Original dead URL (seen on 2026-12-07): https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404).
+- Outcome (2026-12-07 search round): `found`. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/20120626104957/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) and https://web.archive.org/web/20170807105027/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived). Additional mirrors: distyparts, octopart, advonics, avitel.com.ua, futuranet.it, mouser.
+- Original dead URL (seen on 2026-12-07): http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404).
 - Closure recognized by: the URL no longer appears in the dead or blocked list of `research/link-audit.md` and the citation in the corpus is updated.
 
 ## How to use this page

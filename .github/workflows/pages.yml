@@ -88,6 +88,9 @@ jobs:
           test -s docs/cite.md
           grep -R "cite.md" docs/ | grep -v "docs/cite.md" >/dev/null
 
+      - name: Check links
+        run: python3 tools/check_links.py --ci
+
       - name: Validate Markdown front matter and links
         run: |
           python3 - <<'PY'

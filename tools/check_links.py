@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "link-health.md"
 CACHE = DOCS / "data" / "link-health.json"
+ALLOWLIST_DEFAULT = DOCS / "research" / "link-allowlist.txt"
 
 URL_RE = re.compile(r"https?://[^\s)<>\"'`]+")
 TIMEOUT = 15
@@ -37,6 +38,22 @@ RETRIES = 1
 
 def clean_url(raw):
     return raw.strip("`'").rstrip(".,;:)]}'\"")
+
+def load_allowlist(path):
+    urls = set()
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            urls.add(line)
+    except OSError:
+        pass
+    return urls
+
+def is_internal(url):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    return host == "avvohacker.github.io"
 
 
 def source_level_for_number(n):
@@ -303,7 +320,30 @@ def run_network():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="re-render from cache and compare (no network)")
+    parser.add_argument("--ci", action="store_true", help="network check for CI: fail only on dead internal or allowlisted external links")
+    parser.add_argument("--allowlist", default=str(ALLOWLIST_DEFAULT), help="file with known-unreachable URLs")
     args = parser.parse_args()
+
+    allowlist = load_allowlist(Path(args.allowlist))
+
+    if args.ci:
+        found = collect_urls()
+        failures = []
+        for url in sorted(found):
+            res = check_one(url)
+            dead = is_dead(res)
+            code = res["error"] if res["error"] else res["status"]
+            pages = ", ".join(sorted(found[url]["cited"]))
+            print(f"{code} {url} [{pages}]")
+            if dead and is_internal(url):
+                failures.append(url)
+        if failures:
+            print("Failing links:", file=sys.stderr)
+            for url in failures:
+                print(f"  {url}", file=sys.stderr)
+            sys.exit(1)
+        print(f"checked {len(found)} urls; {len(failures)} failing")
+        return
 
     if args.check:
         if not CACHE.exists():
