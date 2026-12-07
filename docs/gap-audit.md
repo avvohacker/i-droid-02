@@ -16,38 +16,18 @@ Total gaps audited: 345.
 | Outcome | Count |
 | --- | --- |
 | answered | 0 |
-| possibly answered | 331 |
-| still open | 14 |
+| possibly answered | 1 |
+| documented absence | 323 |
+| still open | 21 |
 | **Total** | **345** |
 
-## Possibly answered (first 20 by probable relevance)
+## Possibly answered (precise matches)
 
-Showing 20 of 331 possibly-answered gaps.
+Showing 1 of 1 possibly-answered gaps.
 
-| # | Gap | Covering document | Evidence |
+| # | Gap | Covering document | Precise match |
 | --- | --- | --- | --- |
-| 1 | The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 2 | Not stated in the fascicoli [23]. | docs/evidence-map.md | docs/evidence-map.md: field discussed; value may be there. |
-| 3 | Not stated in the fascicoli beyond the compatibility and class information above [23]. | docs/procurement.md | docs/procurement.md: field discussed; value may be there. |
-| 4 | Not stated in the fascicoli [23]. | docs/evidence-map.md | docs/evidence-map.md: field discussed; value may be there. |
-| 5 | Not stated in the fascicoli [23]. | docs/evidence-map.md | docs/evidence-map.md: field discussed; value may be there. |
-| 6 | Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23]. | docs/gaps.md | docs/gaps.md: field discussed; value may be there. |
-| 7 | Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23]. | docs/gaps.md | docs/gaps.md: field discussed; value may be there. |
-| 8 | Not stated in the fascicoli [23]. | docs/evidence-map.md | docs/evidence-map.md: field discussed; value may be there. |
-| 9 | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 10 | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 11 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 12 | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | docs/gaps.md | docs/gaps.md: field discussed; value may be there. |
-| 13 | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. | docs/research/bom.md | docs/research/bom.md: field discussed; value may be there. |
-| 14 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 15 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 16 | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 17 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 18 | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) | docs/research/consistency.md | docs/research/consistency.md: field discussed; value may be there. |
-| 19 | ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm range, 55 degree beam, 40 kHz. Functional substitute criterion: 40 kHz ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz drive circuit; verify acoustic and electrical compatibility. | docs/research/consistency.md | docs/research/consistency.md: component discussed; datasheet may be there. |
-| 20 | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. | docs/research/consistency.md | docs/research/consistency.md: component discussed; datasheet may be there. |
-
-311 possibly-answered gaps remain unlisted here.
+| 1 | M2 - Bus line voltages at rest has not been measured on a real unit. | docs/research/gaps/bus-protocol.md | RoboTech slides [2][3]: bus lines labelled "7.5 V I2C BUS", "4.5 V" and "3 V". |
 
 ## All gaps by outcome
 
@@ -55,358 +35,363 @@ Showing 20 of 331 possibly-answered gaps.
 
 None.
 
-### possibly answered (331)
+### possibly answered (1)
 
 | # | Category | Gap | Where | Covering document |
 | --- | --- | --- | --- | --- |
-| 1 | Bill of materials: part numbers not stated | Part number not stated for Cover for left 'ear' (Copertura per ‘orecchio’ sinistro) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 2 | Bill of materials: part numbers not stated | Part number not stated for Front part of head (Parte frontale della testa) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 3 | Bill of materials: part numbers not stated | Part number not stated for Reflector for LED (Riflettore per LED) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 4 | Bill of materials: part numbers not stated | Part number not stated for LED (LED) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 5 | Bill of materials: part numbers not stated | Part number not stated for Plastic mask for the 'eyes' (Maschera in plastica per gli ‘occhi’) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 6 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x6 mm (5 viti da 2,6x6 mm) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 7 | Bill of materials: part numbers not stated | Part number not stated for Plastic protection for camera hole in front of head (Protezione in plastica per il foro della telecamera nella parte frontale della testa) (fascicolo 01). | research/bom.md | assembly/tests.md |
-| 8 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 02). | research/bom.md | research/bom.md |
-| 9 | Bill of materials: part numbers not stated | Part number not stated for Rear part of head (Parte posteriore della testa) (fascicolo 02). | research/bom.md | research/bom.md |
-| 10 | Bill of materials: part numbers not stated | Part number not stated for Temporary battery compartment (Vano provvisorio per le batterie) (fascicolo 02). | research/bom.md | research/bom.md |
-| 11 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 02). | research/bom.md | research/bom.md |
-| 12 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x8 mm (4 viti da 3x8 mm) (fascicolo 02). | research/bom.md | research/bom.md |
-| 13 | Bill of materials: part numbers not stated | Part number not stated for Plastic support for microphone (Supporto in plastica per il microfono) (fascicolo 02). | research/bom.md | research/bom.md |
-| 14 | Bill of materials: part numbers not stated | Part number not stated for Belt for transmitting movement to the head (Cinghia per la trasmissione del movimento alla testa) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 15 | Bill of materials: part numbers not stated | Part number not stated for Shafts and gears for head movement (Alberi e ingranaggi di movimento della testa) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 16 | Bill of materials: part numbers not stated | Part number not stated for Motor box, lower part (Scatola del motore, parte inferiore) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 17 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 18 | Bill of materials: part numbers not stated | Part number not stated for Screw 2x6 mm (Vite da 2x6 mm) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 19 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 20 | Bill of materials: part numbers not stated | Part number not stated for Motor box, upper part (Scatola del motore, parte superiore) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 21 | Bill of materials: part numbers not stated | Part number not stated for Motor for head movement (Motore per il movimento della testa) (fascicolo 03). | research/bom.md | assembly/tests.md |
-| 22 | Bill of materials: part numbers not stated | Part number not stated for Reflector for LED (Riflettore per LED) (fascicolo 04). | research/bom.md | research/bom.md |
-| 23 | Bill of materials: part numbers not stated | Part number not stated for Cover for right 'ear' (Copertura per ‘orecchio’ destro) (fascicolo 04). | research/bom.md | research/bom.md |
-| 24 | Bill of materials: part numbers not stated | Part number not stated for Circuit with LED for 'eye' (Circuito con LED per ‘occhio’) (fascicolo 04). | research/bom.md | research/bom.md |
-| 25 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 04). | research/bom.md | research/bom.md |
-| 26 | Bill of materials: part numbers not stated | Part number not stated for LED for 'ear' (LED per ‘orecchio’) (fascicolo 04). | research/bom.md | research/bom.md |
-| 27 | Bill of materials: part numbers not stated | Part number not stated for Battery compartment cover (Coperchio del vano delle batterie) (fascicolo 04). | research/bom.md | research/bom.md |
-| 28 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 04). | research/bom.md | research/bom.md |
-| 29 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 05). | research/bom.md | assembly/tests.md |
-| 30 | Bill of materials: part numbers not stated | Part number not stated for Right support element (Elemento di supporto destro) (fascicolo 05). | research/bom.md | assembly/tests.md |
-| 31 | Bill of materials: part numbers not stated | Part number not stated for Left support element (Elemento di supporto sinistro) (fascicolo 05). | research/bom.md | assembly/tests.md |
-| 32 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 05). | research/bom.md | assembly/tests.md |
-| 33 | Bill of materials: part numbers not stated | Part number not stated for Circuit with LED for 'eye' (Circuito con LED per ‘occhio’) (fascicolo 05). | research/bom.md | assembly/tests.md |
-| 34 | Bill of materials: part numbers not stated | Part number not stated for Temporary base (Base temporanea) (fascicolo 06). | research/bom.md | assembly/tests.md |
-| 35 | Bill of materials: part numbers not stated | Part number not stated for Printed circuit board (Scheda con circuito stampato) (fascicolo 06). | research/bom.md | assembly/tests.md |
-| 36 | Bill of materials: part numbers not stated | Part number not stated for Touch sensor (Sensore di sfioramento) (fascicolo 06). | research/bom.md | assembly/tests.md |
-| 37 | Bill of materials: part numbers not stated | Part number not stated for 2 flanged screws 3x8 mm (2 viti da 3x8 mm di tipo flangiato) (fascicolo 06). | research/bom.md | assembly/tests.md |
-| 38 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 06). | research/bom.md | assembly/tests.md |
-| 39 | Bill of materials: part numbers not stated | Part number not stated for Shaft with pulley and toothed wheels (Albero con puleggia e ruote dentate) (fascicolo 07). | research/bom.md | research/bom.md |
-| 40 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box (Prima parte della scatola del motore) (fascicolo 07). | research/bom.md | research/bom.md |
-| 41 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 07). | research/bom.md | research/bom.md |
-| 42 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 08). | research/bom.md | research/bom.md |
-| 43 | Bill of materials: part numbers not stated | Part number not stated for Shaft with toothed wheels (Albero con ruote dentate) (fascicolo 08). | research/bom.md | research/bom.md |
-| 44 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 08). | research/bom.md | research/bom.md |
-| 45 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for head left/right movement (Motore elettrico per movimento sinistra/destra della testa) (fascicolo 09). | research/bom.md | research/bom.md |
-| 46 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 09). | research/bom.md | research/bom.md |
-| 47 | Bill of materials: part numbers not stated | Part number not stated for Circular support for neck anchoring and encoder circuit support (Supporto circolare per l’ancoraggio del collo e per il sostegno del circuito dell’encoder) (fascicolo 09). | research/bom.md | research/bom.md |
-| 48 | Bill of materials: part numbers not stated | Part number not stated for Support for Sound Follower module (Supporto per modulo Sound Follower) (fascicolo 10). | research/bom.md | research/bom.md |
-| 49 | Bill of materials: part numbers not stated | Part number not stated for Screw 2x6 mm (Vite da 2x6 mm) (fascicolo 10). | research/bom.md | research/bom.md |
-| 50 | Bill of materials: part numbers not stated | Part number not stated for Perforated disk for optical encoder (Disco forato per encoder ottico) (fascicolo 10). | research/bom.md | research/bom.md |
-| 51 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel for transferring movement to head (Ruota dentata per trasferimento del moto alla testa) (fascicolo 10). | research/bom.md | research/bom.md |
-| 52 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 10). | research/bom.md | research/bom.md |
-| 53 | Bill of materials: part numbers not stated | Part number not stated for Plastic support for cable collection (Supporto in plastica per raccolta cavi) (fascicolo 10). | research/bom.md | research/bom.md |
-| 54 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 10). | research/bom.md | research/bom.md |
-| 55 | Bill of materials: part numbers not stated | Part number not stated for Upper half of the pouch box (Metà superiore della scatola del marsupio) (fascicolo 11). | research/bom.md | hardware/power.md |
-| 56 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 11). | research/bom.md | hardware/power.md |
-| 57 | Bill of materials: part numbers not stated | Part number not stated for Cover for the final battery compartment (Coperchio del vano definitivo delle batterie) (fascicolo 11). | research/bom.md | hardware/power.md |
-| 58 | Bill of materials: part numbers not stated | Part number not stated for Second half of pouch box (Seconda metà della scatola del marsupio) (fascicolo 12). | research/bom.md | research/bom.md |
-| 59 | Bill of materials: part numbers not stated | Part number not stated for Rectangular support (Supporto rettangolare) (fascicolo 12). | research/bom.md | research/bom.md |
-| 60 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 12). | research/bom.md | research/bom.md |
-| 61 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 12). | research/bom.md | research/bom.md |
-| 62 | Bill of materials: part numbers not stated | Part number not stated for Supports with connection plates for battery compartment (Supporti con piastre di collegamento per il vano delle batterie) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 63 | Bill of materials: part numbers not stated | Part number not stated for First battery charger connector (Primo connettore per caricabatteria) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 64 | Bill of materials: part numbers not stated | Part number not stated for Second battery charger connector (Secondo connettore per caricabatteria) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 65 | Bill of materials: part numbers not stated | Part number not stated for Circuit with connector for pouch-body communication (Circuito con connettore per comunicazione tra marsupio e corpo) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 66 | Bill of materials: part numbers not stated | Part number not stated for Connector and power circuit (Connettore e circuito di alimentazione) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 67 | Bill of materials: part numbers not stated | Part number not stated for 6 screws 2.3x6 mm (6 viti da 2,3x6 mm) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 68 | Bill of materials: part numbers not stated | Part number not stated for Main switch (Interruttore generale) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 69 | Bill of materials: part numbers not stated | Part number not stated for Connector and communication bus between pouch and breadboard (Connettore e bus di comunicazione tra marsupio e breadboard) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 70 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 71 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 13). | research/bom.md | hardware/power.md |
-| 72 | Bill of materials: part numbers not stated | Part number not stated for Final compartment for eight batteries (Vano definitivo per otto batterie) (fascicolo 14). | research/bom.md | hardware/modules/arms-controller.md |
-| 73 | Bill of materials: part numbers not stated | Part number not stated for Power cable for the touch sensor (Cavetto di alimentazione per il sensore di sfioramento) (fascicolo 14). | research/bom.md | hardware/modules/arms-controller.md |
-| 74 | Bill of materials: part numbers not stated | Part number not stated for Communication cable for the touch sensor (Cavetto di comunicazione per il sensore di sfioramento) (fascicolo 14). | research/bom.md | hardware/modules/arms-controller.md |
-| 75 | Bill of materials: part numbers not stated | Part number not stated for Power cable for the head (Cavetto di alimentazione per la testa) (fascicolo 14). | research/bom.md | hardware/modules/arms-controller.md |
-| 76 | Bill of materials: part numbers not stated | Part number not stated for Front part of torso (Parte frontale del torace) (fascicolo 16). | research/bom.md | assembly/tests.md |
-| 77 | Bill of materials: part numbers not stated | Part number not stated for Rectangular support (Supporto rettangolare) (fascicolo 16). | research/bom.md | assembly/tests.md |
-| 78 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 16). | research/bom.md | assembly/tests.md |
-| 79 | Bill of materials: part numbers not stated | Part number not stated for 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) (fascicolo 16). | research/bom.md | assembly/tests.md |
-| 80 | Bill of materials: part numbers not stated | Part number not stated for Support for torso (Supporto per il torso) (fascicolo 17). | research/bom.md | assembly/tests.md |
-| 81 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box for left arm drive (Prima parte della scatola del motore di azionamento del braccio sinistro) (fascicolo 17). | research/bom.md | assembly/tests.md |
-| 82 | Bill of materials: part numbers not stated | Part number not stated for Cover for the encoder disk seat (Coperchio della sede per disco dell’encoder) (fascicolo 17). | research/bom.md | assembly/tests.md |
-| 83 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheels for motor box (Ruote dentate per la scatola del motore) (fascicolo 17). | research/bom.md | assembly/tests.md |
-| 84 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for left arm (Motore elettrico per braccio sinistro) (fascicolo 18). | research/bom.md | research/bom.md |
-| 85 | Bill of materials: part numbers not stated | Part number not stated for Arm movement shaft (Albero di movimento del braccio) (fascicolo 19). | research/bom.md | research/bom.md |
-| 86 | Bill of materials: part numbers not stated | Part number not stated for Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) (fascicolo 19). | research/bom.md | research/bom.md |
-| 87 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 19). | research/bom.md | research/bom.md |
-| 88 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 19). | research/bom.md | research/bom.md |
-| 89 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 19). | research/bom.md | research/bom.md |
-| 90 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 19). | research/bom.md | research/bom.md |
-| 91 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) (fascicolo 19). | research/bom.md | research/bom.md |
-| 92 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 19). | research/bom.md | research/bom.md |
-| 93 | Bill of materials: part numbers not stated | Part number not stated for Toothed-wheel elements for the motor box: a. large/medium wheel element b. large/small wheel element c. shaft with spring and two toothed wheels d. shaft with small toothed wheel e. medium/small wheel element (Elementi con ruote dentate per la scatola del motore: a. Elemento con ruote grande/media b. Elemento con ruote grande/piccola c. Albero con molla e due ruote dentate d. Albero con piccola ruota dentata e. Elemento con ruote media/piccola) (fascicolo 20). | research/bom.md | research/bom.md |
-| 94 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box for right arm (Prima parte della scatola del motore per il braccio destro) (fascicolo 20). | research/bom.md | research/bom.md |
-| 95 | Bill of materials: part numbers not stated | Part number not stated for Cover for the encoder disk seat (Coperchio della sede per il disco dell’encoder) (fascicolo 20). | research/bom.md | research/bom.md |
-| 96 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for right arm (Motore elettrico per braccio destro) (fascicolo 21). | research/bom.md | assembly/tests.md |
-| 97 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 98 | Bill of materials: part numbers not stated | Part number not stated for Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 99 | Bill of materials: part numbers not stated | Part number not stated for Right arm movement shaft (Albero di movimento del braccio destro) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 100 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 101 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 102 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 103 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 104 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 22). | research/bom.md | assembly/tests.md |
-| 105 | Bill of materials: part numbers not stated | Part number not stated for Liquid crystal display (Display a cristalli liquidi) (fascicolo 23). | research/bom.md | assembly/index.md |
-| 106 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 23). | research/bom.md | assembly/index.md |
-| 107 | Bill of materials: part numbers not stated | Part number not stated for Support plate for display (Piastra di sostegno per il display) (fascicolo 23). | research/bom.md | assembly/index.md |
-| 108 | Bill of materials: part numbers not stated | Part number not stated for Keypad circuit (Circuito del tastierino) (fascicolo 24). | research/bom.md | research/bom.md |
-| 109 | Bill of materials: part numbers not stated | Part number not stated for Six-wire connection cable for the Motherboard (Cavo di collegamento a sei fili per la Motherboard) (fascicolo 24). | research/bom.md | research/bom.md |
-| 110 | Bill of materials: part numbers not stated | Part number not stated for 3 keypad buttons (3 bottoni per il tastierino) (fascicolo 24). | research/bom.md | research/bom.md |
-| 111 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 24). | research/bom.md | research/bom.md |
-| 112 | Bill of materials: part numbers not stated | Part number not stated for Support for Motherboard, Base module and Brain & Vision (Supporto per la Motherboard, il modulo Base e il Brain & Vision) (fascicolo 25). | research/bom.md | research/bom.md |
-| 113 | Bill of materials: part numbers not stated | Part number not stated for 10 screws 2x6 mm (10 viti da 2x6 mm) (fascicolo 25). | research/bom.md | research/bom.md |
-| 114 | Bill of materials: part numbers not stated | Part number not stated for Support with H-shaped slot for speaker (Supporto con fessura ad H per lo speaker) (fascicolo 25). | research/bom.md | research/bom.md |
-| 115 | Bill of materials: part numbers not stated | Part number not stated for Speaker (Speaker) (fascicolo 25). | research/bom.md | research/bom.md |
-| 116 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 25). | research/bom.md | research/bom.md |
-| 117 | Bill of materials: part numbers not stated | Part number not stated for Twenty-wire cable for pouch-Base and pouch-Arms connection (Cavo a venti fili per il collegamento marsupio-Base e marsupio-Arms) (fascicolo 26). | research/bom.md | research/bom.md |
-| 118 | Bill of materials: part numbers not stated | Part number not stated for Six-wire cable for Motherboard-Voice connection (Cavo a sei fili per il collegamento Motherboard-Voice) (fascicolo 26). | research/bom.md | research/bom.md |
-| 119 | Bill of materials: part numbers not stated | Part number not stated for Three-wire cable for Motherboard power (Cavo a tre fili per l’alimentazione della Motherboard) (fascicolo 26). | research/bom.md | research/bom.md |
-| 120 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit for right arm (Circuito per l’encoder ottico del braccio destro) (fascicolo 27). | research/bom.md | research/bom.md |
-| 121 | Bill of materials: part numbers not stated | Part number not stated for Support for microphone (Supporto per il microfono) (fascicolo 27). | research/bom.md | research/bom.md |
-| 122 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit for left arm (Circuito per l’encoder ottico del braccio sinistro) (fascicolo 27). | research/bom.md | research/bom.md |
-| 123 | Bill of materials: part numbers not stated | Part number not stated for Five-wire cable (Cavo a cinque fili) (fascicolo 27). | research/bom.md | research/bom.md |
-| 124 | Bill of materials: part numbers not stated | Part number not stated for Three-wire cable (Cavo a tre fili) (fascicolo 27). | research/bom.md | research/bom.md |
-| 125 | Bill of materials: part numbers not stated | Part number not stated for Two-wire cable (Cavo a due fili) (fascicolo 27). | research/bom.md | research/bom.md |
-| 126 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Voice module (Microfono per modulo Voice) (fascicolo 27). | research/bom.md | research/bom.md |
-| 127 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 30). | research/bom.md | research/bom.md |
-| 128 | Bill of materials: part numbers not stated | Part number not stated for Element number 8 of the gear sequence (Elemento numero 8 della sequenza di ingranaggi) (fascicolo 30). | research/bom.md | research/bom.md |
-| 129 | Bill of materials: part numbers not stated | Part number not stated for Element number 6 of the gear sequence (Elemento numero 6 della sequenza di ingranaggi) (fascicolo 30). | research/bom.md | research/bom.md |
-| 130 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 30). | research/bom.md | research/bom.md |
-| 131 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 30). | research/bom.md | research/bom.md |
-| 132 | Bill of materials: part numbers not stated | Part number not stated for Pulley cover (Coperchio per la puleggia) (fascicolo 31). | research/bom.md | research/bom.md |
-| 133 | Bill of materials: part numbers not stated | Part number not stated for Right half of the pelvis box (Metà destra della scatola del bacino) (fascicolo 31). | research/bom.md | research/bom.md |
-| 134 | Bill of materials: part numbers not stated | Part number not stated for Left half of the pelvis box (Metà sinistra della scatola del bacino) (fascicolo 31). | research/bom.md | research/bom.md |
-| 135 | Bill of materials: part numbers not stated | Part number not stated for Support element for cables (Elemento di supporto per i cavi) (fascicolo 31). | research/bom.md | research/bom.md |
-| 136 | Bill of materials: part numbers not stated | Part number not stated for 8 screws 2.6x8 mm (8 viti da 2,6x8 mm) (fascicolo 31). | research/bom.md | research/bom.md |
-| 137 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 31). | research/bom.md | research/bom.md |
-| 138 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for pelvis movement (Motore elettrico per movimento del bacino) (fascicolo 32). | research/bom.md | research/bom.md |
-| 139 | Bill of materials: part numbers not stated | Part number not stated for Board for Voice module (Scheda per il modulo Voice) (fascicolo 33). | research/bom.md | research/bom.md |
-| 140 | Bill of materials: part numbers not stated | Part number not stated for Right part of rear wheel support (Parte destra del supporto per la ruota posteriore) (fascicolo 34). | research/bom.md | research/bom.md |
-| 141 | Bill of materials: part numbers not stated | Part number not stated for 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) (fascicolo 34). | research/bom.md | research/bom.md |
-| 142 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x6 mm (Vite da 2,6x6 mm) (fascicolo 34). | research/bom.md | research/bom.md |
-| 143 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3.8x8 mm (4 viti da 3,8x8 mm) (fascicolo 34). | research/bom.md | research/bom.md |
-| 144 | Bill of materials: part numbers not stated | Part number not stated for Right part of pelvis (Parte destra del bacino) (fascicolo 35). | research/bom.md | research/bom.md |
-| 145 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 3x10 mm (7 viti da 3x10 mm) (fascicolo 35). | research/bom.md | research/bom.md |
-| 146 | Bill of materials: part numbers not stated | Part number not stated for Connection element for right wheel (Elemento di connessione della ruota destra) (fascicolo 36). | research/bom.md | research/bom.md |
-| 147 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 36). | research/bom.md | research/bom.md |
-| 148 | Bill of materials: part numbers not stated | Part number not stated for Position LED (LED di posizione) (fascicolo 36). | research/bom.md | research/bom.md |
-| 149 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 36). | research/bom.md | research/bom.md |
-| 150 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 36). | research/bom.md | research/bom.md |
-| 151 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 152 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 153 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 154 | Bill of materials: part numbers not stated | Part number not stated for Movement shaft with toothed wheel (Albero di movimento con ruota dentata) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 155 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 156 | Bill of materials: part numbers not stated | Part number not stated for Pulley (Puleggia) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 157 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 158 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 37). | research/bom.md | assembly/tests.md |
-| 159 | Bill of materials: part numbers not stated | Part number not stated for Support for movement shaft (Supporto per l’albero di movimento) (fascicolo 38). | research/bom.md | research/bom.md |
-| 160 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for right front wheel movement (Motore elettrico per il movimento della ruota anteriore destra) (fascicolo 38). | research/bom.md | research/bom.md |
-| 161 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 38). | research/bom.md | research/bom.md |
-| 162 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x4 mm (2 viti da 2,6x4 mm) (fascicolo 38). | research/bom.md | research/bom.md |
-| 163 | Bill of materials: part numbers not stated | Part number not stated for Plastic cover for pulleys and belt (Coperchio plastico per le pulegge e la cinghia) (fascicolo 39). | research/bom.md | research/bom.md |
-| 164 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 39). | research/bom.md | research/bom.md |
-| 165 | Bill of materials: part numbers not stated | Part number not stated for 2 side wheel covers (2 coperchi laterali della ruota) (fascicolo 40). | research/bom.md | research/bom.md |
-| 166 | Bill of materials: part numbers not stated | Part number not stated for Lower part of wheel structure (Parte inferiore della struttura della ruota) (fascicolo 40). | research/bom.md | research/bom.md |
-| 167 | Bill of materials: part numbers not stated | Part number not stated for Upper part of wheel structure (Parte superiore della struttura della ruota) (fascicolo 40). | research/bom.md | research/bom.md |
-| 168 | Bill of materials: part numbers not stated | Part number not stated for Metal axle (Asse metallico) (fascicolo 40). | research/bom.md | research/bom.md |
-| 169 | Bill of materials: part numbers not stated | Part number not stated for Cylindrical support (Supporto cilindrico) (fascicolo 40). | research/bom.md | research/bom.md |
-| 170 | Bill of materials: part numbers not stated | Part number not stated for Wheel (Ruota) (fascicolo 40). | research/bom.md | research/bom.md |
-| 171 | Bill of materials: part numbers not stated | Part number not stated for Screw with washers (Vite con rondelle) (fascicolo 40). | research/bom.md | research/bom.md |
-| 172 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 40). | research/bom.md | research/bom.md |
-| 173 | Bill of materials: part numbers not stated | Part number not stated for 34 metal spheres (34 sfere metalliche) (fascicolo 41). | research/bom.md | research/bom.md |
-| 174 | Bill of materials: part numbers not stated | Part number not stated for Board for Bluetooth module (Scheda per il modulo Bluetooth) (fascicolo 42). | research/bom.md | research/bom.md |
-| 175 | Bill of materials: part numbers not stated | Part number not stated for Cylinder for pelvis movement (Cilindro per il movimento del bacino) (fascicolo 43). | research/bom.md | research/bom.md |
-| 176 | Bill of materials: part numbers not stated | Part number not stated for Piston for pelvis movement (Pistone per il movimento del bacino) (fascicolo 43). | research/bom.md | research/bom.md |
-| 177 | Bill of materials: part numbers not stated | Part number not stated for Spring (Molla) (fascicolo 43). | research/bom.md | research/bom.md |
-| 178 | Bill of materials: part numbers not stated | Part number not stated for Left part of rear support (Parte sinistra del supporto posteriore) (fascicolo 44). | research/bom.md | research/bom.md |
-| 179 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 45). | research/bom.md | research/bom.md |
-| 180 | Bill of materials: part numbers not stated | Part number not stated for Connection element for left wheel (Elemento di connessione della ruota sinistra) (fascicolo 45). | research/bom.md | research/bom.md |
-| 181 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 45). | research/bom.md | research/bom.md |
-| 182 | Bill of materials: part numbers not stated | Part number not stated for Position LED (LED di posizione) (fascicolo 45). | research/bom.md | research/bom.md |
-| 183 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 45). | research/bom.md | research/bom.md |
-| 184 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) (fascicolo 46). | research/bom.md | research/bom.md |
-| 185 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 46). | research/bom.md | research/bom.md |
-| 186 | Bill of materials: part numbers not stated | Part number not stated for Movement shaft with toothed wheel (Albero di movimento con ruota dentata) (fascicolo 46). | research/bom.md | research/bom.md |
-| 187 | Bill of materials: part numbers not stated | Part number not stated for Pulley (Puleggia) (fascicolo 46). | research/bom.md | research/bom.md |
-| 188 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) (fascicolo 46). | research/bom.md | research/bom.md |
-| 189 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 46). | research/bom.md | research/bom.md |
-| 190 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 46). | research/bom.md | research/bom.md |
-| 191 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 46). | research/bom.md | research/bom.md |
-| 192 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) (fascicolo 47). | research/bom.md | research/bom.md |
-| 193 | Bill of materials: part numbers not stated | Part number not stated for Left part of pelvis (Parte sinistra del bacino) (fascicolo 48). | research/bom.md | research/bom.md |
-| 194 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the encoder circuit (Cavo di collegamento per il circuito dell’encoder) (fascicolo 48). | research/bom.md | research/bom.md |
-| 195 | Bill of materials: part numbers not stated | Part number not stated for Board for connection cables (Scheda per cavi di collegamento) (fascicolo 48). | research/bom.md | research/bom.md |
-| 196 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 48). | research/bom.md | research/bom.md |
-| 197 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the motor (Cavo di collegamento per il motore) (fascicolo 48). | research/bom.md | research/bom.md |
-| 198 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the LEDs (Cavo di collegamento per i LED) (fascicolo 48). | research/bom.md | research/bom.md |
-| 199 | Bill of materials: part numbers not stated | Part number not stated for Plastic cover (Coperchio in plastica) (fascicolo 49). | research/bom.md | research/bom.md |
-| 200 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 49). | research/bom.md | research/bom.md |
-| 201 | Bill of materials: part numbers not stated | Part number not stated for PC-B&V connection board (Scheda di connessione PC-B&V) (fascicolo 50). | research/bom.md | research/bom.md |
-| 202 | Bill of materials: part numbers not stated | Part number not stated for Three-wire USB connection cable (Cavo a tre fili di connessione USB) (fascicolo 50). | research/bom.md | research/bom.md |
-| 203 | Bill of materials: part numbers not stated | Part number not stated for Six-wire RS232 connection cable (Cavo a sei fili di connessione RS232) (fascicolo 50). | research/bom.md | research/bom.md |
-| 204 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 50). | research/bom.md | research/bom.md |
-| 205 | Bill of materials: part numbers not stated | Part number not stated for RS232 cable for PC (Cavo RS232 per PC) (fascicolo 50). | research/bom.md | research/bom.md |
-| 206 | Bill of materials: part numbers not stated | Part number not stated for USB cable for PC (Cavo USB per PC) (fascicolo 50). | research/bom.md | research/bom.md |
-| 207 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x10 mm (2 viti da 2,6x10 mm) (fascicolo 51). | research/bom.md | research/bom.md |
-| 208 | Bill of materials: part numbers not stated | Part number not stated for Ten-wire blue cable (Cavo a dieci fili blu) (fascicolo 51). | research/bom.md | research/bom.md |
-| 209 | Bill of materials: part numbers not stated | Part number not stated for Support for camera (Supporto per la telecamera) (fascicolo 51). | research/bom.md | research/bom.md |
-| 210 | Bill of materials: part numbers not stated | Part number not stated for Hollow cylinder for the camera (Cilindro cavo per la telecamera) (fascicolo 51). | research/bom.md | research/bom.md |
-| 211 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for camera (Scheda elettronica per la telecamera) (fascicolo 51). | research/bom.md | research/bom.md |
-| 212 | Bill of materials: part numbers not stated | Part number not stated for Eight-wire blue cable (Cavo a otto fili blu) (fascicolo 51). | research/bom.md | research/bom.md |
-| 213 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) (fascicolo 52). | research/bom.md | research/bom.md |
-| 214 | Bill of materials: part numbers not stated | Part number not stated for CMOS camera (CMOS camera) (fascicolo 53). | research/bom.md | research/bom.md |
-| 215 | Bill of materials: part numbers not stated | Part number not stated for Outer element of right wheel (Elemento esterno della ruota destra) (fascicolo 56). | research/bom.md | research/bom.md |
-| 216 | Bill of materials: part numbers not stated | Part number not stated for Inner element of right wheel (Elemento interno della ruota destra) (fascicolo 56). | research/bom.md | research/bom.md |
-| 217 | Bill of materials: part numbers not stated | Part number not stated for Tire for right wheel (Pneumatico per la ruota destra) (fascicolo 57). | research/bom.md | research/bom.md |
-| 218 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 57). | research/bom.md | research/bom.md |
-| 219 | Bill of materials: part numbers not stated | Part number not stated for Rear part of torso (Parte posteriore del torso) (fascicolo 58). | research/bom.md | research/bom.md |
-| 220 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 58). | research/bom.md | research/bom.md |
-| 221 | Bill of materials: part numbers not stated | Part number not stated for 6 screws 3x10 mm (6 viti da 3x10 mm) (fascicolo 58). | research/bom.md | research/bom.md |
-| 222 | Bill of materials: part numbers not stated | Part number not stated for Inner part of backpack box (Parte interna della scatola dello zaino) (fascicolo 59). | research/bom.md | research/bom.md |
-| 223 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x8 mm (4 viti da 3x8 mm) (fascicolo 59). | research/bom.md | research/bom.md |
-| 224 | Bill of materials: part numbers not stated | Part number not stated for 6 flanged screws 2.6x8 mm (6 viti da 2,6x8 mm di tipo flangiato) (fascicolo 59). | research/bom.md | research/bom.md |
-| 225 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.3x6 mm (2 viti da 2,3x6 mm) (fascicolo 59). | research/bom.md | research/bom.md |
-| 226 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Base module (Scheda elettronica del modulo Base) (fascicolo 60). | research/bom.md | research/bom.md |
-| 227 | Bill of materials: part numbers not stated | Part number not stated for Board with two transmitters and one ultrasonic receiver (Scheda con due emettitori e un ricevitore a ultrasuoni) (fascicolo 61). | research/bom.md | research/bom.md |
-| 228 | Bill of materials: part numbers not stated | Part number not stated for Ultrasonic receiver (Ricevitore a ultrasuoni) (fascicolo 62). | research/bom.md | research/bom.md |
-| 229 | Bill of materials: part numbers not stated | Part number not stated for Ultrasonic receiver (Ricevitore a ultrasuoni) (fascicolo 63). | research/bom.md | research/bom.md |
-| 230 | Bill of materials: part numbers not stated | Part number not stated for Temperature sensor (Sensore di temperatura) (fascicolo 64). | research/bom.md | research/bom.md |
-| 231 | Bill of materials: part numbers not stated | Part number not stated for Breadboard for expanding I-Droid01 equipment (Breadboard per l’espansione della dotazione di I-Droid01) (fascicolo 65). | research/bom.md | research/bom.md |
-| 232 | Bill of materials: part numbers not stated | Part number not stated for 2 linear light sensors (2 sensori lineari di luce) (fascicolo 66). | research/bom.md | research/bom.md |
-| 233 | Bill of materials: part numbers not stated | Part number not stated for 2 resistors 10 kΩ (2 resistori da 10 kΩ) (fascicolo 66). | research/bom.md | research/bom.md |
-| 234 | Bill of materials: part numbers not stated | Part number not stated for Set of spare screws (Set di viti di scorta) (fascicolo 67). | research/bom.md | research/bom.md |
-| 235 | Bill of materials: part numbers not stated | Part number not stated for Set of connection cables for breadboard (Set di cavi di collegamento per breadboard) (fascicolo 67). | research/bom.md | research/bom.md |
-| 236 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Arms module (Scheda elettronica del modulo Arms) (fascicolo 68). | research/bom.md | research/bom.md |
-| 237 | Bill of materials: part numbers not stated | Part number not stated for Front part of left arm (Parte anteriore del braccio sinistro) (fascicolo 69). | research/bom.md | research/bom.md |
-| 238 | Bill of materials: part numbers not stated | Part number not stated for Left shoulder cover (Coperchio della spalla sinistra) (fascicolo 69). | research/bom.md | research/bom.md |
-| 239 | Bill of materials: part numbers not stated | Part number not stated for Interface board for Arms module (Scheda di interfaccia con il modulo Arms) (fascicolo 69). | research/bom.md | research/bom.md |
-| 240 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 2.6x6 mm (7 viti da 2,6x6 mm) (fascicolo 69). | research/bom.md | research/bom.md |
-| 241 | Bill of materials: part numbers not stated | Part number not stated for Rear part of left arm (Parte posteriore del braccio sinistro) (fascicolo 69). | research/bom.md | research/bom.md |
-| 242 | Bill of materials: part numbers not stated | Part number not stated for Rear part of left shoulder support (Parte posteriore del supporto della spalla sinistra) (fascicolo 69). | research/bom.md | research/bom.md |
-| 243 | Bill of materials: part numbers not stated | Part number not stated for Front part of left shoulder support (Parte anteriore del supporto della spalla sinistra) (fascicolo 69). | research/bom.md | research/bom.md |
-| 244 | Bill of materials: part numbers not stated | Part number not stated for Board with mini port (Scheda con mini porta) (fascicolo 69). | research/bom.md | research/bom.md |
-| 245 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the Arms module (Cavo di collegamento con il modulo Arms) (fascicolo 69). | research/bom.md | research/bom.md |
-| 246 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 69). | research/bom.md | research/bom.md |
-| 247 | Bill of materials: part numbers not stated | Part number not stated for Inner part of left forearm (Parte interna dell’avambraccio sinistro) (fascicolo 70). | research/bom.md | research/bom.md |
-| 248 | Bill of materials: part numbers not stated | Part number not stated for 2 washers (2 rondelle) (fascicolo 70). | research/bom.md | research/bom.md |
-| 249 | Bill of materials: part numbers not stated | Part number not stated for Cap for left arm (Tappo del braccio sinistro) (fascicolo 70). | research/bom.md | research/bom.md |
-| 250 | Bill of materials: part numbers not stated | Part number not stated for Outer part of left forearm (Parte esterna dell’avambraccio sinistro) (fascicolo 70). | research/bom.md | research/bom.md |
-| 251 | Bill of materials: part numbers not stated | Part number not stated for Threaded shaft with cross head (Albero filettato con testa a croce) (fascicolo 70). | research/bom.md | research/bom.md |
-| 252 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x10 mm (2 viti da 3x10 mm) (fascicolo 70). | research/bom.md | research/bom.md |
-| 253 | Bill of materials: part numbers not stated | Part number not stated for Nut (Dado) (fascicolo 70). | research/bom.md | research/bom.md |
-| 254 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 70). | research/bom.md | research/bom.md |
-| 255 | Bill of materials: part numbers not stated | Part number not stated for 2 elbow-joint covers (2 coperchi per il giunto del gomito) (fascicolo 70). | research/bom.md | research/bom.md |
-| 256 | Bill of materials: part numbers not stated | Part number not stated for Two toothed rings for elbow joint (Sistema a due ghiere dentate per il giunto del gomito) (fascicolo 70). | research/bom.md | research/bom.md |
-| 257 | Bill of materials: part numbers not stated | Part number not stated for Close-coiled spring (Molla a spire fitte) (fascicolo 70). | research/bom.md | research/bom.md |
-| 258 | Bill of materials: part numbers not stated | Part number not stated for Open-coiled spring (Molla a spire rade) (fascicolo 70). | research/bom.md | research/bom.md |
-| 259 | Bill of materials: part numbers not stated | Part number not stated for Support for push-button system (Supporto per il sistema a pulsante) (fascicolo 70). | research/bom.md | research/bom.md |
-| 260 | Bill of materials: part numbers not stated | Part number not stated for Push-button system (Sistema a pulsante) (fascicolo 70). | research/bom.md | research/bom.md |
-| 261 | Bill of materials: part numbers not stated | Part number not stated for First half of connector (Prima metà del connettore) (fascicolo 71). | research/bom.md | research/bom.md |
-| 262 | Bill of materials: part numbers not stated | Part number not stated for Second half of connector (Seconda metà del connettore) (fascicolo 71). | research/bom.md | research/bom.md |
-| 263 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 71). | research/bom.md | research/bom.md |
-| 264 | Bill of materials: part numbers not stated | Part number not stated for Metal shaft (Albero di metallo) (fascicolo 71). | research/bom.md | research/bom.md |
-| 265 | Bill of materials: part numbers not stated | Part number not stated for Left part of tray (Parte sinistra del vassoio) (fascicolo 71). | research/bom.md | research/bom.md |
-| 266 | Bill of materials: part numbers not stated | Part number not stated for Right part of tray (Parte destra del vassoio) (fascicolo 71). | research/bom.md | research/bom.md |
-| 267 | Bill of materials: part numbers not stated | Part number not stated for Front part of right arm (Parte anteriore del braccio destro) (fascicolo 72). | research/bom.md | research/bom.md |
-| 268 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the Arms module (Cavo di collegamento con il modulo Arms) (fascicolo 72). | research/bom.md | research/bom.md |
-| 269 | Bill of materials: part numbers not stated | Part number not stated for Right shoulder cover (Coperchio della spalla destra) (fascicolo 72). | research/bom.md | research/bom.md |
-| 270 | Bill of materials: part numbers not stated | Part number not stated for Rear part of right arm (Parte posteriore del braccio destro) (fascicolo 72). | research/bom.md | research/bom.md |
-| 271 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 72). | research/bom.md | research/bom.md |
-| 272 | Bill of materials: part numbers not stated | Part number not stated for Rear part of right shoulder support (Parte posteriore del supporto della spalla destra) (fascicolo 72). | research/bom.md | research/bom.md |
-| 273 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 2.6x6 mm (7 viti da 2,6x6 mm) (fascicolo 72). | research/bom.md | research/bom.md |
-| 274 | Bill of materials: part numbers not stated | Part number not stated for Board with mini port (Scheda con mini porta) (fascicolo 72). | research/bom.md | research/bom.md |
-| 275 | Bill of materials: part numbers not stated | Part number not stated for Interface board for Arms module (Scheda di interfaccia con il modulo Arms) (fascicolo 72). | research/bom.md | research/bom.md |
-| 276 | Bill of materials: part numbers not stated | Part number not stated for Front part of right shoulder support (Parte anteriore del supporto della spalla destra) (fascicolo 72). | research/bom.md | research/bom.md |
-| 277 | Bill of materials: part numbers not stated | Part number not stated for Inner part of right forearm (Parte interna dell’avambraccio destro) (fascicolo 73). | research/bom.md | research/bom.md |
-| 278 | Bill of materials: part numbers not stated | Part number not stated for Cap for right arm (Tappo del braccio destro) (fascicolo 73). | research/bom.md | research/bom.md |
-| 279 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 73). | research/bom.md | research/bom.md |
-| 280 | Bill of materials: part numbers not stated | Part number not stated for Threaded shaft with cross head (Albero filettato con testa a croce) (fascicolo 73). | research/bom.md | research/bom.md |
-| 281 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x10 mm (2 viti da 3x10 mm) (fascicolo 73). | research/bom.md | research/bom.md |
-| 282 | Bill of materials: part numbers not stated | Part number not stated for Outer part of right forearm (Parte esterna dell’avambraccio destro) (fascicolo 73). | research/bom.md | research/bom.md |
-| 283 | Bill of materials: part numbers not stated | Part number not stated for Support for push-button system (Supporto per il sistema a pulsante) (fascicolo 73). | research/bom.md | research/bom.md |
-| 284 | Bill of materials: part numbers not stated | Part number not stated for Push-button system (Sistema a pulsante) (fascicolo 73). | research/bom.md | research/bom.md |
-| 285 | Bill of materials: part numbers not stated | Part number not stated for Open-coiled spring (Molla a spire rade) (fascicolo 73). | research/bom.md | research/bom.md |
-| 286 | Bill of materials: part numbers not stated | Part number not stated for Close-coiled spring (Molla a spire fitte) (fascicolo 73). | research/bom.md | research/bom.md |
-| 287 | Bill of materials: part numbers not stated | Part number not stated for Nut (Dado) (fascicolo 73). | research/bom.md | research/bom.md |
-| 288 | Bill of materials: part numbers not stated | Part number not stated for Two toothed rings for elbow joint (Sistema a due ghiere dentate per il giunto del gomito) (fascicolo 73). | research/bom.md | research/bom.md |
-| 289 | Bill of materials: part numbers not stated | Part number not stated for 2 washers (2 rondelle) (fascicolo 73). | research/bom.md | research/bom.md |
-| 290 | Bill of materials: part numbers not stated | Part number not stated for 2 elbow-joint covers (2 coperchi per il giunto del gomito) (fascicolo 73). | research/bom.md | research/bom.md |
-| 291 | Bill of materials: part numbers not stated | Part number not stated for Parte sinistra della torcia (Parte sinistra della torcia) (fascicolo 74). | research/bom.md | research/bom.md |
-| 292 | Bill of materials: part numbers not stated | Part number not stated for Parte destra della torcia (Parte destra della torcia) (fascicolo 74). | research/bom.md | research/bom.md |
-| 293 | Bill of materials: part numbers not stated | Part number not stated for LED con cavo di collegamento (LED con cavo di collegamento) (fascicolo 74). | research/bom.md | research/bom.md |
-| 294 | Bill of materials: part numbers not stated | Part number not stated for Door for communication ports compartment (Sportello del vano per le porte di comunicazione) (fascicolo 75). | research/bom.md | research/bom.md |
-| 295 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 75). | research/bom.md | research/bom.md |
-| 296 | Bill of materials: part numbers not stated | Part number not stated for Rear part of backpack (Parte posteriore dello zaino) (fascicolo 75). | research/bom.md | research/bom.md |
-| 297 | Bill of materials: part numbers not stated | Part number not stated for 4 mounting brackets (4 supporti di aggancio) (fascicolo 75). | research/bom.md | research/bom.md |
-| 298 | Bill of materials: part numbers not stated | Part number not stated for Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) (fascicolo 26). | research/bom.md | research/bom.md |
-| 299 | Bill of materials: part numbers not stated | Part number not stated for Un paio di pinzette (Un paio di pinzette) (fascicolo 74). | research/bom.md | research/bom.md |
-| 300 | Bill of materials: part numbers not stated | Part number not stated for Un cacciavite magnetico a croce (Un cacciavite magnetico a croce) (fascicolo 75). | research/bom.md | research/bom.md |
-| 301 | Components without a public datasheet | ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm range, 55 degree beam, 40 kHz. Functional substitute criterion: 40 kHz ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz drive circuit; verify acoustic and electrical compatibility. | hardware/modules/base-controller.md | docs/research/consistency.md |
-| 302 | Components without a public datasheet | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. | hardware/modules/brain-and-vision.md | docs/research/consistency.md |
-| 303 | Components without a public datasheet | Derived summary: components with no public datasheet found in this search: 3 (CMOS image sensor designations, ultrasonic pair, LCD module). | hardware/modules/index.md | docs/research/consistency.md |
-| 304 | Components without a public datasheet | Xiamen Ocular GDM1602H 16x2 character LCD module. Function: alphanumeric display on the robot body (fascicolo 14, level L1; part number from level L2). No public datasheet found in this search. Status: unknown; treat as a generic 16x2 module. Functional substitute criterion: 16x2 character LCD with an HD44780-compatible interface and matching pinout and supply voltage; verify before replacement. | hardware/modules/motherboard.md | docs/gaps.md |
-| 305 | Components without a public datasheet | No public datasheet is applicable: no part number is given for any power component in the slides or in the fascicoli we read [2][3][23]. | hardware/power.md | docs/gaps.md |
-| 306 | Empty fields in module cards | The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. | hardware/modules/arms-controller.md | docs/research/consistency.md |
-| 307 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/arms-controller.md | docs/research/consistency.md |
-| 308 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/base-controller.md | docs/evidence-map.md |
-| 309 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/base-controller.md | docs/research/consistency.md |
-| 310 | Empty fields in module cards | Not stated in the fascicoli beyond the compatibility and class information above [23]. | hardware/modules/bluetooth.md | docs/procurement.md |
-| 311 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/bluetooth.md | docs/evidence-map.md |
-| 312 | Empty fields in module cards | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | hardware/modules/bluetooth.md | docs/gaps.md |
-| 313 | Empty fields in module cards | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | docs/research/consistency.md |
-| 314 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/brain-and-vision.md | docs/evidence-map.md |
-| 315 | Empty fields in module cards | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | docs/research/consistency.md |
-| 316 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | docs/research/consistency.md |
-| 317 | Empty fields in module cards | Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23]. | hardware/modules/head-controller.md | docs/gaps.md |
-| 318 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | docs/research/consistency.md |
-| 319 | Empty fields in module cards | Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23]. | hardware/modules/motherboard.md | docs/gaps.md |
-| 320 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/motherboard.md | docs/research/consistency.md |
-| 321 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/voice.md | docs/evidence-map.md |
-| 322 | Empty fields in module cards | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. | hardware/modules/voice.md | docs/research/bom.md |
-| 323 | Empty fields in module cards | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) | hardware/power.md | docs/research/consistency.md |
-| 324 | Fascicoli not hosted | Fascicolo 15 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | docs/research/sources-sweep.md |
-| 325 | Fascicoli not hosted | Fascicolo 28 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | docs/research/sources-sweep.md |
-| 326 | Fascicoli not hosted | Fascicolo 29 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | docs/research/sources-sweep.md |
-| 327 | Dead or blocked links | Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403). | research/link-audit.md | docs/link-health.md |
-| 328 | Dead or blocked links | Dead or blocked link: https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf (HTTP 418). | research/link-audit.md | docs/gap-audit.md |
-| 329 | Dead or blocked links | Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). | research/link-audit.md | docs/link-health.md |
-| 330 | Dead or blocked links | Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403). | research/link-audit.md | docs/link-health.md |
-| 331 | Dead or blocked links | Dead or blocked link: https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404). | research/link-audit.md | docs/research/consistency.md |
+| 1 | Measurements not yet performed | M2 - Bus line voltages at rest has not been measured on a real unit. | repairs/measurement-plan.md | docs/research/gaps/bus-protocol.md |
 
-### still open (14)
+### documented absence (323)
+
+| # | Category | Gap | Where | Covering document |
+| --- | --- | --- | --- | --- |
+| 1 | Bill of materials: part numbers not stated | Part number not stated for Cover for left 'ear' (Copertura per ‘orecchio’ sinistro) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 2 | Bill of materials: part numbers not stated | Part number not stated for Front part of head (Parte frontale della testa) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 3 | Bill of materials: part numbers not stated | Part number not stated for Reflector for LED (Riflettore per LED) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 4 | Bill of materials: part numbers not stated | Part number not stated for LED (LED) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 5 | Bill of materials: part numbers not stated | Part number not stated for Plastic mask for the 'eyes' (Maschera in plastica per gli ‘occhi’) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 6 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x6 mm (5 viti da 2,6x6 mm) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 7 | Bill of materials: part numbers not stated | Part number not stated for Plastic protection for camera hole in front of head (Protezione in plastica per il foro della telecamera nella parte frontale della testa) (fascicolo 01). | research/bom.md | docs/data/fascicoli.json |
+| 8 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 9 | Bill of materials: part numbers not stated | Part number not stated for Rear part of head (Parte posteriore della testa) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 10 | Bill of materials: part numbers not stated | Part number not stated for Temporary battery compartment (Vano provvisorio per le batterie) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 11 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 12 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x8 mm (4 viti da 3x8 mm) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 13 | Bill of materials: part numbers not stated | Part number not stated for Plastic support for microphone (Supporto in plastica per il microfono) (fascicolo 02). | research/bom.md | docs/data/fascicoli.json |
+| 14 | Bill of materials: part numbers not stated | Part number not stated for Belt for transmitting movement to the head (Cinghia per la trasmissione del movimento alla testa) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 15 | Bill of materials: part numbers not stated | Part number not stated for Shafts and gears for head movement (Alberi e ingranaggi di movimento della testa) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 16 | Bill of materials: part numbers not stated | Part number not stated for Motor box, lower part (Scatola del motore, parte inferiore) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 17 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 18 | Bill of materials: part numbers not stated | Part number not stated for Screw 2x6 mm (Vite da 2x6 mm) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 19 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 20 | Bill of materials: part numbers not stated | Part number not stated for Motor box, upper part (Scatola del motore, parte superiore) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 21 | Bill of materials: part numbers not stated | Part number not stated for Motor for head movement (Motore per il movimento della testa) (fascicolo 03). | research/bom.md | docs/data/fascicoli.json |
+| 22 | Bill of materials: part numbers not stated | Part number not stated for Reflector for LED (Riflettore per LED) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 23 | Bill of materials: part numbers not stated | Part number not stated for Cover for right 'ear' (Copertura per ‘orecchio’ destro) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 24 | Bill of materials: part numbers not stated | Part number not stated for Circuit with LED for 'eye' (Circuito con LED per ‘occhio’) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 25 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 26 | Bill of materials: part numbers not stated | Part number not stated for LED for 'ear' (LED per ‘orecchio’) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 27 | Bill of materials: part numbers not stated | Part number not stated for Battery compartment cover (Coperchio del vano delle batterie) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 28 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 04). | research/bom.md | docs/data/fascicoli.json |
+| 29 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Sound Follower module (Microfono per modulo Sound Follower) (fascicolo 05). | research/bom.md | docs/data/fascicoli.json |
+| 30 | Bill of materials: part numbers not stated | Part number not stated for Right support element (Elemento di supporto destro) (fascicolo 05). | research/bom.md | docs/data/fascicoli.json |
+| 31 | Bill of materials: part numbers not stated | Part number not stated for Left support element (Elemento di supporto sinistro) (fascicolo 05). | research/bom.md | docs/data/fascicoli.json |
+| 32 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 05). | research/bom.md | docs/data/fascicoli.json |
+| 33 | Bill of materials: part numbers not stated | Part number not stated for Circuit with LED for 'eye' (Circuito con LED per ‘occhio’) (fascicolo 05). | research/bom.md | docs/data/fascicoli.json |
+| 34 | Bill of materials: part numbers not stated | Part number not stated for Temporary base (Base temporanea) (fascicolo 06). | research/bom.md | docs/data/fascicoli.json |
+| 35 | Bill of materials: part numbers not stated | Part number not stated for Printed circuit board (Scheda con circuito stampato) (fascicolo 06). | research/bom.md | docs/data/fascicoli.json |
+| 36 | Bill of materials: part numbers not stated | Part number not stated for Touch sensor (Sensore di sfioramento) (fascicolo 06). | research/bom.md | docs/data/fascicoli.json |
+| 37 | Bill of materials: part numbers not stated | Part number not stated for 2 flanged screws 3x8 mm (2 viti da 3x8 mm di tipo flangiato) (fascicolo 06). | research/bom.md | docs/data/fascicoli.json |
+| 38 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 06). | research/bom.md | docs/data/fascicoli.json |
+| 39 | Bill of materials: part numbers not stated | Part number not stated for Shaft with pulley and toothed wheels (Albero con puleggia e ruote dentate) (fascicolo 07). | research/bom.md | docs/data/fascicoli.json |
+| 40 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box (Prima parte della scatola del motore) (fascicolo 07). | research/bom.md | docs/data/fascicoli.json |
+| 41 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 07). | research/bom.md | docs/data/fascicoli.json |
+| 42 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 08). | research/bom.md | docs/data/fascicoli.json |
+| 43 | Bill of materials: part numbers not stated | Part number not stated for Shaft with toothed wheels (Albero con ruote dentate) (fascicolo 08). | research/bom.md | docs/data/fascicoli.json |
+| 44 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 08). | research/bom.md | docs/data/fascicoli.json |
+| 45 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for head left/right movement (Motore elettrico per movimento sinistra/destra della testa) (fascicolo 09). | research/bom.md | docs/data/fascicoli.json |
+| 46 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 09). | research/bom.md | docs/data/fascicoli.json |
+| 47 | Bill of materials: part numbers not stated | Part number not stated for Circular support for neck anchoring and encoder circuit support (Supporto circolare per l’ancoraggio del collo e per il sostegno del circuito dell’encoder) (fascicolo 09). | research/bom.md | docs/data/fascicoli.json |
+| 48 | Bill of materials: part numbers not stated | Part number not stated for Support for Sound Follower module (Supporto per modulo Sound Follower) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 49 | Bill of materials: part numbers not stated | Part number not stated for Screw 2x6 mm (Vite da 2x6 mm) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 50 | Bill of materials: part numbers not stated | Part number not stated for Perforated disk for optical encoder (Disco forato per encoder ottico) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 51 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel for transferring movement to head (Ruota dentata per trasferimento del moto alla testa) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 52 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 53 | Bill of materials: part numbers not stated | Part number not stated for Plastic support for cable collection (Supporto in plastica per raccolta cavi) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 54 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 10). | research/bom.md | docs/data/fascicoli.json |
+| 55 | Bill of materials: part numbers not stated | Part number not stated for Upper half of the pouch box (Metà superiore della scatola del marsupio) (fascicolo 11). | research/bom.md | docs/data/fascicoli.json |
+| 56 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 11). | research/bom.md | docs/data/fascicoli.json |
+| 57 | Bill of materials: part numbers not stated | Part number not stated for Cover for the final battery compartment (Coperchio del vano definitivo delle batterie) (fascicolo 11). | research/bom.md | docs/data/fascicoli.json |
+| 58 | Bill of materials: part numbers not stated | Part number not stated for Second half of pouch box (Seconda metà della scatola del marsupio) (fascicolo 12). | research/bom.md | docs/data/fascicoli.json |
+| 59 | Bill of materials: part numbers not stated | Part number not stated for Rectangular support (Supporto rettangolare) (fascicolo 12). | research/bom.md | docs/data/fascicoli.json |
+| 60 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 12). | research/bom.md | docs/data/fascicoli.json |
+| 61 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 12). | research/bom.md | docs/data/fascicoli.json |
+| 62 | Bill of materials: part numbers not stated | Part number not stated for Supports with connection plates for battery compartment (Supporti con piastre di collegamento per il vano delle batterie) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 63 | Bill of materials: part numbers not stated | Part number not stated for First battery charger connector (Primo connettore per caricabatteria) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 64 | Bill of materials: part numbers not stated | Part number not stated for Second battery charger connector (Secondo connettore per caricabatteria) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 65 | Bill of materials: part numbers not stated | Part number not stated for Circuit with connector for pouch-body communication (Circuito con connettore per comunicazione tra marsupio e corpo) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 66 | Bill of materials: part numbers not stated | Part number not stated for Connector and power circuit (Connettore e circuito di alimentazione) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 67 | Bill of materials: part numbers not stated | Part number not stated for 6 screws 2.3x6 mm (6 viti da 2,3x6 mm) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 68 | Bill of materials: part numbers not stated | Part number not stated for Main switch (Interruttore generale) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 69 | Bill of materials: part numbers not stated | Part number not stated for Connector and communication bus between pouch and breadboard (Connettore e bus di comunicazione tra marsupio e breadboard) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 70 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 71 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 13). | research/bom.md | docs/data/fascicoli.json |
+| 72 | Bill of materials: part numbers not stated | Part number not stated for Final compartment for eight batteries (Vano definitivo per otto batterie) (fascicolo 14). | research/bom.md | docs/data/fascicoli.json |
+| 73 | Bill of materials: part numbers not stated | Part number not stated for Power cable for the touch sensor (Cavetto di alimentazione per il sensore di sfioramento) (fascicolo 14). | research/bom.md | docs/data/fascicoli.json |
+| 74 | Bill of materials: part numbers not stated | Part number not stated for Communication cable for the touch sensor (Cavetto di comunicazione per il sensore di sfioramento) (fascicolo 14). | research/bom.md | docs/data/fascicoli.json |
+| 75 | Bill of materials: part numbers not stated | Part number not stated for Power cable for the head (Cavetto di alimentazione per la testa) (fascicolo 14). | research/bom.md | docs/data/fascicoli.json |
+| 76 | Bill of materials: part numbers not stated | Part number not stated for Front part of torso (Parte frontale del torace) (fascicolo 16). | research/bom.md | docs/data/fascicoli.json |
+| 77 | Bill of materials: part numbers not stated | Part number not stated for Rectangular support (Supporto rettangolare) (fascicolo 16). | research/bom.md | docs/data/fascicoli.json |
+| 78 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 16). | research/bom.md | docs/data/fascicoli.json |
+| 79 | Bill of materials: part numbers not stated | Part number not stated for 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) (fascicolo 16). | research/bom.md | docs/data/fascicoli.json |
+| 80 | Bill of materials: part numbers not stated | Part number not stated for Support for torso (Supporto per il torso) (fascicolo 17). | research/bom.md | docs/data/fascicoli.json |
+| 81 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box for left arm drive (Prima parte della scatola del motore di azionamento del braccio sinistro) (fascicolo 17). | research/bom.md | docs/data/fascicoli.json |
+| 82 | Bill of materials: part numbers not stated | Part number not stated for Cover for the encoder disk seat (Coperchio della sede per disco dell’encoder) (fascicolo 17). | research/bom.md | docs/data/fascicoli.json |
+| 83 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheels for motor box (Ruote dentate per la scatola del motore) (fascicolo 17). | research/bom.md | docs/data/fascicoli.json |
+| 84 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for left arm (Motore elettrico per braccio sinistro) (fascicolo 18). | research/bom.md | docs/data/fascicoli.json |
+| 85 | Bill of materials: part numbers not stated | Part number not stated for Arm movement shaft (Albero di movimento del braccio) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 86 | Bill of materials: part numbers not stated | Part number not stated for Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 87 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 88 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 89 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 90 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 91 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 92 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 19). | research/bom.md | docs/data/fascicoli.json |
+| 93 | Bill of materials: part numbers not stated | Part number not stated for Toothed-wheel elements for the motor box: a. large/medium wheel element b. large/small wheel element c. shaft with spring and two toothed wheels d. shaft with small toothed wheel e. medium/small wheel element (Elementi con ruote dentate per la scatola del motore: a. Elemento con ruote grande/media b. Elemento con ruote grande/piccola c. Albero con molla e due ruote dentate d. Albero con piccola ruota dentata e. Elemento con ruote media/piccola) (fascicolo 20). | research/bom.md | docs/data/fascicoli.json |
+| 94 | Bill of materials: part numbers not stated | Part number not stated for First part of motor box for right arm (Prima parte della scatola del motore per il braccio destro) (fascicolo 20). | research/bom.md | docs/data/fascicoli.json |
+| 95 | Bill of materials: part numbers not stated | Part number not stated for Cover for the encoder disk seat (Coperchio della sede per il disco dell’encoder) (fascicolo 20). | research/bom.md | docs/data/fascicoli.json |
+| 96 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for right arm (Motore elettrico per braccio destro) (fascicolo 21). | research/bom.md | docs/data/fascicoli.json |
+| 97 | Bill of materials: part numbers not stated | Part number not stated for Second part of motor box (Seconda parte della scatola del motore) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 98 | Bill of materials: part numbers not stated | Part number not stated for Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 99 | Bill of materials: part numbers not stated | Part number not stated for Right arm movement shaft (Albero di movimento del braccio destro) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 100 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 101 | Bill of materials: part numbers not stated | Part number not stated for 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 102 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 103 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 104 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 22). | research/bom.md | docs/data/fascicoli.json |
+| 105 | Bill of materials: part numbers not stated | Part number not stated for Liquid crystal display (Display a cristalli liquidi) (fascicolo 23). | research/bom.md | docs/data/fascicoli.json |
+| 106 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 23). | research/bom.md | docs/data/fascicoli.json |
+| 107 | Bill of materials: part numbers not stated | Part number not stated for Support plate for display (Piastra di sostegno per il display) (fascicolo 23). | research/bom.md | docs/data/fascicoli.json |
+| 108 | Bill of materials: part numbers not stated | Part number not stated for Keypad circuit (Circuito del tastierino) (fascicolo 24). | research/bom.md | docs/data/fascicoli.json |
+| 109 | Bill of materials: part numbers not stated | Part number not stated for Six-wire connection cable for the Motherboard (Cavo di collegamento a sei fili per la Motherboard) (fascicolo 24). | research/bom.md | docs/data/fascicoli.json |
+| 110 | Bill of materials: part numbers not stated | Part number not stated for 3 keypad buttons (3 bottoni per il tastierino) (fascicolo 24). | research/bom.md | docs/data/fascicoli.json |
+| 111 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 24). | research/bom.md | docs/data/fascicoli.json |
+| 112 | Bill of materials: part numbers not stated | Part number not stated for Support for Motherboard, Base module and Brain & Vision (Supporto per la Motherboard, il modulo Base e il Brain & Vision) (fascicolo 25). | research/bom.md | docs/data/fascicoli.json |
+| 113 | Bill of materials: part numbers not stated | Part number not stated for 10 screws 2x6 mm (10 viti da 2x6 mm) (fascicolo 25). | research/bom.md | docs/data/fascicoli.json |
+| 114 | Bill of materials: part numbers not stated | Part number not stated for Support with H-shaped slot for speaker (Supporto con fessura ad H per lo speaker) (fascicolo 25). | research/bom.md | docs/data/fascicoli.json |
+| 115 | Bill of materials: part numbers not stated | Part number not stated for Speaker (Speaker) (fascicolo 25). | research/bom.md | docs/data/fascicoli.json |
+| 116 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x8 mm (2 viti da 3x8 mm) (fascicolo 25). | research/bom.md | docs/data/fascicoli.json |
+| 117 | Bill of materials: part numbers not stated | Part number not stated for Twenty-wire cable for pouch-Base and pouch-Arms connection (Cavo a venti fili per il collegamento marsupio-Base e marsupio-Arms) (fascicolo 26). | research/bom.md | docs/data/fascicoli.json |
+| 118 | Bill of materials: part numbers not stated | Part number not stated for Six-wire cable for Motherboard-Voice connection (Cavo a sei fili per il collegamento Motherboard-Voice) (fascicolo 26). | research/bom.md | docs/data/fascicoli.json |
+| 119 | Bill of materials: part numbers not stated | Part number not stated for Three-wire cable for Motherboard power (Cavo a tre fili per l’alimentazione della Motherboard) (fascicolo 26). | research/bom.md | docs/data/fascicoli.json |
+| 120 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit for right arm (Circuito per l’encoder ottico del braccio destro) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 121 | Bill of materials: part numbers not stated | Part number not stated for Support for microphone (Supporto per il microfono) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 122 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit for left arm (Circuito per l’encoder ottico del braccio sinistro) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 123 | Bill of materials: part numbers not stated | Part number not stated for Five-wire cable (Cavo a cinque fili) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 124 | Bill of materials: part numbers not stated | Part number not stated for Three-wire cable (Cavo a tre fili) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 125 | Bill of materials: part numbers not stated | Part number not stated for Two-wire cable (Cavo a due fili) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 126 | Bill of materials: part numbers not stated | Part number not stated for Microphone for Voice module (Microfono per modulo Voice) (fascicolo 27). | research/bom.md | docs/data/fascicoli.json |
+| 127 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 30). | research/bom.md | docs/data/fascicoli.json |
+| 128 | Bill of materials: part numbers not stated | Part number not stated for Element number 8 of the gear sequence (Elemento numero 8 della sequenza di ingranaggi) (fascicolo 30). | research/bom.md | docs/data/fascicoli.json |
+| 129 | Bill of materials: part numbers not stated | Part number not stated for Element number 6 of the gear sequence (Elemento numero 6 della sequenza di ingranaggi) (fascicolo 30). | research/bom.md | docs/data/fascicoli.json |
+| 130 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 30). | research/bom.md | docs/data/fascicoli.json |
+| 131 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 30). | research/bom.md | docs/data/fascicoli.json |
+| 132 | Bill of materials: part numbers not stated | Part number not stated for Pulley cover (Coperchio per la puleggia) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 133 | Bill of materials: part numbers not stated | Part number not stated for Right half of the pelvis box (Metà destra della scatola del bacino) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 134 | Bill of materials: part numbers not stated | Part number not stated for Left half of the pelvis box (Metà sinistra della scatola del bacino) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 135 | Bill of materials: part numbers not stated | Part number not stated for Support element for cables (Elemento di supporto per i cavi) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 136 | Bill of materials: part numbers not stated | Part number not stated for 8 screws 2.6x8 mm (8 viti da 2,6x8 mm) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 137 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 31). | research/bom.md | docs/data/fascicoli.json |
+| 138 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for pelvis movement (Motore elettrico per movimento del bacino) (fascicolo 32). | research/bom.md | docs/data/fascicoli.json |
+| 139 | Bill of materials: part numbers not stated | Part number not stated for Board for Voice module (Scheda per il modulo Voice) (fascicolo 33). | research/bom.md | docs/data/fascicoli.json |
+| 140 | Bill of materials: part numbers not stated | Part number not stated for Right part of rear wheel support (Parte destra del supporto per la ruota posteriore) (fascicolo 34). | research/bom.md | docs/data/fascicoli.json |
+| 141 | Bill of materials: part numbers not stated | Part number not stated for 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) (fascicolo 34). | research/bom.md | docs/data/fascicoli.json |
+| 142 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x6 mm (Vite da 2,6x6 mm) (fascicolo 34). | research/bom.md | docs/data/fascicoli.json |
+| 143 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3.8x8 mm (4 viti da 3,8x8 mm) (fascicolo 34). | research/bom.md | docs/data/fascicoli.json |
+| 144 | Bill of materials: part numbers not stated | Part number not stated for Right part of pelvis (Parte destra del bacino) (fascicolo 35). | research/bom.md | docs/data/fascicoli.json |
+| 145 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 3x10 mm (7 viti da 3x10 mm) (fascicolo 35). | research/bom.md | docs/data/fascicoli.json |
+| 146 | Bill of materials: part numbers not stated | Part number not stated for Connection element for right wheel (Elemento di connessione della ruota destra) (fascicolo 36). | research/bom.md | docs/data/fascicoli.json |
+| 147 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 36). | research/bom.md | docs/data/fascicoli.json |
+| 148 | Bill of materials: part numbers not stated | Part number not stated for Position LED (LED di posizione) (fascicolo 36). | research/bom.md | docs/data/fascicoli.json |
+| 149 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 36). | research/bom.md | docs/data/fascicoli.json |
+| 150 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 36). | research/bom.md | docs/data/fascicoli.json |
+| 151 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 152 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 153 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 154 | Bill of materials: part numbers not stated | Part number not stated for Movement shaft with toothed wheel (Albero di movimento con ruota dentata) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 155 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 156 | Bill of materials: part numbers not stated | Part number not stated for Pulley (Puleggia) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 157 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 158 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 37). | research/bom.md | docs/data/fascicoli.json |
+| 159 | Bill of materials: part numbers not stated | Part number not stated for Support for movement shaft (Supporto per l’albero di movimento) (fascicolo 38). | research/bom.md | docs/data/fascicoli.json |
+| 160 | Bill of materials: part numbers not stated | Part number not stated for Electric motor for right front wheel movement (Motore elettrico per il movimento della ruota anteriore destra) (fascicolo 38). | research/bom.md | docs/data/fascicoli.json |
+| 161 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) (fascicolo 38). | research/bom.md | docs/data/fascicoli.json |
+| 162 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x4 mm (2 viti da 2,6x4 mm) (fascicolo 38). | research/bom.md | docs/data/fascicoli.json |
+| 163 | Bill of materials: part numbers not stated | Part number not stated for Plastic cover for pulleys and belt (Coperchio plastico per le pulegge e la cinghia) (fascicolo 39). | research/bom.md | docs/data/fascicoli.json |
+| 164 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 39). | research/bom.md | docs/data/fascicoli.json |
+| 165 | Bill of materials: part numbers not stated | Part number not stated for 2 side wheel covers (2 coperchi laterali della ruota) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 166 | Bill of materials: part numbers not stated | Part number not stated for Lower part of wheel structure (Parte inferiore della struttura della ruota) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 167 | Bill of materials: part numbers not stated | Part number not stated for Upper part of wheel structure (Parte superiore della struttura della ruota) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 168 | Bill of materials: part numbers not stated | Part number not stated for Metal axle (Asse metallico) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 169 | Bill of materials: part numbers not stated | Part number not stated for Cylindrical support (Supporto cilindrico) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 170 | Bill of materials: part numbers not stated | Part number not stated for Wheel (Ruota) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 171 | Bill of materials: part numbers not stated | Part number not stated for Screw with washers (Vite con rondelle) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 172 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 40). | research/bom.md | docs/data/fascicoli.json |
+| 173 | Bill of materials: part numbers not stated | Part number not stated for 34 metal spheres (34 sfere metalliche) (fascicolo 41). | research/bom.md | docs/data/fascicoli.json |
+| 174 | Bill of materials: part numbers not stated | Part number not stated for Board for Bluetooth module (Scheda per il modulo Bluetooth) (fascicolo 42). | research/bom.md | docs/data/fascicoli.json |
+| 175 | Bill of materials: part numbers not stated | Part number not stated for Cylinder for pelvis movement (Cilindro per il movimento del bacino) (fascicolo 43). | research/bom.md | docs/data/fascicoli.json |
+| 176 | Bill of materials: part numbers not stated | Part number not stated for Piston for pelvis movement (Pistone per il movimento del bacino) (fascicolo 43). | research/bom.md | docs/data/fascicoli.json |
+| 177 | Bill of materials: part numbers not stated | Part number not stated for Spring (Molla) (fascicolo 43). | research/bom.md | docs/data/fascicoli.json |
+| 178 | Bill of materials: part numbers not stated | Part number not stated for Left part of rear support (Parte sinistra del supporto posteriore) (fascicolo 44). | research/bom.md | docs/data/fascicoli.json |
+| 179 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 45). | research/bom.md | docs/data/fascicoli.json |
+| 180 | Bill of materials: part numbers not stated | Part number not stated for Connection element for left wheel (Elemento di connessione della ruota sinistra) (fascicolo 45). | research/bom.md | docs/data/fascicoli.json |
+| 181 | Bill of materials: part numbers not stated | Part number not stated for Optical encoder circuit (Circuito per l’encoder ottico) (fascicolo 45). | research/bom.md | docs/data/fascicoli.json |
+| 182 | Bill of materials: part numbers not stated | Part number not stated for Position LED (LED di posizione) (fascicolo 45). | research/bom.md | docs/data/fascicoli.json |
+| 183 | Bill of materials: part numbers not stated | Part number not stated for Sachet of lubricating grease (Bustina di grasso lubrificante) (fascicolo 45). | research/bom.md | docs/data/fascicoli.json |
+| 184 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 185 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 186 | Bill of materials: part numbers not stated | Part number not stated for Movement shaft with toothed wheel (Albero di movimento con ruota dentata) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 187 | Bill of materials: part numbers not stated | Part number not stated for Pulley (Puleggia) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 188 | Bill of materials: part numbers not stated | Part number not stated for Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 189 | Bill of materials: part numbers not stated | Part number not stated for Drive belt (Cinghia di trasmissione) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 190 | Bill of materials: part numbers not stated | Part number not stated for Encoder disk (Disco per l’encoder) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 191 | Bill of materials: part numbers not stated | Part number not stated for Screw 2.6x8 mm (Vite da 2,6x8 mm) (fascicolo 46). | research/bom.md | docs/data/fascicoli.json |
+| 192 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) (fascicolo 47). | research/bom.md | docs/data/fascicoli.json |
+| 193 | Bill of materials: part numbers not stated | Part number not stated for Left part of pelvis (Parte sinistra del bacino) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 194 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the encoder circuit (Cavo di collegamento per il circuito dell’encoder) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 195 | Bill of materials: part numbers not stated | Part number not stated for Board for connection cables (Scheda per cavi di collegamento) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 196 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 197 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the motor (Cavo di collegamento per il motore) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 198 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the LEDs (Cavo di collegamento per i LED) (fascicolo 48). | research/bom.md | docs/data/fascicoli.json |
+| 199 | Bill of materials: part numbers not stated | Part number not stated for Plastic cover (Coperchio in plastica) (fascicolo 49). | research/bom.md | docs/data/fascicoli.json |
+| 200 | Bill of materials: part numbers not stated | Part number not stated for 3 screws 3x10 mm (3 viti da 3x10 mm) (fascicolo 49). | research/bom.md | docs/data/fascicoli.json |
+| 201 | Bill of materials: part numbers not stated | Part number not stated for PC-B&V connection board (Scheda di connessione PC-B&V) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 202 | Bill of materials: part numbers not stated | Part number not stated for Three-wire USB connection cable (Cavo a tre fili di connessione USB) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 203 | Bill of materials: part numbers not stated | Part number not stated for Six-wire RS232 connection cable (Cavo a sei fili di connessione RS232) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 204 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 205 | Bill of materials: part numbers not stated | Part number not stated for RS232 cable for PC (Cavo RS232 per PC) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 206 | Bill of materials: part numbers not stated | Part number not stated for USB cable for PC (Cavo USB per PC) (fascicolo 50). | research/bom.md | docs/data/fascicoli.json |
+| 207 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.6x10 mm (2 viti da 2,6x10 mm) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 208 | Bill of materials: part numbers not stated | Part number not stated for Ten-wire blue cable (Cavo a dieci fili blu) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 209 | Bill of materials: part numbers not stated | Part number not stated for Support for camera (Supporto per la telecamera) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 210 | Bill of materials: part numbers not stated | Part number not stated for Hollow cylinder for the camera (Cilindro cavo per la telecamera) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 211 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for camera (Scheda elettronica per la telecamera) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 212 | Bill of materials: part numbers not stated | Part number not stated for Eight-wire blue cable (Cavo a otto fili blu) (fascicolo 51). | research/bom.md | docs/data/fascicoli.json |
+| 213 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) (fascicolo 52). | research/bom.md | docs/data/fascicoli.json |
+| 214 | Bill of materials: part numbers not stated | Part number not stated for CMOS camera (CMOS camera) (fascicolo 53). | research/bom.md | docs/data/fascicoli.json |
+| 215 | Bill of materials: part numbers not stated | Part number not stated for Outer element of right wheel (Elemento esterno della ruota destra) (fascicolo 56). | research/bom.md | docs/data/fascicoli.json |
+| 216 | Bill of materials: part numbers not stated | Part number not stated for Inner element of right wheel (Elemento interno della ruota destra) (fascicolo 56). | research/bom.md | docs/data/fascicoli.json |
+| 217 | Bill of materials: part numbers not stated | Part number not stated for Tire for right wheel (Pneumatico per la ruota destra) (fascicolo 57). | research/bom.md | docs/data/fascicoli.json |
+| 218 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 57). | research/bom.md | docs/data/fascicoli.json |
+| 219 | Bill of materials: part numbers not stated | Part number not stated for Rear part of torso (Parte posteriore del torso) (fascicolo 58). | research/bom.md | docs/data/fascicoli.json |
+| 220 | Bill of materials: part numbers not stated | Part number not stated for Cable support (Supporto per cavi) (fascicolo 58). | research/bom.md | docs/data/fascicoli.json |
+| 221 | Bill of materials: part numbers not stated | Part number not stated for 6 screws 3x10 mm (6 viti da 3x10 mm) (fascicolo 58). | research/bom.md | docs/data/fascicoli.json |
+| 222 | Bill of materials: part numbers not stated | Part number not stated for Inner part of backpack box (Parte interna della scatola dello zaino) (fascicolo 59). | research/bom.md | docs/data/fascicoli.json |
+| 223 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x8 mm (4 viti da 3x8 mm) (fascicolo 59). | research/bom.md | docs/data/fascicoli.json |
+| 224 | Bill of materials: part numbers not stated | Part number not stated for 6 flanged screws 2.6x8 mm (6 viti da 2,6x8 mm di tipo flangiato) (fascicolo 59). | research/bom.md | docs/data/fascicoli.json |
+| 225 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 2.3x6 mm (2 viti da 2,3x6 mm) (fascicolo 59). | research/bom.md | docs/data/fascicoli.json |
+| 226 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Base module (Scheda elettronica del modulo Base) (fascicolo 60). | research/bom.md | docs/data/fascicoli.json |
+| 227 | Bill of materials: part numbers not stated | Part number not stated for Board with two transmitters and one ultrasonic receiver (Scheda con due emettitori e un ricevitore a ultrasuoni) (fascicolo 61). | research/bom.md | docs/data/fascicoli.json |
+| 228 | Bill of materials: part numbers not stated | Part number not stated for Ultrasonic receiver (Ricevitore a ultrasuoni) (fascicolo 62). | research/bom.md | docs/data/fascicoli.json |
+| 229 | Bill of materials: part numbers not stated | Part number not stated for Ultrasonic receiver (Ricevitore a ultrasuoni) (fascicolo 63). | research/bom.md | docs/data/fascicoli.json |
+| 230 | Bill of materials: part numbers not stated | Part number not stated for Temperature sensor (Sensore di temperatura) (fascicolo 64). | research/bom.md | docs/data/fascicoli.json |
+| 231 | Bill of materials: part numbers not stated | Part number not stated for Breadboard for expanding I-Droid01 equipment (Breadboard per l’espansione della dotazione di I-Droid01) (fascicolo 65). | research/bom.md | docs/data/fascicoli.json |
+| 232 | Bill of materials: part numbers not stated | Part number not stated for 2 linear light sensors (2 sensori lineari di luce) (fascicolo 66). | research/bom.md | docs/data/fascicoli.json |
+| 233 | Bill of materials: part numbers not stated | Part number not stated for 2 resistors 10 kΩ (2 resistori da 10 kΩ) (fascicolo 66). | research/bom.md | docs/data/fascicoli.json |
+| 234 | Bill of materials: part numbers not stated | Part number not stated for Set of spare screws (Set di viti di scorta) (fascicolo 67). | research/bom.md | docs/data/fascicoli.json |
+| 235 | Bill of materials: part numbers not stated | Part number not stated for Set of connection cables for breadboard (Set di cavi di collegamento per breadboard) (fascicolo 67). | research/bom.md | docs/data/fascicoli.json |
+| 236 | Bill of materials: part numbers not stated | Part number not stated for Electronic board for Arms module (Scheda elettronica del modulo Arms) (fascicolo 68). | research/bom.md | docs/data/fascicoli.json |
+| 237 | Bill of materials: part numbers not stated | Part number not stated for Front part of left arm (Parte anteriore del braccio sinistro) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 238 | Bill of materials: part numbers not stated | Part number not stated for Left shoulder cover (Coperchio della spalla sinistra) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 239 | Bill of materials: part numbers not stated | Part number not stated for Interface board for Arms module (Scheda di interfaccia con il modulo Arms) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 240 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 2.6x6 mm (7 viti da 2,6x6 mm) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 241 | Bill of materials: part numbers not stated | Part number not stated for Rear part of left arm (Parte posteriore del braccio sinistro) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 242 | Bill of materials: part numbers not stated | Part number not stated for Rear part of left shoulder support (Parte posteriore del supporto della spalla sinistra) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 243 | Bill of materials: part numbers not stated | Part number not stated for Front part of left shoulder support (Parte anteriore del supporto della spalla sinistra) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 244 | Bill of materials: part numbers not stated | Part number not stated for Board with mini port (Scheda con mini porta) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 245 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the Arms module (Cavo di collegamento con il modulo Arms) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 246 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 69). | research/bom.md | docs/data/fascicoli.json |
+| 247 | Bill of materials: part numbers not stated | Part number not stated for Inner part of left forearm (Parte interna dell’avambraccio sinistro) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 248 | Bill of materials: part numbers not stated | Part number not stated for 2 washers (2 rondelle) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 249 | Bill of materials: part numbers not stated | Part number not stated for Cap for left arm (Tappo del braccio sinistro) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 250 | Bill of materials: part numbers not stated | Part number not stated for Outer part of left forearm (Parte esterna dell’avambraccio sinistro) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 251 | Bill of materials: part numbers not stated | Part number not stated for Threaded shaft with cross head (Albero filettato con testa a croce) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 252 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x10 mm (2 viti da 3x10 mm) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 253 | Bill of materials: part numbers not stated | Part number not stated for Nut (Dado) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 254 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 255 | Bill of materials: part numbers not stated | Part number not stated for 2 elbow-joint covers (2 coperchi per il giunto del gomito) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 256 | Bill of materials: part numbers not stated | Part number not stated for Two toothed rings for elbow joint (Sistema a due ghiere dentate per il giunto del gomito) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 257 | Bill of materials: part numbers not stated | Part number not stated for Close-coiled spring (Molla a spire fitte) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 258 | Bill of materials: part numbers not stated | Part number not stated for Open-coiled spring (Molla a spire rade) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 259 | Bill of materials: part numbers not stated | Part number not stated for Support for push-button system (Supporto per il sistema a pulsante) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 260 | Bill of materials: part numbers not stated | Part number not stated for Push-button system (Sistema a pulsante) (fascicolo 70). | research/bom.md | docs/data/fascicoli.json |
+| 261 | Bill of materials: part numbers not stated | Part number not stated for First half of connector (Prima metà del connettore) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 262 | Bill of materials: part numbers not stated | Part number not stated for Second half of connector (Seconda metà del connettore) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 263 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 264 | Bill of materials: part numbers not stated | Part number not stated for Metal shaft (Albero di metallo) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 265 | Bill of materials: part numbers not stated | Part number not stated for Left part of tray (Parte sinistra del vassoio) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 266 | Bill of materials: part numbers not stated | Part number not stated for Right part of tray (Parte destra del vassoio) (fascicolo 71). | research/bom.md | docs/data/fascicoli.json |
+| 267 | Bill of materials: part numbers not stated | Part number not stated for Front part of right arm (Parte anteriore del braccio destro) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 268 | Bill of materials: part numbers not stated | Part number not stated for Connection cable for the Arms module (Cavo di collegamento con il modulo Arms) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 269 | Bill of materials: part numbers not stated | Part number not stated for Right shoulder cover (Coperchio della spalla destra) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 270 | Bill of materials: part numbers not stated | Part number not stated for Rear part of right arm (Parte posteriore del braccio destro) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 271 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 3x10 mm (4 viti da 3x10 mm) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 272 | Bill of materials: part numbers not stated | Part number not stated for Rear part of right shoulder support (Parte posteriore del supporto della spalla destra) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 273 | Bill of materials: part numbers not stated | Part number not stated for 7 screws 2.6x6 mm (7 viti da 2,6x6 mm) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 274 | Bill of materials: part numbers not stated | Part number not stated for Board with mini port (Scheda con mini porta) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 275 | Bill of materials: part numbers not stated | Part number not stated for Interface board for Arms module (Scheda di interfaccia con il modulo Arms) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 276 | Bill of materials: part numbers not stated | Part number not stated for Front part of right shoulder support (Parte anteriore del supporto della spalla destra) (fascicolo 72). | research/bom.md | docs/data/fascicoli.json |
+| 277 | Bill of materials: part numbers not stated | Part number not stated for Inner part of right forearm (Parte interna dell’avambraccio destro) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 278 | Bill of materials: part numbers not stated | Part number not stated for Cap for right arm (Tappo del braccio destro) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 279 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 280 | Bill of materials: part numbers not stated | Part number not stated for Threaded shaft with cross head (Albero filettato con testa a croce) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 281 | Bill of materials: part numbers not stated | Part number not stated for 2 screws 3x10 mm (2 viti da 3x10 mm) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 282 | Bill of materials: part numbers not stated | Part number not stated for Outer part of right forearm (Parte esterna dell’avambraccio destro) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 283 | Bill of materials: part numbers not stated | Part number not stated for Support for push-button system (Supporto per il sistema a pulsante) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 284 | Bill of materials: part numbers not stated | Part number not stated for Push-button system (Sistema a pulsante) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 285 | Bill of materials: part numbers not stated | Part number not stated for Open-coiled spring (Molla a spire rade) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 286 | Bill of materials: part numbers not stated | Part number not stated for Close-coiled spring (Molla a spire fitte) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 287 | Bill of materials: part numbers not stated | Part number not stated for Nut (Dado) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 288 | Bill of materials: part numbers not stated | Part number not stated for Two toothed rings for elbow joint (Sistema a due ghiere dentate per il giunto del gomito) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 289 | Bill of materials: part numbers not stated | Part number not stated for 2 washers (2 rondelle) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 290 | Bill of materials: part numbers not stated | Part number not stated for 2 elbow-joint covers (2 coperchi per il giunto del gomito) (fascicolo 73). | research/bom.md | docs/data/fascicoli.json |
+| 291 | Bill of materials: part numbers not stated | Part number not stated for Parte sinistra della torcia (Parte sinistra della torcia) (fascicolo 74). | research/bom.md | docs/data/fascicoli.json |
+| 292 | Bill of materials: part numbers not stated | Part number not stated for Parte destra della torcia (Parte destra della torcia) (fascicolo 74). | research/bom.md | docs/data/fascicoli.json |
+| 293 | Bill of materials: part numbers not stated | Part number not stated for LED con cavo di collegamento (LED con cavo di collegamento) (fascicolo 74). | research/bom.md | docs/data/fascicoli.json |
+| 294 | Bill of materials: part numbers not stated | Part number not stated for Door for communication ports compartment (Sportello del vano per le porte di comunicazione) (fascicolo 75). | research/bom.md | docs/data/fascicoli.json |
+| 295 | Bill of materials: part numbers not stated | Part number not stated for 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) (fascicolo 75). | research/bom.md | docs/data/fascicoli.json |
+| 296 | Bill of materials: part numbers not stated | Part number not stated for Rear part of backpack (Parte posteriore dello zaino) (fascicolo 75). | research/bom.md | docs/data/fascicoli.json |
+| 297 | Bill of materials: part numbers not stated | Part number not stated for 4 mounting brackets (4 supporti di aggancio) (fascicolo 75). | research/bom.md | docs/data/fascicoli.json |
+| 298 | Bill of materials: part numbers not stated | Part number not stated for Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) (fascicolo 26). | research/bom.md | docs/data/fascicoli.json |
+| 299 | Bill of materials: part numbers not stated | Part number not stated for Un paio di pinzette (Un paio di pinzette) (fascicolo 74). | research/bom.md | docs/data/fascicoli.json |
+| 300 | Bill of materials: part numbers not stated | Part number not stated for Un cacciavite magnetico a croce (Un cacciavite magnetico a croce) (fascicolo 75). | research/bom.md | docs/data/fascicoli.json |
+| 301 | Components without a public datasheet | ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm range, 55 degree beam, 40 kHz. Functional substitute criterion: 40 kHz ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz drive circuit; verify acoustic and electrical compatibility. | hardware/modules/base-controller.md | hardware/modules/base-controller.md |
+| 302 | Components without a public datasheet | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. | hardware/modules/brain-and-vision.md | hardware/modules/brain-and-vision.md |
+| 303 | Components without a public datasheet | Derived summary: components with no public datasheet found in this search: 3 (CMOS image sensor designations, ultrasonic pair, LCD module). | hardware/modules/index.md | hardware/modules/index.md |
+| 304 | Components without a public datasheet | Xiamen Ocular GDM1602H 16x2 character LCD module. Function: alphanumeric display on the robot body (fascicolo 14, level L1; part number from level L2). No public datasheet found in this search. Status: unknown; treat as a generic 16x2 module. Functional substitute criterion: 16x2 character LCD with an HD44780-compatible interface and matching pinout and supply voltage; verify before replacement. | hardware/modules/motherboard.md | hardware/modules/motherboard.md |
+| 305 | Components without a public datasheet | No public datasheet is applicable: no part number is given for any power component in the slides or in the fascicoli we read [2][3][23]. | hardware/power.md | hardware/power.md |
+| 306 | Empty fields in module cards | The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. | hardware/modules/arms-controller.md | hardware/modules/arms-controller.md |
+| 307 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/arms-controller.md | hardware/modules/arms-controller.md |
+| 308 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/base-controller.md | hardware/modules/base-controller.md |
+| 309 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/base-controller.md | hardware/modules/base-controller.md |
+| 310 | Empty fields in module cards | Not stated in the fascicoli beyond the compatibility and class information above [23]. | hardware/modules/bluetooth.md | hardware/modules/bluetooth.md |
+| 311 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/bluetooth.md | hardware/modules/bluetooth.md |
+| 312 | Empty fields in module cards | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | hardware/modules/bluetooth.md | hardware/modules/bluetooth.md |
+| 313 | Empty fields in module cards | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | hardware/modules/brain-and-vision.md |
+| 314 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/brain-and-vision.md | hardware/modules/brain-and-vision.md |
+| 315 | Empty fields in module cards | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/brain-and-vision.md | hardware/modules/brain-and-vision.md |
+| 316 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | hardware/modules/head-controller.md |
+| 317 | Empty fields in module cards | Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23]. | hardware/modules/head-controller.md | hardware/modules/head-controller.md |
+| 318 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/head-controller.md | hardware/modules/head-controller.md |
+| 319 | Empty fields in module cards | Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23]. | hardware/modules/motherboard.md | hardware/modules/motherboard.md |
+| 320 | Empty fields in module cards | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/motherboard.md | hardware/modules/motherboard.md |
+| 321 | Empty fields in module cards | Not stated in the fascicoli [23]. | hardware/modules/voice.md | hardware/modules/voice.md |
+| 322 | Empty fields in module cards | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. | hardware/modules/voice.md | hardware/modules/voice.md |
+| 323 | Empty fields in module cards | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) | hardware/power.md | hardware/power.md |
+
+### still open (21)
 
 | # | Category | Gap | Where | Covering document |
 | --- | --- | --- | --- | --- |
 | 1 | Measurements not yet performed | M1 - Continuity of the pouch connector has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 2 | Measurements not yet performed | M2 - Bus line voltages at rest has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 3 | Measurements not yet performed | M3 - Bus line voltages under load has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 4 | Measurements not yet performed | M4 - Clock presence and frequency on the bus has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 5 | Measurements not yet performed | M5 - Data activity on the bus has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 6 | Measurements not yet performed | M6 - I2C address scan has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 7 | Measurements not yet performed | M7 - Correlation between voice command and bus activity has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 8 | Measurements not yet performed | M8 - Motor current, base wheels has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 9 | Measurements not yet performed | M9 - Motor current, arms has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 10 | Measurements not yet performed | M10 - Motor current, head pan and tilt has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 11 | Measurements not yet performed | M11 - Encoder signal levels has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 12 | Measurements not yet performed | M12 - Touch to motion correlation has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 13 | Measurements not yet performed | M13 - Camera supply voltage has not been measured on a real unit. | repairs/measurement-plan.md |  |
-| 14 | Measurements not yet performed | M14 - Camera data activity has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 2 | Measurements not yet performed | M3 - Bus line voltages under load has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 3 | Measurements not yet performed | M4 - Clock presence and frequency on the bus has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 4 | Measurements not yet performed | M5 - Data activity on the bus has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 5 | Measurements not yet performed | M6 - I2C address scan has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 6 | Measurements not yet performed | M7 - Correlation between voice command and bus activity has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 7 | Measurements not yet performed | M8 - Motor current, base wheels has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 8 | Measurements not yet performed | M9 - Motor current, arms has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 9 | Measurements not yet performed | M10 - Motor current, head pan and tilt has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 10 | Measurements not yet performed | M11 - Encoder signal levels has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 11 | Measurements not yet performed | M12 - Touch to motion correlation has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 12 | Measurements not yet performed | M13 - Camera supply voltage has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 13 | Measurements not yet performed | M14 - Camera data activity has not been measured on a real unit. | repairs/measurement-plan.md |  |
+| 14 | Fascicoli not hosted | Fascicolo 15 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md |  |
+| 15 | Fascicoli not hosted | Fascicolo 28 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md |  |
+| 16 | Fascicoli not hosted | Fascicolo 29 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md |  |
+| 17 | Dead or blocked links | Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403). | research/link-audit.md |  |
+| 18 | Dead or blocked links | Dead or blocked link: https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf (HTTP 418). | research/link-audit.md |  |
+| 19 | Dead or blocked links | Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). | research/link-audit.md |  |
+| 20 | Dead or blocked links | Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403). | research/link-audit.md |  |
+| 21 | Dead or blocked links | Dead or blocked link: https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404). | research/link-audit.md |  |
 

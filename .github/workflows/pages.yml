@@ -41,6 +41,9 @@ jobs:
       - name: Check gaps.md is up to date
         run: python3 tools/build_gaps.py --check
 
+      - name: Check gap audit is up to date
+        run: python3 tools/audit_gaps.py --check
+
       - name: Check consistency.md is up to date
         run: python3 tools/check_consistency.py --check
 

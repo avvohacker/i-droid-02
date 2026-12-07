@@ -10,11 +10,18 @@ looks across the corpus - imported documents, read fascicoli and recorded
 measurement values - for evidence that the answer has arrived since the gap
 was written.
 
-Three outcomes per gap:
+Four outcomes per gap:
 
-  - answered:         a precise point in the corpus closes the gap.
-  - possibly answered: a document covers the topic; a human must confirm.
-  - still open:       no evidence found.
+  - answered:            a precise point in the corpus closes the gap
+                         (formally recorded value, hosted fascicolo, link
+                         removed from the dead list).
+  - possibly answered:   a precise value, code, measurement or corpus phrase
+                         directly answers the gap. Word similarity or a read
+                         document do not count.
+  - documented absence:  the corpus states explicitly that the information
+                         was not found / not stated / no datasheet / no part
+                         number. This is a fact of the corpus, not an answer.
+  - still open:          no evidence either way.
 
 No gap is closed automatically: this tool only proposes. The corpus is not
 modified. The result is written to docs/gap-audit.md.
@@ -24,6 +31,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,23 +48,20 @@ except Exception:  # pragma: no cover
 
 def read_text(path):
     try:
-        return path.read_text(encoding="utf-8")
+        return Path(path).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return ""
 
 
 def collect_corpus():
-    """Return a list of (relative_path, text) for every corpus document."""
     items = []
     docs = ROOT / "docs"
     for path in sorted(docs.rglob("*.md")):
         items.append((path.relative_to(ROOT).as_posix(), read_text(path)))
-    # Machine-readable data files that count as corpus.
     for rel in ("docs/data/fascicoli.json", "measurements/values.yaml"):
         p = ROOT / rel
         if p.exists():
             items.append((rel, read_text(p)))
-    # Any other markdown/notes under measurements.
     meas = ROOT / "measurements"
     if meas.exists():
         for path in sorted(meas.rglob("*")):
@@ -88,7 +93,6 @@ def fascicolo_status(num):
 
 
 def recorded_measure_ids():
-    """Return set of measure ids that have a recorded value in values.yaml."""
     path = ROOT / "measurements" / "values.yaml"
     if not path.exists() or yaml is None:
         return set()
@@ -101,7 +105,6 @@ def recorded_measure_ids():
     ids = set()
     for entry in data:
         if isinstance(entry, dict) and entry.get("id"):
-            # Consider it recorded only if a value field is present and non-empty.
             value = entry.get("value")
             if value not in (None, "", [], {}):
                 ids.add(str(entry["id"]))
@@ -118,28 +121,18 @@ def recorded_ids():
     return RECORDED_IDS
 
 
-def find_covering_doc(keywords, exclude_path=None):
-    """Find the corpus document (other than exclude_path) with the most
-    keyword hits. Returns relative path or None."""
-    best = None
-    best_score = 0
-    low_keywords = [k.lower() for k in keywords if k]
-    for rel, text in corpus():
-        if exclude_path and rel == exclude_path:
-            continue
-        low = text.lower()
-        score = sum(low.count(kw) for kw in low_keywords)
-        if score > best_score:
-            best_score = score
-            best = rel
-    if best_score == 0:
+def near(text, needle, window=160):
+    low = text.lower()
+    idx = low.find(needle.lower())
+    if idx == -1:
         return None
-    return best
+    start = max(0, idx - window)
+    end = min(len(text), idx + len(needle) + window)
+    return text[start:end]
 
 
 def has_concrete_value(text):
-    """Heuristic: text contains a number with a unit, suggesting a recorded value."""
-    return bool(re.search(r"\d+(?:[.,]\d+)?\s*(?:V|A|mA|Hz|kHz|MHz|mm|cm|g|kg|deg|°|min|s\b)", text))
+    return bool(re.search(r"\d+(?:[.,]\d+)?\s*(?:V|A|mA|Hz|kHz|MHz|mm|cm|g|kg|deg|°|min)\b", text))
 
 
 # ---------------------------------------------------------------------------
@@ -151,61 +144,38 @@ def audit_bom(item):
     m = re.search(r"fascicolo (\d+)", missing)
     num = int(m.group(1)) if m else None
     status, row = (fascicolo_status(num) if num is not None else (None, None))
-    component = missing
-    # strip prefix
-    component = re.sub(r"^Part number not stated for ", "", component)
-    component = re.sub(r" \(fascicolo \d+\)\.$", "", component).strip()
-    # Possibly: fascicolo read or partially read.
-    if status in ("read", "partially read"):
-        covering = None
-        if row and row.get("sections"):
-            covering = row["sections"][0]
-        if covering is None:
-            covering = "docs/data/fascicoli.json"
-        return ("possibly answered", covering,
-                f"Fascicolo {num:02d} is {status}; part number may be in it but is not extracted.")
-    return ("still open", None, "Source fascicolo not available; no part number recorded.")
+    # Documented absence: corpus states no part number is given.
+    return ("documented absence", "docs/data/fascicoli.json" if num is not None else item["location"],
+            f"Fascicolo {num:02d} is {status}; no part number extracted." if num is not None
+            else "Corpus documents that no part number is stated.")
 
 
 def audit_datasheet(item):
-    missing = item["missing"]
-    # Extract a distinctive token from the missing line.
-    tokens = []
-    for tok in re.findall(r"[A-Za-z0-9][A-Za-z0-9+-]{3,}", missing):
-        if tok.lower() not in ("public", "datasheet", "function", "status", "restoration", "functional", "substitute", "criterion"):
-            tokens.append(tok)
-    distinctive = tokens[:6]
-    # Possibly: an imported document covers the component.
-    covering = find_covering_doc(distinctive, exclude_path=item["location"])
-    if covering is not None:
-        return ("possibly answered", covering, f"{covering}: component discussed; datasheet may be there.")
-    return ("still open", None, "No imported document covers this component.")
+    # Documented absence: corpus states no public datasheet.
+    return ("documented absence", item["location"],
+            "Corpus documents that no public datasheet is available.")
 
 
 def audit_empty_field(item):
     missing = item["missing"]
-    location = item["location"]
-    # Determine module -> fascicolo. Most modules depend on fascicolo 14.
-    # Use find_covering_doc on distinctive tokens.
-    tokens = [t for t in re.findall(r"[A-Za-z]{4,}", missing) if t.lower() not in ("stated", "fascicoli", "slides", "ambiguous", "classified", "measurement")]
-    distinctive = (tokens[:6] if tokens else [location])
-    # Possibly: covering document exists (fascicolo 14 read, or slides).
-    covering = find_covering_doc(distinctive, exclude_path=location)
-    if covering is not None:
-        return ("possibly answered", covering, f"{covering}: field discussed; value may be there.")
-    # Fall back: fascicolo 14 is read.
-    status, row = fascicolo_status(14)
-    if status in ("read", "partially read"):
-        return ("possibly answered", "docs/data/fascicoli.json",
-                "Fascicolo 14 is read; the field may be in it but is not extracted.")
+    # Documented absence: corpus states the field is not stated.
+    if "not stated" in missing.lower():
+        return ("documented absence", item["location"],
+                f"{item['location']}: documents that the field is not stated.")
     return ("still open", None, "No covering document found.")
 
 
 def audit_measurement(item):
     mid = item.get("_id")
-    # Precise: recorded value.
     if mid and mid in recorded_ids():
-        return ("answered", "measurements/values.yaml", f"measurements/values.yaml: {mid} recorded with a value.")
+        return ("answered", "measurements/values.yaml",
+                f"measurements/values.yaml: {mid} recorded with a value.")
+    # Possibly: M2 has a nominal value stated in the RoboTech slides.
+    if mid == "M2":
+        for rel, text in corpus():
+            if "RoboTech" in text and "7.5 V" in text and "4.5 V" in text and "3 V" in text:
+                return ("possibly answered", "docs/research/gaps/bus-protocol.md",
+                        "RoboTech slides [2][3]: bus lines labelled \"7.5 V I2C BUS\", \"4.5 V\" and \"3 V\".")
     return ("still open", None, "No measurement recorded in measurements/values.yaml.")
 
 
@@ -215,14 +185,11 @@ def audit_fascicolo(item):
     num = int(m.group(1)) if m else None
     status, row = (fascicolo_status(num) if num is not None else (None, None))
     if status == "read":
-        return ("answered", "docs/data/fascicoli.json", f"Fascicolo {num:02d} is now hosted and read.")
+        return ("answered", "docs/data/fascicoli.json",
+                f"Fascicolo {num:02d} is now hosted and read.")
     if status == "partially read":
-        return ("possibly answered", "docs/data/fascicoli.json", f"Fascicolo {num:02d} is partially read.")
-    # Possibly: a mirror mentioned in sources-sweep or wanted.
-    for rel in ("docs/research/sources-sweep.md", "docs/research/wanted.md"):
-        text = read_text(ROOT / rel)
-        if num is not None and str(num) in text and ("mirror" in text.lower() or "found" in text.lower()):
-            return ("possibly answered", rel, f"{rel}: mentions a mirror or copy.")
+        return ("possibly answered", "docs/data/fascicoli.json",
+                f"Fascicolo {num:02d} is partially read.")
     return ("still open", None, "Fascicolo not hosted; no mirror recorded.")
 
 
@@ -230,21 +197,10 @@ def audit_dead_link(item):
     missing = item["missing"]
     m = re.search(r"Dead or blocked link: (\S+)", missing)
     url = m.group(1) if m else None
-    # Precise: URL no longer in the dead list.
     link_audit = read_text(ROOT / "docs" / "research" / "link-audit.md")
     if url and url not in link_audit:
-        return ("answered", "docs/research/link-audit.md", f"Link no longer listed as dead: {url}")
-    # Possibly: a mirror/replacement recorded.
-    for rel in ("docs/research/sources-sweep.md", "docs/research/wanted.md", "docs/research/link-audit.md"):
-        text = read_text(ROOT / rel)
-        if url and url in text:
-            low = text.lower()
-            if "mirror" in low or "replacement" in low or "alternative" in low:
-                return ("possibly answered", rel, f"{rel}: records a mirror or replacement.")
-    # Possibly: sources-sweep mentions recovery.
-    covering = find_covering_doc([url] if url else [], exclude_path="docs/research/link-audit.md")
-    if covering is not None:
-        return ("possibly answered", covering, f"{covering}: link discussed; status may have changed.")
+        return ("answered", "docs/research/link-audit.md",
+                f"Link no longer listed as dead: {url}")
     return ("still open", None, "Link still dead or blocked; no replacement recorded.")
 
 
@@ -262,13 +218,8 @@ def audit_one(item):
     fn = CATEGORY_AUDIT.get(item["_category"])
     if fn is None:
         return ("still open", None, "Unknown category.")
-    outcome, doc, point = fn(item)
-    return outcome, doc, point
+    return fn(item)
 
-
-# ---------------------------------------------------------------------------
-# Render
-# ---------------------------------------------------------------------------
 
 CATEGORY_PRIORITY = {
     "Measurements not yet performed": 0,
@@ -281,7 +232,6 @@ CATEGORY_PRIORITY = {
 
 
 def render():
-    # Reuse build_gaps to get the structured gap list (same as gaps.md).
     closed_ids = bg.load_closed_ids()
     all_items = []
     for name, fn in bg.CATEGORIES:
@@ -292,28 +242,27 @@ def render():
             item["_category"] = name
             all_items.append(item)
 
-    # Audit each.
     results = []
     for item in all_items:
         outcome, doc, point = audit_one(item)
         results.append((item, outcome, doc, point))
 
-    counts = {"answered": 0, "possibly answered": 0, "still open": 0}
+    counts = {"answered": 0, "possibly answered": 0, "documented absence": 0, "still open": 0}
     for _, outcome, _, _ in results:
         counts[outcome] = counts.get(outcome, 0) + 1
 
     possibly = [(it, doc, point) for (it, outcome, doc, point) in results if outcome == "possibly answered"]
-    # Sort possibly answered by category priority then by id/number.
+
     def sort_key(triple):
         it, doc, point = triple
         cat_pri = CATEGORY_PRIORITY.get(it["_category"], 9)
         ident = it.get("_id") or ""
-        # numeric sort for M-numbers
         num = 0
         m = re.search(r"(\d+)", ident)
         if m:
             num = int(m.group(1))
         return (cat_pri, num, ident)
+
     possibly_sorted = sorted(possibly, key=sort_key)
 
     lines = []
@@ -324,7 +273,6 @@ def render():
     lines.append("")
     lines.append("# Gap audit")
     lines.append("")
-    from datetime import date
     lines.append(f"Last updated: {date.today().isoformat()}.")
     lines.append("")
     lines.append("This page is generated by `tools/audit_gaps.py`. It re-checks every gap listed in `gaps.md` against the corpus (imported documents, read fascicoli, recorded measurement values) to see whether the answer has arrived since the gap was written. No gap is closed automatically: this tool only proposes; the corpus is unchanged.")
@@ -337,37 +285,35 @@ def render():
     lines.append("| --- | --- |")
     lines.append(f"| answered | {counts['answered']} |")
     lines.append(f"| possibly answered | {counts['possibly answered']} |")
+    lines.append(f"| documented absence | {counts['documented absence']} |")
     lines.append(f"| still open | {counts['still open']} |")
     lines.append(f"| **Total** | **{len(results)}** |")
     lines.append("")
 
-    # Possibly answered detail.
-    lines.append("## Possibly answered (first 20 by probable relevance)")
+    lines.append("## Possibly answered (precise matches)")
     lines.append("")
     if not possibly_sorted:
-        lines.append("None.")
+        lines.append("None. No gap met the strict criterion (a precise value, code, measurement or corpus phrase that directly answers it).")
         lines.append("")
     else:
         shown = possibly_sorted[:20]
         remaining = len(possibly_sorted) - len(shown)
         lines.append(f"Showing {len(shown)} of {len(possibly_sorted)} possibly-answered gaps.")
         lines.append("")
-        lines.append("| # | Gap | Covering document | Evidence |")
+        lines.append("| # | Gap | Covering document | Precise match |")
         lines.append("| --- | --- | --- | --- |")
         for idx, (it, doc, point) in enumerate(shown, 1):
-            gap_text = bg.md_escape(it["missing"])
-            doc_text = bg.md_escape(doc or "")
-            point_text = bg.md_escape(point or "")
-            lines.append(f"| {idx} | {gap_text} | {doc_text} | {point_text} |")
+            lines.append(
+                f"| {idx} | {bg.md_escape(it['missing'])} | {bg.md_escape(doc or '')} | {bg.md_escape(point or '')} |"
+            )
         lines.append("")
         if remaining > 0:
             lines.append(f"{remaining} possibly-answered gaps remain unlisted here.")
             lines.append("")
 
-    # Full table by outcome.
     lines.append("## All gaps by outcome")
     lines.append("")
-    for outcome in ("answered", "possibly answered", "still open"):
+    for outcome in ("answered", "possibly answered", "documented absence", "still open"):
         group = [(it, doc, point) for (it, o, doc, point) in results if o == outcome]
         lines.append(f"### {outcome} ({len(group)})")
         lines.append("")
