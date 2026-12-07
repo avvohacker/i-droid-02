@@ -43,5 +43,14 @@ The following points are taken from the corpus; no advice beyond them is added.
 - Do not let the I2C adapter become the bus master during the address scan (repairs/measurement-plan.md, M6).
 - Wait 10-15 seconds after power before touching the head (manual.md, section 7, item 6).
 
+## Pre-push checks
+
+Before every push, run the full check sequence and make sure both pass:
+
+1. `python3 tools/check_all.sh --fix` - regenerates every derived file (search index, sitemap, consistency, llms, gaps, assembly, measurements, measurement form, bench sheet, work graph) in dependency order.
+2. `python3 tools/check_all.sh` - runs every check listed in `.github/workflows/pages.yml`, in the same order, stopping at the first failure.
+
+No cantiere (work item) closes without both commands green. The check list is parsed from the workflow at runtime, so the script never carries a hand-written copy.
+
 All rights reserved.
 "
