@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "fascicolo": 68,
+  "title": "BRACCIA E HAND TOOL, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    { "page": 10, "title": "LA SCHEDA DEL MODULO ARMS" },
+    { "page": 11, "title": "MONTAGGIO LO ZAINO" },
+    { "page": 12, "title": "MONTAGGIO LO ZAINO (CONTINUA)" },
+    { "page": 13, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA" },
+    { "page": 14, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" },
+    { "page": 15, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" },
+    { "page": 16, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Scheda elettronica del modulo Arms", "code": null, "page": 10 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,3x6 mm", "page": 13, "context": "fissaggio della scheda Arms" }
+  ],
+  "summary": "Adds the Arms module board and cables it to the motors, encoders, power and Base board.",
+  "bytes": 1323121,
+  "sha256": "4b68dc124522fd1de4bfc962fedeccaedeec34d13f8bb16f37ca454ec49e9da4",
+  "http_status": 200,
+  "text_layer": true
+}

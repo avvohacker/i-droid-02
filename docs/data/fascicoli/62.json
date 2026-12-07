@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fascicolo": 62,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 9",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "IL RICEVITORE A ULTRASUONI" },
+    { "page": 15, "title": "MONTAGGIO IL RICEVITORE (CONTINUA)" },
+    { "page": 16, "title": "IL SISTEMA A ULTRASUONI" }
+  ],
+  "components": [
+    { "name": "Ricevitore a ultrasuoni", "code": null, "page": 14 }
+  ],
+  "measurements": [],
+  "summary": "Adds the second ultrasonic receiver (front-left) to the marsupio sensor system.",
+  "bytes": 543660,
+  "sha256": "0e260370270b763a13301976536e162fca86454cb989f1989fd82c0bdb933205",
+  "http_status": 200,
+  "text_layer": true
+}

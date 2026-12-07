@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fascicolo": 67,
+  "title": "BREADBOARD, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    { "page": 11, "title": "I CAVI PER IL CIRCUITO" },
+    { "page": 12, "title": "MONTAGGIO I CAVI PER IL CIRCUITO (CONTINUA)" },
+    { "page": 13, "title": "MONTAGGIO I CAVI PER IL CIRCUITO (CONTINUA)" },
+    { "page": 14, "title": "LA BREADBOARD" },
+    { "page": 15, "title": "LA BREADBOARD (CONTINUA)" },
+    { "page": 16, "title": "IL MARSUPIO E I CIRCUITI SULLA BREADBOARD" }
+  ],
+  "components": [
+    { "name": "Set di viti di scorta", "code": null, "page": 11 },
+    { "name": "Set di cavi di collegamento per breadboard", "code": null, "page": 11 }
+  ],
+  "measurements": [],
+  "summary": "Adds reserve screws and breadboard jumper cables; wires the breadboard to the marsupio connectors.",
+  "bytes": 1160971,
+  "sha256": "f1e8b786541e2f7516fff30b24a6dad69524a83c7bff222063cc76a85c337f3c",
+  "http_status": 200,
+  "text_layer": true
+}

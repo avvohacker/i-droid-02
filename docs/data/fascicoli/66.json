@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "fascicolo": 66,
+  "title": "BREADBOARD, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    { "page": 10, "title": "MONTAGGIO LA SCHEDA BASE" },
+    { "page": 11, "title": "MONTAGGIO LA SCHEDA BASE (CONTINUA)" },
+    { "page": 12, "title": "MONTAGGIO COLLEGAMENTO DELLA BREADBOARD" },
+    { "page": 13, "title": "MONTAGGIO IL TORSO" },
+    { "page": 14, "title": "IL CIRCUITO SULLA BREADBOARD" },
+    { "page": 15, "title": "IL CIRCUITO SULLA BREADBOARD (CONTINUA)" },
+    { "page": 16, "title": "IL CIRCUITO SULLA BREADBOARD (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "2 sensori lineari di luce", "code": null, "page": 10 },
+    { "name": "2 resistori da 10 kΩ", "code": null, "page": 10 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2x6 mm", "page": 11, "context": "fissaggio della scheda Base" },
+    { "value": "2", "unit": "resistori da 10 kΩ", "page": 10, "context": "componenti allegati" },
+    { "value": "6", "unit": "viti da 3x10 mm", "page": 13, "context": "fissaggio del torso" }
+  ],
+  "summary": "Adds light sensors and resistors, wires them on the breadboard and connects the Base board.",
+  "bytes": 1458463,
+  "sha256": "02a8e1daf98efbe0c3868a6e4ce68b1fe75f6d06f514d7d57a16fa1f6cd11216",
+  "http_status": 200,
+  "text_layer": true
+}

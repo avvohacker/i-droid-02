@@ -31,3 +31,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 41-50 (ten hosted 
 
 No contradiction with `docs/hardware/` was found in fascicoli 51-60 (ten hosted PDFs). Fascicolo 54 re-states that the display menu shows battery logic and battery motors voltages (no numeric value given) and temperature, consistent with `docs/hardware/power.md`; fascicolo 59 mentions the battery compartment cover removal. No fascicolo in this range introduces or re-states the power/battery module specifications (voltages, charger, eight-AA compartment); those remain documented only in fascicolo 13/14/23. Structured cards are in `docs/data/fascicoli/51.json` to `docs/data/fascicoli/60.json`.
 
+## Fascicoli 61-70
+
+No contradiction with `docs/hardware/` was found in fascicoli 61-70 (ten hosted PDFs). Fascicolo 69 documents interface-board supply voltages (6 V with rechargeable batteries, 7,5 V with alkaline, 3 V for electronics, 0 V reference) for the Arms module, consistent with `docs/hardware/modules/arms.md` and `docs/hardware/power.md`. Fascicolo 70 documents the neural-network emotional model (20x20 SOM, 28 stimuli, 8 states). No fascicolo in this range re-states battery voltages, charger details or the eight-AA compartment. Structured cards are in `docs/data/fascicoli/61.json` to `docs/data/fascicoli/70.json`.
+

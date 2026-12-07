@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "fascicolo": 64,
+  "title": "BREADBOARD, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "IL SENSORE DI TEMPERATURA" },
+    { "page": 15, "title": "MONTAGGIO IL SENSORE (CONTINUA)" },
+    { "page": 16, "title": "MONTAGGIO IL SENSORE (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Sensore di temperatura", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 14, "context": "fissaggio del sensore di temperatura" }
+  ],
+  "summary": "Starts the breadboard/sensor phase with a temperature sensor mounted in the backpack.",
+  "bytes": 760607,
+  "sha256": "a72c54fde04c0099f42c76226349240900b2e8b08ef050cc197d654884ff062b",
+  "http_status": 200,
+  "text_layer": true
+}

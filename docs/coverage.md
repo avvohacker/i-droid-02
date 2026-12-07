@@ -5,7 +5,7 @@ title: Coverage
 
 # Coverage of the 75 fascicoli
 
-Summary: 72 of 75 fascicoli hosted and read (96.0%), 60 of 72 have full-text structured cards (83.3%), 0 partially read, 3 not available. Last updated 2026-12-07.
+Summary: 72 of 75 fascicoli hosted and read (96.0%), 70 of 72 have full-text structured cards (97.2%), 0 partially read, 3 not available. Last updated 2026-12-07.
 
 Status values: read (hosted PDF retrieved and text extracted), partially read, not available (HTTP 404 under every filename pattern tried). Sections are the pages of this site that derive from the fascicolo. Source level for availability is L1 (source [23]); the mapping to site sections is our own.
 
@@ -71,16 +71,16 @@ Status values: read (hosted PDF retrieved and text extracted), partially read, n
 | 58 | LOCOMOZIONE-NAVIGAZIONE, 5 - Rear torso part | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/58.json. |
 | 59 | LOCOMOZIONE-NAVIGAZIONE, 6 - Backpack first element | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/59.json. |
 | 60 | LOCOMOZIONE-NAVIGAZIONE, 7 - Base board | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/60.json. |
-| 61 | LOCOMOZIONE-NAVIGAZIONE, 8 - Ultrasonic sensor cylinders | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 62 | LOCOMOZIONE-NAVIGAZIONE, 9 - Second ultrasonic receiver | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 63 | LOCOMOZIONE-NAVIGAZIONE, 10 - Third ultrasonic receiver | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 64 | BREADBOARD, 1 - Start breadboard/sensor phase | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 65 | BREADBOARD, 2 - Breadboard | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 66 | BREADBOARD, 3 - Breadboard circuits | research/bom.md | read | Hosted PDF read (text extracted); 2 component row(s) in research/bom.md. |
-| 67 | BREADBOARD, 4 - Connection cables | research/bom.md | read | Hosted PDF read (text extracted); 2 component row(s) in research/bom.md. |
-| 68 | BRACCIA E HAND TOOL, 1 - Left arm board | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 69 | BRACCIA E HAND TOOL, 2 - Left arm components | research/bom.md | read | Hosted PDF read (text extracted); 10 component row(s) in research/bom.md. |
-| 70 | BRACCIA E HAND TOOL, 3 - Left forearm | research/bom.md | read | Hosted PDF read (text extracted); 14 component row(s) in research/bom.md. |
+| 61 | LOCOMOZIONE-NAVIGAZIONE, 8 - Ultrasonic sensor cylinders | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/61.json. |
+| 62 | LOCOMOZIONE-NAVIGAZIONE, 9 - Second ultrasonic receiver | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/62.json. |
+| 63 | LOCOMOZIONE-NAVIGAZIONE, 10 - Third ultrasonic receiver | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/63.json. |
+| 64 | BREADBOARD, 1 - Start breadboard/sensor phase | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/64.json. |
+| 65 | BREADBOARD, 2 - Breadboard | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/65.json. |
+| 66 | BREADBOARD, 3 - Breadboard circuits | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/66.json. |
+| 67 | BREADBOARD, 4 - Connection cables | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/67.json. |
+| 68 | BRACCIA E HAND TOOL, 1 - Left arm board | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/68.json. |
+| 69 | BRACCIA E HAND TOOL, 2 - Left arm components | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/69.json. |
+| 70 | BRACCIA E HAND TOOL, 3 - Left forearm | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/70.json. |
 | 71 | BRACCIA E HAND TOOL, 4 - First hand tool (tray) | research/bom.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. |
 | 72 | BRACCIA E HAND TOOL, 5 - Right arm | research/bom.md | read | Hosted PDF read (text extracted); 10 component row(s) in research/bom.md. |
 | 73 | BRACCIA E HAND TOOL, 6 - Right forearm | research/bom.md | read | Hosted PDF read (text extracted); 14 component row(s) in research/bom.md. |

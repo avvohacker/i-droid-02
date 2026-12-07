@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fascicolo": 63,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 10",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "COMPLETAMENTO DEL SISTEMA US" },
+    { "page": 15, "title": "MONTAGGIO IL SISTEMA US (CONTINUA)" },
+    { "page": 16, "title": "MONTAGGIO CHIUSURA DEL MARSUPIO" }
+  ],
+  "components": [
+    { "name": "Ricevitore a ultrasuoni", "code": null, "page": 14 }
+  ],
+  "measurements": [],
+  "summary": "Completes the ultrasonic obstacle-detection system (three receivers, two transmitters) and closes the marsupio.",
+  "bytes": 1000975,
+  "sha256": "428ba9f5220888e01a48d158763dea9e435b17446980ce899e0331ec1c82e198",
+  "http_status": 200,
+  "text_layer": true
+}

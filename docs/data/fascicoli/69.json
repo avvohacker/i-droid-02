@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "fascicolo": 69,
+  "title": "BRACCIA E HAND TOOL, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "MONTAGGIO LA SCHEDA D'INTERFACCIA" },
+    { "page": 15, "title": "MONTAGGIO LA SCHEDA D'INTERFACCIA (CONTINUA)" },
+    { "page": 16, "title": "MONTAGGIO LA SCHEDA D'INTERFACCIA (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Parte anteriore del braccio sinistro", "code": null, "page": 14 },
+    { "name": "Coperchio della spalla sinistra", "code": null, "page": 14 },
+    { "name": "Scheda di interfaccia con il modulo Arms", "code": null, "page": 14 },
+    { "name": "7 viti da 2,6x6 mm", "code": null, "page": 14 },
+    { "name": "Parte posteriore del braccio sinistro", "code": null, "page": 14 },
+    { "name": "Parte posteriore del supporto della spalla sinistra", "code": null, "page": 14 },
+    { "name": "Parte anteriore del supporto della spalla sinistra", "code": null, "page": 14 },
+    { "name": "Scheda con mini porta", "code": null, "page": 14 },
+    { "name": "Cavo di collegamento con il modulo Arms", "code": null, "page": 14 },
+    { "name": "4 viti da 3x10 mm", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "7", "unit": "viti da 2,6x6 mm", "page": 14, "context": "componenti allegati" },
+    { "value": "4", "unit": "viti da 3x10 mm", "page": 14, "context": "componenti allegati" },
+    { "value": "2", "unit": "viti da 2,6x6 mm", "page": 15, "context": "fissaggio della scheda d'interfaccia" },
+    { "value": "6", "unit": "V", "page": 15, "context": "socket 1 (batterie ricaricabili)" },
+    { "value": "7,5", "unit": "V", "page": 15, "context": "socket 1 (batterie alcaline)" },
+    { "value": "3", "unit": "V", "page": 15, "context": "socket 4 (alimentazione elettronica)" },
+    { "value": "0", "unit": "V", "page": 15, "context": "riferimento di voltaggio" }
+  ],
+  "summary": "Builds the left arm and interface board; documents supply voltages (6/7,5 V, 3 V, 0 V).",
+  "bytes": 785443,
+  "sha256": "e13a872cb279f85d5476882387221c59a5218e2da10629788d625d5cf8cde648",
+  "http_status": 200,
+  "text_layer": true
+}

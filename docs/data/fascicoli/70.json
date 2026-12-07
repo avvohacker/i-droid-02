@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "fascicolo": 70,
+  "title": "BRACCIA E HAND TOOL, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf",
+  "pages_printed": "08-16",
+  "page_count": 8,
+  "sections": [
+    { "page": 8, "title": "L'AVAMBRACCIO SINISTRO DI I-D01" },
+    { "page": 9, "title": "MONTAGGIO IL SISTEMA A PULSANTE" },
+    { "page": 10, "title": "MONTAGGIO IL SISTEMA A PULSANTE (CONTINUA)" },
+    { "page": 11, "title": "MONTAGGIO IL SUPPORTO PER IL PULSANTE" },
+    { "page": 12, "title": "MONTAGGIO LA MINI PORTA (CONTINUA)" },
+    { "page": 13, "title": "LA RETE NEURALE E LE 'EMOZIONI'" },
+    { "page": 14, "title": "LA RETE NEURALE E LE 'EMOZIONI' (CONTINUA)" },
+    { "page": 15, "title": "LA RETE NEURALE E LE 'EMOZIONI' (CONTINUA)" },
+    { "page": 16, "title": "L'EVOLUZIONE DELLA RETE" }
+  ],
+  "components": [
+    { "name": "Parte interna dell'avambraccio sinistro", "code": null, "page": 8 },
+    { "name": "2 rondelle", "code": null, "page": 8 },
+    { "name": "Tappo del braccio sinistro", "code": null, "page": 8 },
+    { "name": "Parte esterna dell'avambraccio sinistro", "code": null, "page": 8 },
+    { "name": "Albero filettato con testa a croce", "code": null, "page": 8 },
+    { "name": "2 viti da 3x10 mm", "code": null, "page": 8 },
+    { "name": "Dado", "code": null, "page": 8 },
+    { "name": "4 viti da 2,6x6 mm", "code": null, "page": 8 },
+    { "name": "2 coperchi per il giunto del gomito", "code": null, "page": 8 },
+    { "name": "Sistema a due ghiera dentate per il giunto del gomito", "code": null, "page": 8 },
+    { "name": "Molla a spire fitte", "code": null, "page": 8 },
+    { "name": "Molla a spire rade", "code": null, "page": 8 },
+    { "name": "Supporto per il sistema a pulsante", "code": null, "page": 8 },
+    { "name": "Sistema a pulsante", "code": null, "page": 8 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 3x10 mm", "page": 8, "context": "componenti allegati" },
+    { "value": "4", "unit": "viti da 2,6x6 mm", "page": 8, "context": "componenti allegati" },
+    { "value": "2", "unit": "viti da 2,6x6 mm", "page": 11, "context": "fissaggio del supporto per il pulsante" },
+    { "value": "2", "unit": "viti da 2,6x6 mm", "page": 12, "context": "fissaggio della mini porta" },
+    { "value": "20", "unit": "neuroni per lato (reticolo 20x20)", "page": 14, "context": "rete neurale SOM" },
+    { "value": "28", "unit": "stimoli emotivi", "page": 14, "context": "modello emotivo" },
+    { "value": "8", "unit": "stati emotivi", "page": 14, "context": "modello emotivo" }
+  ],
+  "summary": "Builds the left forearm with button and mini-port; documents the emotional neural network (20x20 SOM, 28 stimuli, 8 states).",
+  "bytes": 5099614,
+  "sha256": "fa0e4ecbe69844df04bb6f110e63b819bed705436ad85479dc33bc92f0d8ebcf",
+  "http_status": 200,
+  "text_layer": true
+}

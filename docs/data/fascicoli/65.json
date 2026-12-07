@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fascicolo": 65,
+  "title": "BREADBOARD, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "LA BREADBOARD" },
+    { "page": 15, "title": "MONTAGGIO LA BREADBOARD" },
+    { "page": 16, "title": "MONTAGGIO LA BREADBOARD (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Breadboard per l'espansione della dotazione di I-Droid01", "code": null, "page": 14 }
+  ],
+  "measurements": [],
+  "summary": "Mounts the expansion breadboard on the backpack cover and explains breadboard basics.",
+  "bytes": 922580,
+  "sha256": "e066677512821968bd28fe7d3fdd367a178643a8007fb9ec9f4c6b63b7d25597",
+  "http_status": 200,
+  "text_layer": true
+}
