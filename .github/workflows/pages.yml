@@ -47,6 +47,9 @@ jobs:
       - name: Check measure.md is up to date
         run: python3 tools/build_measurements.py --check
 
+      - name: Check measurement-form.md is up to date
+        run: python3 tools/build_measurement_form.py --check
+
       - name: Check manual is grounded
         run: python3 tools/check_manual.py
 
