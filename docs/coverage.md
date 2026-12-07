@@ -5,7 +5,7 @@ title: Coverage
 
 # Coverage of the 75 fascicoli
 
-Summary: 72 of 75 fascicoli read (96.0%), 0 partially read, 3 not available. Last updated 2026-12-06.
+Summary: 72 of 75 fascicoli hosted and read (96.0%), 60 of 72 have full-text structured cards (83.3%), 0 partially read, 3 not available. Last updated 2026-12-07.
 
 Status values: read (hosted PDF retrieved and text extracted), partially read, not available (HTTP 404 under every filename pattern tried). Sections are the pages of this site that derive from the fascicolo. Source level for availability is L1 (source [23]); the mapping to site sections is our own.
 
@@ -61,16 +61,16 @@ Status values: read (hosted PDF retrieved and text extracted), partially read, n
 | 48 | LOCOMOZIONE-BRAIN & VISION, 6 - Left front wheel transmission | research/bom.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. |
 | 49 | LOCOMOZIONE-BRAIN & VISION, 7 - Base composition | research/bom.md | read | Hosted PDF read (text extracted); 2 component row(s) in research/bom.md. |
 | 50 | LOCOMOZIONE-BRAIN & VISION, 8 - Connection elements | research/bom.md, software.md, software/compatibility.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. |
-| 51 | LOCOMOZIONE-BRAIN & VISION, 9 - CMOS camera cables | research/bom.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. |
-| 52 | LOCOMOZIONE-BRAIN & VISION, 10 - Brain & Vision board | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 53 | LOCOMOZIONE-BRAIN & VISION, 11 - CMOS camera in head | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
-| 54 | COLLAUDO DEL MODULO B&V, 1 - Brain & Vision testing | software.md, software/compatibility.md | read | Hosted PDF read (text extracted); no component rows (testing or software fascicolo). |
-| 55 | COLLAUDO DEL MODULO B&V, 2 - Word sets, voice recognition | assembly/tests.md | read | Hosted PDF read (text extracted); no component rows (testing or software fascicolo). |
-| 56 | LOCOMOZIONE-NAVIGAZIONE, 3 - Right wheel structure | research/bom.md | read | Hosted PDF read (text extracted); 2 component row(s) in research/bom.md. |
-| 57 | LOCOMOZIONE-NAVIGAZIONE, 4 - Wheels completion | research/bom.md | read | Hosted PDF read (text extracted); 2 component row(s) in research/bom.md. |
-| 58 | LOCOMOZIONE-NAVIGAZIONE, 5 - Rear torso part | research/bom.md | read | Hosted PDF read (text extracted); 3 component row(s) in research/bom.md. |
-| 59 | LOCOMOZIONE-NAVIGAZIONE, 6 - Backpack first element | research/bom.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. |
-| 60 | LOCOMOZIONE-NAVIGAZIONE, 7 - Base board | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
+| 51 | LOCOMOZIONE-BRAIN & VISION, 9 - CMOS camera cables | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/51.json. |
+| 52 | LOCOMOZIONE-BRAIN & VISION, 10 - Brain & Vision board | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/52.json. |
+| 53 | LOCOMOZIONE-BRAIN & VISION, 11 - CMOS camera in head | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/53.json. |
+| 54 | COLLAUDO DEL MODULO B&V, 1 - Brain & Vision testing | software.md, software/compatibility.md | read | Full text extracted; structured card in docs/data/fascicoli/54.json. |
+| 55 | COLLAUDO DEL MODULO B&V, 2 - Word sets, voice recognition | assembly/tests.md | read | Full text extracted; structured card in docs/data/fascicoli/55.json. |
+| 56 | LOCOMOZIONE-NAVIGAZIONE, 3 - Right wheel structure | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/56.json. |
+| 57 | LOCOMOZIONE-NAVIGAZIONE, 4 - Wheels completion | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/57.json. |
+| 58 | LOCOMOZIONE-NAVIGAZIONE, 5 - Rear torso part | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/58.json. |
+| 59 | LOCOMOZIONE-NAVIGAZIONE, 6 - Backpack first element | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/59.json. |
+| 60 | LOCOMOZIONE-NAVIGAZIONE, 7 - Base board | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/60.json. |
 | 61 | LOCOMOZIONE-NAVIGAZIONE, 8 - Ultrasonic sensor cylinders | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
 | 62 | LOCOMOZIONE-NAVIGAZIONE, 9 - Second ultrasonic receiver | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |
 | 63 | LOCOMOZIONE-NAVIGAZIONE, 10 - Third ultrasonic receiver | research/bom.md | read | Hosted PDF read (text extracted); 1 component row(s) in research/bom.md. |

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "fascicolo": 53,
+  "title": "LOCOMOZIONE-BRAIN & VISION, 11",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    { "page": 10, "title": "LA TELECAMERA CMOS DI I-D01" },
+    { "page": 11, "title": "LA TELECAMERA CMOS DI I-D01" },
+    { "page": 12, "title": "APERTURA DELLA TESTA" },
+    { "page": 13, "title": "INSTALLAZIONE" },
+    { "page": 14, "title": "INSTALLAZIONE (CONTINUA)" },
+    { "page": 15, "title": "INSTALLAZIONE (CONTINUA)" },
+    { "page": 16, "title": "INSTALLAZIONE (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "CMOS camera", "code": null, "page": 10 },
+    { "name": "2 viti da 2,6x10 mm", "code": null, "page": 13 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,6x10 mm", "page": 13, "context": "fissaggio del supporto della telecamera" }
+  ],
+  "summary": "Installs the CMOS camera in the head and connects it to the Brain & Vision board via the cables from fascicolo 51.",
+  "bytes": 1691934,
+  "sha256": "b51f177b225734b494f518e08be0daca40d6e7ef1f93554c5567111bc5cb2ed6",
+  "http_status": 200,
+  "text_layer": true
+}

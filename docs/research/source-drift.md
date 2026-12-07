@@ -27,3 +27,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 31-40 (ten hosted 
 
 No contradiction with `docs/hardware/` was found in fascicoli 41-50 (ten hosted PDFs). Fascicolo 47 re-states the Brain & Vision board specifications (32-bit 150 MHz processor, 16 MB RAM, 16 MB Flash, USB transceiver at 12 Mb/s) and notes the processor is suited to battery-powered devices, consistent with `docs/hardware/modules/brain-vision.md`; fascicolo 46 re-states the CMOS camera (640x480, 30 fps, 9-bit, RGB 5:6:5), consistent with the same module page. No fascicolo in this range re-states battery voltages, charger details or the eight-AA compartment. Structured cards are in `docs/data/fascicoli/41.json` to `docs/data/fascicoli/50.json`.
 
+## Fascicoli 51-60
+
+No contradiction with `docs/hardware/` was found in fascicoli 51-60 (ten hosted PDFs). Fascicolo 54 re-states that the display menu shows battery logic and battery motors voltages (no numeric value given) and temperature, consistent with `docs/hardware/power.md`; fascicolo 59 mentions the battery compartment cover removal. No fascicolo in this range introduces or re-states the power/battery module specifications (voltages, charger, eight-AA compartment); those remain documented only in fascicolo 13/14/23. Structured cards are in `docs/data/fascicoli/51.json` to `docs/data/fascicoli/60.json`.
+

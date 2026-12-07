@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fascicolo": 54,
+  "title": "COLLAUDO DEL MODULO B&V, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    { "page": 11, "title": "TEST DEL MODULO BRAIN & VISION" },
+    { "page": 12, "title": "LA PROCEDURA DI INIZIALIZZAZIONE" },
+    { "page": 13, "title": "TEST DEL MODULO BRAIN & VISION" },
+    { "page": 14, "title": "TEST DEL MODULO BRAIN & VISION" },
+    { "page": 15, "title": "TEST DEL MODULO BRAIN & VISION" },
+    { "page": 16, "title": "LOCOMOZIONE-NAVIGAZIONE, 1" }
+  ],
+  "components": [
+    { "name": "Elemento esterno della ruota sinistra", "code": null, "page": 16 },
+    { "name": "Elemento interno della ruota sinistra", "code": null, "page": 16 }
+  ],
+  "measurements": [],
+  "summary": "Tests the Brain & Vision module (initialization, display menu, voice Word Sets); starts left front wheel structure.",
+  "bytes": 824361,
+  "sha256": "00e48309b4b2dc7b44bb367c8cb8641cb8a1810e15eb17ee1fc1334bd2a206d9",
+  "http_status": 200,
+  "text_layer": true
+}

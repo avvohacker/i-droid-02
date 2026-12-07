@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "fascicolo": 55,
+  "title": "COLLAUDO DEL MODULO B&V, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    { "page": 11, "title": "PAROLE E IMMAGINI CON IL B&V" },
+    { "page": 12, "title": "PAROLE E IMMAGINI CON IL B&V" },
+    { "page": 13, "title": "PAROLE E IMMAGINI CON IL B&V" },
+    { "page": 14, "title": "PAROLE E IMMAGINI CON IL B&V" },
+    { "page": 15, "title": "PAROLE E IMMAGINI CON IL B&V" },
+    { "page": 16, "title": "LOCOMOZIONE-NAVIGAZIONE, 2" }
+  ],
+  "components": [
+    { "name": "Pneumatico per la ruota sinistra", "code": null, "page": 16 },
+    { "name": "4 viti da 3x10 mm", "code": null, "page": 16 }
+  ],
+  "measurements": [
+    { "value": "4", "unit": "viti da 3x10 mm", "page": 16, "context": "componenti allegati" }
+  ],
+  "summary": "Documents voice Word Sets and PC/phone control software; adds left front wheel tire.",
+  "bytes": 890281,
+  "sha256": "5c2e7c4ef06f9ba5146c4f1638425a387e656a8fb3b853028436f46ae60d15d0",
+  "http_status": 200,
+  "text_layer": true
+}

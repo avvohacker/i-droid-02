@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "fascicolo": 52,
+  "title": "LOCOMOZIONE-BRAIN & VISION, 10",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    { "page": 11, "title": "LA SCHEDA DEL BRAIN & VISION" },
+    { "page": 12, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA" },
+    { "page": 13, "title": "LA SCHEDA DEL BRAIN & VISION" },
+    { "page": 14, "title": "MONTAGGIO SU I-D01" },
+    { "page": 15, "title": "MONTAGGIO INSTALLAZIONE DELL'OS" },
+    { "page": 16, "title": "MONTAGGIO INSTALLAZIONE DELL'OS (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Scheda elettronica del modulo Brain & Vision", "code": null, "page": 11 },
+    { "name": "2 viti da 2x6 mm", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2x6 mm", "page": 14, "context": "fissaggio della scheda del B&V" }
+  ],
+  "summary": "Installs the Brain & Vision board on the Motherboard and flashes its operating system via serial/USB cables.",
+  "bytes": 1623963,
+  "sha256": "42d773fccc223fdbb964d0c1d624f7ac1ad8890fdf5e6e4cca4ed7d68e3bc961",
+  "http_status": 200,
+  "text_layer": true
+}

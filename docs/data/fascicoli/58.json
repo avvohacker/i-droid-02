@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fascicolo": 58,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "PARTE POSTERIORE DEL TORSO" },
+    { "page": 15, "title": "PARTE POSTERIORE DEL TORSO" },
+    { "page": 16, "title": "MONTAGGIO IL TORSO (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Parte posteriore del torso", "code": null, "page": 14 },
+    { "name": "Supporto per cavi", "code": null, "page": 14 },
+    { "name": "6 viti da 3x10 mm", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "6", "unit": "viti da 3x10 mm", "page": 14, "context": "componenti allegati" }
+  ],
+  "summary": "Adds the rear torso part and cable support; trial assembly of the torso halves.",
+  "bytes": 553316,
+  "sha256": "1d227842e2d23f0b8fec96cd50f2546804e6152ff8e1b99b33bbe8edd1bf1272",
+  "http_status": 200,
+  "text_layer": true
+}

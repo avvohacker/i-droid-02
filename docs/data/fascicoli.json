@@ -512,7 +512,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 6 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/51.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 52,
@@ -521,7 +521,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/52.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 53,
@@ -530,7 +530,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/53.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 54,
@@ -540,7 +540,7 @@
         "software/compatibility.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); no component rows (testing or software fascicolo)."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/54.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 55,
@@ -549,7 +549,7 @@
         "assembly/tests.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); no component rows (testing or software fascicolo)."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/55.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 56,
@@ -558,7 +558,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/56.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 57,
@@ -567,7 +567,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 2 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/57.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 58,
@@ -576,7 +576,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 3 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/58.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 59,
@@ -585,7 +585,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 4 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/59.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 60,
@@ -594,7 +594,7 @@
         "research/bom.md"
       ],
       "status": "read",
-      "note": "Hosted PDF read (text extracted); 1 component row(s) in research/bom.md."
+      "note": "Full text extracted; structured card in docs/data/fascicoli/60.json (bytes and SHA-256 recorded)."
     },
     {
       "number": 61,

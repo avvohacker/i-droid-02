@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "fascicolo": 57,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "LOCOMOZIONE-NAVIGAZIONE, 4" },
+    { "page": 15, "title": "MONTAGGIO LA RUOTA DESTRA" },
+    { "page": 16, "title": "LA BASE DEL ROBOT" }
+  ],
+  "components": [
+    { "name": "Pneumatico per la ruota destra", "code": null, "page": 14 },
+    { "name": "4 viti da 3x10 mm", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "4", "unit": "viti da 3x10 mm", "page": 14, "context": "componenti allegati" }
+  ],
+  "summary": "Adds right front wheel tire and completes the mechanical base (three wheels, motors, transmission).",
+  "bytes": 548263,
+  "sha256": "f63894de9bcefd4ab1132095317c1e1b25b37e8518a1e77312a7e4719698e845",
+  "http_status": 200,
+  "text_layer": true
+}

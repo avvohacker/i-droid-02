@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "fascicolo": 51,
+  "title": "LOCOMOZIONE-BRAIN & VISION, 9",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    { "page": 13, "title": "I CAVI PER LA CMOS CAMERA" },
+    { "page": 14, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" },
+    { "page": 15, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" },
+    { "page": 16, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" }
+  ],
+  "components": [
+    { "name": "2 viti da 2,6x10 mm", "code": null, "page": 13 },
+    { "name": "Cavo a dieci fili blu", "code": null, "page": 13 },
+    { "name": "Supporto per la telecamera", "code": null, "page": 13 },
+    { "name": "Cilindro cavo per la telecamera", "code": null, "page": 13 },
+    { "name": "Scheda elettronica per la telecamera", "code": null, "page": 13 },
+    { "name": "Cavo a otto fili blu", "code": null, "page": 13 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,6x10 mm", "page": 13, "context": "componenti allegati" }
+  ],
+  "summary": "Adds CMOS camera cables, support, hollow cylinder and interface board; documents the Visual C-like Editor programming environment.",
+  "bytes": 804390,
+  "sha256": "34beeefb4d3a5dfc6b9f449da22f4eac068e705f805a8b4ee897a7fb0217f50d",
+  "http_status": 200,
+  "text_layer": true
+}

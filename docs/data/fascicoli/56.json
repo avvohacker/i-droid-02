@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "fascicolo": 56,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "I COMPONENTI PER LA RUOTA DESTRA" },
+    { "page": 15, "title": "I COMPONENTI PER LA RUOTA DESTRA" },
+    { "page": 16, "title": "MONTAGGIO" }
+  ],
+  "components": [
+    { "name": "Elemento esterno della ruota destra", "code": null, "page": 14 },
+    { "name": "Elemento interno della ruota destra", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "4", "unit": "viti da 3x10 mm", "page": 16, "context": "fissaggio della ruota sinistra" }
+  ],
+  "summary": "Adds right front wheel structure elements; assembles the left front wheel.",
+  "bytes": 827254,
+  "sha256": "d767c96bbbea805a4fdeee6ec09c72c8058f0eb2b44ee83dc526b95de5fc2a10",
+  "http_status": 200,
+  "text_layer": true
+}

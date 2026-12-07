@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "fascicolo": 60,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 7",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "LA SCHEDA DEL MODULO BASE" },
+    { "page": 15, "title": "LA SCHEDA DEL MODULO BASE" },
+    { "page": 16, "title": "LA SCHEDA DEL MODULO BASE" }
+  ],
+  "components": [
+    { "name": "Scheda elettronica del modulo Base", "code": null, "page": 14 }
+  ],
+  "measurements": [],
+  "summary": "Adds the Base module board and cables its wheel, LED and motor connections.",
+  "bytes": 601705,
+  "sha256": "a0cc602ca96dd8ae97a4acd4cfa475766128a6f6b4db21ac8b091becfe9f7284",
+  "http_status": 200,
+  "text_layer": true
+}

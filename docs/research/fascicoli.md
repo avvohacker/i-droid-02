@@ -24,6 +24,9 @@ Fascicoli 21-27 and 30 were downloaded from the URLs above, verified as PDF, and
 
 Fascicoli 41-50 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [41](../data/fascicoli/41.json), [42](../data/fascicoli/42.json), [43](../data/fascicoli/43.json), [44](../data/fascicoli/44.json), [45](../data/fascicoli/45.json), [46](../data/fascicoli/46.json), [47](../data/fascicoli/47.json), [48](../data/fascicoli/48.json), [49](../data/fascicoli/49.json), [50](../data/fascicoli/50.json). All ten have a text layer; no OCR was used. No contradiction with `docs/hardware/` was found for these ten.
 
+## Full-text reading (fascicoli 51-60)
+
+Fascicoli 51-60 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [51](../data/fascicoli/51.json), [52](../data/fascicoli/52.json), [53](../data/fascicoli/53.json), [54](../data/fascicoli/54.json), [55](../data/fascicoli/55.json), [56](../data/fascicoli/56.json), [57](../data/fascicoli/57.json), [58](../data/fascicoli/58.json), [59](../data/fascicoli/59.json), [60](../data/fascicoli/60.json). All ten have a text layer; no OCR was used. No contradiction with `docs/hardware/` was found for these ten; no fascicolo in this range introduces a power/battery module (only battery-voltage display and battery compartment are mentioned).
 
 ## Full-text reading (fascicoli 31-40)
 

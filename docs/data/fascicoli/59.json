@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "fascicolo": 59,
+  "title": "LOCOMOZIONE-NAVIGAZIONE, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "LA PRIMA PARTE DELLO ZAINO" },
+    { "page": 15, "title": "LA PRIMA PARTE DELLO ZAINO" },
+    { "page": 16, "title": "MONTAGGIO IL RETRO DEL TORSO E LO ZAINO" }
+  ],
+  "components": [
+    { "name": "Parte interna della scatola dello zaino", "code": null, "page": 14 },
+    { "name": "4 viti da 3x8 mm", "code": null, "page": 14 },
+    { "name": "6 viti da 2,6x8 mm di tipo flangiato", "code": null, "page": 14 },
+    { "name": "2 viti da 2,3x6 mm", "code": null, "page": 14 }
+  ],
+  "measurements": [
+    { "value": "4", "unit": "viti da 3x8 mm", "page": 14, "context": "componenti allegati" },
+    { "value": "6", "unit": "viti da 2,6x8 mm", "page": 14, "context": "componenti allegati (tipo flangiato)" },
+    { "value": "2", "unit": "viti da 2,3x6 mm", "page": 14, "context": "componenti allegati" }
+  ],
+  "summary": "Adds the first half of the backpack box and screws; shows battery compartment removal for ultrasonic sensor installation.",
+  "bytes": 534734,
+  "sha256": "470fdc103fb024913d33669bee926cf63e224c4e855ab7259cdb3644c445418b",
+  "http_status": 200,
+  "text_layer": true
+}
