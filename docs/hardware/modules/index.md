@@ -25,12 +25,12 @@ This page gives, for each of the seven electronic modules, the components identi
 | Motherboard | Freescale MC68HC908AP8 | L2 | Public (NXP) |
 | Motherboard | Xiamen Ocular GDM1602H 16x2 LCD | L2 | Not found |
 
-## Summary
+## Derived summary (not evidence)
 
-- Components identified per module: Brain & Vision 2, Bluetooth 1, Voice 1, Arms controller 2, Base controller 2, Head controller 3, Motherboard 2 (13 component-module pairs in total).
-- Components with a public datasheet found: 10 of 13.
-- Components with no public datasheet found in this search: 3 (CMOS image sensor designations, ultrasonic pair, LCD module).
-- Components explicitly obsolete: 2 (TSAL7600, RSC-4128). The MCUs are legacy devices whose production status was not verified here; the LM35 and TSOP32238 are current parts.
+- Derived summary: components identified per module: Brain & Vision 2, Bluetooth 1, Voice 1, Arms controller 2, Base controller 2, Head controller 3, Motherboard 2 (13 component-module pairs in total).
+- Derived summary: components with a public datasheet found: 10 of 13.
+- Derived summary: components with no public datasheet found in this search: 3 (CMOS image sensor designations, ultrasonic pair, LCD module).
+- Derived summary: components explicitly obsolete: 2 (TSAL7600, RSC-4128). The MCUs are legacy devices whose production status was not verified here; the LM35 and TSOP32238 are current parts.
 
 ## Related pages
 

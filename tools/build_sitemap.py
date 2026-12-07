@@ -11,6 +11,7 @@ same path with a .html extension. The last modification date comes from git.
 """
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -57,12 +58,49 @@ def render(pages):
     return "\n".join(lines) + "\n"
 
 
+def page_url_to_relative(url):
+    if url.startswith(BASE_URL + "/"):
+        return url[len(BASE_URL) + 1:]
+    return url
+
+
+def collect_linked_pages():
+    """Relative page paths reached by Markdown links in published pages."""
+    linked = set()
+    link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    for path in DOCS.rglob("*.md"):
+        if any(part.startswith("_") for part in path.relative_to(DOCS).parts):
+            continue
+        text = path.read_text(encoding="utf-8")
+        for match in link_re.finditer(text):
+            target = match.group(1).strip().split("#", 1)[0].split("?", 1)[0]
+            if not target or "://" in target or target.startswith("mailto:"):
+                continue
+            try:
+                resolved = (path.parent / target).resolve()
+                relative = resolved.relative_to(DOCS.resolve())
+            except (ValueError, OSError):
+                continue
+            if relative.suffix == ".md":
+                relative = relative.with_suffix(".html")
+            linked.add(relative.as_posix())
+    return linked
+
+
+def collect_sitemap_pages(text):
+    pages = set()
+    for match in re.finditer(r"<loc>([^<]+)</loc>", text):
+        pages.add(page_url_to_relative(match.group(1).strip()))
+    return pages
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit non-zero if sitemap.xml is out of date")
     args = parser.parse_args()
 
-    content = render(collect_pages())
+    pages = collect_pages()
+    content = render(pages)
 
     if args.check:
         try:
@@ -72,7 +110,23 @@ def main():
         if existing != content:
             print("sitemap.xml is out of date", file=sys.stderr)
             sys.exit(1)
-        print(f"sitemap is up to date ({len(collect_pages())} urls)")
+
+        # Reachability check: every generated page must be reachable through
+        # a link in some published page or through an entry in sitemap.xml.
+        generated = {page_url_to_relative(url) for url, _ in pages}
+        linked = collect_linked_pages()
+        sitemap_pages = collect_sitemap_pages(existing)
+        reachable = linked | sitemap_pages
+        unreachable = sorted(generated - reachable)
+        if unreachable:
+            print("unreachable generated pages:", file=sys.stderr)
+            for page in unreachable:
+                print(f"  {page}", file=sys.stderr)
+            sys.exit(1)
+        print(
+            f"sitemap is up to date ({len(pages)} urls); "
+            f"all generated pages reachable"
+        )
         return
 
     OUTPUT.write_text(content, encoding="utf-8")

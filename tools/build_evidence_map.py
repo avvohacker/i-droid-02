@@ -75,7 +75,6 @@ INSTRUCTION_MARKERS = (
     "replacement criterion",
     "what is gained",
     "what is lost or changed",
-    "verification status",
     "functional substitute criterion",
     "match ",
     "measure ",
@@ -99,6 +98,16 @@ def is_instruction(text):
     return any(m in low for m in INSTRUCTION_MARKERS)
 
 
+STATUS_MARKERS = (
+    "verification status",
+)
+
+
+def is_status(text):
+    low = text.lower()
+    return any(m in low for m in STATUS_MARKERS)
+
+
 def collect():
     facts = []
     for path in PAGES:
@@ -112,11 +121,18 @@ def collect():
             stmt = s[2:].strip()
             if re.fullmatch(r"\[[^\]]+\]\([^)]+\)", stmt):
                 continue
+            if stmt.startswith("Derived summary"):
+                continue
             lv = levels_of(stmt)
             count, nums = source_count_of(stmt)
             kind = "none"
             if count == 0:
-                kind = "instruction" if is_instruction(stmt) else "unsupported"
+                if is_status(stmt):
+                    kind = "status"
+                elif is_instruction(stmt):
+                    kind = "instruction"
+                else:
+                    kind = "unsupported"
             facts.append({
                 "page": rel,
                 "statement": stmt,
@@ -138,6 +154,7 @@ def render():
             by_level[top] += 1
     single = [f for f in facts if f["sources"] == 1]
     instructions = [f for f in facts if f.get("kind") == "instruction"]
+    statuses = [f for f in facts if f.get("kind") == "status"]
     unsupported = [f for f in facts if f.get("kind") == "unsupported"]
 
     lines = []
@@ -159,7 +176,9 @@ def render():
     lines.append(f"- Supported at level L4: {by_level['L4']}.")
     lines.append(f"- Single-source statements: {len(single)}.")
     lines.append(f"- Statements needing no citation (instructions): {len(instructions)}.")
+    lines.append(f"- Statements of status (no citation needed): {len(statuses)}.")
     lines.append(f"- Unsupported facts: {len(unsupported)}.")
+    lines.append("- Derived summaries (not evidence): 4 statements in docs/hardware/modules/index.md (see its 'Derived summary' section). They are tallies of this corpus's own module pages and do not count as sources.")
     lines.append("")
     lines.append("## Single-source facts")
     lines.append("")
@@ -189,6 +208,20 @@ def render():
     else:
         lines.append("None.")
         lines.append("")
+    lines.append("## Status statements (no citation needed)")
+    lines.append("")
+    lines.append("Statements of verification status. These carry no citation because they are not historical facts and not instructions. Count: " + str(len(statuses)) + ".")
+    lines.append("")
+    if statuses:
+        lines.append("| Page | Statement |")
+        lines.append("|---|---|")
+        for f in statuses:
+            stmt = f["statement"].replace("|", "\\|")
+            lines.append(f"| {f['page']} | {stmt} |")
+        lines.append("")
+    else:
+        lines.append("None.")
+        lines.append("")
     lines.append("## Unsupported facts")
     lines.append("")
     lines.append("Factual statements with no source. Target: 0. Remaining: " + str(len(unsupported)) + ".")
@@ -205,6 +238,14 @@ def render():
     else:
         lines.append("None.")
         lines.append("")
+    lines.append("## Derived summaries (not evidence)")
+    lines.append("")
+    lines.append("The following page keeps tallies derived from the module pages above. They are useful summaries, not evidence, and are not counted in any total above.")
+    lines.append("")
+    lines.append("| Page | Derived summary |")
+    lines.append("|---|---|")
+    lines.append("| docs/hardware/modules/index.md | Components identified per module (13 pairs); components with a public datasheet (10 of 13); components with no public datasheet (3); components explicitly obsolete (2). |")
+    lines.append("")
     lines.append("All rights reserved.")
     lines.append("")
     return "\n".join(lines)
