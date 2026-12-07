@@ -99,25 +99,15 @@ def main():
     parser.add_argument("--check", action="store_true", help="validate measures/links.yaml")
     args = parser.parse_args()
 
-    try:
-        errors = validate()
-    except Exception as exc:
-        import traceback
-        from pathlib import Path
-        Path("docs/data/wg_debug.txt").write_text("EXCEPTION:\n" + traceback.format_exc(), encoding="utf-8")
-        raise
+    errors = validate()
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
-        from pathlib import Path
-        Path("docs/data/wg_debug.txt").write_text("ERRORS:\n" + "\n".join(errors), encoding="utf-8")
         sys.exit(1)
     try:
         links = load_links()
     except Exception:
         links = []
-    from pathlib import Path
-    Path("docs/data/wg_debug.txt").write_text("OK", encoding="utf-8")
     print(f"measures/links.yaml is valid ({len(links)} links)")
 
 
