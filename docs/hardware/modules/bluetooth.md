@@ -28,7 +28,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
-- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 MHz, 79 channels of 1 MHz, 1-3 Mbps throughput, 1-100 m range.
+- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels of 1 MHz, 1-3 Mbps throughput, 1-100 m range.
 
 ## Mounting location
 

@@ -36,4 +36,17 @@ What would close it: a measurement on a real unit (RSSI / link drop distance in 
 
 What would close it: a photograph of the battery compartment of a real i-Droid 01 unit showing the cell size and the holder, or an official De Agostini document stating the cell type. The L0 observation supports AA, but it is a single observation and is recorded as such; the L2 value is retained as RoboTech's data.
 
+
+## 3. Bluetooth frequency unit: MHz vs GHz
+
+| Source | Location | Statement |
+|---|---|---|
+| Fascicolo | fascicolo 40, p. 16 | "appartenenti all'intervallo compreso all'incirca tra i 2.400 e i 2.485 MHz" (frequencies in the interval approximately between 2.400 and 2.485 MHz) |
+| Fascicolo (structured data) | docs/data/fascicoli/40.json, measurement on p. 16 | value "2.400-2.485", unit "MHz", context "intervallo di frequenze radio usato dal Bluetooth [sic]" |
+| Hardware document | bluetooth.md | "2.400-2.485 GHz (the fascicolo prints MHz)" |
+| Hardware document | coherence-audit-full.md | "2.400-2.485 GHz (the fascicolo prints MHz)" |
+
+What would close it: nothing further; 2.400-2.485 MHz is not a valid Bluetooth band, so the printed unit is an error in the fascicolo. The hardware documents therefore state the correct unit (GHz) and record that the fascicolo prints MHz. The fascicolo card keeps the printed value with the [sic] annotation.
+
+
 All rights reserved.

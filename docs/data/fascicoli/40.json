@@ -1,95 +1,95 @@
 {
-  "version": 1,
-  "fascicolo": 40,
-  "title": "LOCOMOZIONE-BLUETOOTH, 7",
-  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf",
-  "pages_printed": "14-16",
-  "page_count": 3,
-  "sections": [
-    {
-      "page": 14,
-      "title": "LA RUOTA PASSIVA DI I-DROID01"
-    },
-    {
-      "page": 15,
-      "title": "LA RUOTA PASSIVA DI I-DROID01; MONTAGGIO PASSAGGI PRELIMINARI"
-    },
-    {
-      "page": 16,
-      "title": "INTRODUZIONE AL BLUETOOTH"
-    }
-  ],
-  "components": [
-    {
-      "name": "2 coperchi laterali della ruota",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Parte inferiore della struttura della ruota",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Parte superiore della struttura della ruota",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Asse metallico",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Supporto cilindrico",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Ruota",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Vite con rondelle",
-      "code": null,
-      "page": 14
-    },
-    {
-      "name": "Bustina di grasso lubrificante",
-      "code": null,
-      "page": 14
-    }
-  ],
-  "measurements": [
-    {
-      "value": "2.400-2.485",
-      "unit": "MHz",
-      "page": 16,
-      "context": "intervallo di frequenze radio usato dal Bluetooth"
-    },
-    {
-      "value": "79",
-      "unit": "canali",
-      "page": 16,
-      "context": "canali da 1 MHz nel Bluetooth"
-    },
-    {
-      "value": "1-100",
-      "unit": "m",
-      "page": 16,
-      "context": "distanza coperta dal segnale Bluetooth"
-    },
-    {
-      "value": "1-3",
-      "unit": "Mbps",
-      "page": 16,
-      "context": "velocità di trasmissione dati Bluetooth"
-    }
-  ],
-  "summary": "Adds the passive rear wheel parts (two side covers, upper/lower structure, metal axle, cylindrical support, wheel, screw with washers, grease) and introduces Bluetooth (2.400-2.485 MHz, 79 channels, 1-100 m, 1-3 Mbps) and the Bluetooth SIG history.",
-  "bytes": 1097738,
-  "sha256": "abf38ce79c8e25d282d7714ea6f3888dd519c6eae2beac2c6bb4062ccfd11f9b",
-  "http_status": 200,
-  "text_layer": true
+    "version": 1,
+    "fascicolo": 40,
+    "title": "LOCOMOZIONE-BLUETOOTH, 7",
+    "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf",
+    "pages_printed": "14-16",
+    "page_count": 3,
+    "sections": [
+        {
+            "page": 14,
+            "title": "LA RUOTA PASSIVA DI I-DROID01"
+        },
+        {
+            "page": 15,
+            "title": "LA RUOTA PASSIVA DI I-DROID01; MONTAGGIO PASSAGGI PRELIMINARI"
+        },
+        {
+            "page": 16,
+            "title": "INTRODUZIONE AL BLUETOOTH"
+        }
+    ],
+    "components": [
+        {
+            "name": "2 coperchi laterali della ruota",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Parte inferiore della struttura della ruota",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Parte superiore della struttura della ruota",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Asse metallico",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Supporto cilindrico",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Ruota",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Vite con rondelle",
+            "code": null,
+            "page": 14
+        },
+        {
+            "name": "Bustina di grasso lubrificante",
+            "code": null,
+            "page": 14
+        }
+    ],
+    "measurements": [
+        {
+            "value": "2.400-2.485",
+            "unit": "MHz",
+            "page": 16,
+            "context": "intervallo di frequenze radio usato dal Bluetooth [sic]"
+        },
+        {
+            "value": "79",
+            "unit": "canali",
+            "page": 16,
+            "context": "canali da 1 MHz nel Bluetooth"
+        },
+        {
+            "value": "1-100",
+            "unit": "m",
+            "page": 16,
+            "context": "distanza coperta dal segnale Bluetooth"
+        },
+        {
+            "value": "1-3",
+            "unit": "Mbps",
+            "page": 16,
+            "context": "velocità di trasmissione dati Bluetooth"
+        }
+    ],
+    "summary": "Adds the passive rear wheel parts (two side covers, upper/lower structure, metal axle, cylindrical support, wheel, screw with washers, grease) and introduces Bluetooth (2.400-2.485 MHz, 79 channels, 1-100 m, 1-3 Mbps) and the Bluetooth SIG history.",
+    "bytes": 1097738,
+    "sha256": "abf38ce79c8e25d282d7714ea6f3888dd519c6eae2beac2c6bb4062ccfd11f9b",
+    "http_status": 200,
+    "text_layer": true
 }
