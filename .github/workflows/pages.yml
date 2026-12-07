@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
   actions: write
@@ -63,6 +63,11 @@ jobs:
           cat docs/data/wg_debug.txt 2>/dev/null || echo "no debug file"
           echo "=== direct run ==="
           python3 tools/check_measure_links.py; echo "exit=$?"
+          git config user.name "debug"
+          git config user.email "debug@local"
+          git add docs/data/wg_debug.txt 2>/dev/null || true
+          git commit -m "debug: capture" 2>/dev/null || true
+          git push 2>/dev/null || true
 
       - name: Check manual is grounded
         run: python3 tools/check_manual.py
