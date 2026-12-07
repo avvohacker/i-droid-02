@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "fascicolo": 49,
+  "title": "LOCOMOZIONE-BRAIN & VISION, 7",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf",
+  "pages_printed": "09-16",
+  "page_count": 8,
+  "sections": [
+    { "page": 9, "title": "COMPOSIZIONE DELLA BASE" },
+    { "page": 10, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 11, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 12, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 13, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 14, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 15, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
+    { "page": 16, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" }
+  ],
+  "components": [
+    { "name": "Coperchio in plastica per le pulegge", "code": null, "page": 9 },
+    { "name": "3 viti da 3x10 mm", "code": null, "page": 9 }
+  ],
+  "measurements": [
+    { "value": "3", "unit": "viti da 3x10 mm", "page": 9, "context": "componenti allegati" },
+    { "value": "7", "unit": "viti da 3x10 mm", "page": 16, "context": "composizione del bacino" },
+    { "value": "4", "unit": "viti da 3,8x8 mm", "page": 16, "context": "fissaggio del supporto posteriore" }
+  ],
+  "summary": "Composes the robot base (pelvis, rear wheel support, pouch) using the piston system, rear wheel and cable board; 3x10 and 3.8x8 mm screws.",
+  "bytes": 6719991,
+  "sha256": "82757cdbf5592a695497e595f67ba6630b851da20a0394e0ba7aa7e623ed833a",
+  "http_status": 200,
+  "text_layer": true
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "fascicolo": 44,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "CONTROLLARE I-D01 VIA TELEFONO" },
+    { "page": 15, "title": "CONTROLLARE I-D01 VIA TELEFONO - AZIONI" },
+    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 2 - PARTE SINISTRA DEL SUPPORTO" }
+  ],
+  "components": [
+    { "name": "Parte sinistra del supporto posteriore", "code": null, "page": 16 }
+  ],
+  "measurements": [
+    { "value": "16", "unit": "secondi", "page": 15, "context": "durata massima di registrazione di un messaggio vocale" }
+  ],
+  "summary": "Documents the mobile phone control software functions and adds the left half of the rear wheel support.",
+  "bytes": 2196426,
+  "sha256": "3e5bd14cc8428142ad593b6e17f429c83198ffd3dd03f7d012f2333d292c76a2",
+  "http_status": 200,
+  "text_layer": true
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "fascicolo": 47,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "'CERVELLO E VISIONE' DI I-DROID01" },
+    { "page": 15, "title": "'CERVELLO E VISIONE' DI I-DROID01" },
+    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 5 - IL MOTORE DELLA RUOTA SINISTRA" }
+  ],
+  "components": [
+    { "name": "Processore Freescale a 32 bit (150 MHz)", "code": null, "page": 14 },
+    { "name": "Memoria RAM Samsung (16 MB)", "code": null, "page": 14 },
+    { "name": "Memoria Flash Spansion (16 MB)", "code": null, "page": 15 },
+    { "name": "Transceiver USB (12 Mb/s)", "code": null, "page": 15 },
+    { "name": "Motore elettrico per la ruota anteriore sinistra", "code": null, "page": 16 },
+    { "name": "3 viti da 2,6x8 mm", "code": null, "page": 16 },
+    { "name": "2 viti da 2,6x4 mm", "code": null, "page": 16 },
+    { "name": "Supporto per l'albero di movimento", "code": null, "page": 16 }
+  ],
+  "measurements": [
+    { "value": "32", "unit": "bit", "page": 14, "context": "processore a 32 bit" },
+    { "value": "150", "unit": "MHz", "page": 14, "context": "frequenza del processore" },
+    { "value": "16", "unit": "MB", "page": 14, "context": "capacità RAM" },
+    { "value": "133", "unit": "MHz", "page": 15, "context": "massima frequenza RAM" },
+    { "value": "16", "unit": "MB", "page": 15, "context": "capacità Flash" },
+    { "value": "20", "unit": "anni", "page": 15, "context": "ritenzione dati Flash" },
+    { "value": "100", "unit": "ns", "page": 15, "context": "tempo di accesso Flash" },
+    { "value": "240", "unit": "microsecondi", "page": 15, "context": "tempo di scrittura Flash per 16 bit" },
+    { "value": "12", "unit": "Mb/s", "page": 15, "context": "velocità transceiver USB" },
+    { "value": "3", "unit": "viti da 2,6x8 mm", "page": 16, "context": "componenti allegati" },
+    { "value": "2", "unit": "viti da 2,6x4 mm", "page": 16, "context": "componenti allegati" }
+  ],
+  "summary": "Details the Brain & Vision board (32-bit 150 MHz CPU, 16 MB RAM/Flash, USB transceiver) and adds the left front wheel motor with screws and shaft support.",
+  "bytes": 2757627,
+  "sha256": "d26ef7a7c712b85fd9c2edc675ed07eb999712a8cf01bbf3c096c0535793d07b",
+  "http_status": 200,
+  "text_layer": true
+}

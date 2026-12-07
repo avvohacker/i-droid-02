@@ -23,3 +23,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 21-30 (eight hoste
 
 No contradiction with `docs/hardware/` was found in fascicoli 31-40 (ten hosted PDFs). Fascicolo 33 re-states that the Voice board is powered by the Motherboard through the six-wire white cable and that the marsupio must be disconnected before handling, consistent with `docs/hardware/power.md` and `docs/hardware/modules/voice.md`. No fascicolo in this range re-states battery voltages or charger details; fascicolo 39 notes that the ultrasonic sensors work best with the basin lowered, consistent with the navigation description. Structured cards are in `docs/data/fascicoli/31.json` to `docs/data/fascicoli/40.json`.
 
+## Fascicoli 41-50
+
+No contradiction with `docs/hardware/` was found in fascicoli 41-50 (ten hosted PDFs). Fascicolo 47 re-states the Brain & Vision board specifications (32-bit 150 MHz processor, 16 MB RAM, 16 MB Flash, USB transceiver at 12 Mb/s) and notes the processor is suited to battery-powered devices, consistent with `docs/hardware/modules/brain-vision.md`; fascicolo 46 re-states the CMOS camera (640x480, 30 fps, 9-bit, RGB 5:6:5), consistent with the same module page. No fascicolo in this range re-states battery voltages, charger details or the eight-AA compartment. Structured cards are in `docs/data/fascicoli/41.json` to `docs/data/fascicoli/50.json`.
+

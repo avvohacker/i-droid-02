@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "fascicolo": 48,
+  "title": "LOCOMOZIONE-BRAIN & VISION, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    { "page": 10, "title": "LOCOMOZIONE-BRAIN & VISION, 6 - LA PARTE SINISTRA DEL BACINO" },
+    { "page": 11, "title": "LA PARTE SINISTRA DEL BACINO" },
+    { "page": 12, "title": "MONTAGGIO I LED E L'ENCODER" },
+    { "page": 13, "title": "LA PARTE SINISTRA DEL BACINO - MONTAGGIO" },
+    { "page": 14, "title": "MONTAGGIO LA PULEGGIA E LE RUOTE" },
+    { "page": 15, "title": "L'ALBERO DI MOVIMENTO" },
+    { "page": 16, "title": "L'ALBERO DI MOVIMENTO (CONTINUA)" }
+  ],
+  "components": [
+    { "name": "Parte sinistra del bacino", "code": null, "page": 10 },
+    { "name": "Cavo di collegamento per il circuito dell'encoder", "code": null, "page": 10 },
+    { "name": "Scheda per cavi di collegamento", "code": null, "page": 10 },
+    { "name": "3 viti da 3x10 mm", "code": null, "page": 10 },
+    { "name": "Cavo di collegamento per il motore", "code": null, "page": 10 },
+    { "name": "Cavo di collegamento per i LED", "code": null, "page": 10 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,6x4 mm", "page": 11, "context": "fissaggio del motore" },
+    { "value": "1", "unit": "vite da 2,6x8 mm", "page": 13, "context": "fissaggio del supporto per i cavi" },
+    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 16, "context": "fissaggio dell'elemento di connessione" }
+  ],
+  "summary": "Adds the left half of the pelvis with motor, LEDs, encoder, transmission pulleys and shaft; cable board and three 3x10 mm screws.",
+  "bytes": 4901294,
+  "sha256": "ba568a1bcfa455ef6adba75ab6940f2d0ab6f25048521e7f2f7949ba741c4221",
+  "http_status": 200,
+  "text_layer": true
+}

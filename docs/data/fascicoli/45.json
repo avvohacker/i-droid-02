@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "fascicolo": 45,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    { "page": 14, "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA" },
+    { "page": 15, "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA" },
+    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 3 - ENCODER DELLA RUOTA SINISTRA" }
+  ],
+  "components": [
+    { "name": "2 viti da 2,6x8 mm", "code": null, "page": 16 },
+    { "name": "Elemento di connessione della ruota sinistra", "code": null, "page": 16 },
+    { "name": "Circuito per l'encoder ottico", "code": null, "page": 16 },
+    { "name": "LED di posizione", "code": null, "page": 16 },
+    { "name": "Bustina di grasso lubrificante", "code": null, "page": 16 }
+  ],
+  "measurements": [
+    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 16, "context": "componenti allegati" }
+  ],
+  "summary": "Describes the Brain & Vision module and the CMOS camera; adds the left-wheel encoder circuit, position LEDs, connection element, screws and grease.",
+  "bytes": 2650463,
+  "sha256": "1f430c97205d4b09d5a7ad52ac4fa74b8912f6302ec62fa0e4f182bec3ae6003",
+  "http_status": 200,
+  "text_layer": true
+}

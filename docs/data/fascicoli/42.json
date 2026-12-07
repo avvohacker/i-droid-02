@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fascicolo": 42,
+  "title": "LOCOMOZIONE-BLUETOOTH, 9",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    { "page": 11, "title": "LA SCHEDA DEL MODULO BLUETOOTH" },
+    { "page": 12, "title": "MONTAGGIO LA SCHEDA ELETTRONICA" },
+    { "page": 13, "title": "LA SCHEDA DEL MODULO BLUETOOTH (CONTINUA)" },
+    { "page": 14, "title": "COLLAUDO DEL MODULO BLUETOOTH" },
+    { "page": 15, "title": "TEST DEL SISTEMA BLUETOOTH" },
+    { "page": 16, "title": "TEST DEL SISTEMA BLUETOOTH (COLLAUDO)" }
+  ],
+  "components": [
+    { "name": "Scheda per il modulo Bluetooth", "code": null, "page": 11 },
+    { "name": "Cavo a sei fili blu", "code": null, "page": 12 }
+  ],
+  "measurements": [],
+  "summary": "Adds the Bluetooth module board (six-wire blue cable to the Motherboard); tests the Bluetooth link with a PC or compatible phone (pairing code 0000).",
+  "bytes": 1664219,
+  "sha256": "5d7c438ac87b8a221f7c8e9be486f27d9fbc9aced6aa759b0f723318612b5a84",
+  "http_status": 200,
+  "text_layer": true
+}

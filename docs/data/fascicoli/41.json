@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "fascicolo": 41,
+  "title": "LOCOMOZIONE-BLUETOOTH, 8",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    { "page": 12, "title": "LE SFERE PER LA RUOTA POSTERIORE" },
+    { "page": 13, "title": "MONTAGGIO LE SFERETTE" },
+    { "page": 14, "title": "MONTAGGIO LA STRUTTURA DELLA RUOTA" },
+    { "page": 15, "title": "COMPLETAMENTO DELLA RUOTA" },
+    { "page": 16, "title": "PROVA E POSIZIONAMENTO DELLA RUOTA" }
+  ],
+  "components": [
+    { "name": "34 sfere metalliche (32 utilizzate + 2 di ricambio)", "code": null, "page": 12 }
+  ],
+  "measurements": [],
+  "summary": "Adds 34 metal spheres (32 used, 2 spares) that form the ball bearing of the passive rear wheel; completes and tests the rear wheel assembly.",
+  "bytes": 1381853,
+  "sha256": "1e3328ed2e89101339001cc3d0d5cfa0933756d7fda1ead7c2f16002daf11e87",
+  "http_status": 200,
+  "text_layer": true
+}
