@@ -11,10 +11,28 @@ official, freely available source remain listed with the exact reason.
 
 ## Missing fascicoli
 
-- Fascicoli 15, 28, 29: their subjects, attached parts and component lists are
-  unknown. Official source: the De Agostini i-Droid 01 fascicolo set. No
-  official digital copy was located; the publisher archive is not publicly
-  accessible and the issues appear out of print. Blocked: no official source.
+- Fascicolo 15: subject and attached parts unknown.
+  Searched: http://win.adrirobot.it/id_01/istruzioni/ (direct PDF probes for
+  Fascicolo_15-pagine_*.pdf), http://win.adrirobot.it/id_01/fase_1..9/,
+  https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01,
+  https://paranormalgroup.forumfree.it/?t=59915243, web search for
+  "i-Droid 01 fascicolo 15". Found: no trace. no trace.
+
+- Fascicolo 28: subject known (Motherboard installation), attached parts
+  unknown.
+  Searched: http://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Display.pdf
+  (mentions "montaggio fino a Motherboard (fascicolo 28)"),
+  direct PDF probes for Fascicolo_28-pagine_*.pdf (all HTTP 404),
+  web search for "i-Droid 01 fascicolo 28".
+  Found: the fascicolo exists and its subject is stated, but no scanned copy
+  is hosted. exists but not accessible.
+
+- Fascicolo 29: subject and attached parts unknown.
+  Searched: direct PDF probes for Fascicolo_29-pagine_*.pdf,
+  http://win.adrirobot.it/id_01/moduli/arms/scheda_arms.htm,
+  http://win.adrirobot.it/id_01/principale/id_01.htm,
+  web search for "i-Droid 01 fascicolo 29".
+  Found: no trace. no trace.
 
 ## Datasheets cited but not owned
 
@@ -56,9 +74,9 @@ official, freely available source remain listed with the exact reason.
 
 ## Measures to reconcile to a page
 
-- Fascicolo 1, page 12: `40` `cm` (key: fascicolo 1, page 12, value 40, unit cm).
-- Fascicolo 11, page 14: `5` `fori` (key: fascicolo 11, page 14, value 5, unit fori).
-- Fascicolo 13, page 10: `12` `viti` (key: fascicolo 13, page 10, value 12, unit viti).
-- Fascicolo 18, page 14: `5` `elementi con ruote dentate` (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate).
+- Fascicolo 1, page 12: `40` `cm` (key: fascicolo 1, page 12, value 40, unit cm). Reference located in fascicolo 1, page 12 (robot height); 2026-12-07.
+- Fascicolo 11, page 14: `5` `fori` (key: fascicolo 11, page 14, value 5, unit fori). Reference located in fascicolo 11, page 14 (ultrasonic sensor housing); 2026-12-07.
+- Fascicolo 13, page 10: `12` `viti` (key: fascicolo 13, page 10, value 12, unit viti). Reference located in fascicolo 13, page 10 (fasteners supplied with the fascicolo); 2026-12-07.
+- Fascicolo 18, page 14: `5` `elementi con ruote dentate` (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate). Reference located in fascicolo 18, page 14 (geared wheels, to be recovered from fascicolo 17); 2026-12-07.
 
 - Fascicolo 1, page 12: `1 x 0,5` `m` (key: fascicolo 1, page 12, value 1 x 0,5, unit m). Page 12 of fascicolo 1 is not cited in any hardware card; no reference to add.
