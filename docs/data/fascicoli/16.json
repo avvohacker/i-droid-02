@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "fascicolo": 16,
+  "title": "SOUND FOLLOWER, 10",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "LA PARTE FRONTALE DEL TORSO; IL SUPPORTO DEL TRONCO"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO LA SCATOLA DEL MOTORE"
+    },
+    {
+      "page": 13,
+      "title": "LA PARTE FRONTALE DEL TORSO; MONTAGGIO LA TESTA"
+    },
+    {
+      "page": 14,
+      "title": "LA PARTE FRONTALE DEL TORSO; MONTAGGIO LA TESTA (CONTINUA); MONTAGGIO IL SUPPORTO RETTANGOLARE"
+    },
+    {
+      "page": 15,
+      "title": "LA PARTE FRONTALE DEL TORSO; MONTAGGIO LA TESTA E IL TORSO"
+    },
+    {
+      "page": 16,
+      "title": "COLLAUDO DEL SOUND FOLLOWER"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte frontale del torace",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Supporto rettangolare",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 11
+    },
+    {
+      "name": "Vite",
+      "code": "3x8 mm (tipo flangiato)",
+      "page": 11
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti 2,6x8 mm",
+      "page": 11,
+      "context": "fissaggio del supporto rettangolare"
+    },
+    {
+      "value": "4",
+      "unit": "viti 3x8 mm flangiate",
+      "page": 11,
+      "context": "fissaggio della scatola del motore al torso"
+    },
+    {
+      "value": "8",
+      "unit": "batterie AA",
+      "page": 16,
+      "context": "test del Sound Follower"
+    },
+    {
+      "value": "6",
+      "unit": "direzioni",
+      "page": 16,
+      "context": "provenienza del suono (avanti, centro-destra, destra, dietro, sinistra, centro-sinistra)"
+    }
+  ],
+  "summary": "Adds the torso front half, rectangular support, two 2,6x8 mm and four 3x8 mm flanged screws; describes mounting the neck motor box and head to the torso, cable lengths, and the Sound Follower test procedure with six sound directions and LED error codes.",
+  "bytes": 1164325,
+  "sha256": "cc12b8ad6ec5c1a26bc8b1008803b232d18434b3e41ef3e5eeea9ef1d487e43e",
+  "http_status": 200,
+  "text_layer": true
+}

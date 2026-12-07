@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "fascicolo": 14,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "DESCRIZIONE TECNICA; UNO SGUARDO ALL'ELETTRONICA"
+    },
+    {
+      "page": 13,
+      "title": "DESCRIZIONE TECNICA"
+    },
+    {
+      "page": 14,
+      "title": "SOUND FOLLOWER, 8; IL VANO DEFINITIVO PER LE BATTERIE"
+    },
+    {
+      "page": 15,
+      "title": "IL VANO DEFINITIVO PER LE BATTERIE; MONTAGGIO LA CAVITÀ DEL MARSUPIO"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL COPERCHIO DEL VANO; MONTAGGIO IL CAVETTO DI ALIMENTAZIONE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Head Controller (Sound Follower)",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Motherboard",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Voice",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Bluetooth module",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Brain & Vision",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Base Controller",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Arms Controller",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Vano definitivo per otto batterie",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cavetto di alimentazione per il sensore di sfioramento",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cavetto di comunicazione per il sensore di sfioramento",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cavetto di alimentazione per la testa",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "8",
+      "unit": "KB Flash",
+      "page": 12,
+      "context": "Head Controller microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "KB RAM",
+      "page": 12,
+      "context": "Head Controller microcontroller"
+    },
+    {
+      "value": "8",
+      "unit": "KB Flash",
+      "page": 12,
+      "context": "Motherboard microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "KB RAM",
+      "page": 12,
+      "context": "Motherboard microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "MB Flash",
+      "page": 13,
+      "context": "Voice external Flash memory"
+    },
+    {
+      "value": "150",
+      "unit": "MHz",
+      "page": 13,
+      "context": "Brain & Vision Freescale DragonBall i.MXL"
+    },
+    {
+      "value": "16",
+      "unit": "MB Flash",
+      "page": 13,
+      "context": "Brain & Vision"
+    },
+    {
+      "value": "16",
+      "unit": "MB RAM",
+      "page": 13,
+      "context": "Brain & Vision"
+    },
+    {
+      "value": "16",
+      "unit": "KB Flash",
+      "page": 13,
+      "context": "Base Controller microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "KB RAM",
+      "page": 13,
+      "context": "Base Controller microcontroller"
+    },
+    {
+      "value": "8",
+      "unit": "KB Flash",
+      "page": 13,
+      "context": "Arms Controller microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "KB RAM",
+      "page": 13,
+      "context": "Arms Controller microcontroller"
+    },
+    {
+      "value": "40",
+      "unit": "termini",
+      "page": 13,
+      "context": "vocabolario Voice (circa)"
+    },
+    {
+      "value": "50",
+      "unit": "comandi",
+      "page": 13,
+      "context": "Voice, comandi combinabili (più di)"
+    },
+    {
+      "value": "30",
+      "unit": "metri",
+      "page": 13,
+      "context": "Bluetooth classe 2 in campo aperto (circa)"
+    },
+    {
+      "value": "5",
+      "unit": "sensori a ultrasuoni",
+      "page": 13,
+      "context": "Base Controller (2 trasmettitori, 3 ricevitori)"
+    },
+    {
+      "value": "2",
+      "unit": "trasmettitori",
+      "page": 13,
+      "context": "sensori a ultrasuoni"
+    },
+    {
+      "value": "3",
+      "unit": "ricevitori",
+      "page": 13,
+      "context": "sensori a ultrasuoni"
+    },
+    {
+      "value": "8",
+      "unit": "batterie AA",
+      "page": 14,
+      "context": "vano definitivo delle batterie"
+    },
+    {
+      "value": "3",
+      "unit": "batterie AA",
+      "page": 14,
+      "context": "vano provvisorio nella testa"
+    }
+  ],
+  "summary": "Adds technical descriptions of all seven modules (Head Controller, Motherboard, Voice, Bluetooth, Brain & Vision, Base Controller, Arms Controller) with microcontroller and memory specs, plus the eight-AA battery compartment installation with four cables; no contradictions with docs/hardware/.",
+  "bytes": 1020980,
+  "sha256": "c0b76d249cbd12c3090b3020fcab92475ea6b1f77ab468f4645ac35bfbe47c1e",
+  "http_status": 200,
+  "text_layer": true
+}

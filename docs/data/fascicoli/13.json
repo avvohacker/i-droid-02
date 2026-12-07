@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "fascicolo": 13,
+  "title": "SOUND FOLLOWER, 7",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    {
+      "page": 10,
+      "title": "ALL'INTERNO DEL MARSUPIO"
+    },
+    {
+      "page": 11,
+      "title": "ALL'INTERNO DEL MARSUPIO; MONTAGGIO I PRIMI ELEMENTI INTERNI"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO I PRIMI ELEMENTI INTERNI (CONTINUA); MONTAGGIO FISSAGGIO DEGLI ELEMENTI"
+    },
+    {
+      "page": 13,
+      "title": "ALL'INTERNO DEL MARSUPIO; MONTAGGIO IL PRIMO SUPPORTO CON PIASTRE; L'INTERRUTTORE"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL SECONDO SUPPORTO CON PIASTRA; MONTAGGIO IL CIRCUITO DI COMUNICAZIONE"
+    },
+    {
+      "page": 15,
+      "title": "ALL'INTERNO DEL MARSUPIO; MONTAGGIO; COLLEGAMENTI"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO; CHIUSURA DELLA SCATOLA"
+    }
+  ],
+  "components": [
+    {
+      "name": "Supporti con piastre di collegamento per il vano delle batterie",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Primo connettore per caricabatteria",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Secondo connettore per caricabatteria",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Circuito con connettore per comunicazione tra marsupio e corpo",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Connettore e circuito di alimentazione",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Vite",
+      "code": "2,3x6 mm",
+      "page": 10
+    },
+    {
+      "name": "Interruttore generale",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Connettore e bus di comunicazione tra marsupio e breadboard",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 10
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 10
+    }
+  ],
+  "measurements": [
+    {
+      "value": "12",
+      "unit": "viti",
+      "page": 10,
+      "context": "totale allegato al fascicolo"
+    },
+    {
+      "value": "6",
+      "unit": "viti 2,3x6 mm",
+      "page": 10,
+      "context": "fissaggio circuito di alimentazione e connettori caricabatteria"
+    },
+    {
+      "value": "2",
+      "unit": "viti 2,6x6 mm",
+      "page": 10,
+      "context": "fissaggio connettore di comunicazione con la breadboard"
+    },
+    {
+      "value": "4",
+      "unit": "viti 2,6x8 mm",
+      "page": 10,
+      "context": "fissaggio supporti con piastre per il vano delle batterie"
+    }
+  ],
+  "summary": "Adds pouch internals: battery-compartment support plates, two charger connectors, pouch-to-body communication circuit, power circuit with connector, general switch, breadboard bus connector, and 12 screws (6 of 2,3x6, 2 of 2,6x6, 4 of 2,6x8 mm); describes charger connectors and switch location.",
+  "bytes": 1420276,
+  "sha256": "67525e9dd23328bd7214e37146b925e2e6152f756f9dcb80d43210f28745592d",
+  "http_status": 200,
+  "text_layer": true
+}

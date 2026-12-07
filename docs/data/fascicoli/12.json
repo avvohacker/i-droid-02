@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "fascicolo": 12,
+  "title": "SOUND FOLLOWER, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "LA SECONDA METÀ DEL MARSUPIO"
+    },
+    {
+      "page": 15,
+      "title": "LA SECONDA METÀ DEL MARSUPIO; MONTAGGIO LA METÀ INFERIORE DELLA SCATOLA"
+    },
+    {
+      "page": 16,
+      "title": "IL DIODO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Seconda metà della scatola del marsupio",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto rettangolare",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 14
+    },
+    {
+      "name": "Vite",
+      "code": "3x8 mm",
+      "page": 14
+    },
+    {
+      "name": "Supporto a U (fascicolo 10)",
+      "code": null,
+      "page": 15
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti 2,6x8 mm",
+      "page": 14,
+      "context": "fissaggio della scatola del marsupio"
+    },
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm",
+      "page": 14,
+      "context": "fissaggio del supporto rettangolare alla scatola"
+    },
+    {
+      "value": "4",
+      "unit": "fori",
+      "page": 14,
+      "context": "viti che fissano le due metà della scatola"
+    },
+    {
+      "value": "8",
+      "unit": "batterie AA",
+      "page": 14,
+      "context": "vano definitivo delle batterie (ricaricabili o usa-e-getta)"
+    },
+    {
+      "value": "3",
+      "unit": "batterie AA",
+      "page": 15,
+      "context": "vano provvisorio nella testa (da rimuovere)"
+    }
+  ],
+  "summary": "Adds the pouch lower half, rectangular support, four 2,6x8 mm and two 3x8 mm screws; states eight AA cells (three in the temporary head box), four screw holes and the U-shaped support from fascicolo 10; explains battery capacity in Ah and diodes.",
+  "bytes": 632399,
+  "sha256": "fe0e1e6b952c74a08231eb737a6993cf5928a9532acf46aeee3bae542161ec36",
+  "http_status": 200,
+  "text_layer": true
+}

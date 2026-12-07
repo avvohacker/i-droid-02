@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fascicolo": 18,
+  "title": "MOTHERBOARD-VOICE, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "LA SCATOLA DEL BRACCIO SINISTRO"
+    },
+    {
+      "page": 15,
+      "title": "LA SCATOLA DEL BRACCIO SINISTRO; MONTAGGIO I PRIMI TRE ELEMENTI"
+    },
+    {
+      "page": 16,
+      "title": "LA SCATOLA DEL BRACCIO SINISTRO; MONTAGGIO GLI ALTRI ELEMENTI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Motore elettrico per braccio sinistro",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Elemento con ruote grande e media",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Elemento con ruote grande e piccola",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Elemento con ruote media e piccola",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Albero con molla e due ruote dentate",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Albero con piccola ruota dentata",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "5",
+      "unit": "elementi con ruote dentate",
+      "page": 14,
+      "context": "da recuperare dal fascicolo 17"
+    }
+  ],
+  "summary": "Adds the left arm motor; describes installing five gear elements (large/medium, large/small, medium/small wheels, spring axle with two gears, small-gear axle) into the left motor box; warns to store the open box carefully.",
+  "bytes": 960231,
+  "sha256": "8c1b93766e1df61b6731894e044a60f5b6ef5e549d83e6e78f4c0912c5ddb2c3",
+  "http_status": 200,
+  "text_layer": true
+}

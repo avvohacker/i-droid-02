@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "fascicolo": 17,
+  "title": "SOUND FOLLOWER, 11",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "FINE DELLA FASE SOUND FOLLOWER; VERSO IL VOICE E LA MOTHERBOARD"
+    },
+    {
+      "page": 12,
+      "title": "VERSO IL VOICE E LA MOTHERBOARD"
+    },
+    {
+      "page": 13,
+      "title": "VERSO IL VOICE E LA MOTHERBOARD"
+    },
+    {
+      "page": 14,
+      "title": "IL SUPPORTO PER IL TORSO E LA TESTA"
+    },
+    {
+      "page": 15,
+      "title": "IL SUPPORTO PER IL TORSO E LA TESTA; MONTAGGIO IL SUPPORTO PER IL TORSO"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LA BASE TEMPORANEA"
+    }
+  ],
+  "components": [
+    {
+      "name": "Supporto per il torso",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Prima parte della scatola del motore di azionamento del braccio sinistro",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Coperchio della sede per disco dell'encoder",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruote dentate per la scatola del motore",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Display",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Tastiera a tre pulsanti",
+      "code": null,
+      "page": 12
+    }
+  ],
+  "measurements": [
+    {
+      "value": "40",
+      "unit": "termini",
+      "page": 13,
+      "context": "vocabolario Voice (circa)"
+    },
+    {
+      "value": "50",
+      "unit": "comandi",
+      "page": 13,
+      "context": "Voice, comandi combinabili (più di)"
+    },
+    {
+      "value": "8",
+      "unit": "KB Flash",
+      "page": 13,
+      "context": "Motherboard microcontroller"
+    },
+    {
+      "value": "1",
+      "unit": "KB RAM",
+      "page": 13,
+      "context": "Motherboard microcontroller"
+    },
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm flangiate",
+      "page": 16,
+      "context": "fissaggio della base temporanea al supporto"
+    }
+  ],
+  "summary": "Adds the torso support, left arm motor box first half, encoder seat cover and gears; closes the Sound Follower phase; previews the Motherboard and Voice phase (display, three-button keypad, arm motors); states a vocabulary of about 40 terms and more than 50 commands.",
+  "bytes": 1141811,
+  "sha256": "9ac460c40d1f9587c80b57c4ad658aba50033667b5e51d446d2a5f71e8d3402c",
+  "http_status": 200,
+  "text_layer": true
+}

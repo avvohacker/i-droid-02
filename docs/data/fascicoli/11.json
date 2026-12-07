@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "fascicolo": 11,
+  "title": "SOUND FOLLOWER, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "LA PRIMA PARTE DEL MARSUPIO"
+    },
+    {
+      "page": 15,
+      "title": "LA PRIMA PARTE DEL MARSUPIO; DATI IL MARSUPIO"
+    },
+    {
+      "page": 16,
+      "title": "ALLA BASE DELLE SCHEDE ELETTRONICHE; ROBOT FILE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Metà superiore della scatola del marsupio",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 14
+    },
+    {
+      "name": "Coperchio del vano definitivo delle batterie",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Breadboard",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Sensore a ultrasuoni (emettitore)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Sensore a ultrasuoni (ricevitore)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Interruttore generale",
+      "code": null,
+      "page": 15
+    }
+  ],
+  "measurements": [
+    {
+      "value": "5",
+      "unit": "fori",
+      "page": 14,
+      "context": "alloggiamento dei due emettitori e dei tre ricevitori dei sensori a ultrasuoni"
+    },
+    {
+      "value": "2",
+      "unit": "emettitori",
+      "page": 14,
+      "context": "sensori a ultrasuoni frontali"
+    },
+    {
+      "value": "3",
+      "unit": "ricevitori",
+      "page": 14,
+      "context": "sensori a ultrasuoni frontali"
+    },
+    {
+      "value": "8",
+      "unit": "batterie AA",
+      "page": 15,
+      "context": "vano definitivo delle batterie nel marsupio"
+    }
+  ],
+  "summary": "Adds the pouch (marsupio) upper half, the 2,6x8 mm screw and the battery-cover; describes the five ultrasonic sensor holes (2 emitters, 3 receivers), the eight-AA battery compartment, the charger and head-power connectors, the breadboard location and the general switch; no new part numbers.",
+  "bytes": 683039,
+  "sha256": "bbd597084f2a0828e29b2748d31b3e411d7befe48f69e195413812aff74bc987",
+  "http_status": 200,
+  "text_layer": true
+}

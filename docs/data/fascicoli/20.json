@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "fascicolo": 20,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "FAR FUNZIONARE MEGLIO I-DROID01; I SUPPORTI DEGLI ALBERI"
+    },
+    {
+      "page": 15,
+      "title": "FAR FUNZIONARE MEGLIO I-DROID01; LUBRIFICARE GLI INGRANAGGI; PROTEGGERE L'ELETTRONICA"
+    },
+    {
+      "page": 16,
+      "title": "LA SCATOLA DEL BRACCIO DESTRO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Elemento con ruote grande e media",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Elemento con ruote grande e piccola",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Albero con molla e due ruote dentate",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Albero con piccola ruota dentata",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Elemento con ruote media e piccola",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Prima parte della scatola del motore per il braccio destro",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Coperchio della sede per il disco dell'encoder",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "mm",
+      "page": 15,
+      "context": "diametro del cacciavite per pulire i fori dei supporti degli assi piccoli"
+    }
+  ],
+  "summary": "Adds workshop tips: cleaning shaft supports with a 2 mm screwdriver, lubricating gears while avoiding belts, and ESD protection for electronics; introduces the right arm motor box components (mirror of the left) with five gear elements, the first box half and the encoder cover.",
+  "bytes": 519550,
+  "sha256": "e588542642c180a2ecb6fafa9fbd868966d9f6e95c914805b44aa112f2a99e17",
+  "http_status": 200,
+  "text_layer": true
+}
