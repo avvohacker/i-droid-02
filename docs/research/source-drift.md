@@ -22,3 +22,4 @@ No contradiction with `docs/hardware/` was found in fascicoli 21-30 (eight hoste
 ## Fascicoli 31-40
 
 No contradiction with `docs/hardware/` was found in fascicoli 31-40 (ten hosted PDFs). Fascicolo 33 re-states that the Voice board is powered by the Motherboard through the six-wire white cable and that the marsupio must be disconnected before handling, consistent with `docs/hardware/power.md` and `docs/hardware/modules/voice.md`. No fascicolo in this range re-states battery voltages or charger details; fascicolo 39 notes that the ultrasonic sensors work best with the basin lowered, consistent with the navigation description. Structured cards are in `docs/data/fascicoli/31.json` to `docs/data/fascicoli/40.json`.
+
