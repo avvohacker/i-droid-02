@@ -84,5 +84,7 @@ pair).
   comparison easier.
 - `640x480 pixels`, `307200 total pixels` and `5.2 micrometres per pixel`
   are consistent with a VGA sensor; no correction proposed.
+Coverage table: [measure-coverage.md](measure-coverage.md).
+
 All rights reserved.
 PY

@@ -164,7 +164,13 @@ def main():
                     if selected:
                         for m in selected:
                             json_values.add(norm_number(str(m.get("value", ""))))
-                if not any(json_value and json_value in norm_number(token) for json_value in json_values):
+                if not any(
+                    json_value and re.search(
+                        r"(?<![\d.,])" + re.escape(json_value) + r"(?![\d.,])",
+                        norm_number(token),
+                    )
+                    for json_value in json_values
+                ):
                     cited = ", ".join(f"fascicolo {f} p. {','.join(map(str, ps))}" for f, ps in pairs)
                     failures.append(f"{rel}:{lineno}: {token} not found in {cited}")
 
@@ -177,10 +183,47 @@ def main():
                     continue
                 for measurement in selected:
                     value = str(measurement.get("value", "")).strip()
-                    if value and value in body:
+                    if value and re.search(
+                        r"(?<![\d.,])" + re.escape(norm_number(value)) + r"(?![\d.,])",
+                        norm_number(body),
+                    ):
                         compared_measures += 1
 
+    # Coverage accounting: a measure is "reachable" when its value is present
+    # somewhere in the Markdown corpus, even if it is not cited in a verifiable
+    # imported-value bullet.
+    all_md_text = "\n".join(
+        p.read_text(encoding="utf-8")
+        for p in DOCS.rglob("*.md")
+        if p.name != "measure-coverage.md"
+    )
+    all_md_norm = all_md_text.replace(",", ".")
+    reachable = 0
+    for json_path in sorted(FASCICOLI.glob("*.json")):
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        for measurement in data.get("measurements", []):
+            value = str(measurement.get("value", "")).strip()
+            if value and (value in all_md_text or value.replace(",", ".") in all_md_norm):
+                reachable += 1
+    total_measures = sum(
+        len(json.loads(p.read_text(encoding="utf-8")).get("measurements", []))
+        for p in FASCICOLI.glob("*.json")
+    )
+    not_verifiable = total_measures - reachable
+    reachable_not_cited = reachable - compared_measures
+
+    MIN_COMPARED = 36
     print(f"Compared {compared_measures} measures ({compared_tokens} cited tokens); {len(failures)} discrepancies.")
+    print("")
+    print("Measure coverage")
+    print(f"- Total measures in JSON: {total_measures}")
+    print(f"- Compared in verifiable form: {compared_measures}")
+    print(f"- Reachable in Markdown but not cited in a verifiable form: {reachable_not_cited}")
+    print(f"- Not verifiable (value absent from every Markdown page): {not_verifiable}")
+    if compared_measures < MIN_COMPARED:
+        failures.append(
+            f"compared measures {compared_measures} are below the required minimum of {MIN_COMPARED}"
+        )
     if compared_measures == 0:
         print("nessuna misura confrontata")
         failures.append("no measure was actually compared")
