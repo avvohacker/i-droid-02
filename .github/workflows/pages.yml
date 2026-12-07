@@ -56,6 +56,14 @@ jobs:
       - name: Check measure-component links
         run: python3 tools/check_measure_links.py --check
 
+      - name: Debug links check
+        if: always()
+        run: |
+          echo "=== debug file ==="
+          cat docs/data/wg_debug.txt 2>/dev/null || echo "no debug file"
+          echo "=== direct run ==="
+          python3 tools/check_measure_links.py; echo "exit=$?"
+
       - name: Check manual is grounded
         run: python3 tools/check_manual.py
 
