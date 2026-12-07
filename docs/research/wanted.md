@@ -9,9 +9,9 @@ This page lists what is missing from the hosted collection and from the document
 
 ## Missing fascicoli (level L1)
 
-- Fascicolo 15 - not hosted; HTTP 404 under every filename pattern tried.
-- Fascicolo 28 - not hosted; HTTP 404 under every filename pattern tried.
-- Fascicolo 29 - not hosted; HTTP 404 under every filename pattern tried.
+- Fascicolo 15 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown; not inferable from the phase pages on win.adrirobot.it, which cover issues 1-6 (fase 1) and later phases only by phase, never by individual issue number.
+- Fascicolo 28 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown.
+- Fascicolo 29 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown.
 
 Their subjects, attached parts and component lists are unknown. A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any returns HTTP 200.
 
@@ -76,6 +76,21 @@ No scan or copy of the three missing fascicoli was found. No protected content w
 - https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404, seen dead on 2026-12-07): replacement https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200); Wayback snapshots also respond HTTP 200 (2012, 2017). Citation updated. Result: found.
 
 No URL in the corpus was replaced; proposed replacements are recorded in docs/open-gaps.md.
+
+## Search log (2026-12-07, third round)
+
+### Missing fascicoli 15, 28, 29
+
+Third search round, 2026-12-07. No copy, scan or listing located for any of the three; result unchanged from the second round.
+
+- win.adrirobot.it: re-checked the known patterns (Fascicolo_N, Fascicolo_N-pagine_*, fascicolo_N, with and without page ranges) for N = 15, 28, 29; all HTTP 404. The host only carries issues 1-6 (fase 1) and a selection of later issues; the index page (http://win.adrirobot.it/id_01/istruzioni/) still returns HTTP 403 and has no Wayback snapshot.
+- Internet Archive: advancedsearch.php query "i-droid 01 fascicolo" returns 0 results; no IA item contains scans of these issues.
+- Wayback CDX: no snapshot of the instructions index and no archived PDF for Fascicolo_15/28/29*.pdf variants (checked for all three).
+- Community sources (paranormalgroup forum, adrirobot.it): describe the opera (75 + 15 issues, 7 phases) and list components per phase, but do not state which issue number carries which subject, and do not host or link the PDFs of issues 15, 28 or 29.
+- Second-hand listings (eBay, Subito, emblerphysicaltherapy.com): only issue 01 found; no listing offering a single copy of issues 15, 28 or 29.
+- De Agostini original site i-droid01.com: archived on Wayback (snapshot 2006-01-08) but hosts no fascicolo PDFs.
+- Result: not found for all three. No hash recorded because no file was downloadable. fascicoli.json rows 15, 28, 29 remain status 'not available'.
+- Excluded from this round and why: re-running the identical win.adrirobot.it pattern set (already two rounds of 404) adds no information; the only new check attempted was the IA advanced search and the community-source subject mapping, both negative. No protected content was downloaded or reproduced.
 
 ## How to contribute
 
