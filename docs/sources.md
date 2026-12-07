@@ -50,6 +50,19 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pypdf`; every one yielded extractable text (0 image-only). The resulting component list is in [docs/research/bom.md](research/bom.md): 297 component rows across 68 of the 72 fascicoli, with phase, fascicolo number and source [23] for each row. No part number is stated in any fascicolo we read.
 
+## H. Communication module (LMX9830)
+
+25. Texas Instruments, *LMX9830 Bluetooth Serial Port Module* datasheet, Rev. B
+    (SNOSAU0B, May 2008, revised April 2013), saved as
+    `sources/lmx9830.pdf` (2,303,707 bytes,
+    sha256 1a3882339829de60947cb29fe9db3d4ef9362b8bd3c93225dd58f38d962b47d4,
+    55 pages, captured 2026-12-07). Mirror URL used:
+    http://radioaktiv.ru/ds/ti/snosau0b.pdf. Notes: class 2 Bluetooth 2.0
+    module; UART 2.4 to 921.6 kbps (pp. 1, 13); input sensitivity better
+    than -80 dBm (pp. 1-2); 6.1 x 9.1 x 1.2 mm (p. 3); 3.3 V radio supply
+    (p. 6); -40 to +85 C (p. 23). The official TI and Mouser URLs returned
+    HTTP 404 / connection errors on 2026-12-07.
+
 ## G. Owner observation
 
 24. Owner of an i-Droid 01 unit, direct observation, 2026-12-06. Notes: the cells used in the unit were AA size. Source level: L0 (direct observation on a real unit), distinct from L1 and L2. Cited as [24].

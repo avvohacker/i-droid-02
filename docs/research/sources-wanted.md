@@ -80,3 +80,28 @@ official, freely available source remain listed with the exact reason.
 - Fascicolo 18, page 14: `5` `elementi con ruote dentate` (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate). Reference located in fascicolo 18, page 14 (geared wheels, to be recovered from fascicolo 17); 2026-12-07.
 
 - Fascicolo 1, page 12: `1 x 0,5` `m` (key: fascicolo 1, page 12, value 1 x 0,5, unit m). Page 12 of fascicolo 1 is not cited in any hardware card; no reference to add.
+
+
+## Primary sources search (power and communication, 2026-12-07)
+
+### Power
+
+- Searched for datasheets of the AA cells and of the charging circuit: the
+  fascicoli name only generic AA cells and a "circuito di alimentazione e
+  connettori caricabatteria" (fascicolo 13, p. 10) with no part number, so no
+  component document exists to retrieve. Searched for a wireless-charging
+  module for the i-Droid 01: no such module is mentioned in any fascicolo we
+  read (0 of 72). Conclusion: no primary source available for power; the AA
+  cell is treated as a commodity part and the charging circuit as undocumented.
+
+### Communication
+
+- LMX9830 Bluetooth serial-port module datasheet: found and saved as
+  `sources/lmx9830.pdf` (source 25 in docs/sources.md), Rev. B, 55 pages.
+- Searched for the robot-to-transmitter communication protocol document: no
+  such document is referenced in any fascicolo we read; the Bluetooth link is
+  described only at the level of the Bluetooth 1.2 core specification
+  (fascicolo 14). Conclusion: no protocol document available.
+- Searched for certification (Bluetooth qualification) data sheets: the
+  LMX9830 is pre-qualified as a Bluetooth integrated component (datasheet,
+  p. 1); no separate certification record with technical data was found.
