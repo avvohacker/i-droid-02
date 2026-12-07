@@ -2,7 +2,7 @@
 
 > Documentation corpus for the i-Droid 01 robot by De Agostini, built from the 75 fascicoli and from independent sources. The site exists so that a human or a machine can find, read and cite every fact about the robot in one place.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 This site is a documentation corpus for the i-Droid 01 educational robot: hardware, software, assembly, measurements, gaps, and restoration notes. It is written for restorers, researchers and tools that need citable facts about the robot rather than marketing copy.
 
