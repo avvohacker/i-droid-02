@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "fascicolo": 31,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    {
+      "page": 10,
+      "title": "INSTALLAZIONE DEL SOFTWARE DI I-D01"
+    },
+    {
+      "page": 11,
+      "title": "INSTALLAZIONE DEL SOFTWARE DI I-D01 (CONTINUA)"
+    },
+    {
+      "page": 12,
+      "title": "MOTHERBOARD-VOICE, 15; LA SCATOLA PER IL BACINO"
+    },
+    {
+      "page": 13,
+      "title": "LA SCATOLA PER IL BACINO; MONTAGGIO L'ALBERO CON PULEGGIA"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO GLI ELEMENTI INTERNI"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO GLI ELEMENTI INTERNI (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "L'ENCODER OTTICO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Coperchio per la puleggia",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Metà destra della scatola del bacino",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Metà sinistra della scatola del bacino",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Elemento di supporto per i cavi",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "8 viti da 2,6x8 mm",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Bustina di grasso lubrificante",
+      "code": null,
+      "page": 12
+    }
+  ],
+  "measurements": [
+    {
+      "value": "8",
+      "unit": "viti da 2,6x8 mm",
+      "page": 12,
+      "context": "componenti allegati alla scatola del bacino"
+    }
+  ],
+  "summary": "Documents installation of the first CD's PC/Mobile control software (Java 2 Runtime Environment, I-Droid01 PC Control, I-Droid01 Mobile Control) and simulator, then starts the basin motor box using the shell halves, pulley cover, cable support, 8 screws 2.6x8 mm and grease sachet, assembling the gear train and optical encoder with parts from fascicoli 29-30.",
+  "bytes": 1380056,
+  "sha256": "4e992de755f1bce115163780b4565d88b6eb02bd62fdc85771c702c9a2e412a5",
+  "http_status": 200,
+  "text_layer": true
+}

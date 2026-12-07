@@ -20,6 +20,10 @@ Fascicoli 11-14 and 16-20 (fascicolo 15 is not hosted) were downloaded from the 
 
 Fascicoli 21-27 and 30 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [21](../data/fascicoli/21.json), [22](../data/fascicoli/22.json), [23](../data/fascicoli/23.json), [24](../data/fascicoli/24.json), [25](../data/fascicoli/25.json), [26](../data/fascicoli/26.json), [27](../data/fascicoli/27.json), [30](../data/fascicoli/30.json). All eight have a text layer; no OCR was used. Fascicoli 28 and 29 are not hosted (HTTP 404) and have no card. No contradiction with `docs/hardware/` was found for these eight.
 
+## Full-text reading (fascicoli 31-40)
+
+Fascicoli 31-40 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [31](../data/fascicoli/31.json), [32](../data/fascicoli/32.json), [33](../data/fascicoli/33.json), [34](../data/fascicoli/34.json), [35](../data/fascicoli/35.json), [36](../data/fascicoli/36.json), [37](../data/fascicoli/37.json), [38](../data/fascicoli/38.json), [39](../data/fascicoli/39.json), [40](../data/fascicoli/40.json). All ten have a text layer; no OCR was used. No contradiction with `docs/hardware/` was found for these ten.
+
 | # | Phase / title on first page | Subject or attached parts (summary) | URL requested | HTTP |
 |---|---|---|---|---|
 | 01 | (introduction) | Work area, tools, "robot file"; general assembly notes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | 200 |

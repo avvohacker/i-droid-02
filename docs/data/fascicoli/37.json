@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "fascicolo": 37,
+  "title": "LOCOMOZIONE-BLUETOOTH, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "L'ENCODER DELLA RUOTA DESTRA"
+    },
+    {
+      "page": 15,
+      "title": "L'ENCODER DELLA RUOTA DESTRA; MONTAGGIO IL DISCO PER L'ENCODER"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL DISCO PER L'ENCODER (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Ruota dentata a denti grossi",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vite da 2,6x8 mm",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Disco per l'encoder",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Albero di movimento con ruota dentata",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota dentata a denti piccoli",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Puleggia",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto per cavi",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cinghia di trasmissione",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "1",
+      "unit": "vite da 2,6x8 mm",
+      "page": 14,
+      "context": "fissaggio del supporto per i cavi"
+    }
+  ],
+  "summary": "Adds the right wheel transmission parts (coarse and fine gears, drive shaft with gear, pulley, transmission belt), encoder disk and cable support, installing the encoder disk and circuit in the right basin; notes that wheel encoder disks have a full ring of holes unlike other encoders.",
+  "bytes": 1094941,
+  "sha256": "5502ae9b5e4ccb5b6d540018500b1ba3811d1f1eceffb0e510ec3da86ab3197b",
+  "http_status": 200,
+  "text_layer": true
+}

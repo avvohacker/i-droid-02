@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "fascicolo": 36,
+  "title": "LOCOMOZIONE-BLUETOOTH, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "I LED DELLA RUOTA DESTRA"
+    },
+    {
+      "page": 15,
+      "title": "I LED DELLA RUOTA DESTRA; MONTAGGIO I LED DI POSIZIONE"
+    },
+    {
+      "page": 16,
+      "title": "IL SISTEMA DI LOCOMOZIONE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Elemento di connessione della ruota destra",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Circuito per l'encoder ottico",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "LED di posizione (coppia, luce bianca)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "2 viti da 2,6x8 mm",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Bustina di grasso lubrificante",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 14,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "4",
+      "unit": "LED di posizione (due coppie)",
+      "page": 14,
+      "context": "due coppie di LED bianchi, una per ruota"
+    }
+  ],
+  "summary": "Adds the right wheel connection element, optical encoder circuit, a pair of white position LEDs and 2 screws 2.6x8 mm, installing the LEDs in the right basin; also explains the three-wheel locomotion layout (two driven front wheels plus passive rear wheel).",
+  "bytes": 1111635,
+  "sha256": "632a710209243bb1c46cdbf5289f293b37afcc45ca824f6f25abc0158f3f88a1",
+  "http_status": 200,
+  "text_layer": true
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "fascicolo": 39,
+  "title": "LOCOMOZIONE-BLUETOOTH, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "IL COPERCHIO DELLE PULEGGE"
+    },
+    {
+      "page": 15,
+      "title": "IL COPERCHIO DELLE PULEGGE; MONTAGGIO IL COPERCHIO"
+    },
+    {
+      "page": 16,
+      "title": "IL MOVIMENTO DEL BACINO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Coperchio plastico per le pulegge e la cinghia",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "3 viti da 3x10 mm",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "3",
+      "unit": "viti da 3x10 mm",
+      "page": 14,
+      "context": "fissaggio del coperchio alla parte destra del bacino"
+    }
+  ],
+  "summary": "Closes the right basin transmission with a plastic cover over the pulleys and belt, fixed with 3 screws 3x10 mm; also describes the basin up/down movement and its effect on ultrasonic sensor operation.",
+  "bytes": 1135033,
+  "sha256": "d48572769ee226c539326a846eb5d3a8688080eb2478d11ebd141cdec21b10aa",
+  "http_status": 200,
+  "text_layer": true
+}

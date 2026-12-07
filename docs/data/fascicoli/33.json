@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "fascicolo": 33,
+  "title": "MOTHERBOARD-VOICE, 17",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "LA SCHEDA DEL MODULO VOICE"
+    },
+    {
+      "page": 12,
+      "title": "LA SCHEDA DEL MODULO VOICE; COLLEGAMENTI"
+    },
+    {
+      "page": 13,
+      "title": "LA SCHEDA DEL MODULO VOICE; PROTEZIONE DELLA SCHEDA"
+    },
+    {
+      "page": 14,
+      "title": "COLLAUDO DEL MODULO VOICE; TEST DEL MODULO VOICE"
+    },
+    {
+      "page": 15,
+      "title": "TEST DEL MODULO VOICE; WORD SET; I COMANDI ATTIVI"
+    },
+    {
+      "page": 16,
+      "title": "TEST DEL MODULO VOICE; WORD SET (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Scheda per il modulo Voice",
+      "code": null,
+      "page": 11
+    }
+  ],
+  "measurements": [
+    {
+      "value": "60",
+      "unit": "cm",
+      "page": 14,
+      "context": "distanza ideale per parlare a I-Droid01"
+    }
+  ],
+  "summary": "Adds the Voice module board (speech recognition, voice response, audio memory) connected to the Motherboard, torso microphone and speaker, and documents voice command sets, LED ear states and biometric password; concludes the Motherboard-Voice phase.",
+  "bytes": 1483692,
+  "sha256": "bb3e0ea3f4f4d0e419bbf8f2fadd07b1f7c1e9251d3e9f0f2d1dc57e0f1a9cb6",
+  "http_status": 200,
+  "text_layer": true
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "fascicolo": 34,
+  "title": "LOCOMOZIONE-BLUETOOTH, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "IL SUPPORTO DELLA RUOTA POSTERIORE"
+    },
+    {
+      "page": 15,
+      "title": "IL SUPPORTO DELLA RUOTA POSTERIORE; MONTAGGIO LE VITI DI FISSAGGIO"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LE VITI DI FISSAGGIO (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte destra del supporto per la ruota posteriore",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "4 viti da 3x8 mm di tipo flangiato",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vite da 2,6x6 mm",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "4 viti da 3,8x8 mm",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti da 3x8 mm di tipo flangiato",
+      "page": 14,
+      "context": "fissaggio delle scatole dei motori delle braccia"
+    },
+    {
+      "value": "1",
+      "unit": "vite da 2,6x6 mm",
+      "page": 14,
+      "context": "fissaggio del supporto del microfono"
+    },
+    {
+      "value": "4",
+      "unit": "viti da 3,8x8 mm",
+      "page": 14,
+      "context": "componenti allegati"
+    }
+  ],
+  "summary": "Starts the Locomotion-Bluetooth phase by securing the arm motor boxes with 4 flanged screws 3x8 mm and the microphone support with a 2.6x6 mm screw, and adds the right half of the rear wheel support.",
+  "bytes": 1109651,
+  "sha256": "ed7a608327c1c75d763d1f77b9159a652f696f806dc97871c20db30b94c8ccb1",
+  "http_status": 200,
+  "text_layer": true
+}

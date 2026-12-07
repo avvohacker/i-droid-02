@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "fascicolo": 35,
+  "title": "(no phase heading)",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "GLI INGRANAGGI DELLE BRACCIA"
+    },
+    {
+      "page": 15,
+      "title": "GLI INGRANAGGI DELLE BRACCIA (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "LA PARTE DESTRA DEL BACINO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte destra del bacino (con ruota dentata bianca già montata)",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "7 viti da 3x10 mm",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "7",
+      "unit": "viti da 3x10 mm",
+      "page": 16,
+      "context": "componenti allegati alla parte destra del bacino"
+    }
+  ],
+  "summary": "Checks the alignment of the arm motor box drive shafts (protuberance rear on the left, front on the right) and adds the right half of the basin, which also supports the right drive wheel and contains the transmission gears and optical encoder, plus 7 screws 3x10 mm.",
+  "bytes": 532816,
+  "sha256": "5f409612ea8052a62efa1e277d7515d8db2421c02b7e1a748c3c5a066c34218c",
+  "http_status": 200,
+  "text_layer": true
+}

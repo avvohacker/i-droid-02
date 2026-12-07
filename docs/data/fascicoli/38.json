@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "fascicolo": 38,
+  "title": "LOCOMOZIONE-BLUETOOTH, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "IL MOTORE DELLA RUOTA DESTRA"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO LA PULEGGIA E LE RUOTE DENTATE"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO L'ALBERO DI MOVIMENTO; MONTAGGIO IL SUPPORTO DELL'ALBERO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO COMPLETAMENTO"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO COMPLETAMENTO (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LA CINGHIA DI TRASMISSIONE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Supporto per l'albero di movimento",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Motore elettrico per il movimento della ruota anteriore destra",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "3 viti da 2,6x6 mm",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "2 viti da 2,6x4 mm",
+      "code": null,
+      "page": 11
+    }
+  ],
+  "measurements": [
+    {
+      "value": "3",
+      "unit": "viti da 2,6x6 mm",
+      "page": 11,
+      "context": "fissaggio del supporto cilindrico all'elemento di connessione"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x4 mm",
+      "page": 11,
+      "context": "fissaggio del motore alla parte destra del bacino"
+    }
+  ],
+  "summary": "Adds the right front wheel motor and its cylindrical shaft support, assembling the transmission (gears, pulley, belt) and fixing the motor with 3 screws 2.6x6 mm and 2 screws 2.6x4 mm; verifies belt drive without slippage.",
+  "bytes": 1946975,
+  "sha256": "04a8c99f4fed406ccb36428c3e80d6da8fbf099fab826ddb42bcd0b0d2817e02",
+  "http_status": 200,
+  "text_layer": true
+}

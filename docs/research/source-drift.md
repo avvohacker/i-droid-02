@@ -18,3 +18,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 11-20 (nine hosted
 ## Fascicoli 21-30
 
 No contradiction with `docs/hardware/` was found in fascicoli 21-30 (eight hosted PDFs; fascicoli 28 and 29 are not hosted). Fascicolo 23 re-states the battery voltages (4,5 V for the three-AA group, 7,5 V for the five-AA group; 3,6 V / 6 V rechargeable) and the marsupio's three-pin connector (4,5 V centre, 7,5 V right), consistent with `docs/hardware/power.md`. Fascicolo 25 re-states the speaker (8 ohm, ~0,25 W) and battery voltages, consistent with `docs/hardware/`. Structured cards are in `docs/data/fascicoli/21.json` to `docs/data/fascicoli/30.json` (no cards for 28 and 29).
+
+## Fascicoli 31-40
+
+No contradiction with `docs/hardware/` was found in fascicoli 31-40 (ten hosted PDFs). Fascicolo 33 re-states that the Voice board is powered by the Motherboard through the six-wire white cable and that the marsupio must be disconnected before handling, consistent with `docs/hardware/power.md` and `docs/hardware/modules/voice.md`. No fascicolo in this range re-states battery voltages or charger details; fascicolo 39 notes that the ultrasonic sensors work best with the basin lowered, consistent with the navigation description. Structured cards are in `docs/data/fascicoli/31.json` to `docs/data/fascicoli/40.json`.

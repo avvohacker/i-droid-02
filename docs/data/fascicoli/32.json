@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "fascicolo": 32,
+  "title": "MOTHERBOARD-VOICE, 16",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf",
+  "pages_printed": "8-16",
+  "page_count": 9,
+  "sections": [
+    {
+      "page": 8,
+      "title": "IL MOTORE PER IL BACINO"
+    },
+    {
+      "page": 9,
+      "title": "IL MOTORE PER IL BACINO; MONTAGGIO IL MOTORE E LA PULEGGIA"
+    },
+    {
+      "page": 10,
+      "title": "MONTAGGIO IL MOTORE E LA PULEGGIA (CONTINUA)"
+    },
+    {
+      "page": 11,
+      "title": "MONTAGGIO GLI ULTIMI ELEMENTI INTERNI"
+    },
+    {
+      "page": 12,
+      "title": "CHIUSURA DELLA SCATOLA"
+    },
+    {
+      "page": 13,
+      "title": "PASSAGGIO DEI CAVI"
+    },
+    {
+      "page": 14,
+      "title": "IL SIMULATORE VIA BLUETOOTH"
+    },
+    {
+      "page": 15,
+      "title": "IL SIMULATORE VIA BLUETOOTH (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "IL SIMULATORE VIA BLUETOOTH (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Motore elettrico per movimento del bacino",
+      "code": null,
+      "page": 8
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 10,
+      "context": "fissaggio del coperchio della puleggia"
+    },
+    {
+      "value": "4",
+      "unit": "viti da 2,6x8 mm",
+      "page": 12,
+      "context": "chiusura della scatola del bacino"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 13,
+      "context": "fissaggio del supporto per i cavi"
+    }
+  ],
+  "summary": "Completes the basin motor box by adding the basin electric motor (which raises/lowers the torso), lubricating and closing the box with the 8 screws 2.6x8 mm, routing motor and encoder cables; also documents Bluetooth simulator setup between two PCs or PC and phone.",
+  "bytes": 2284975,
+  "sha256": "ac17d23d931ed111271ef37e7dafd3e83f7c0145e164760c8ba506b456512fab",
+  "http_status": 200,
+  "text_layer": true
+}
