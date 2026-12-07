@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Track the content of the sources cited in the corpus.
+
+Usage:
+    python3 tools/check_source_drift.py          # fetches each source once and regenerates the page
+    python3 tools/check_source_drift.py --check  # re-renders from cache (no network)
+
+Manual command: not run in CI on every push. --check only compares the committed
+page to the cache (docs/data/source-drift.json).
+"""
+
+import argparse
+import concurrent.futures
+import hashlib
+import io
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+OUTPUT = DOCS / "source-drift.md"
+CACHE = DOCS / "data" / "source-drift.json"
+
+sys.path.insert(0, str(ROOT / "tools"))
+from check_links import collect_urls
+
+TIMEOUT = 30
+MAX_WORKERS = 2
+RETRIES = 1
+
+
+class TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self.skip = True
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            self.skip = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+    def get_text(self):
+        return " ".join(self.parts)
+
+
+def extract_text(content, content_type, url):
+    if "pdf" in (content_type or "").lower() or url.lower().endswith(".pdf"):
+        try:
+            import pypdf
+            reader = pypdf.PdfReader(io.BytesIO(content))
+            return "\n".join((p.extract_text() or "") for p in reader.pages)
+        except Exception:
+            return None
+    text = content.decode("utf-8", errors="replace")
+    if "<" in text and ">" in text:
+        parser = TextExtractor()
+        try:
+            parser.feed(text)
+            text = parser.get_text()
+        except Exception:
+            pass
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if text else None
+
+
+def fetch_text(url):
+    started = time.monotonic()
+    last_error = None
+    for attempt in range(1, RETRIES + 2):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "i-droid-02-source-drift/1.0"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                content = resp.read()
+                ctype = resp.headers.get("Content-Type", "")
+                final = resp.geturl()
+                status = resp.getcode()
+            text = extract_text(content, ctype, url)
+            digest = hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None
+            method = "content" if text else "raw"
+            if text is None:
+                digest = hashlib.sha256(content).hexdigest()
+                method = "raw"
+            return {
+                "status": status,
+                "final": final,
+                "ms": int((time.monotonic() - started) * 1000),
+                "text_hash": digest,
+                "method": method,
+                "error": None,
+                "attempts": attempt,
+            }
+        except urllib.error.HTTPError as e:
+            return {
+                "status": e.code,
+                "final": getattr(e, "url", url),
+                "ms": int((time.monotonic() - started) * 1000),
+                "text_hash": None,
+                "method": None,
+                "error": None,
+                "attempts": attempt,
+            }
+        except Exception as e:
+            last_error = str(e)
+            if attempt > RETRIES:
+                return {
+                    "status": 0,
+                    "final": url,
+                    "ms": int((time.monotonic() - started) * 1000),
+                    "text_hash": None,
+                    "method": None,
+                    "error": last_error,
+                    "attempts": attempt,
+                }
+            time.sleep(1)
+    return {
+        "status": 0,
+        "final": url,
+        "ms": int((time.monotonic() - started) * 1000),
+        "text_hash": None,
+        "method": None,
+        "error": last_error,
+        "attempts": RETRIES + 1,
+    }
+
+
+def render(data):
+    results = data["results"]
+    checked = data["checked"]
+    total = len(results)
+    tracked = sum(1 for r in results.values() if r.get("text_hash"))
+    changed = [u for u, r in results.items() if r.get("changed")]
+    primary = sum(1 for r in results.values() if r.get("primary_hash"))
+
+    lines = []
+    lines.append("---")
+    lines.append("layout: default")
+    lines.append("title: Source drift")
+    lines.append("---")
+    lines.append("")
+    lines.append("# Source drift")
+    lines.append("")
+    lines.append("Generated by `tools/check_source_drift.py`. Each cited source is fetched once, its text is extracted (HTML tags and PDF markup removed) and hashed with SHA-256. The hash, the date it was first recorded and the date it was last confirmed are kept in `docs/data/source-drift.json`. A change in the hash means the source changed; it is reported, not resolved.")
+    lines.append("")
+    lines.append("Primary hashes already present in the corpus would be verified first and treated as stronger evidence. None are present in this corpus, so every entry below is a content fingerprint, a weaker level.")
+    lines.append("")
+    lines.append("This page is regenerated by hand. It is not part of the per-push CI checks; `--check` only re-renders it from the committed cache.")
+    lines.append("")
+    lines.append("## Summary")
+    lines.append("")
+    lines.append(f"- Sources tracked: {total}.")
+    lines.append(f"- Content fingerprints recorded: {tracked}.")
+    lines.append(f"- Primary hashes verified: {primary}.")
+    lines.append(f"- Changed since last check: {len(changed)}.")
+    lines.append(f"- Checked on: {checked}.")
+    lines.append("")
+    lines.append("## Changed since last check")
+    lines.append("")
+    if changed:
+        lines.append("| URL | Changed on | Previous hash | Current hash |")
+        lines.append("|---|---|---|---|")
+        for u in sorted(changed):
+            r = results[u]
+            lines.append(f"| {u} | {r.get('changed_on', '')} | {r.get('previous_hash', '')} | {r.get('text_hash', '')} |")
+        lines.append("")
+    else:
+        lines.append("None.")
+        lines.append("")
+    lines.append("## All sources")
+    lines.append("")
+    lines.append("| URL | Level | Method | Hash | First seen | Last confirmed | Status |")
+    lines.append("|---|---|---|---|---|---|---|")
+    for u in sorted(results):
+        r = results[u]
+        status = r["error"] if r["error"] else str(r["status"])
+        lines.append(
+            f"| {u} | {r['level']} | {r.get('method') or '-'} | {r.get('text_hash') or '-'} | "
+            f"{r.get('first_seen', '')} | {r.get('last_confirmed', '')} | {status} |"
+        )
+    lines.append("")
+    lines.append("All rights reserved.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def run_network():
+    found = collect_urls()
+    cache = {}
+    if CACHE.exists():
+        try:
+            cache = json.loads(CACHE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            cache = {}
+    old_results = cache.get("results", {})
+    today = datetime.now(timezone.utc).date().isoformat()
+
+    def worker(url):
+        res = fetch_text(url)
+        old = old_results.get(url, {})
+        first_seen = old.get("first_seen", today)
+        changed = False
+        changed_on = old.get("changed_on")
+        previous_hash = old.get("previous_hash")
+        new_hash = res["text_hash"]
+        old_hash = old.get("text_hash")
+        if old_hash and new_hash and old_hash != new_hash:
+            changed = True
+            changed_on = today
+            previous_hash = old_hash
+        last_confirmed = today if new_hash else old.get("last_confirmed", first_seen)
+        if new_hash:
+            first_seen = old.get("first_seen", today)
+        return url, {
+            "level": found[url]["level"],
+            "cited": sorted(found[url]["cited"]),
+            "status": res["status"],
+            "final": res["final"],
+            "ms": res["ms"],
+            "error": res["error"],
+            "method": res["method"],
+            "text_hash": new_hash or old.get("text_hash"),
+            "primary_hash": None,
+            "first_seen": first_seen,
+            "last_confirmed": last_confirmed,
+            "changed": changed,
+            "changed_on": changed_on,
+            "previous_hash": previous_hash,
+        }
+
+    results = {}
+    urls = list(found.keys())
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+        futures = [ex.submit(worker, u) for u in urls]
+        for f in concurrent.futures.as_completed(futures):
+            url, info = f.result()
+            results[url] = info
+            print(f"{info['status'] if not info['error'] else 'ERR'} {url}", file=sys.stderr)
+
+    data = {
+        "generated": today,
+        "checked": today,
+        "results": results,
+    }
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
+    content = render(data)
+    OUTPUT.write_text(content, encoding="utf-8")
+    print(f"wrote {OUTPUT} ({len(results)} sources)")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="re-render from cache and compare (no network)")
+    args = parser.parse_args()
+
+    if args.check:
+        if not CACHE.exists():
+            print("source-drift cache missing", file=sys.stderr)
+            sys.exit(1)
+        data = json.loads(CACHE.read_text(encoding="utf-8"))
+        for r in data["results"].values():
+            r["cited"] = set(r["cited"])
+        content = render(data)
+        try:
+            existing = OUTPUT.read_text(encoding="utf-8")
+        except OSError:
+            existing = ""
+        if existing != content:
+            print("source-drift.md is out of date", file=sys.stderr)
+            sys.exit(1)
+        print(f"source-drift.md is up to date ({len(data['results'])} sources)")
+        return
+
+    run_network()
+
+
+if __name__ == "__main__":
+    main()

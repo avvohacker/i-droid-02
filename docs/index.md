@@ -41,6 +41,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Procurement](procurement.html)
 - [Sourcing checklist](sourcing-checklist.html)
 - [Link health](link-health.html)
+- [Source drift](source-drift.html)
 - [Wanted list](research/wanted.html)
 - [Sources sweep](research/sources-sweep.html)
 - [Search](search.html)

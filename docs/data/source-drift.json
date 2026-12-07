@@ -1,0 +1,1964 @@
+{
+  "checked": "2026-12-07",
+  "generated": "2026-12-07",
+  "results": {
+    "http://win.adrirobot.it/id_01/istruzioni/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": null,
+      "ms": 221,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 403,
+      "text_hash": null
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1368,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "0fb0999979d32a8b9f641a11a9686844f0c982ebcdd91a2727547d12943a0892"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1148,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "fdde1e92da2aff8cbe6e6b7f6246e5fbfb58c3b591ec27ef593660e300480dce"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 959,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "2d3a653be7aa211f79a316f8c193790ee45363d5270ac0091710f6e62233b4c6"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 965,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "cc38243cd6d425d088fe5b45c61056d734104507f33005a3db824cf00aa98000"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 973,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "8f6d625e244d6c3bd4952635fba93b1f680d095064825d5eee2e436ea96b16c1"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1093,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "44d5c0da1fcae210bb97353ccb52dc34941624da8ff4a0881f7c6c0bf976f622"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1759,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b6c907173d25f96aaa287f45f52ff9aac6d969b174fdf55720eb1a8885588105"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 869,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "5ce3cb1aee28281f43a9899c0e4ccbc892f8aade59120a3dcc227f7bcaa42629"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 834,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "07044e4802bf8e953d9f18bb9f1bb7a8e71d8a3458f0c132d2c0e48b7ec3b236"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 970,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "07e0466a46a805bfcc4c81f39cc5af945d7bd3e475b0c55245364bc447a63a33"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1308,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "703a68d6cf418a6e18dd7e4335361e84d32af523d6c50768f8976855a140bc5c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 840,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "cd4e8ceb99c6adcbfd128bd80a6a74828980fac054382894f1d5ddd675aed65c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1290,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "cb1a29431722862c362c5a4f5c389deb6c550d9822ddc2d4c1600f103f82f820"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1424,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "111474ae5c4dbba289bd6ccf8581eba2e8b11f150c6c1a2a0c711dc8625b2c59"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1449,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "9648121be8c02a42b916c1a53313bc05ffa11ed2446019fa6c612dfc1b22b972"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1291,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "013868536690a80f7fdbe7d4236f8c901980255f85f0ee74fdb192e04d0786ef"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1010,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "d0608ffc53630cdbccad877f0f0ca7a019aeb74c315111d356b12247065edd2c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1087,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "373f99a83a9af3783946c555bc7a50636c2f090017a4d58f6cd7173c07e22d46"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 740,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "78de4d59351c5a663715e22b9e6433120c7ed03aff0d5d4cf6e60adda308d214"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1166,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "f4d8501b413fabc9a7b388bd31674b50096167f31a6b2d569f36ce1b46c60e52"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2177,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "0202cb18725d6e33171093f439632b6174ba5323f6e8b3e7dc0f8684220c1f39"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1295,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "109af61f3b3932ddfc52635c58829ff89235402b1e366cc3404897c9120d81ae"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1485,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "f0f870ff0dd38c735f63d0f58b1bc417a4ced3e64ac21a95d86d69a1b8765e88"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1512,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "523eefb042ae2b798672b2ddd2a4422346f13e741a88ef693ca6c386d9e9f20c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1247,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "0587440bde79cd10625bedbd2db2db15fb8561445d3dba2c4aa470fb831bf5a9"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1127,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "353672a36a115091efd1092682e48d4905c87b084cacba8366386312da62894a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 924,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "2518a40cd40ad1741b94bb316491aa331cfff8c2b87781cc1bcc86c6e69bbe5e"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1784,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "5ba0f096d13774cc9b0fb7e932a9a71eeb28a301098cbd63147c11be559532e1"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2335,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "9ef18a54beb32b4593c9e37e52f59559046d41fe19f1e5ff11e6abdc11181aa2"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1279,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "4d54400578e3aa8c335cf44be29c28d003a8a6a724b1984748b435339db59ac2"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1006,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b20dcd287fe99b13d380af6908d4fd54f5d82c1d5ffeea56bf2e1269eb4c0d4b"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 751,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "0975b7aac9c5e27dc5bead0893fb5e734b7208835654c65aad25d14e80f2c054"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1808,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b1cf9a3ced8ee59fa6fb7b31b288f5e9a931384e01ed9d95bdf1578f80fbcd5f"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1674,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "aad986ad5dd98ccaba340f7139f0ea40ba50a85127702ce9c90eb9b94197996d"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1717,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "742bb8d321c991dec440ff73bce5f345f81eaa3ed6b451fbe71e3c60564e9adc"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1285,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "571fc7be534c61524cea20642f9e86d50d33a9ff417b72253d484015c2d07dc0"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 958,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "ce8af15fa75e25006c9ce9158ac71973965f8e78f2fc0ca126017750d591cf69"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1193,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "cd1a4acdfd3b04da266abf4410dff8686c0bd87056e7cb11f996a5044783760e"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1254,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "923841a8937c7e807706134f5f59ee114daa1881ca5f68c45a6ec7b743feff20"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1883,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "09ef0f9f6c381d923cf769af3fba3c34d2ada0ee7fa577c0cb59424cb4dc5b8c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2018,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "aecb01cee061b4c267197518235edb02f0bc6c3451445e35726a918de6870dda"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2049,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "8de4fa8422ca248258cf61291e97228dc6e24668f82f5ff58f2abbeb617d2c1b"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2838,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "58cf8fc6163b187ee6bb04d112b54892c6060cc7579965f25299c9710fdc5a07"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2812,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "058645abbcb255d0bff7f2782e5789b36e9014a5748c8850141e20d69d6e781c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 4351,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "bf1ff4dc0185edd9e54542be9dd9630bfd19ccbe056bbb93ab3fff7b7615811e"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 5277,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "2a46064fecd114e4003b4c25ff7a49d457154d0851fcdfbe4d3221646c9d6301"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 3563,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "511629a166324a8145b8b5567405229a3a2c1f0a2330e6c41e5223e2df5e38ee"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1165,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "0d030efaa47dc6acd8037ba6404d52a37d3850b7b19c4bfe3acf319cee82d112"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1368,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "48f9f4f992c3471cff5d67f2d92a2cf924d565fa97c9546d573a6646d4a41892"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1539,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "e07ef9a62106d76800ba696e6273466a21f8f42e0e441230957a58c803e8d48a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 987,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "eb03d41acb298c2314adc73543e719cf71334549d36ab69bc983911ac5352fcb"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1714,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b624abf067e61c42278ed316e2c0fd3b3de7db2c669a469f56414e273533f85a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 940,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "fe4666165991fa2b8fbb6b0db43b9a57d2ab6c3e1ef379d1f4b8929ac388bd8a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 834,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "4b49f9602ce8cc13c3ddc95966f5d7dd7e8512564bc9f0d24414b2a342e47781"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 822,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b0a327b8851c892251ba1fdc6cb90f84ec7635043d7f81e095ef498180b5588a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 768,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "8633702c8708f1fc2d2a7046d3537d3bdccb619e2fad03e99d09eb0a5afbd32f"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 846,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "d70976a9815dcf215ebf9fb835490621cfad5ff368b60568a69089614f236194"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 972,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b278a90a115aca91fa80ea8f76e31dd68ce089cc9f47cda3868db038438ae5e1"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 780,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "71d22a0a81f7a62299ec74df72d26802d5f184300b68c26f2550538cb7428278"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 952,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "a985ef024b758b47112034942de050fee461986c91f186d80fb60134a436e092"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 855,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "196f25d2b57e3e6cb8fdba6ed073d82750bc872d14d8d1363a2f09208f4d2f31"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 951,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "9cf55fbcf0ccc2715dcbce99332ff516cbe29dfd08541ace48148d20f0dca764"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1101,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "e5a735890d554fce6f48cbdd15772ea830f4f61b48fcff5c4d1b558b960a324a"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1165,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "195f24d7092190188897f64d71db96d6426e0a9708cf6aa9b165dff87e535ab5"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 1535,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "47bea103e34ad6b52d0147927dddf5733cdb30392f77a7c1abc9bcafad7c5df2"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 960,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "8a45326bc18b59a5d04885fb45da216487ab53b713dbb1296c29d47424020c81"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 4141,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "fd889027a17269b691039c4b84a9003039727e9b5e4669d60ceb38bab6ffcd99"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2845,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "b13be5ae34b90d96f9ddfc5b7f8597a1c796cce69f7e3f0cbcee0316ffefc50c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 2285,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "dcc4cc5cc06edd3d65c82b0b4a38d7da99fe897b07db98309b99c7da99e0669d"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 3320,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "67f03b00481791bc8e22af7ef02cb40471e1a58bafdeec829ddf1d2fd5db0b4c"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 3124,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "7d3bf749c7e68c526aebac83205025c30115e3ba26ad0a39196dca97fec44359"
+    },
+    "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/fascicoli.md"
+      ],
+      "error": null,
+      "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L1",
+      "method": "content",
+      "ms": 841,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "17080f97000f16477bef36848c818d456a24034a23588a7b35172a738bda8484"
+    },
+    "https://avvohacker.github.io/i-droid-02/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/status.md"
+      ],
+      "error": null,
+      "final": "https://avvohacker.github.io/i-droid-02/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "site",
+      "method": "content",
+      "ms": 18,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "a46d2a79d04dd3b8e092c25b60cfe5913be58f7b3568cef1c82feb6fa9eb14fb"
+    },
+    "https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/cite.md"
+      ],
+      "error": null,
+      "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "site",
+      "method": "content",
+      "ms": 46,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "339789b78b9ccdf13d8c216ad5cedb843c3a4c111b9917545bd984337bd20f9f"
+    },
+    "https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/cite.md"
+      ],
+      "error": null,
+      "final": "https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "site",
+      "method": "content",
+      "ms": 33,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "bc5b3ef2cf6c608d5d40f7f754a39c30c64a93c3b566e9b6fe6590b6824cf02f"
+    },
+    "https://avvohacker.github.io/i-droid-02/research/overview.html": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/cite.md"
+      ],
+      "error": null,
+      "final": "https://avvohacker.github.io/i-droid-02/research/overview.html",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "site",
+      "method": "content",
+      "ms": 47,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "d099da9aa9e16cc6f7b82d0dacc3806e54b1f6e2081651c6486ef84eb0e05f3e"
+    },
+    "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1352,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "44dd413274c07ab6d7496e7c7de091c8fcd76addc172496b7bb4425357a9f98c"
+    },
+    "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 4136,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "66ed98cbc5ce28b2e35b4a55c8301a3ae570c50a1b5268387a160ea1163be816"
+    },
+    "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 2392,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "4d7df5034158bfc544a87601fae314978a63d34649cee6f761308a9ed26c254e"
+    },
+    "https://github.com/GeoSn0w/iDroid-Resurrected": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://github.com/GeoSn0w/iDroid-Resurrected",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 395,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "f63cb529004adba3db59a5b84aada3f319c2eee8de4c3af3960a65faf7b8d4d2"
+    },
+    "https://github.com/Palingenesis/I-Droid-01": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://github.com/Palingenesis/I-Droid-01",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 429,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "2215c75c3827d567da78c4b40ea363ac159c6b93353f042787ec5d1178ce1d0c"
+    },
+    "https://github.com/iDroid-Project/openiBoot": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://github.com/iDroid-Project/openiBoot",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 399,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "5a42ddc5a359a8084d5ededa52c6283ddebdd8d2c332cd769c0b0e9bfdeb286c"
+    },
+    "https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4624593",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "raw",
+      "ms": 269,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "4fb8cb326677bacd3a786b807acb84365c3ed2f1ddd03036c0c2a26c404a428b"
+    },
+    "https://robotyka.pl/robot-i-droid-01-w-twoim-domu": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1519,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "79d00ede418130bdc7db8acad8b02422cbf3469a496d3895f108562ebe8be882"
+    },
+    "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 701,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "79d00ede418130bdc7db8acad8b02422cbf3469a496d3895f108562ebe8be882"
+    },
+    "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 381,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "509b5a0497041c34958e7975fcaeb7a4f79f6fa910c7ca4dab9acc448354d92e"
+    },
+    "https://www.adrirobot.it/robot-commerciali/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/robot-commerciali/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 791,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "ac9fa8d9d7f2496bfefae8e553e4a0c8699968a0f800417d994cabd067b6473a"
+    },
+    "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1407,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "ad04e9f28158513b97f15513471a3a2a4071a83d6cd2abf483d7deb3dc071cb2"
+    },
+    "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 606,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "ad04e9f28158513b97f15513471a3a2a4071a83d6cd2abf483d7deb3dc071cb2"
+    },
+    "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1447,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "6811d3c5c539ab00f839ac217c592889ee3396a4eba9c72fccdcb43ed2bd3e8a"
+    },
+    "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 611,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "6811d3c5c539ab00f839ac217c592889ee3396a4eba9c72fccdcb43ed2bd3e8a"
+    },
+    "https://www.adrirobot.it/tag/i-droid-01": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/tag/i-droid-01/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1592,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "e97e2fe5cc46d742d1d12324854f6ecc5ad65509b7464f7060c4f028510032a9"
+    },
+    "https://www.adrirobot.it/tag/i-droid-01/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://www.adrirobot.it/tag/i-droid-01/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 812,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "e97e2fe5cc46d742d1d12324854f6ecc5ad65509b7464f7060c4f028510032a9"
+    },
+    "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 355,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "a5828865bfa85cb50ed9d57a134ed65ba86024c34c9861fe33c7800009c58ef5"
+    },
+    "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/hardware/modules/bluetooth.md",
+        "docs/research/consistency.md",
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": null,
+      "ms": 27,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 403,
+      "text_hash": null
+    },
+    "https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/hardware/modules/arms-controller.md",
+        "docs/hardware/modules/head-controller.md",
+        "docs/hardware/modules/motherboard.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": null,
+      "ms": 21,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 404,
+      "text_hash": null
+    },
+    "https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/hardware/modules/brain-and-vision.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": null,
+      "ms": 22,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 404,
+      "text_hash": null
+    },
+    "https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/hardware/modules/base-controller.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": null,
+      "ms": 19,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 404,
+      "text_hash": null
+    },
+    "https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/hardware/modules/voice.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 897,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "849d702b48890de37545a30293a753ff14a3a95627b75676d3b0a809911ec4af"
+    },
+    "https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/research/link-audit.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": null,
+      "ms": 17,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 403,
+      "text_hash": null
+    },
+    "https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L2",
+      "method": "content",
+      "ms": 1225,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "e88749acb990337483f00c0f83e6a80c28bc1ebcb2d607ae2d2b9153728ddc5a"
+    },
+    "https://www.ti.com/lit/ds/symlink/lm35.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/hardware/modules/arms-controller.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 1326,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "67a4a5fbff5410cddcfdafb13d96e0f6edf3bd0e00117fea4d547a037e3884a2"
+    },
+    "https://www.vishay.com/docs/81015/tsal7600.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/hardware/modules/head-controller.md",
+        "docs/measure.md",
+        "docs/research/consistency.md",
+        "docs/research/link-audit.md"
+      ],
+      "error": null,
+      "final": "https://www.vishay.com/docs/81015/tsal7600.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": null,
+      "ms": 118,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 404,
+      "text_hash": null
+    },
+    "https://www.vishay.com/docs/82489/tsop322.pdf": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/gaps.md",
+        "docs/hardware/modules/head-controller.md",
+        "docs/measure.md",
+        "docs/research/consistency.md"
+      ],
+      "error": null,
+      "final": "https://www.vishay.com/docs/82489/tsop322.pdf",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "external",
+      "method": "content",
+      "ms": 487,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "559c659f577a0f46969d78e973eb4b6ced220a017c1556be283ed584270d23a3"
+    },
+    "https://www.youtube.com/@idroidrepair382/about": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.youtube.com/@idroidrepair382/about",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 343,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "c39932d4f39fb8bb77452b6ad5e212f99a66a67857c30789f30fdd35fd02863f"
+    },
+    "https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w": {
+      "changed": false,
+      "changed_on": null,
+      "cited": [
+        "docs/research/consistency.md",
+        "docs/sources.md"
+      ],
+      "error": null,
+      "final": "https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w",
+      "first_seen": "2026-12-07",
+      "last_confirmed": "2026-12-07",
+      "level": "L4",
+      "method": "content",
+      "ms": 532,
+      "previous_hash": null,
+      "primary_hash": null,
+      "status": 200,
+      "text_hash": "465ec8136a9a24eaae5e0d76c982348b674cdab88a34c93a80d11b3eb822f51f"
+    }
+  }
+}
