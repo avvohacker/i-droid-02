@@ -35,3 +35,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 51-60 (ten hosted 
 
 No contradiction with `docs/hardware/` was found in fascicoli 61-70 (ten hosted PDFs). Fascicolo 69 documents interface-board supply voltages (6 V with rechargeable batteries, 7,5 V with alkaline, 3 V for electronics, 0 V reference) for the Arms module, consistent with `docs/hardware/modules/arms.md` and `docs/hardware/power.md`. Fascicolo 70 documents the neural-network emotional model (20x20 SOM, 28 stimuli, 8 states). No fascicolo in this range re-states battery voltages, charger details or the eight-AA compartment. Structured cards are in `docs/data/fascicoli/61.json` to `docs/data/fascicoli/70.json`.
 
+
+## Fascicoli 71-75
+
+No contradiction with `docs/hardware/` was found in fascicoli 71-75 (five hosted PDFs). Fascicolo 71 assembles the first hand tool (tray) and introduces C-like/Java programming examples; fascicolo 72 builds the right arm and routes shoulder cables through the torso; fascicolo 73 builds left and right forearms with elbow joints; fascicolo 74 assembles the white LED torch hand tool, whose connector is described as USB-like; fascicolo 75 closes the backpack with the rear cover and communication-port hatch. No fascicolo in this range re-states battery voltages, charger details or the eight-AA compartment. Structured cards are in `docs/data/fascicoli/71.json` to `docs/data/fascicoli/75.json`.

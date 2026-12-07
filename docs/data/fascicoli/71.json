@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "fascicolo": 71,
+  "title": "BRACCIA E HAND TOOL, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "IL VASSOIO PORTAOGGETTI"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO COMPOSIZIONE DEL VASSOIO"
+    },
+    {
+      "page": 14,
+      "title": "PROGRAMMAZIONE: I-DROID01, C-LIKE E JAVA"
+    },
+    {
+      "page": 15,
+      "title": "ESEMPI DI PROGRAMMAZIONE: COMANDI VOCALI"
+    },
+    {
+      "page": 16,
+      "title": "ESEMPI DI PROGRAMMAZIONE: COMANDI VOCALI (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Prima metà del connettore",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Seconda metà del connettore",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "4 viti da 3x10 mm",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Albero di metallo",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Parte sinistra del vassoio",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Parte destra del vassoio",
+      "code": null,
+      "page": 12
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 12,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 14,
+      "context": "fissaggio del vassoio"
+    }
+  ],
+  "summary": "Assembles the first hand tool (tray) and introduces C-like/Java programming with voice-command examples.",
+  "bytes": 3789886,
+  "sha256": "36b815170c57f37cb2ddfbb5d046a6704d162b5847770c59d9a5836d5ae42106",
+  "http_status": 200,
+  "text_layer": true
+}

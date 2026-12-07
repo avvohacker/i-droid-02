@@ -5,7 +5,7 @@ title: Coverage
 
 # Coverage of the 75 fascicoli
 
-Summary: 72 of 75 fascicoli hosted and read (96.0%), 70 of 72 have full-text structured cards (97.2%), 0 partially read, 3 not available. Last updated 2026-12-07.
+Summary: 72 of 75 fascicoli hosted and read (96.0%), 72 of 72 have full-text structured cards (100.0%), 0 partially read, 3 not available. Last updated 2026-12-07.
 
 Status values: read (hosted PDF retrieved and text extracted), partially read, not available (HTTP 404 under every filename pattern tried). Sections are the pages of this site that derive from the fascicolo. Source level for availability is L1 (source [23]); the mapping to site sections is our own.
 
@@ -81,11 +81,11 @@ Status values: read (hosted PDF retrieved and text extracted), partially read, n
 | 68 | BRACCIA E HAND TOOL, 1 - Left arm board | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/68.json. |
 | 69 | BRACCIA E HAND TOOL, 2 - Left arm components | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/69.json. |
 | 70 | BRACCIA E HAND TOOL, 3 - Left forearm | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/70.json. |
-| 71 | BRACCIA E HAND TOOL, 4 - First hand tool (tray) | research/bom.md | read | Hosted PDF read (text extracted); 6 component row(s) in research/bom.md. |
-| 72 | BRACCIA E HAND TOOL, 5 - Right arm | research/bom.md | read | Hosted PDF read (text extracted); 10 component row(s) in research/bom.md. |
-| 73 | BRACCIA E HAND TOOL, 6 - Right forearm | research/bom.md | read | Hosted PDF read (text extracted); 14 component row(s) in research/bom.md. |
-| 74 | BRACCIA E HAND TOOL, 7 - Second hand tool (torch) | research/bom.md | read | Hosted PDF read (text extracted); 4 component row(s) in research/bom.md. |
-| 75 | BRACCIA E HAND TOOL, 8 - Backpack rear; body completion | research/bom.md, software.md, software/compatibility.md | read | Hosted PDF read (text extracted); 5 component row(s) in research/bom.md. |
+| 71 | BRACCIA E HAND TOOL, 4 - First hand tool (tray) | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/71.json. |
+| 72 | BRACCIA E HAND TOOL, 5 - Right arm | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/72.json. |
+| 73 | BRACCIA E HAND TOOL, 6 - Right forearm | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/73.json. |
+| 74 | BRACCIA E HAND TOOL, 7 - Second hand tool (torch) | research/bom.md | read | Full text extracted; structured card in docs/data/fascicoli/74.json. |
+| 75 | BRACCIA E HAND TOOL, 8 - Backpack rear; body completion | research/bom.md, software.md, software/compatibility.md | read | Full text extracted; structured card in docs/data/fascicoli/75.json. |
 
 ## Discrepancies between this table and the rest of the site
 

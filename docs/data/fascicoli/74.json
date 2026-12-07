@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "fascicolo": 74,
+  "title": "BRACCIA E HAND TOOL, 7",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "LA TORCIA-LED A LUCE BIANCA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO LA TORCIA"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LA TORCIA (CONTINUA) E IL VASSOIO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte sinistra della torcia",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Parte destra della torcia",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "LED con cavo di collegamento",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "1",
+      "unit": "LED con cavo di collegamento (connettore analogo USB)",
+      "page": 14,
+      "context": "dati del connettore"
+    }
+  ],
+  "summary": "Assembles the white LED torch hand tool and reuses the tray connector standard.",
+  "bytes": 3169351,
+  "sha256": "6e714cfe501893518c11d31725c64ad319ba06675f18c9884535146824cd31a0",
+  "http_status": 200,
+  "text_layer": true
+}

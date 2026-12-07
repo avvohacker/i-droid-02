@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "fascicolo": 73,
+  "title": "BRACCIA E HAND TOOL, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf",
+  "pages_printed": "10-16",
+  "page_count": 7,
+  "sections": [
+    {
+      "page": 10,
+      "title": "L'AVAMBRACCIO DESTRO DI I-D01"
+    },
+    {
+      "page": 11,
+      "title": "IL SUPPORTO DELLA SPALLA SINISTRA"
+    },
+    {
+      "page": 12,
+      "title": "IL BRACCIO SINISTRO"
+    },
+    {
+      "page": 13,
+      "title": "L'AVAMBRACCIO SINISTRO E IL GIUNTO DEL GOMITO"
+    },
+    {
+      "page": 14,
+      "title": "L'AVAMBRACCIO SINISTRO (CONTINUA)"
+    },
+    {
+      "page": 15,
+      "title": "L'AVAMBRACCIO DESTRO E L'AVAMBRACCIO SINISTRO (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "L'ARTO DESTRO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte interna dell'avambraccio destro",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Tappo del braccio destro",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "4 viti da 2,6x6 mm",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Albero filettato con testa a croce",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "2 viti da 3x10 mm",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Parte esterna dell'avambraccio destro",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Supporto per il sistema a pulsante",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Sistema a pulsante",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Molla a spire rade",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Molla a spire fitte",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Dado",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Sistema a due ghiera dentate per il giunto del gomito",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "2 rondelle",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "2 coperchi per il giunto del gomito",
+      "code": null,
+      "page": 10
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti da 2,6x6 mm",
+      "page": 10,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 3x10 mm",
+      "page": 10,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "1",
+      "unit": "vite da 2,6x6 mm",
+      "page": 11,
+      "context": "fissaggio supporto spalla sinistra"
+    },
+    {
+      "value": "4",
+      "unit": "viti da 2,6x6 mm",
+      "page": 11,
+      "context": "fissaggio supporto spalla sinistra"
+    },
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 12,
+      "context": "fissaggio braccio sinistro"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 3x10 mm",
+      "page": 16,
+      "context": "fissaggio avambraccio destro"
+    }
+  ],
+  "summary": "Builds left and right forearms with elbow joints, button system, mini port and threaded shaft.",
+  "bytes": 4855686,
+  "sha256": "9990b21e847c4f49fb477e5147c02f9dfb1a9c8777378772a452761c6520",
+  "http_status": 200,
+  "text_layer": true
+}

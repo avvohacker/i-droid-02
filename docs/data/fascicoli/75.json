@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fascicolo": 75,
+  "title": "BRACCIA E HAND TOOL, 8",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "MONTAGGIO LO ZAINO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO LO ZAINO (CONTINUA)"
+    },
+    {
+      "page": 15,
+      "title": "LE BRACCIA, GLI HAND TOOL 'DI BASE' E LO ZAINO POSTERIORE"
+    },
+    {
+      "page": 16,
+      "title": "LA SECONDA PARTE DELLO ZAINETTO"
+    }
+  ],
+  "components": [
+    {
+      "name": "Sportello del vano per le porte di comunicazione",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "4 viti da 2,6x8 mm",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Parte posteriore dello zaino",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "4 supporti di aggancio",
+      "code": null,
+      "page": 13
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti da 2,6x8 mm",
+      "page": 13,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "4",
+      "unit": "supporti di aggancio",
+      "page": 13,
+      "context": "componenti allegati"
+    }
+  ],
+  "summary": "Closes the backpack with rear cover and communication port hatch.",
+  "bytes": 402265,
+  "sha256": "e32b7194b44233d2e4b01afedcd9847ad17f7cbe5010cdd99271c6ea18a46247",
+  "http_status": 200,
+  "text_layer": true
+}

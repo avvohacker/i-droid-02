@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "fascicolo": 72,
+  "title": "BRACCIA E HAND TOOL, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf",
+  "pages_printed": "09-16",
+  "page_count": 8,
+  "sections": [
+    {
+      "page": 9,
+      "title": "RIMOZIONE DELLA SCHEDA ARMS"
+    },
+    {
+      "page": 10,
+      "title": "IL BRACCIO DESTRO DI I-D01: APERTURA DEL TORSO"
+    },
+    {
+      "page": 11,
+      "title": "INSERIMENTO DEI CAVI"
+    },
+    {
+      "page": 12,
+      "title": "INSERIMENTO DEI CAVI (CONTINUA)"
+    },
+    {
+      "page": 13,
+      "title": "IL SUPPORTO PER I CAVI DELLA TESTA E COLLEGAMENTO DEI CAVI"
+    },
+    {
+      "page": 14,
+      "title": "POSIZIONAMENTO DELL'ARMS"
+    },
+    {
+      "page": 15,
+      "title": "POSIZIONAMENTO DELL'ARMS (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "LE ALTRE SCHEDE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Parte anteriore del braccio destro",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Cavo di collegamento con il modulo Arms",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Coperchio della spalla destra",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Parte posteriore del braccio destro",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "4 viti da 3x10 mm",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Parte posteriore del supporto della spalla destra",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "7 viti da 2,6x6 mm",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Scheda con mini porta",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Scheda di interfaccia con il modulo Arms",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Parte anteriore del supporto della spalla destra",
+      "code": null,
+      "page": 9
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 9,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "7",
+      "unit": "viti da 2,6x6 mm",
+      "page": 9,
+      "context": "componenti allegati"
+    },
+    {
+      "value": "2",
+      "unit": "viti (sensore di temperatura)",
+      "page": 10,
+      "context": "rimozione sensore di temperatura"
+    },
+    {
+      "value": "2",
+      "unit": "viti (scheda Arms)",
+      "page": 10,
+      "context": "rimozione scheda Arms"
+    },
+    {
+      "value": "6",
+      "unit": "viti (due parti del torso)",
+      "page": 11,
+      "context": "apertura del torso"
+    },
+    {
+      "value": "2",
+      "unit": "viti (scheda B&V)",
+      "page": 12,
+      "context": "rimozione scheda B&V"
+    },
+    {
+      "value": "2",
+      "unit": "viti (supporto schede)",
+      "page": 12,
+      "context": "rimozione supporto schede"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 16,
+      "context": "fissaggio scheda porte PC"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm flangiate",
+      "page": 16,
+      "context": "fissaggio scheda Bluetooth"
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm flangiate",
+      "page": 16,
+      "context": "fissaggio scheda Voice"
+    }
+  ],
+  "summary": "Builds the right arm, routes shoulder cables through the torso, and reinstalls the Arms board and other backpack boards.",
+  "bytes": 2199353,
+  "sha256": "4aced27996aff924403a3b67b44f96f5827f78495b3391ca9c685d04c6e8ef6d",
+  "http_status": 200,
+  "text_layer": true
+}
