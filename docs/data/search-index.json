@@ -416,6 +416,78 @@
     "page_title": "Assembly sequence"
   },
   {
+    "page": "bench-plan.html",
+    "title": "Bench plan: order of work",
+    "text": "Last updated: 2026-12-07. This page is the order in which to run the 24 open measurements. It is not the list (that is measurement-form.html and bench-sheet.html); it is the sequence, grouped by preparation so that two measurements needing the same disassembly are done in one sitting. No time, risk or preparation step is invented: where the corpus does not state it, the entry says so. Estimated bench time for the 14 measures that carry a declared time in repairs/measurement-plan.md: about 5 hours (300 minutes). The 10 FIELD-* measures carry no declared time in the corpus, so no time is assigned to them and no total for all 24 is stated; the mean declared time per measure among the 14 is about 21 minutes (300 / 14).",
+    "anchor": "bench-plan-order-of-work",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Preparation groups",
+    "text": "Groups are ordered from the least invasive preparation to the most invasive. Within a group, measures are ordered from low risk to high risk. Two measures in the same group share the same disassembly and should be run consecutively. | Group | Preparation | Measures | Count | | --- | --- | --- | --- | | A | No disassembly: battery pouch removed from the robot; general switch off unless power is explicitly required | M1, M2, M3 | 3 | | B | No disassembly beyond opening the bus connector; robot powered | M4, M5, M6, M7 | 4 | | C | No disassembly: robot powered, head free to move | M12 | 1 | | D | Controller connectors and motor supply lines reachable (covers removed); motors mechanically free | M8, M9, M10, M11 | 4 | | E | Brain & Vision module and its camera connector reachable | M13, M14 | 2 | | F | Each module opened on the bench; pinout unknown until probed | 10 FIELD-* measures | 10 | Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10).",
+    "anchor": "preparation-groups",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group A - Pouch and battery path (no disassembly)",
+    "text": "Preparation: battery pack removed from the robot and general switch off until a measurement explicitly requires power; battery pouch removed from the robot before probing its connector; insulated probe tips and clip leads; record the battery type (AA or AAA, disposable or rechargeable) and the charge state for every powered measurement. Source: repairs/measurement-plan.md, \"Before you touch anything\". - M1 - Continuity of the pouch connector. Risk: low. Time: 10 minutes. Instrument: multimeter in continuity and resistance mode. Power: no. Expected: continuity on all three pouch pins to the Motherboard input; an open circuit on any pin is a fault. - M2 - Bus line voltages at rest. Risk: low if probes are insulated. Time: 10 minutes. Instrument: multimeter in DC voltage mode, or oscilloscope DC-coupled. Power: yes (robot powered and idle). Expected: record the observed value; compare with battery group voltages. No declared value exists. - M3 - Bus line voltages under load. Risk: medium. Time: 20 minutes. Instrument: multimeter or oscilloscope. Power: yes (one motor at a time). Expected: record the observed value and the drop from M2. No declared value exists. What can go wrong: shorting the 7.5 V, 4.5 V or 3 V bus lines together or to ground; a probe slip on the pouch connector; a weak or wrong battery type changing the rails. Covered by: repairs/measurement-plan.md, \"Before you touch anything\" (battery removed until power required; pouch removed before probing; insulated probes; never short the rails; record battery type and charge state).",
+    "anchor": "group-a-pouch-and-battery-path-no-disassembly",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group B - Bus electronics on the Motherboard (no disassembly beyond opening the bus connector)",
+    "text": "Preparation: robot powered; bus connector or test points on the Motherboard accessible; for M7 the Voice module and the Brain & Vision module must be connected and powered. Insulated probes. - M4 - Clock presence and frequency on the bus. Risk: medium (probe only, no injection). Time: 15 minutes. Instrument: oscilloscope. Power: yes. Expected: record the observed frequency. No declared value exists. - M5 - Data activity on the bus. Risk: medium. Time: 20 minutes. Instrument: oscilloscope, or logic analyser if available. Power: yes (during a known action such as a voice command or a touch on the head). Expected: record whether transitions occur and at what level. No declared value exists. - M6 - I2C address scan. Risk: medium (passive scan only; do not let the adapter become the bus master). Time: 30 minutes. Instrument: microcontroller or PC I2C scanner, logic analyser. Power: yes, adapter connected to the bus lines only and not driving them. Expected: record every address that acknowledges. No declared value exists. - M7 - Correlation between voice command and bus activity. Risk: medium. Time: 30 minutes. Instrument: oscilloscope or logic analyser. Power: yes, plus a recognised voice command. Expected: record which address appears after the command. No declared value exists. What can go wrong: the I2C adapter becoming the bus master (M6); absence of a clock (M4); no transitions (M5); the command being handled locally by the Voice module rather than producing bus traffic (M7). Covered by: repairs/measurement-plan.md M4, M5, M6 and M7 \"If the value is different\" lines and the M6 risk note \"passive scan only; do not let the adapter become the bus master\".",
+    "anchor": "group-b-bus-electronics-on-the-motherboard-no-disassembly-beyond-opening-the-bus-connector",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group C - Head and touch (no disassembly)",
+    "text": "Preparation: robot powered from the pouch; head free to move; wait 10-15 seconds after power before touching the head (calibration). - M12 - Touch to motion correlation. Risk: low. Time: 20 minutes. Instrument: multimeter or oscilloscope for the sensor, plus observation of the robot. Power: yes. Expected: record the sequence and timing. No declared value exists. What can go wrong: touching the head during the 10-15 second calibration; absence of motion after bus traffic. Covered by: field-card.html (\"Three common faults\", item 3: wait 10-15 s after power, do not touch during calibration) and repairs/measurement-plan.md M12 \"If the value is different\" (absence of motion after bus traffic is itself a result; record the module states).",
+    "anchor": "group-c-head-and-touch-no-disassembly",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group D - Motor current and encoder levels (controller connectors reachable)",
+    "text": "Preparation: robot powered; motor supply lines on the Base, Arms and Head controllers (or the motor connectors) reachable, which may require removing covers; motors mechanically free to stop before measuring current under load; defined load available for M8. - M8 - Motor current, base wheels. Risk: medium-high (motor under load). Time: 30 minutes. Instrument: multimeter in current mode, or a current clamp. Power: yes. Expected: record the observed value at rest, free running and under a defined load. No declared value exists. - M9 - Motor current, arms. Risk: medium. Time: 20 minutes. Instrument: multimeter in current mode, or a current clamp. Power: yes. Expected: record the observed value at rest and during a movement. No declared value exists. - M10 - Motor current, head pan and tilt. Risk: medium. Time: 20 minutes. Instrument: multimeter in current mode, or a current clamp. Power: yes. Expected: record the observed value at rest and during a movement. No declared value exists. - M11 - Encoder signal levels. Risk: medium. Time: 30 minutes. Instrument: oscilloscope. Power: yes. Expected: record high and low levels and pulse width. No declared value exists. What can go wrong: a stalled or binding motor drawing more than the wiring is sized for; probing moving parts; ambiguous encoder levels. Covered by: repairs/measurement-plan.md \"Before you touch anything\" (do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop) and M8, M9, M10, M11 \"If the value is different\" lines.",
+    "anchor": "group-d-motor-current-and-encoder-levels-controller-connectors-reachable",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group E - Camera on the Brain & Vision module",
+    "text": "Preparation: robot powered; camera connector on the Brain & Vision module reachable; software state recorded for M14. - M13 - Camera supply voltage. Risk: medium. Time: 15 minutes. Instrument: multimeter in DC voltage mode. Power: yes. Expected: record the observed value. No declared value exists. - M14 - Camera data activity. Risk: medium (probe only). Time: 30 minutes. Instrument: oscilloscope or logic analyser. Power: yes. Expected: record which pins toggle and at what frequency. No declared value exists. What can go wrong: the camera not being initialised by the software (M14); a probe slip on the small camera connector. The first is covered by repairs/measurement-plan.md M14 \"If the value is different\" (absence of activity may mean the camera is not initialised by the software; record the software state). The second (probe slip on the camera connector) is not covered in the corpus.",
+    "anchor": "group-e-camera-on-the-brain-vision-module",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Group F - Module-level electrical unknowns (FIELD-*)",
+    "text": "Preparation: each module opened on the bench and probed; pinout and signal levels are not stated in the corpus, so they are unknown until measured. Cell chemistry (FIELD-hardware-power.md-38) is determined by physical inspection of the cells and their compartment. - FIELD-hardware-modules-arms-controller.md-33 - Power supply voltage, pinout and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-bluetooth.md-33 - Module interface to the rest of the robot not described in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-brain-and-vision.md-28 - CMOS image sensor designation unresolved (Sino-Pro SP2030x vs Pixel Plus P02030NC). Time: not stated in the corpus. - FIELD-hardware-modules-brain-and-vision.md-37 - Other connections, power supply voltage and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver: function not stated in the slides. Time: not stated in the corpus. - FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-modules-voice.md-34 - Microphone and speaker connections: pinout and signal levels not stated in the fascicoli. Time: not stated in the corpus. - FIELD-hardware-power.md-38 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) not stated in the fascicoli. Time: not stated in the corpus. What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus.",
+    "anchor": "group-f-module-level-electrical-unknowns-field-",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
+    "page": "bench-plan.html",
+    "title": "Notes",
+    "text": "- All times come from repairs/measurement-plan.md (the \"Time\" line of each measure). The FIELD-* measures have no \"Time\" line, so no time is assigned to them and no total for all 24 is stated. - Risk bands come from repairs/measurement-plan.md (the \"Risk\" line of each measure). The FIELD-* measures have no \"Risk\" line, so their risk band is \"not stated\". - Safety reminders are taken only from repairs/measurement-plan.md \"Before you touch anything\" and from repairs/replacements.md section 8; no new safety advice is added. All rights reserved.",
+    "anchor": "notes",
+    "area": "ricerca",
+    "page_title": "Bench plan"
+  },
+  {
     "page": "changelog.html",
     "title": "Changelog",
     "text": "Generated by tools/build_changelog.py from git log. Commit subjects are reproduced as written; no commentary is added.",
@@ -1250,7 +1322,7 @@
   {
     "page": "index.html",
     "title": "Documentation",
-    "text": "- Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Procurement - Sourcing checklist - Link health - Source drift - Changelog - Evidence map - Citation rules - Link audit - Manual review - Wanted list - Sources sweep - Search - Field card - Gaps - Measurement protocol - Measurement form - Bench sheet - Work graph - Consistency - Assembly sequence - Accessibility - Methodology and source hierarchy - Manual - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
+    "text": "- Start here - Overview - Hardware - Architecture - Software - Components - Known issues - Head Controller (Sound Follower) - Motherboard - Voice - Bluetooth Module - Brain & Vision - Base Controller - Arms Controller - Fascicoli index - Bill of materials - Procurement - Sourcing checklist - Link health - Source drift - Changelog - Evidence map - Citation rules - Link audit - Manual review - Wanted list - Sources sweep - Search - Field card - Gaps - Measurement protocol - Measurement form - Bench sheet - Bench plan - Work graph - Consistency - Assembly sequence - Accessibility - Methodology and source hierarchy - Manual - Assembly index - Assembly tests - Troubleshooting - Software - Software compatibility - Coverage - Reading path - Programming - Programming compatibility - Replacements - Parts - Power - Modules index - Modules - Restoration notes",
     "anchor": "documentation",
     "area": "ricerca",
     "page_title": "i-Droid 02"
@@ -2514,7 +2586,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-07. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 229. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-07. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 238. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -2545,6 +2617,14 @@
   },
   {
     "page": "research/consistency.html",
+    "title": "Measures in the measurement plan",
+    "text": "Values found: 10 measures, 14 measures, 24 measures. Reason: Single value (14 measures, M1 to M14); no differing occurrence. Occurrences: - bench-plan.md:12 - 14 measures - Estimated bench time for the 14 measures that carry a declared time in repairs/measurement-plan.md: about 5 hours (300 minutes). The 10 FIELD-* measures carry no declared time in the corpus, so no time is assigned to them and no total for all 24 is stated; the mean declared time per measure among the 14 is about 21 minutes (300 / 14). - bench-plan.md:27 - 24 measures - Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10). - bench-plan.md:93 - 10 measures - What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus. - status.md:33 - 14 measures - - Measurement plan and sheet published: repairs/measurement-plan.md and repairs/measurement-sheet.md, 14 measures.",
+    "anchor": "measures-in-the-measurement-plan",
+    "area": "ricerca",
+    "page_title": "Consistency check"
+  },
+  {
+    "page": "research/consistency.html",
     "title": "Bus voltages",
     "text": "Values found: 1.5 V, 1.98 V, 10 V, 12 V, 12V, 230 V, 230V, 3 V, 3.3 V, 30 V, 4.5 V, 5 V, 6 V, 7.5 V. Reason: Distinct voltages for distinct rails and components; no two occurrences claim the same rail has two different voltages. Occurrences: - architecture.md:13 - 4.5 V - - The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23). - architecture.md:13 - 7.5 V - - The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23). - architecture.md:13 - 6 V - - The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23). - architecture.md:13 - 6 V - - The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23). - architecture.md:14 - 4.5 V - - The pouch (marsupio) connector carries three pins: ground, about 4.5 V and about 7.5 V [23] (fascicolo 23). A general switch is on the pouch [23] (fascicolo 23). - architecture.md:14 - 7.5 V - - The pouch (marsupio) connector carries three pins: ground, about 4.5 V and about 7.5 V [23] (fascicolo 23). A general switch is on the pouch [23] (fascicolo 23). - architecture.md:66 - 4.5 V - | Power to Motherboard | Pouch connector: ground, about 4.5 V, about 7.5 V [23] | LiPo upgrade with 5 V logic rail via step-down converter [15] | Current draw, protection, charging current and time | - architecture.md:66 - 7.5 V - | Power to Motherboard | Pouch connector: ground, about 4.5 V, about 7.5 V [23] | LiPo upgrade with 5 V logic rail via step-down converter [15] | Current draw, protection, charging current and time | - architecture.md:66 - 5 V - | Power to Motherboard | Pouch connector: ground, about 4.5 V, about 7.5 V [23] | LiPo upgrade with 5 V logic rail via step-down converter [15] | Current draw, protection, charging current and time | - architecture.md:69 - 7.5 V - | Communication bus | \"Communication bus\"; touch, battery and ultrasonic information published [23]; level L2 shows I2C with 7.5 V, 4.5 V and 3 V lines and an I2C Manager [2][3] | None | Message format, addresses, clock speed, who initiates | - architecture.md:69 - 4.5 V - | Communication bus | \"Communication bus\"; touch, battery and ultrasonic information published [23]; level L2 shows I2C with 7.5 V, 4.5 V and 3 V lines and an I2C Manager [2][3] | None | Message format, addresses, clock speed, who initiates | - architecture.md:69 - 3 V - | Communication bus | \"Communication bus\"; touch, battery and ultrasonic information published [23]; level L2 shows I2C with 7.5 V, 4.5 V and 3 V lines and an I2C Manager [2][3] | None | Message format, addresses, clock speed, who initiates | - assembly/tests.md:38 - 1.5 V - - **What is verified:** touch sensor function [23] (fascicolo 06). Insert three 1.5 V AA cells (not supplied) into the temporary battery box, respecting polarity, wait 10-15 seconds without touching the head, then touch the top of the head with the palm. - assembly/tests.md:86 - 4.5 V - - **What is verified:** battery and pouch voltages [23] (fascicolo 23). With disposable AA cells, the three-cell group should read about 4.5 V and the five-cell group about 7.5 V at the battery compartment plates; at the three-pin pouch connector, pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V. - assembly/tests",
     "anchor": "bus-voltages",
@@ -2562,7 +2642,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 25 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 4 | | Measures in the measurement plan | \\d+ measures | 1 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 186 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 25 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 4 | | Measures in the measurement plan | \\d+ measures | 4 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 192 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -3494,6 +3574,38 @@
     "anchor": "cross-reference",
     "area": "ricerca",
     "page_title": "Sourcing checklist"
+  },
+  {
+    "page": "start-here.html",
+    "title": "Start here",
+    "text": "This page is for a person who has the robot on the bench and does not know where to begin. It lists the six working documents in the order to open them. It adds no new data: every warning is quoted from the corpus with its source. Citation rules are in cite.html; this page does not repeat them.",
+    "anchor": "start-here",
+    "area": "ricerca",
+    "page_title": "Start here"
+  },
+  {
+    "page": "start-here.html",
+    "title": "Documents, in order",
+    "text": "1. Measurement protocol — what each open measurement asks for, where to touch, and what to expect. Open it to know what a measurement is. 2. Bench sheet — printable sheet for recording values at the bench. Open it when you are ready to write results down. 3. Bench plan — order of work, grouped by preparation, so two measurements sharing a disassembly are done in one sitting. Open it before you pick up a tool. 4. Measurement form — printable form with the YAML blocks to paste into measurements/values.yaml. Open it to copy results back into the corpus. 5. Work graph — which measurement closes which gap. Open it to see what a result unlocks. 6. Manual — technical manual for the i-Droid 01. Open it for module details, power, and troubleshooting.",
+    "anchor": "documents-in-order",
+    "area": "ricerca",
+    "page_title": "Start here"
+  },
+  {
+    "page": "start-here.html",
+    "title": "Typical path",
+    "text": "1. Read the plan — document: Bench plan. Command: open docs/bench-plan.html (or read docs/bench-plan.md). 2. Print the sheet — document: Bench sheet. Command: python3 tools/build_bench_sheet.py, then print docs/bench-sheet.html. 3. Execute the measurements — document: Measurement protocol (and Field card). Command: none; bench work. 4. Reload the values — document: measurements/values.yaml. Command: python3 tools/build_measurements.py && python3 tools/build_measurement_form.py && python3 tools/build_gaps.py.",
+    "anchor": "typical-path",
+    "area": "ricerca",
+    "page_title": "Start here"
+  },
+  {
+    "page": "start-here.html",
+    "title": "What not to do",
+    "text": "The following points are taken from the corpus; no advice beyond them is added. - Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power (repairs/measurement-plan.md, \"Before you touch anything\"). - Remove the battery pouch from the robot before probing its connector (repairs/measurement-plan.md, \"Before you touch anything\"). - Use insulated probe tips and clip leads; never hold a bare probe on a pin with one hand while the other hand is on the chassis (repairs/measurement-plan.md, \"Before you touch anything\"). - Never short the 7.5 V, 4.5 V or 3 V bus lines together or to ground (repairs/measurement-plan.md, \"Before you touch anything\"). - Do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop (repairs/measurement-plan.md, \"Before you touch anything\"). - Do not apply an external voltage to any pin; measure only (repairs/measurement-plan.md, \"Before you touch anything\"). - Do not apply full battery voltage immediately; start with a current-limited bench supply at a low current limit (repairs/replacements.md, section 8). - Do not force plastic parts or gears (repairs/replacements.md, section 8). - Do not assume a part number from a photograph; measure first (repairs/replacements.md, section 8). - Do not short the battery compartment to test; do not charge unknown cells with an incompatible charger; do not wash boards with solvents that attack plastic; do not lubricate gears with products not specified by the manufacturer (repairs/replacements.md, section 8). - Do not let the I2C adapter become the bus master during the address scan (repairs/measurement-plan.md, M6). - Wait 10-15 seconds after power before touching the head (manual.md, section 7, item 6). All rights reserved. \"",
+    "anchor": "what-not-to-do",
+    "area": "ricerca",
+    "page_title": "Start here"
   },
   {
     "page": "status.html",

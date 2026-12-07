@@ -23,6 +23,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 
 ## Documentation
 
+- [Start here](start-here.html)
 - [Overview](research/overview.html)
 - [Hardware](research/hardware.html)
 - [Architecture](architecture.html)

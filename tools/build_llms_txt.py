@@ -43,6 +43,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 ## Main pages
 
 - [Home](https://avvohacker.github.io/i-droid-02/): entry point and site index.
+- [Start here](https://avvohacker.github.io/i-droid-02/start-here.html): entry point for a reader who has the robot on the bench and does not know where to begin.
 - [Methodology and source hierarchy](https://avvohacker.github.io/i-droid-02/methodology.html): how sources are ranked and cited.
 - [Manual](https://avvohacker.github.io/i-droid-02/manual.html): technical manual for the i-Droid 01.
 - [Manual review](https://avvohacker.github.io/i-droid-02/research/manual-review.html): reader review of the manual.

@@ -1,0 +1,47 @@
+---
+layout: default
+title: Start here
+---
+
+# Start here
+
+This page is for a person who has the robot on the bench and does not know where to begin.
+It lists the six working documents in the order to open them.
+It adds no new data: every warning is quoted from the corpus with its source.
+Citation rules are in [cite.html](cite.html); this page does not repeat them.
+
+## Documents, in order
+
+1. [Measurement protocol](measure.html) — what each open measurement asks for, where to touch, and what to expect. Open it to know what a measurement is.
+2. [Bench sheet](bench-sheet.html) — printable sheet for recording values at the bench. Open it when you are ready to write results down.
+3. [Bench plan](bench-plan.html) — order of work, grouped by preparation, so two measurements sharing a disassembly are done in one sitting. Open it before you pick up a tool.
+4. [Measurement form](measurement-form.html) — printable form with the YAML blocks to paste into `measurements/values.yaml`. Open it to copy results back into the corpus.
+5. [Work graph](work-graph.html) — which measurement closes which gap. Open it to see what a result unlocks.
+6. [Manual](manual.html) — technical manual for the i-Droid 01. Open it for module details, power, and troubleshooting.
+
+## Typical path
+
+1. Read the plan — document: [Bench plan](bench-plan.html). Command: `open docs/bench-plan.html` (or read `docs/bench-plan.md`).
+2. Print the sheet — document: [Bench sheet](bench-sheet.html). Command: `python3 tools/build_bench_sheet.py`, then print `docs/bench-sheet.html`.
+3. Execute the measurements — document: [Measurement protocol](measure.html) (and [Field card](field-card.html)). Command: none; bench work.
+4. Reload the values — document: `measurements/values.yaml`. Command: `python3 tools/build_measurements.py && python3 tools/build_measurement_form.py && python3 tools/build_gaps.py`.
+
+## What not to do
+
+The following points are taken from the corpus; no advice beyond them is added.
+
+- Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power (repairs/measurement-plan.md, "Before you touch anything").
+- Remove the battery pouch from the robot before probing its connector (repairs/measurement-plan.md, "Before you touch anything").
+- Use insulated probe tips and clip leads; never hold a bare probe on a pin with one hand while the other hand is on the chassis (repairs/measurement-plan.md, "Before you touch anything").
+- Never short the 7.5 V, 4.5 V or 3 V bus lines together or to ground (repairs/measurement-plan.md, "Before you touch anything").
+- Do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop (repairs/measurement-plan.md, "Before you touch anything").
+- Do not apply an external voltage to any pin; measure only (repairs/measurement-plan.md, "Before you touch anything").
+- Do not apply full battery voltage immediately; start with a current-limited bench supply at a low current limit (repairs/replacements.md, section 8).
+- Do not force plastic parts or gears (repairs/replacements.md, section 8).
+- Do not assume a part number from a photograph; measure first (repairs/replacements.md, section 8).
+- Do not short the battery compartment to test; do not charge unknown cells with an incompatible charger; do not wash boards with solvents that attack plastic; do not lubricate gears with products not specified by the manufacturer (repairs/replacements.md, section 8).
+- Do not let the I2C adapter become the bus master during the address scan (repairs/measurement-plan.md, M6).
+- Wait 10-15 seconds after power before touching the head (manual.md, section 7, item 6).
+
+All rights reserved.
+"
