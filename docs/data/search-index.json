@@ -2890,7 +2890,7 @@
   {
     "page": "research/coverage-by-area.html",
     "title": "Coverage by robot area",
-    "text": "Coverage: 72 of 75 fascicoli hosted and read (96.0%). Three are not hosted and have no verified subject, parts or measurements: 15, 28, 29. They are excluded from every count below; their gaps are tracked in docs/research/wanted.md. Counts are based on the structured cards in docs/data/fascicoli/*.json. A fascicolo can belong to more than one area, so the card counts do not add up to 72. \"Measurements\" counts entries that carry a numeric value, a unit and a printed page. | Area | Fascicoli treating it | Cards | Measurements with unit and page | |---|---|---:|---:| | Testa e sensori | 01-10, 11, 14, 23, 27, 45-47, 51, 53, 59, 61-64, 66 | 25 | 88 | | Locomozione | 16-22, 31-32, 34-41, 43-44, 48-50, 56-60 | 27 | 52 | | Braccia e mani | 18-22, 27, 34, 68-75 | 15 | 51 | | Alimentazione | 06, 11-14, 23, 26 | 7 | 48 | | Comunicazione | 14, 24, 26, 30, 33, 40, 42, 50, 52, 55, 71 | 11 | 36 | | Struttura meccanica | 16-22, 31-32, 34-41, 43-44, 48-50, 56-60, 72-73, 75 | 30 | 70 |",
+    "text": "Coverage: 72 of 75 fascicoli hosted and read (96.0%). Three are not hosted and have no verified subject, parts or measurements: 15, 28, 29. They are excluded from every count below; their gaps are tracked in docs/research/wanted.md. Counts are derived from docs/data/fascicoli/*.json by tools/check_area_coverage.py. A fascicolo can belong to more than one area, so the card counts do not add up to 72. \"Measurements\" counts entries that carry a numeric value, a unit and a printed page. | Area | Fascicoli treating it | Cards | Measurements with unit and page | |---|---|---:|---:| | Testa e sensori | 01-11, 14, 23, 27, 45-47, 51, 53, 59, 61-64, 66 | 25 | 88 | | Locomozione | 16-22, 31, 32, 34-41, 43, 44, 48-50, 56-60 | 27 | 52 | | Braccia e mani | 18-22, 27, 34, 68-75 | 15 | 51 | | Alimentazione | 06, 11-14, 23, 26 | 7 | 48 | | Comunicazione | 14, 24, 26, 30, 33, 40, 42, 50, 52, 55, 71 | 11 | 36 | | Struttura meccanica | 16-22, 31, 32, 34-41, 43, 44, 48-50, 56-60, 72, 73, 75 | 30 | 70 |",
     "anchor": "coverage-by-robot-area",
     "area": "ricerca",
     "page_title": "Coverage by robot area"
@@ -3766,6 +3766,54 @@
     "anchor": "what-remains-to-be-checked",
     "area": "ricerca",
     "page_title": "Sources sweep"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Sources wanted",
+    "text": "This page lists what is still missing to complete the hardware picture. It records gaps only; no non-official mirror links are included here.",
+    "anchor": "sources-wanted",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Missing fascicoli",
+    "text": "- Fascicoli 15, 28, 29: their subjects, attached parts and component lists are unknown. Official source: the De Agostini i-Droid 01 fascicolo set. No official digital copy was located; availability unknown (possibly out of print / behind the publisher's archive).",
+    "anchor": "missing-fascicoli",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Datasheets cited but not owned",
+    "text": "- CMOS camera: designation unresolved (Sino-Pro SP2030x vs Pixel Plus P02030NC). Official source: manufacturer datasheet. A public brief exists for the Pixel Plus part, but its original manufacturer page was not located; no official copy is held. The Sino-Pro designation has no located datasheet. - Microphones, motors, gearboxes, encoders, ultrasonic transducers/receivers, temperature and light sensors: no part numbers are given in the fascicoli. Official source: the fascicoli themselves or the manufacturer; none located.",
+    "anchor": "datasheets-cited-but-not-owned",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Components known only from photos or description",
+    "text": "- Ultrasonic obstacle-detection board (two transmitters, three receivers) and its sensor layout: known from fascicolo photos and text; no part numbers or electrical data. - Light sensors with 10 kohm resistors and the temperature sensor: known from fascicolo photos; sensor part numbers not stated. - Hand-tool connectors (tray, torch): described as cross-shaped / USB-like; no dimensional or electrical specification.",
+    "anchor": "components-known-only-from-photos-or-description",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Values measured on one specimen only",
+    "text": "- Motor voltages/currents, gear ratios, wheel and shaft dimensions, power consumption and autonomy: these would need measurement on a physical robot. Official source: the owner's assembled robot; no second specimen available for comparison.",
+    "anchor": "values-measured-on-one-specimen-only",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
+    "page": "research/sources-wanted.html",
+    "title": "Sources behind registration or paywall",
+    "text": "- RoboTech lecture slides and the third CD-ROM (C-like/Java examples, Visual C-like Editor): referenced by the fascicoli; availability depends on the original media, not on a public download. - IEEE paper on the RoboTech I-Droid 01 kit (award announcement): behind an IEEE paywall; metadata mirrors exist, full text not freely available.",
+    "anchor": "sources-behind-registration-or-paywall",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
   },
   {
     "page": "research/wanted.html",
