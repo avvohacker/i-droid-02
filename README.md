@@ -23,3 +23,7 @@ Work in progress. The first milestone is a verified source bibliography and a ha
 ## License
 
 All rights reserved. Third-party material remains under its own licence; see [docs/sources.md](docs/sources.md).
+
+## Link health
+
+`tools/check_links.py` checks every URL cited in `docs/` and writes `docs/link-health.md`. It is run by hand, not in CI on every push: a slow or flaky network must not block a commit. `--check` only re-renders the page from the committed cache (`docs/data/link-health.json`) and compares it to the file, without touching the network. Run `python3 tools/check_links.py` to refresh it.

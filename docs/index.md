@@ -40,6 +40,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Bill of materials](research/bom.html)
 - [Procurement](procurement.html)
 - [Sourcing checklist](sourcing-checklist.html)
+- [Link health](link-health.html)
 - [Wanted list](research/wanted.html)
 - [Sources sweep](research/sources-sweep.html)
 - [Search](search.html)

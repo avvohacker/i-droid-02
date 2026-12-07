@@ -84,6 +84,8 @@ def render(rows):
     if top_field:
         lines.append(f"- If one datum arrived, it would unlock {only[top_field]} components: {top_field}.")
     lines.append("")
+    lines.append("Assumptions used in counting: type and function are taken from the component name; quantity is 1 for single-item rows without an explicit count.")
+    lines.append("")
     lines.append("## Missing voltage")
     lines.append("")
     lines.append(f"Count: {len(groups.get('voltage', []))}.")

@@ -18,6 +18,8 @@ Type and function are taken from the component name and are not counted as missi
 - Missing quantity: 7 components.
 - If one datum arrived, it would unlock 134 components: package.
 
+Assumptions used in counting: type and function are taken from the component name; quantity is 1 for single-item rows without an explicit count.
+
 ## Missing voltage
 
 Count: 83.
