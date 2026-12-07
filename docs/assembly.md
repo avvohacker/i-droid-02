@@ -37,7 +37,7 @@ Steps with a source: 12 of 12.
 - **If it fails:** not stated in the fascicoli.
 - **Reference:** fascicolo 01 [23].
 
-**Source:** fascicoli 01; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 01; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 2: ASSEMBLAGGIO DELLA TESTA, 2-6
 
@@ -97,7 +97,7 @@ Steps with a source: 12 of 12.
 - **If it fails:** not stated in the fascicoli.
 - **Reference:** fascicolo 06 [23].
 
-**Source:** fascicoli 02, 03, 04, 05, 06; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 02, 03, 04, 05, 06; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 3: SOUND FOLLOWER, 1-7
 
@@ -141,7 +141,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 07, 08, 09, 10, 11, 12, 13; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 07, 08, 09, 10, 11, 12, 13; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 4: (no phase heading printed)
 
@@ -188,7 +188,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 14, 20, 31, 35, 43, 44, 45, 46, 47; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 14, 20, 31, 35, 43, 44, 45, 46, 47; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 5: SOUND FOLLOWER, 10-11
 
@@ -225,7 +225,7 @@ Steps with a source: 12 of 12.
 - **If it fails:** not stated in the fascicoli.
 - **Reference:** fascicolo 17 [23].
 
-**Source:** fascicoli 16, 17; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 16, 17; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 6: MOTHERBOARD-VOICE, 2-17
 
@@ -293,7 +293,7 @@ Steps with a source: 12 of 12.
 - **If it fails:** check the contact between the battery compartment plates and the pouch elements; with the switch in the ON position, measure again. If still zero, suspect a contact problem.
 - **Reference:** fascicolo 23 [23].
 
-**Source:** fascicoli 18, 19, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 18, 19, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 7: LOCOMOZIONE-BLUETOOTH, 1-9
 
@@ -340,7 +340,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 34, 36, 37, 38, 39, 40, 41, 42; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 34, 36, 37, 38, 39, 40, 41, 42; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 8: LOCOMOZIONE-BRAIN & VISION, 6-11
 
@@ -376,7 +376,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 48, 49, 50, 51, 52, 53; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 48, 49, 50, 51, 52, 53; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 9: COLLAUDO DEL MODULO B&V, 1-2
 
@@ -392,7 +392,7 @@ Steps with a source: 12 of 12.
 
 - No component assembly; this phase is the testing of the Brain & Vision module. The fascicoli describe word sets and voice recognition testing [23] (fascicolo 55), but do not give a pass/fail criterion.
 
-**Source:** fascicoli 54, 55; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 54, 55; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 10: LOCOMOZIONE-NAVIGAZIONE, 3-10
 
@@ -421,7 +421,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 56, 57, 58, 59, 60, 61, 62, 63; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 56, 57, 58, 59, 60, 61, 62, 63; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 11: BREADBOARD, 1-4
 
@@ -442,7 +442,7 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 64, 65, 66, 67; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 64, 65, 66, 67; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Step 12: BRACCIA E HAND TOOL, 1-8
 
@@ -506,15 +506,15 @@ Steps with a source: 12 of 12.
 
 - No test stated in the fascicoli for this phase.
 
-**Source:** fascicoli 68, 69, 70, 71, 72, 73, 74, 75; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).
+**Source:** fascicoli 68, 69, 70, 71, 72, 73, 74, 75; [assembly/index.md](index.html); [research/bom.md](research/bom.html).
 
 ## Sequence gaps
 
 The sequence above covers the 72 hosted fascicoli. The following issues are not hosted (HTTP 404 under every filename pattern tried) and have no derived step; their position and content are unknown and no step has been invented for them.
 
-- Fascicolo 15: not hosted. See [research/wanted.md](../research/wanted.html) and [research/coverage.md](../research/coverage.html).
-- Fascicolo 28: not hosted. See [research/wanted.md](../research/wanted.html) and [research/coverage.md](../research/coverage.html).
-- Fascicolo 29: not hosted. See [research/wanted.md](../research/wanted.html) and [research/coverage.md](../research/coverage.html).
+- Fascicolo 15: not hosted. See [research/wanted.md](research/wanted.html) and [research/coverage.md](coverage.html).
+- Fascicolo 28: not hosted. See [research/wanted.md](research/wanted.html) and [research/coverage.md](coverage.html).
+- Fascicolo 29: not hosted. See [research/wanted.md](research/wanted.html) and [research/coverage.md](coverage.html).
 
 Additional gaps recorded in the assembly index:
 
@@ -522,5 +522,5 @@ Additional gaps recorded in the assembly index:
 - Issues 54 and 55 are testing or software fascicoli with no component list.
 - Issues 15, 28 and 29 are excluded from all counts.
 
-Every component in every step has no manufacturer part number in the fascicoli; see [gaps.md](../gaps.html) for the full list.
+Every component in every step has no manufacturer part number in the fascicoli; see [gaps.md](gaps.html) for the full list.
 

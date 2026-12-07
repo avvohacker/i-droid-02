@@ -189,7 +189,7 @@ def render():
         for t in test_lines:
             lines.append(f"- {t}")
         lines.append("")
-        lines.append(f"**Source:** fascicoli {phase['issues']}; [assembly/index.md](index.html); [research/bom.md](../research/bom.html).")
+        lines.append(f"**Source:** fascicoli {phase['issues']}; [assembly/index.md](index.html); [research/bom.md](research/bom.html).")
         lines.append("")
 
     lines.append("## Sequence gaps")
@@ -197,7 +197,7 @@ def render():
     lines.append("The sequence above covers the 72 hosted fascicoli. The following issues are not hosted (HTTP 404 under every filename pattern tried) and have no derived step; their position and content are unknown and no step has been invented for them.")
     lines.append("")
     for num in (15, 28, 29):
-        lines.append(f"- Fascicolo {num:02d}: not hosted. See [research/wanted.md](../research/wanted.html) and [research/coverage.md](../research/coverage.html).")
+        lines.append(f"- Fascicolo {num:02d}: not hosted. See [research/wanted.md](research/wanted.html) and [research/coverage.md](coverage.html).")
     lines.append("")
     lines.append("Additional gaps recorded in the assembly index:")
     lines.append("")
@@ -205,7 +205,7 @@ def render():
     lines.append("- Issues 54 and 55 are testing or software fascicoli with no component list.")
     lines.append("- Issues 15, 28 and 29 are excluded from all counts.")
     lines.append("")
-    lines.append("Every component in every step has no manufacturer part number in the fascicoli; see [gaps.md](../gaps.html) for the full list.")
+    lines.append("Every component in every step has no manufacturer part number in the fascicoli; see [gaps.md](gaps.html) for the full list.")
     lines.append("")
     return "\n".join(lines) + "\n"
 

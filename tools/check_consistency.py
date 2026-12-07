@@ -82,6 +82,30 @@ FAMILIES = [
 ]
 
 
+
+
+def _rewrite_link(match, source_rel):
+    target = match.group(1).strip()
+    if not target or target.startswith("#") or "://" in target or target.startswith("mailto:"):
+        return match.group(0)
+    path_part, sep, frag = target.partition("#")
+    if not path_part:
+        return match.group(0)
+    source_dir = (DOCS / source_rel).parent
+    resolved = (source_dir / path_part).resolve()
+    try:
+        new_rel = resolved.relative_to(DOCS).as_posix()
+    except ValueError:
+        return match.group(0)
+    try:
+        new_target = Path(new_rel).relative_to("research").as_posix() if new_rel.startswith("research/") else "../" + new_rel
+    except Exception:
+        new_target = new_rel
+    if sep:
+        new_target += "#" + frag
+    return match.group(0).replace(target, new_target, 1)
+
+
 def render():
     sections = []
     all_hits = 0
@@ -141,6 +165,7 @@ def render():
         lines.append("Occurrences:")
         lines.append("")
         for rel, lineno, value, text in hits:
+            text = re.sub(r"\[[^\]]*\]\(([^)]+)\)", lambda m: _rewrite_link(m, rel), text)
             lines.append(f"- `{rel}:{lineno}` - `{value}` - {text}")
         lines.append("")
 
