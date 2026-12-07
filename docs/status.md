@@ -9,9 +9,9 @@ Last updated: 2026-12-07.
 
 ## Repository metrics
 
-- Markdown pages under `docs/`: 79.
-- Sections in the client-side search index: 602.
-- Internal relative links checked: 290; broken: 0.
+- Markdown pages under `docs/`: 80.
+- Sections in the client-side search index: 603.
+- Internal relative links checked: 291; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 72 of 75 expected; 72 marked read.
 - Measurements with a numeric value, unit and page: 194.
@@ -29,6 +29,7 @@ Last updated: 2026-12-07.
 - Module datasheets and component identification published under `hardware/modules/`.
 - Power, assembly, troubleshooting, software, programming and repairs pages published.
 - Coverage published (`coverage.md` and `data/fascicoli.json`).
+- Repository health page: [health.md](health.md).
 - Measurement plan, sheet and form published under `repairs/`.
 - Client-side search published (`search.md`).
 - Site audit published (`research/site-audit-2026-12-07.md`).

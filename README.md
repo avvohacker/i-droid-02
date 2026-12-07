@@ -9,6 +9,7 @@ Work in progress. The first milestone is a verified source bibliography and a ha
 - Project site: https://avvohacker.github.io/i-droid-02/
 - Sources: [docs/sources.md](docs/sources.md)
 - Status: [docs/status.md](docs/status.md)
+- Health: [docs/health.md](docs/health.md)
 - Next steps: [docs/next-steps.md](docs/next-steps.md)
 
 ## Documentation

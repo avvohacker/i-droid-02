@@ -90,6 +90,8 @@ jobs:
 
       - name: Check links
         run: python3 tools/check_links.py --ci
+      - name: Check health
+        run: python3 tools/build_health.py --check
 
       - name: Validate Markdown front matter and links
         run: |

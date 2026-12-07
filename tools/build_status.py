@@ -145,6 +145,7 @@ def render():
         "- Module datasheets and component identification published under `hardware/modules/`.",
         "- Power, assembly, troubleshooting, software, programming and repairs pages published.",
         "- Coverage published (`coverage.md` and `data/fascicoli.json`).",
+        "- Repository health page: [health.md](health.md).",
         "- Measurement plan, sheet and form published under `repairs/`.",
         "- Client-side search published (`search.md`).",
         "- Site audit published (`research/site-audit-2026-12-07.md`).",
