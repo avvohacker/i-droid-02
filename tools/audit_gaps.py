@@ -333,6 +333,24 @@ def render():
     return "\n".join(lines) + "\n"
 
 
+
+def compute_counts():
+    closed_ids = bg.load_closed_ids()
+    all_items = []
+    for name, fn in bg.CATEGORIES:
+        for item in fn():
+            if item.get("_id") and item["_id"] in closed_ids:
+                item["status"] = bg.CLOSED
+            item["_category"] = name
+            all_items.append(item)
+    c = {"answered": 0, "possibly answered": 0, "documented absence": 0, "still open": 0}
+    for item in all_items:
+        o, _, _ = audit_one(item)
+        c[o] = c.get(o, 0) + 1
+    return c, len(all_items)
+
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit non-zero if gap-audit.md is out of date")
@@ -340,6 +358,12 @@ def main():
 
     content = render()
     if args.check:
+        # Guard: possibly answered must stay at or below 10% of all gaps.
+        counts, total = compute_counts()
+        if total and counts.get("possibly answered", 0) / total > 0.10:
+            print(f"possibly answered ({counts['possibly answered']}/{total}) exceeds 10% of gaps",
+                  file=sys.stderr)
+            sys.exit(1)
         try:
             existing = OUTPUT.read_text(encoding="utf-8")
         except OSError:

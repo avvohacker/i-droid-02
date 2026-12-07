@@ -80,6 +80,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Field card](https://avvohacker.github.io/i-droid-02/field-card.html): printable field card.
 - [Gaps](https://avvohacker.github.io/i-droid-02/gaps.html): every open gap in the corpus, generated from the data.
 - [Gap audit](https://avvohacker.github.io/i-droid-02/gap-audit.html): audit of every gap against the corpus, with three outcomes.
+- [Open gaps](https://avvohacker.github.io/i-droid-02/open-gaps.html): the 21 gaps still open, split into those a measurement closes and those that depend on third parties.
 - [Measurement protocol](https://avvohacker.github.io/i-droid-02/measure.html): bench protocol for every open measurement.
 - [Measurement form](https://avvohacker.github.io/i-droid-02/measurement-form.html): printable measurement form with YAML blocks.
 - [Bench sheet](https://avvohacker.github.io/i-droid-02/bench-sheet.html): printable bench sheet for the open measurements.

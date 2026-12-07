@@ -54,6 +54,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Field card](field-card.html)
 - [Gaps](gaps.html)
 - [Gap audit](gap-audit.html)
+- [Open gaps](open-gaps.html)
 - [Measurement protocol](measure.html)
 - [Measurement form](measurement-form.html)
 - [Bench sheet](bench-sheet.html)
