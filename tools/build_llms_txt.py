@@ -80,6 +80,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Gaps](https://avvohacker.github.io/i-droid-02/gaps.html): every open gap in the corpus, generated from the data.
 - [Measurement protocol](https://avvohacker.github.io/i-droid-02/measure.html): bench protocol for every open measurement.
 - [Measurement form](https://avvohacker.github.io/i-droid-02/measurement-form.html): printable measurement form with YAML blocks.
+- [Bench sheet](https://avvohacker.github.io/i-droid-02/bench-sheet.html): printable bench sheet for the open measurements.
 - [Work graph](https://avvohacker.github.io/i-droid-02/work-graph.html): which measurement closes which gap and unlocks which component.
 - [How to cite this corpus](https://avvohacker.github.io/i-droid-02/cite.html): citation rules and examples.
 

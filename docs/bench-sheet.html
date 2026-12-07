@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>i-Droid 01 bench sheet</title>
+  <style>
+    :root { --ink: #1a1a1a; --rule: #595959; --soft: #eef1f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.25; }
+    .sheet { max-width: 190mm; margin: 0 auto; padding: 8mm 10mm; }
+    h1 { font-size: 14pt; margin: 0 0 2mm; }
+    h2 { font-size: 11pt; margin: 4mm 0 2mm; border-bottom: 1px solid var(--rule); padding-bottom: 1mm; }
+    .meta { font-size: 8.5pt; color: #445; margin: 0 0 3mm; }
+    .safety ul { margin: 0 0 2mm 4mm; padding: 0; }
+    .safety li { margin: 0 0 1.5mm; }
+    .measure { border: 1px solid var(--rule); border-radius: 2mm; padding: 2mm 3mm; margin: 0 0 3mm; page-break-inside: avoid; }
+    .measure-head { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 1.5mm; }
+    .cb { width: 4mm; height: 4mm; border: 1px solid var(--ink); display: inline-block; flex: none; margin-top: 0.5mm; }
+    .mid { font-weight: 700; font-size: 10.5pt; }
+    .title { font-weight: 600; }
+    .band { font-size: 8.5pt; font-weight: 700; padding: 0.5mm 1.5mm; border: 1px solid var(--rule); border-radius: 1mm; }
+    .band-low { background: #e8f2e8; }
+    .band-medium { background: #f5f0e0; }
+    .band-high { background: #f2e0e0; }
+    .row { margin: 0.8mm 0; }
+    .label { font-weight: 600; }
+    .hand { display: flex; gap: 3mm; margin: 1.5mm 0 0; }
+    .hand span { flex: 1; border-bottom: 1px solid var(--ink); min-height: 5mm; padding: 0 1mm; font-size: 8.5pt; color: #666; }
+    .footer { margin-top: 4mm; font-size: 8.5pt; border-top: 1px solid var(--rule); padding-top: 2mm; }
+    .footer code { font-size: 8pt; }
+    @media print {
+      body { margin: 0; }
+      .sheet { padding: 6mm 8mm; max-width: none; }
+      .measure { page-break-inside: avoid; }
+      a { color: #000; text-decoration: none; }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>i-Droid 01 bench sheet</h1>
+    <p class="meta">Generated 2026-12-07 from the corpus. Fill in by hand at the bench; copy the results into measurements/values.yaml.</p>
+    <h2>Safety reminder (from the corpus only)</h2>
+    <div class="safety"><ul>
+      <li>Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power (repairs/measurement-plan.md, &quot;Before you touch anything&quot;).</li>
+      <li>Remove the battery pouch from the robot before probing its connector, so a slip cannot short the pouch against the chassis (repairs/measurement-plan.md).</li>
+      <li>Use insulated probe tips and clip leads; never hold a bare probe on a pin with one hand while the other hand is on the chassis (repairs/measurement-plan.md).</li>
+      <li>Never short the 7.5 V, 4.5 V or 3 V bus lines together or to ground; the Motherboard supplies all modules from those rails (repairs/measurement-plan.md).</li>
+      <li>Do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop (repairs/measurement-plan.md).</li>
+      <li>Do not apply an external voltage to any pin; measure only (repairs/measurement-plan.md).</li>
+      <li>Photograph each probe point before and after, with the meter reading visible (repairs/measurement-plan.md).</li>
+      <li>Record the battery type (AA or AAA, disposable or rechargeable) and the charge state for every powered measurement (repairs/measurement-plan.md).</li>
+      <li>Do not apply full battery voltage immediately; start with a current-limited bench supply at a low current limit (repairs/replacements.md, section 8).</li>
+      <li>Perform one measurement at a time: the protocol specifies one motor at a time for M3 and one module powered at a time for M6 (repairs/measurement-plan.md).</li>
+    </ul></div>
+    <h2>Measures (low risk first, then medium and medium-high)</h2>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M1</span>
+        <span class="title">Continuity of the pouch connector</span>
+        <span class="band band-low">Low.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>continuity and resistance between each of the three pouch pins and the corresponding point on the Motherboard.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in continuity and resistance mode.</div>
+      <div class="row"><span class="label">Measurement point: </span>the three pins documented for the pouch connector (ground, about 4.5 V, about 7.5 V) [23] (fascicolo 23), and the Motherboard power input.</div>
+      <div class="row"><span class="label">Expected value (documented): </span>all three pins must show continuity to the Motherboard input; an open circuit on any pin is a fault.</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M2</span>
+        <span class="title">Bus line voltages at rest</span>
+        <span class="band band-low">Low if probes are insulated.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>DC voltage of the three bus lines with the robot powered and idle.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode, or oscilloscope DC-coupled.</div>
+      <div class="row"><span class="label">Measurement point: </span>the bus connector or test points on the Motherboard, using the 7.5 V, 4.5 V and 3 V labels from the level L2 slides [2][3].</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M12</span>
+        <span class="title">Touch to motion correlation</span>
+        <span class="band band-low">Low.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>whether touching the head sensor produces bus traffic and a subsequent motion, and in what order.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope for the sensor, plus observation of the robot.</div>
+      <div class="row"><span class="label">Measurement point: </span>the touch sensor on the top of the head, the bus lines and the motor supply lines [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M3</span>
+        <span class="title">Bus line voltages under load</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>the same three voltages while one motor at a time runs.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope.</div>
+      <div class="row"><span class="label">Measurement point: </span>same points as M2.</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M4</span>
+        <span class="title">Clock presence and frequency on the bus</span>
+        <span class="band band-medium">Medium (probe only, no injection).</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>presence of a clock signal on the I2C clock line and its frequency.</div>
+      <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
+      <div class="row"><span class="label">Measurement point: </span>the clock pin of the bus connector or the I2C bus test point on the Motherboard [2][3].</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M5</span>
+        <span class="title">Data activity on the bus</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>presence, level and timing of transitions on the I2C data line during a known action (for example a voice command or a touch on the head).</div>
+      <div class="row"><span class="label">Instrument: </span>oscilloscope, or logic analyser if available.</div>
+      <div class="row"><span class="label">Measurement point: </span>the data pin of the bus connector or the I2C bus test point [2][3].</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M6</span>
+        <span class="title">I2C address scan</span>
+        <span class="band band-medium">Medium (passive scan only; do not let the adapter become the bus master).</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>the addresses that answer on the bus.</div>
+      <div class="row"><span class="label">Instrument: </span>microcontroller or PC I2C scanner, logic analyser.</div>
+      <div class="row"><span class="label">Measurement point: </span>the bus connector, through an I2C adapter connected to the bus lines only, with the robot powered and the adapter not driving the lines.</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M7</span>
+        <span class="title">Correlation between voice command and bus activity</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>whether a recognised voice command produces bus traffic, and which address is involved.</div>
+      <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
+      <div class="row"><span class="label">Measurement point: </span>bus clock and data lines [2][3], plus the Voice module and the Brain &amp; Vision module.</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M9</span>
+        <span class="title">Motor current, arms</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>current drawn by each arm motor at rest and during a movement.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
+      <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Arms controller [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M10</span>
+        <span class="title">Motor current, head pan and tilt</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>current drawn by each head motor at rest and during a movement.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
+      <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Head controller [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M11</span>
+        <span class="title">Encoder signal levels</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>voltage levels and pulse shape of the optical encoder outputs.</div>
+      <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
+      <div class="row"><span class="label">Measurement point: </span>the encoder pins on the Base, Arms and Head controllers [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M13</span>
+        <span class="title">Camera supply voltage</span>
+        <span class="band band-medium">Medium.</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>the voltage supplied to the camera module.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode.</div>
+      <div class="row"><span class="label">Measurement point: </span>the camera connector on the Brain &amp; Vision module [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M14</span>
+        <span class="title">Camera data activity</span>
+        <span class="band band-medium">Medium (probe only).</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>presence of a clock or data signal between the camera and the Brain &amp; Vision module during image capture.</div>
+      <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
+      <div class="row"><span class="label">Measurement point: </span>the camera connector pins [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">M8</span>
+        <span class="title">Motor current, base wheels</span>
+        <span class="band band-high">Medium-high (motor under load).</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>current drawn by each wheel motor at rest, at free running and under a defined load.</div>
+      <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
+      <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Base controller, or the motor connector [23] (fascicolo 14).</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-arms-controller.md-33</span>
+        <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/arms-controller.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-base-controller.md-35</span>
+        <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/base-controller.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-bluetooth.md-33</span>
+        <span class="title">Not stated in the fascicoli [23]. The module&#x27;s interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Not stated in the fascicoli [23]. The module&#x27;s interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/bluetooth.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-brain-and-vision.md-28</span>
+        <span class="title">CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain &amp; Vision module; function not stated in the slides beyond &quot;CMOS camera&quot;. No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain &amp; Vision module; function not stated in the slides beyond &quot;CMOS camera&quot;. No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-brain-and-vision.md-37</span>
+        <span class="title">Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-head-controller.md-27</span>
+        <span class="title">Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-head-controller.md-37</span>
+        <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-motherboard.md-35</span>
+        <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/motherboard.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-modules-voice.md-34</span>
+        <span class="title">Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/modules/voice.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="measure">
+      <div class="measure-head">
+        <span class="cb"></span>
+        <span class="mid">FIELD-hardware-power.md-38</span>
+        <span class="title">Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2&#x27;s value is retained as RoboTech&#x27;s data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)</span>
+        <span class="band band-low">Not stated in the corpus</span>
+      </div>
+      <div class="row"><span class="label">What to measure: </span>Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2&#x27;s value is retained as RoboTech&#x27;s data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)</div>
+      <div class="row"><span class="label">Instrument: </span>not documented</div>
+      <div class="row"><span class="label">Measurement point: </span>hardware/power.md</div>
+      <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="hand">
+        <span>Measured value: </span>
+        <span>Unit: </span>
+        <span>Date: </span>
+      </div>
+    </div>
+    <div class="footer">
+      <p>To reload the values into the corpus, fill in <code>measurements/values.yaml</code> and run:</p>
+      <p><code>python3 tools/build_measurements.py &amp;&amp; python3 tools/build_measurement_form.py &amp;&amp; python3 tools/build_gaps.py</code></p>
+      <p>See also <a href="measurement-form.html">measurement-form.html</a> for the full form with YAML blocks.</p>
+    </div>
+  </div>
+</body>
+</html>
