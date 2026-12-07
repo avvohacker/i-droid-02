@@ -32,7 +32,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 - Connected to all other modules over the communication bus [23] (fascicolo 14).
 - Connected to the battery packs, the display and the keypad [23] (fascicolo 14).
-- Power supply voltage, pinout and signal levels: not stated in the fascicoli.
+- Power supply voltage, pinout and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears
 

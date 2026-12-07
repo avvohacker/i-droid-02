@@ -36,16 +36,16 @@ This page records only what the fascicoli (level L1, source [23]) state about th
 ## What the fascicoli do not state
 
 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated.
-- No regulator, converter or protection circuit is described in the fascicoli beyond the pouch connector.
-- No charging current, charging time or charger specification is given.
+- No regulator, converter or protection circuit is described in the fascicoli beyond the pouch connector [23].
+- No charging current, charging time or charger specification is given [23].
 - No power consumption or autonomy figure is given at level L1. Level L2 gives about 4 hours autonomy [2][3].
 
 ## Identified components (level L2)
 
 Sources: RoboTech lecture slides [2][3]. No power-management integrated circuit or regulator is identified in the slides; the slides only state the cell count (8 AAA cells) and an autonomy of about 4 hours. The level L1 disagreement on cell size (AA vs AAA) is resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data.
 
-- Identified power-related component: none beyond the battery pack, the general switch and the pouch connectors described above.
-- No public datasheet is applicable: no part number is given for any power component in the slides or in the fascicoli we read.
+- Identified power-related component: none beyond the battery pack, the general switch and the pouch connectors described above [23].
+- No public datasheet is applicable: no part number is given for any power component in the slides or in the fascicoli we read [2][3][23].
 
 ## Source levels
 

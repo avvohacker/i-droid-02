@@ -34,7 +34,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 - Connected to the other modules through the communication bus [23] (fascicolo 14).
 - Connected to the three microphones, the two head motors and their optical encoders, the touch sensor, and the "eye" and "ear" LEDs [23] (fascicolo 14).
-- Power supply voltage, pinout and signal levels: not stated in the fascicoli.
+- Power supply voltage, pinout and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears
 

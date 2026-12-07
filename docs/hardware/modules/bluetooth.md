@@ -16,7 +16,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Electronics
 
-- Not stated in the fascicoli beyond the compatibility and class information above.
+- Not stated in the fascicoli beyond the compatibility and class information above [23].
 
 ## Identified components (level L2)
 
@@ -26,11 +26,11 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Mounting location
 
-- Not stated in the fascicoli.
+- Not stated in the fascicoli [23].
 
 ## Connections, power and signals
 
-- Not stated in the fascicoli. The module's interface to the rest of the robot is not described in the fascicoli we read [23].
+- Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23].
 
 ## Fascicoli in which it appears
 

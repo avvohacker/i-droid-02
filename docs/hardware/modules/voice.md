@@ -26,12 +26,12 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Mounting location
 
-- Not stated in the fascicoli.
+- Not stated in the fascicoli [23].
 
 ## Connections, power and signals
 
 - Connected to the other modules through the communication bus [23] (fascicolo 14).
-- Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated.
+- Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
 ## Fascicoli in which it appears
 

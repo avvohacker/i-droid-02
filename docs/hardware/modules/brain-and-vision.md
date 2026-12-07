@@ -29,12 +29,12 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Mounting location
 
-- Not stated in the fascicoli.
+- Not stated in the fascicoli [23].
 
 ## Connections, power and signals
 
 - Directly connected to the CMOS camera [23] (fascicolo 14).
-- Other connections, power supply voltage and signal levels: not stated in the fascicoli.
+- Other connections, power supply voltage and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears
 

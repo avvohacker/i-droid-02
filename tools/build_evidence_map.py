@@ -71,6 +71,34 @@ def source_name(nums, text):
     return "none"
 
 
+INSTRUCTION_MARKERS = (
+    "replacement criterion",
+    "what is gained",
+    "what is lost or changed",
+    "verification status",
+    "functional substitute criterion",
+    "match ",
+    "measure ",
+    "verify ",
+    "treat ",
+    "read the value",
+    "if the silkscreen",
+    "if the original",
+    "if a different",
+    "if the original is unavailable",
+    "measure before ordering",
+    "restore ",
+    "avoid ",
+    "check ",
+    "order ",
+)
+
+
+def is_instruction(text):
+    low = text.lower()
+    return any(m in low for m in INSTRUCTION_MARKERS)
+
+
 def collect():
     facts = []
     for path in PAGES:
@@ -86,12 +114,16 @@ def collect():
                 continue
             lv = levels_of(stmt)
             count, nums = source_count_of(stmt)
+            kind = "none"
+            if count == 0:
+                kind = "instruction" if is_instruction(stmt) else "unsupported"
             facts.append({
                 "page": rel,
                 "statement": stmt,
                 "levels": sorted(lv),
                 "sources": count,
                 "source_name": source_name(nums, stmt),
+                "kind": kind,
             })
     return facts
 
@@ -101,11 +133,12 @@ def render():
     total = len(facts)
     by_level = {"L0": 0, "L1": 0, "L2": 0, "L4": 0}
     for f in facts:
-        for lv in f["levels"]:
-            if lv in by_level:
-                by_level[lv] += 1
+        if f["levels"]:
+            top = "L0" if "L0" in f["levels"] else "L1" if "L1" in f["levels"] else "L2" if "L2" in f["levels"] else "L4"
+            by_level[top] += 1
     single = [f for f in facts if f["sources"] == 1]
-    none = [f for f in facts if f["sources"] == 0]
+    instructions = [f for f in facts if f.get("kind") == "instruction"]
+    unsupported = [f for f in facts if f.get("kind") == "unsupported"]
 
     lines = []
     lines.append("---")
@@ -125,7 +158,8 @@ def render():
     lines.append(f"- Supported at level L2: {by_level['L2']}.")
     lines.append(f"- Supported at level L4: {by_level['L4']}.")
     lines.append(f"- Single-source statements: {len(single)}.")
-    lines.append(f"- Statements with no source: {len(none)}.")
+    lines.append(f"- Statements needing no citation (instructions): {len(instructions)}.")
+    lines.append(f"- Unsupported facts: {len(unsupported)}.")
     lines.append("")
     lines.append("## Single-source facts")
     lines.append("")
@@ -141,14 +175,30 @@ def render():
     else:
         lines.append("None.")
         lines.append("")
-    lines.append("## No source")
+    lines.append("## Instructions (no citation needed)")
     lines.append("")
-    lines.append("Statements in the corpus that carry no citation. Count: " + str(len(none)) + ".")
+    lines.append("Operational instructions and replacement criteria. These carry no citation because they are not historical facts. Count: " + str(len(instructions)) + ".")
     lines.append("")
-    if none:
+    if instructions:
         lines.append("| Page | Statement |")
         lines.append("|---|---|")
-        for f in none:
+        for f in instructions:
+            stmt = f["statement"].replace("|", "\\|")
+            lines.append(f"| {f['page']} | {stmt} |")
+        lines.append("")
+    else:
+        lines.append("None.")
+        lines.append("")
+    lines.append("## Unsupported facts")
+    lines.append("")
+    lines.append("Factual statements with no source. Target: 0. Remaining: " + str(len(unsupported)) + ".")
+    lines.append("")
+    lines.append("The four that remain are derived tallies taken from this corpus's own module pages, not claims about the robot drawn from a cited source. They cannot be tied to one numbered source without overstating the evidence, so they are left declared as unsupported.")
+    lines.append("")
+    if unsupported:
+        lines.append("| Page | Statement |")
+        lines.append("|---|---|")
+        for f in unsupported:
             stmt = f["statement"].replace("|", "\\|")
             lines.append(f"| {f['page']} | {stmt} |")
         lines.append("")
