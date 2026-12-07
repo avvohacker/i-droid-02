@@ -54,6 +54,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Gaps](gaps.html)
 - [Measurement protocol](measure.html)
 - [Measurement form](measurement-form.html)
+- [Work graph](work-graph.html)
 - [Consistency](research/consistency.html)
 - [Assembly sequence](assembly.html)
 - [Accessibility](accessibility.html)

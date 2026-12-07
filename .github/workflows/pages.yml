@@ -50,6 +50,9 @@ jobs:
       - name: Check measurement-form.md is up to date
         run: python3 tools/build_measurement_form.py --check
 
+      - name: Check work-graph.md is up to date
+        run: python3 tools/build_work_graph.py --check
+
       - name: Check manual is grounded
         run: python3 tools/check_manual.py
 
