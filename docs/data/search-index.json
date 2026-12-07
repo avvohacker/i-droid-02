@@ -3842,8 +3842,16 @@
   {
     "page": "start-here.html",
     "title": "Pre-push checks",
-    "text": "Before every push, run the full check sequence and make sure both pass: 1. python3 tools/check_all.sh --fix - regenerates every derived file (search index, sitemap, consistency, llms, gaps, assembly, measurements, measurement form, bench sheet, work graph) in dependency order. 2. python3 tools/check_all.sh - runs every check listed in .github/workflows/pages.yml, in the same order, stopping at the first failure. No cantiere (work item) closes without both commands green. The check list is parsed from the workflow at runtime, so the script never carries a hand-written copy. All rights reserved. \"",
+    "text": "Before every push, run the full check sequence and make sure both pass: 1. python3 tools/check_all.sh --fix - regenerates every derived file (search index, sitemap, consistency, llms, gaps, assembly, measurements, measurement form, bench sheet, work graph) in dependency order. 2. python3 tools/check_all.sh - runs every check listed in .github/workflows/pages.yml, in the same order, stopping at the first failure. No cantiere (work item) closes without both commands green. The check list is parsed from the workflow at runtime, so the script never carries a hand-written copy.",
     "anchor": "pre-push-checks",
+    "area": "ricerca",
+    "page_title": "Start here"
+  },
+  {
+    "page": "start-here.html",
+    "title": "Post-push verification",
+    "text": "After every push, wait for the GitHub Actions run of the commit you just pushed and report its result: - python3 tools/check_all.sh --deploy - runs all checks, then waits for the run. - python3 tools/wait_deploy.py <commit-sha> - waits directly for a given SHA. tools/wait_deploy.py polls the GitHub Actions API every 15 seconds for up to 10 minutes, then prints the run conclusion and, on failure, the names of the failed jobs and steps. Exit codes: 0 = success, 1 = failure, 2 = timeout. No cantiere closes until the run for the pushed commit is green. All rights reserved. \"",
+    "anchor": "post-push-verification",
     "area": "ricerca",
     "page_title": "Start here"
   },

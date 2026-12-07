@@ -52,5 +52,16 @@ Before every push, run the full check sequence and make sure both pass:
 
 No cantiere (work item) closes without both commands green. The check list is parsed from the workflow at runtime, so the script never carries a hand-written copy.
 
+## Post-push verification
+
+After every push, wait for the GitHub Actions run of the commit you just pushed and report its result:
+
+- `python3 tools/check_all.sh --deploy` - runs all checks, then waits for the run.
+- `python3 tools/wait_deploy.py <commit-sha>` - waits directly for a given SHA.
+
+`tools/wait_deploy.py` polls the GitHub Actions API every 15 seconds for up to 10 minutes, then prints the run conclusion and, on failure, the names of the failed jobs and steps. Exit codes: 0 = success, 1 = failure, 2 = timeout.
+
+No cantiere closes until the run for the pushed commit is green.
+
 All rights reserved.
 "

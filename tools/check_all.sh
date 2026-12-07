@@ -2,8 +2,11 @@
 # check_all.sh - run every check from .github/workflows/pages.yml, in order.
 #
 # Usage:
-#   tools/check_all.sh          run all checks, stop at the first failure
-#   tools/check_all.sh --fix    regenerate every derived file, then run all checks
+#   tools/check_all.sh            run all checks, stop at the first failure
+#   tools/check_all.sh --fix      regenerate every derived file, then run all checks
+#   tools/check_all.sh --deploy   after the checks, wait for the GitHub Actions run
+#                                 of the current HEAD commit and report its result
+#   flags may be combined, e.g. tools/check_all.sh --fix --deploy
 #
 # The list of checks is parsed from .github/workflows/pages.yml at runtime,
 # so this script never carries a hand-written copy of the CI list.
@@ -15,12 +18,17 @@ cd "$ROOT"
 
 WORKFLOW=".github/workflows/pages.yml"
 FIX=0
-if [[ "${1:-}" == "--fix" ]]; then
-  FIX=1
-elif [[ -n "${1:-}" ]]; then
-  echo "usage: $0 [--fix]" >&2
-  exit 2
-fi
+DEPLOY=0
+for arg in "$@"; do
+  case "$arg" in
+    --fix) FIX=1 ;;
+    --deploy) DEPLOY=1 ;;
+    *)
+      echo "usage: $0 [--fix] [--deploy]" >&2
+      exit 2
+      ;;
+  esac
+done
 
 TMPDIR="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR"' EXIT
@@ -150,4 +158,17 @@ echo "Elapsed: ${ELAPSED_MS} ms"
 if [[ $FAIL -eq 1 ]]; then
   exit 1
 fi
+
+# ---- optional: wait for the GitHub Actions run of the current HEAD commit ----
+if [[ $DEPLOY -eq 1 ]]; then
+  echo
+  echo "=== DEPLOY: waiting for GitHub Actions run of HEAD ==="
+  HEAD_SHA="$(git rev-parse HEAD)"
+  python3 tools/wait_deploy.py "$HEAD_SHA"
+  DEPLOY_RC=$?
+  if [[ $DEPLOY_RC -ne 0 ]]; then
+    exit $DEPLOY_RC
+  fi
+fi
+
 exit 0
