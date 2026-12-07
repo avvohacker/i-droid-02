@@ -33,10 +33,16 @@ def git_lastmod(path):
 
 def collect_pages():
     pages = []
-    for path in sorted(DOCS.rglob("*.md")):
+    candidates = []
+    for suffix in ("*.md", "*.html"):
+        candidates.extend(DOCS.rglob(suffix))
+    for path in sorted(candidates):
         if any(part.startswith("_") for part in path.relative_to(DOCS).parts):
             continue
-        relative = path.relative_to(DOCS).with_suffix(".html")
+        if path.suffix == ".md":
+            relative = path.relative_to(DOCS).with_suffix(".html")
+        else:
+            relative = path.relative_to(DOCS)
         url = BASE_URL + "/" + relative.as_posix()
         lastmod = git_lastmod(path)
         pages.append((url, lastmod))
@@ -65,25 +71,34 @@ def page_url_to_relative(url):
 
 
 def collect_linked_pages():
-    """Relative page paths reached by Markdown links in published pages."""
+    """Relative page paths reached by links in published pages."""
     linked = set()
-    link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-    for path in DOCS.rglob("*.md"):
+    md_link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    html_href_re = re.compile(r"href\s*=\s*[\"']([^\"']+)[\"']", re.IGNORECASE)
+    for path in list(DOCS.rglob("*.md")) + list(DOCS.rglob("*.html")):
         if any(part.startswith("_") for part in path.relative_to(DOCS).parts):
             continue
-        text = path.read_text(encoding="utf-8")
-        for match in link_re.finditer(text):
-            target = match.group(1).strip().split("#", 1)[0].split("?", 1)[0]
-            if not target or "://" in target or target.startswith("mailto:"):
-                continue
-            try:
-                resolved = (path.parent / target).resolve()
-                relative = resolved.relative_to(DOCS.resolve())
-            except (ValueError, OSError):
-                continue
-            if relative.suffix == ".md":
-                relative = relative.with_suffix(".html")
-            linked.add(relative.as_posix())
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if path.suffix == ".md":
+            patterns = [md_link_re]
+        else:
+            patterns = [html_href_re]
+        for pattern in patterns:
+            for match in pattern.finditer(text):
+                target = match.group(1).strip().split("#", 1)[0].split("?", 1)[0]
+                if not target or "://" in target or target.startswith("mailto:"):
+                    continue
+                try:
+                    resolved = (path.parent / target).resolve()
+                    relative = resolved.relative_to(DOCS.resolve())
+                except (ValueError, OSError):
+                    continue
+                if relative.suffix == ".md":
+                    relative = relative.with_suffix(".html")
+                linked.add(relative.as_posix())
     return linked
 
 

@@ -1,3 +1,4 @@
+<!-- This page makes no network requests: no external resources, no analytics, no fetch or XMLHttpRequest. All state is kept in this browser's localStorage on this device. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +28,14 @@
     .label { font-weight: 600; }
     .hand { display: flex; gap: 3mm; margin: 1.5mm 0 0; }
     .hand span { flex: 1; border-bottom: 1px solid var(--ink); min-height: 5mm; padding: 0 1mm; font-size: 8.5pt; color: #666; }
+    .entry { margin: 1.5mm 0 0; }
+    .entry label { font-weight: 600; font-size: 8.5pt; }
+    .measure-input { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; font-size: 9pt; padding: 1mm 1.5mm; border: 1px solid var(--rule); border-radius: 1mm; background: #fff; }
+    .reminder { font-size: 8.5pt; color: #334; background: #f0f4f8; border: 1px solid #c9d3df; border-radius: 1mm; padding: 1mm 2mm; margin: 1.5mm 0 0; }
+    .copy-bar { margin-top: 4mm; }
+    .copy-bar button { font: inherit; font-size: 9pt; padding: 2mm 4mm; border: 1px solid var(--ink); background: #fff; cursor: pointer; border-radius: 1mm; }
+    .copy-bar button:hover { background: var(--soft); }
+    .copy-status { font-size: 8.5pt; color: #445; margin-left: 3mm; }
     .footer { margin-top: 4mm; font-size: 8.5pt; border-top: 1px solid var(--rule); padding-top: 2mm; }
     .footer code { font-size: 8pt; }
     @media print {
@@ -56,7 +65,7 @@
       <li>Perform one measurement at a time: the protocol specifies one motor at a time for M3 and one module powered at a time for M6 (repairs/measurement-plan.md).</li>
     </ul></div>
     <h2>Measures (low risk first, then medium and medium-high)</h2>
-    <div class="measure">
+    <div class="measure" data-id="M1">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M1</span>
@@ -67,13 +76,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in continuity and resistance mode.</div>
       <div class="row"><span class="label">Measurement point: </span>the three pins documented for the pouch connector (ground, about 4.5 V, about 7.5 V) [23] (fascicolo 23), and the Motherboard power input.</div>
       <div class="row"><span class="label">Expected value (documented): </span>all three pins must show continuity to the Motherboard input; an open circuit on any pin is a fault.</div>
+      <div class="entry"><label for="v-M1">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M1" class="measure-input" data-id="M1" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M2">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M2</span>
@@ -84,13 +95,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode, or oscilloscope DC-coupled.</div>
       <div class="row"><span class="label">Measurement point: </span>the bus connector or test points on the Motherboard, using the 7.5 V, 4.5 V and 3 V labels from the level L2 slides [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M2">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M2" class="measure-input" data-id="M2" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M12">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M12</span>
@@ -101,13 +114,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope for the sensor, plus observation of the robot.</div>
       <div class="row"><span class="label">Measurement point: </span>the touch sensor on the top of the head, the bus lines and the motor supply lines [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M12">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M12" class="measure-input" data-id="M12" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M3">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M3</span>
@@ -118,13 +133,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>same points as M2.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M3">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M3" class="measure-input" data-id="M3" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M4">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M4</span>
@@ -135,13 +152,15 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>the clock pin of the bus connector or the I2C bus test point on the Motherboard [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M4">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M4" class="measure-input" data-id="M4" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M5">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M5</span>
@@ -152,13 +171,15 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope, or logic analyser if available.</div>
       <div class="row"><span class="label">Measurement point: </span>the data pin of the bus connector or the I2C bus test point [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M5">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M5" class="measure-input" data-id="M5" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M6">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M6</span>
@@ -169,13 +190,15 @@
       <div class="row"><span class="label">Instrument: </span>microcontroller or PC I2C scanner, logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>the bus connector, through an I2C adapter connected to the bus lines only, with the robot powered and the adapter not driving the lines.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M6">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M6" class="measure-input" data-id="M6" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M7">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M7</span>
@@ -186,13 +209,15 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>bus clock and data lines [2][3], plus the Voice module and the Brain &amp; Vision module.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M7">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M7" class="measure-input" data-id="M7" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M9">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M9</span>
@@ -203,13 +228,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Arms controller [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M9">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M9" class="measure-input" data-id="M9" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M10">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M10</span>
@@ -220,13 +247,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Head controller [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M10">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M10" class="measure-input" data-id="M10" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M11">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M11</span>
@@ -237,13 +266,15 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>the encoder pins on the Base, Arms and Head controllers [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M11">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M11" class="measure-input" data-id="M11" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M13">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M13</span>
@@ -254,13 +285,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode.</div>
       <div class="row"><span class="label">Measurement point: </span>the camera connector on the Brain &amp; Vision module [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M13">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M13" class="measure-input" data-id="M13" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M14">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M14</span>
@@ -271,13 +304,15 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>the camera connector pins [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M14">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M14" class="measure-input" data-id="M14" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="M8">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">M8</span>
@@ -288,13 +323,15 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Base controller, or the motor connector [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-M8">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-M8" class="measure-input" data-id="M8" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-arms-controller.md-33">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-arms-controller.md-33</span>
@@ -305,13 +342,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/arms-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-arms-controller.md-33">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-base-controller.md-35">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-base-controller.md-35</span>
@@ -322,13 +361,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/base-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-base-controller.md-35">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-bluetooth.md-33">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-bluetooth.md-33</span>
@@ -339,13 +380,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/bluetooth.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-bluetooth.md-33">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-brain-and-vision.md-28">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-brain-and-vision.md-28</span>
@@ -356,13 +399,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-28">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-brain-and-vision.md-37">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-brain-and-vision.md-37</span>
@@ -373,13 +418,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-37">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-head-controller.md-27">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-head-controller.md-27</span>
@@ -390,13 +437,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-27">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-head-controller.md-37">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-head-controller.md-37</span>
@@ -407,13 +456,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-37">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-motherboard.md-35">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-motherboard.md-35</span>
@@ -424,13 +475,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/motherboard.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-motherboard.md-35">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-modules-voice.md-34">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-voice.md-34</span>
@@ -441,13 +494,15 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/voice.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-modules-voice.md-34">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
-    <div class="measure">
+    <div class="measure" data-id="FIELD-hardware-power.md-38">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-power.md-38</span>
@@ -458,12 +513,55 @@
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/power.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
+      <div class="entry"><label for="v-FIELD-hardware-power.md-38">Measured value (type here, kept in this browser): </label>
+        <input type="text" id="v-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" autocomplete="off" spellcheck="false"></div>
       <div class="hand">
         <span>Measured value: </span>
         <span>Unit: </span>
         <span>Date: </span>
       </div>
     </div>
+    <div class="copy-bar">
+      <button type="button" id="copy-yaml">Copy as YAML</button>
+      <span class="copy-status" id="copy-status"></span>
+    </div>
+    <script>
+      (function () {
+        var KEY = "i-droid-01-bench-sheet:v1";
+        function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+        function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+        var inputs = document.querySelectorAll(".measure-input");
+        var state = load();
+        inputs.forEach(function (inp) {
+          var id = inp.getAttribute("data-id");
+          if (state[id]) { inp.value = state[id]; }
+          inp.addEventListener("input", function () {
+            var s = load();
+            if (inp.value.trim() === "") { delete s[id]; } else { s[id] = inp.value; }
+            save(s);
+          });
+        });
+        document.getElementById("copy-yaml").addEventListener("click", function () {
+          var s = load();
+          var blocks = [];
+          document.querySelectorAll(".measure").forEach(function (m) {
+            var id = m.getAttribute("data-id");
+            var val = (s[id] || "").trim();
+            if (!val) { return; }
+            blocks.push("- id: " + id + "\n  value: " + JSON.stringify(val) + "\n  unit: \"\"\n  date: \"\"\n  instrument: \"\"\n  conditions: \"\"");
+          });
+          var text = blocks.join("\n");
+          var status = document.getElementById("copy-status");
+          if (!text) { status.textContent = "No measured values typed yet."; return; }
+          function done(msg) { status.textContent = msg; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done("Copied " + blocks.length + " entr" + (blocks.length === 1 ? "y" : "ies") + " to the clipboard."); }).catch(function () { done("Clipboard blocked; select and copy manually."); });
+          } else {
+            done("Clipboard not available; select and copy manually.");
+          }
+        });
+      })();
+    </script>
     <div class="footer">
       <p>To reload the values into the corpus, fill in <code>measurements/values.yaml</code> and run:</p>
       <p><code>python3 tools/build_measurements.py &amp;&amp; python3 tools/build_measurement_form.py &amp;&amp; python3 tools/build_gaps.py</code></p>
