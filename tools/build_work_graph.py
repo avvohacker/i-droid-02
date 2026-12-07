@@ -300,6 +300,9 @@ def main():
         except OSError:
             existing = ""
         if existing != content:
+            import difflib
+            diff = list(difflib.unified_diff(existing.splitlines(), content.splitlines(), lineterm=""))
+            (ROOT / "docs" / "data" / "wg_debug.txt").write_text("\n".join(diff), encoding="utf-8")
             print("work-graph.md is out of date", file=sys.stderr)
             sys.exit(1)
         print("work-graph.md is up to date")
