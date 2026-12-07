@@ -35,6 +35,9 @@ jobs:
       - name: Check search index freshness
         run: python3 tools/build_search_index.py --check
 
+      - name: Check status.md is up to date
+        run: python3 tools/build_status.py --check
+
       - name: Check llms.txt is up to date
         run: python3 tools/build_llms_txt.py --check
 

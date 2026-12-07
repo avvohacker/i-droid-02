@@ -25,7 +25,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3].
 - 220 preloaded phrases and sounds [2][3].
 - Up to 10 recordable messages of 16 seconds each [2][3].
-- Batteries: 8 AAA, 1.5 V each (4.5 V electronics, 7.5 V motors), about 4 hours autonomy [2][3].
+- Batteries: 8 cells (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V each (4.5 V electronics, 7.5 V motors), about 4 hours autonomy [2][3][24].
 
 ## What we do not know yet
 

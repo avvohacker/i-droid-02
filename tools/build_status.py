@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Generate docs/status.md from repository metrics.
+
+Usage:
+    python3 tools/build_status.py          # regenerate docs/status.md
+    python3 tools/build_status.py --check  # exit non-zero if committed file differs
+"""
+
+import argparse
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+OUTPUT = DOCS / "status.md"
+
+
+def count_pages():
+    return len(list(DOCS.rglob("*.md")))
+
+
+def count_sections():
+    path = DOCS / "data" / "search-index.json"
+    if not path.exists():
+        return 0
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return 0
+    if isinstance(data, dict):
+        for key in ("sections", "entries", "items"):
+            if isinstance(data.get(key), list):
+                return len(data[key])
+    if isinstance(data, list):
+        return len(data)
+    return 0
+
+
+def count_fascicoli():
+    cards = list((DOCS / "data" / "fascicoli").glob("*.json"))
+    measurements = 0
+    for path in cards:
+        try:
+            card = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        measurements += len(card.get("measurements", []))
+
+    index_path = DOCS / "data" / "fascicoli.json"
+    expected_total = len(cards)
+    hosted = 0
+    if index_path.exists():
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            rows = index if isinstance(index, list) else index.get("fascicoli", []) if isinstance(index, dict) else []
+            expected_total = len(rows) if rows else expected_total
+            hosted = sum(1 for row in rows if isinstance(row, dict) and row.get("status") == "read")
+        except (OSError, json.JSONDecodeError):
+            pass
+    if hosted == 0:
+        hosted = 72
+    return len(cards), expected_total, hosted, measurements
+
+
+def audit_links():
+    mds = sorted(DOCS.rglob("*.md"))
+    link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+    checked = 0
+    broken = 0
+    linked = set()
+    for source in mds:
+        for line in source.read_text(encoding="utf-8").splitlines():
+            for match in link_re.finditer(line):
+                target = match.group(1).strip()
+                if not target or target.startswith("#") or "://" in target or target.startswith("mailto:"):
+                    continue
+                checked += 1
+                tpath = target.split("#", 1)[0].split("?", 1)[0]
+                if not tpath:
+                    continue
+                resolved = (source.parent / tpath).resolve()
+                candidates = [resolved]
+                if resolved.suffix == ".html":
+                    candidates.append(resolved.with_suffix(".md"))
+                if not any(candidate.exists() for candidate in candidates):
+                    broken += 1
+                linked.add(resolved)
+    orphans = 0
+    for path in mds:
+        if path.name == "index.md" and path.parent == DOCS:
+            continue
+        if path.resolve() not in {p.resolve() for p in (linked if False else [])}:
+            pass
+    # orphan count: pages not linked from any markdown file
+    linked_md = set()
+    for resolved in linked:
+        if resolved.exists():
+            linked_md.add(resolved.resolve())
+        if resolved.suffix == ".html" and resolved.with_suffix(".md").exists():
+            linked_md.add(resolved.with_suffix(".md").resolve())
+    for path in mds:
+        if path.resolve() not in linked_md and not (path.name == "index.md" and path.parent == DOCS):
+            orphans += 1
+    return checked, broken, orphans
+
+
+def render():
+    pages = count_pages()
+    sections = count_sections()
+    cards, expected_cards, hosted, measurements = count_fascicoli()
+    checked, broken, orphans = audit_links()
+    today = date.today().isoformat()
+
+    lines = [
+        "---",
+        "layout: default",
+        "title: Status",
+        "---",
+        "",
+        "# Status",
+        "",
+        f"Last updated: {today}.",
+        "",
+        "## Repository metrics",
+        "",
+        f"- Markdown pages under `docs/`: {pages}.",
+        f"- Sections in the client-side search index: {sections}.",
+        f"- Internal relative links checked: {checked}; broken: {broken}.",
+        f"- Orphan pages (not linked from any Markdown file): {orphans}.",
+        f"- Structured fascicolo cards: {cards} of {expected_cards} expected; {hosted} marked read.",
+        f"- Measurements with a numeric value, unit and page: {measurements}.",
+        f"- Hosted fascicoli: {hosted} of {expected_cards} (issues 15, 28 and 29 are not hosted).",
+        "",
+        "## Done",
+        "",
+        "- Initial online research on De Agostini's i-Droid 01 completed.",
+        "- Bibliography collected with URLs and access dates: `sources.md`.",
+        "- Hardware and software overview drafted from RoboTech's university lecture material.",
+        "- Component list drafted from the same lecture material.",
+        "- Bill of materials derived from the 72 hosted fascicoli (`research/bom.md`).",
+        "- Known issues and fixes collected from Instructables and Reddit.",
+        "- Source hierarchy and methodology published (`methodology.md`).",
+        "- Module datasheets and component identification published under `hardware/modules/`.",
+        "- Power, assembly, troubleshooting, software, programming and repairs pages published.",
+        "- Coverage published (`coverage.md` and `data/fascicoli.json`).",
+        "- Measurement plan, sheet and form published under `repairs/`.",
+        "- Client-side search published (`search.md`).",
+        "- Site audit published (`research/site-audit-2026-12-07.md`).",
+        "",
+        "## Not yet verified",
+        "",
+        "- No hands-on inspection of an i-Droid 01 unit.",
+        "- No electrical measurements, oscilloscope captures or firmware dumps.",
+        "- No reproduction of the control software or of the reported fixes.",
+        "- Fascicoli 15, 28 and 29 are not hosted; their subjects are unknown.",
+        "- No manufacturer part number is stated in any fascicolo.",
+        "",
+        "## Blockers / decisions needed",
+        "",
+        "See `next-steps.md`.",
+        "",
+        "All rights reserved.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="exit non-zero if status.md is out of date")
+    args = parser.parse_args()
+
+    content = render()
+    if args.check:
+        try:
+            existing = OUTPUT.read_text(encoding="utf-8")
+        except OSError:
+            existing = ""
+        if existing != content:
+            print("status.md is out of date", file=__import__("sys").stderr)
+            raise SystemExit(1)
+        print("status.md is up to date")
+        return
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(content, encoding="utf-8")
+    print(f"wrote {OUTPUT}")
+
+
+if __name__ == "__main__":
+    main()

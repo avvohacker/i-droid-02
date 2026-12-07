@@ -5,13 +5,19 @@ title: i-Droid 02
 
 # i-Droid 02
 
-i-Droid 02 brings De Agostini's i-Droid 01 build-it-yourself robot back to life. The project aims to restore the original hardware, document how it works, and explore new features using modern tools. This site collects restoration notes, experiments, and practical fixes to help other i-Droid 01 owners get their robots working again.
+i-Droid 02 documents De Agostini's i-Droid 01 build-it-yourself robot from verifiable sources. The site holds 72 of the 75 fascicoli read with page citations, component cards, measurements with units, a per-area coverage summary, and a list of sources still missing.
 
-## What we are doing
+## What we have today
 
-- Document the i-Droid 01 hardware and software from sources we can verify.
-- Collect practical fixes (battery, control software, mechanical issues) that other owners have published.
-- Track what is still unknown and what we have not yet tested on a real robot.
+- 72 of 75 fascicoli read, with page citations and structured cards.
+- A bill of materials with 297 component rows plus 3 hand-tool rows.
+- Measurements with units and pages, plus a per-area summary.
+- A list of sources still missing (`research/sources-wanted.html`).
+- Known issues and fixes collected from other owners (level L4).
+
+## Planned
+
+- Hands-on inspection and electrical measurements on a real unit (not yet done).
 
 ## Status
 
@@ -80,6 +86,16 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Modules index](hardware/modules/index.html)
 - [Modules](hardware/modules/head-controller.html)
 - [Restoration notes](research/restoration.html)
+
+## Working documentation
+
+- [Coherence audit](research/coherence-audit.html) - cross-checks of facts repeated across the corpus.
+- [Coverage by area](research/coverage-by-area.html) - fascicolo and measurement counts by robot area.
+- [Gaps](gaps.html) - full generated gap list.
+- [Link health](link-health.html) - link audit results.
+- [Source drift](source-drift.html) - tracked upstream source changes.
+- [Sources wanted](research/sources-wanted.html) - sources still missing.
+- [BOM sample](research/bom-sample.html) - sample rows from the bill of materials.
 
 ## Next steps
 
