@@ -29,3 +29,7 @@ All rights reserved. Third-party material remains under its own licence; see [do
 `tools/check_links.py` checks every URL cited in `docs/` and writes `docs/link-health.md`. It is run by hand, not in CI on every push: a slow or flaky network must not block a commit. `--check` only re-renders the page from the committed cache (`docs/data/link-health.json`) and compares it to the file, without touching the network. Run `python3 tools/check_links.py` to refresh it. Run it again before every release.
 
 `tools/check_source_drift.py` records a content fingerprint (SHA-256 of the extracted text) for every cited source in `docs/data/source-drift.json` and reports changes in `docs/source-drift.md`. It is also run by hand, not in CI; `--check` only re-renders from the committed cache. Run it before every release alongside the link check.
+
+## Measurement form
+
+`tools/build_measurement_form.py` generates `docs/measurement-form.md` from the protocol entries in `docs/measure.md` and the schema of `measurements/values.yaml`. Two steps: print the form, fill it in at the bench, then paste the completed YAML block into `measurements/values.yaml` and re-run the generator (together with `tools/build_measurements.py` and `tools/build_gaps.py`) to close the corresponding gap.
