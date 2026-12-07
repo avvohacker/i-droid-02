@@ -53,6 +53,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Components](https://avvohacker.github.io/i-droid-02/research/components.html): component cards with identifiers and datasheets.
 - [Index of the 75 De Agostini fascicoli](https://avvohacker.github.io/i-droid-02/research/fascicoli.html): per-fascicolo index.
 - [Bill of materials](https://avvohacker.github.io/i-droid-02/research/bom.html): bill of materials derived from the fascicoli.
+- [Procurement](https://avvohacker.github.io/i-droid-02/procurement.html): sourcing classes and documented constraints for the bill of materials.
 - [Known issues](https://avvohacker.github.io/i-droid-02/research/known-issues.html): recorded faults and open questions.
 - [Wanted](https://avvohacker.github.io/i-droid-02/research/wanted.html): material still needed.
 - [Sources sweep](https://avvohacker.github.io/i-droid-02/research/sources-sweep.html): sweep of external sources.

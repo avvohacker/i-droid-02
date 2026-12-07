@@ -38,6 +38,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Arms Controller](hardware/modules/arms-controller.html)
 - [Fascicoli index](research/fascicoli.html)
 - [Bill of materials](research/bom.html)
+- [Procurement](procurement.html)
 - [Wanted list](research/wanted.html)
 - [Sources sweep](research/sources-sweep.html)
 - [Search](search.html)
