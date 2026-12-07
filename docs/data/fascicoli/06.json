@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "fascicolo": 6,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "IL COMPLETAMENTO DELLA TESTA; IL SENSORE DI SFIORAMENTO"
+    },
+    {
+      "page": 12,
+      "title": "DATI COME COLLEGARE I CAVETTI"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO LA SCHEDA CON CIRCUITO STAMPATO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL SENSORE E GLI ORECCHI; MONTAGGIO LA SCHEDA (CONTINUA)"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL SENSORE E GLI ORECCHI (CONTINUA); MONTAGGIO IL VANO PER LE BATTERIE"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL SUPPORTO PROVVISORIO; COLLAUDO DEL SENSORE"
+    }
+  ],
+  "components": [
+    {
+      "name": "Scheda con circuito stampato (testa)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Sensore di sfioramento (capacitivo)",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Orecchio sinistro",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Orecchio destro",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vano per le batterie",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Piedistallo provvisorio",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "connectors": [
+    {
+      "label": "SENSOR",
+      "function": "sensore di sfioramento (due fili gialli)",
+      "page": 13
+    },
+    {
+      "label": "COUPLER",
+      "function": "circuito encoder ottico (fili arancione, rosso, marrone)",
+      "page": 13
+    },
+    {
+      "label": "EAR2",
+      "function": "LED orecchio sinistro (fili azzurro e bianco)",
+      "page": 13
+    },
+    {
+      "label": "EYE2",
+      "function": "LED occhio sinistro (fili giallo, arancione, rosso, marrone)",
+      "page": 13
+    },
+    {
+      "label": "POWER",
+      "function": "vano batterie (fili rosso e nero)",
+      "page": 13
+    },
+    {
+      "label": "MOTOR",
+      "function": "motore (fili bianco e nero)",
+      "page": 13
+    },
+    {
+      "label": "EYE1",
+      "function": "LED occhio destro (fili come EYE2)",
+      "page": 13
+    },
+    {
+      "label": "EAR1",
+      "function": "LED orecchio destro (fili come EAR2)",
+      "page": 13
+    },
+    {
+      "label": "PULSE",
+      "function": "non utilizzato in questa fase",
+      "page": 13
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti 2,6x6 mm",
+      "page": 14,
+      "context": "fissaggio scheda alla testa"
+    },
+    {
+      "value": "4",
+      "unit": "viti 3x8 mm",
+      "page": 16,
+      "context": "fissaggio due metà della testa"
+    },
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm flangiate",
+      "page": 16,
+      "context": "fissaggio testa al piedistallo"
+    },
+    {
+      "value": "3",
+      "unit": "batterie 1,5 V tipo AA",
+      "page": 16,
+      "context": "collaudo testa"
+    },
+    {
+      "value": "10-15",
+      "unit": "secondi",
+      "page": 16,
+      "context": "attesa taratura sensore"
+    }
+  ],
+  "summary": "Adds head completion, capacitive touch sensor, PCB connector map, ear installation, temporary 3xAA battery test.",
+  "bytes": 1337872,
+  "sha256": "5a3fc3d4286aac37a212732be9a927d0e6497c0efaebbd31a477105153438f6f",
+  "http_status": 200,
+  "text_layer": true
+}

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "fascicolo": 3,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "MOTORE E INGRANAGGI"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO L'ALBERO CON VITE SENZA FINE; MONTAGGIO GLI INGRANAGGI"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO L'ALBERO DELL'ENCODER OTTICO; MONTAGGIO L'ALBERO DI MOVIMENTO DELLA TESTA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO LA SCATOLA DEL MOTORE; CHIUSURA DELLA SCATOLA"
+    },
+    {
+      "page": 16,
+      "title": "DATI ENCODER OTTICI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Motore (movimento alto/basso testa)",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Albero con vite senza fine",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cinghia di trasmissione",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Albero dell'encoder ottico",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Albero di movimento della testa",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Circuito per l'encoder ottico",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Metà inferiore della scatola del motore",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Metà superiore della scatola del motore",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 15
+    },
+    {
+      "name": "Vite",
+      "code": "2x6 mm",
+      "page": 15
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti 2,6x6 mm",
+      "page": 15,
+      "context": "chiusura scatola motore"
+    },
+    {
+      "value": "1",
+      "unit": "vite 2x6 mm",
+      "page": 15,
+      "context": "fissaggio circuito encoder"
+    }
+  ],
+  "summary": "Adds the head tilt motor gearbox, three shafts, transmission belt, optical encoder principle; no part numbers.",
+  "bytes": 979409,
+  "sha256": "d07c4558a9bec2c1e200299ce99aab01b83c6098333fbd28727bd55e374ff567",
+  "http_status": 200,
+  "text_layer": true
+}

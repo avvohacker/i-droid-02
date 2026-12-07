@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "fascicolo": 5,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "MONTAGGIO DEL TERZO MICROFONO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL MICROFONO (CONTINUA); MONTAGGIO I SUPPORTI DEL MOTORE"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO I SUPPORTI DEL MOTORE (CONTINUA); MONTAGGIO LA SCATOLA DEL MOTORE"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LA SCATOLA DEL MOTORE (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Microfono (terzo)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Circuito con LED per occhio destro",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Supporto motore sinistro (foro circolare)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto motore destro (foro sagomato)",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Scatola del motore (già assemblata)",
+      "code": null,
+      "page": 15
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti 2,6x8 mm",
+      "page": 16,
+      "context": "fissaggio supporti motore alla testa"
+    }
+  ],
+  "summary": "Adds third microphone, right eye LED circuit, motor supports and motor box installation; head front nearly complete.",
+  "bytes": 978072,
+  "sha256": "21181fac9d26768e20052d8d91a324988df84fd35e174ef133d43273fdec2207",
+  "http_status": 200,
+  "text_layer": true
+}

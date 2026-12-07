@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "fascicolo": 4,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "IL SECONDO MICROFONO DI I-D01; SOUND FOLLOWER"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO IL MICROFONO; MONTAGGIO IL PRIMO 'OCCHIO'"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL PRIMO 'OCCHIO' (CONTINUA); TESTA E PRIMO 'OCCHIO'"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL SECONDO 'ORECCHIO'"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL COPERCHIO DEL VANO; ATTREZZI E MATERIALI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Microfono (secondo)",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Circuito con LED per occhio",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Maschera degli 'occhi'",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Copertura per 'orecchio' destro",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "LED (orecchio destro)",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Riflettore per LED",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Coperchio del vano provvisorio batterie",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti 2,6x6 mm",
+      "page": 15,
+      "context": "fissaggio riflettore LED orecchio destro"
+    }
+  ],
+  "summary": "Adds second microphone on the eye circuit, first eye assembly, second ear and battery compartment cover; includes a tool list.",
+  "bytes": 1042254,
+  "sha256": "dd3789e0593bd62f869c25df366a31886d102ad2a422132f0e2cfde245b908f8",
+  "http_status": 200,
+  "text_layer": true
+}

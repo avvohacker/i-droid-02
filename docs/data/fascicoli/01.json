@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "fascicolo": 1,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "Area di lavoro e strumenti; ALTRE COSE UTILI"
+    },
+    {
+      "page": 13,
+      "title": "I LED"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO GLI 'OCCHI'"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO GLI 'OCCHI' (CONTINUA); INSERIMENTO DELLA PROTEZIONE"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL PRIMO 'ORECCHIO'"
+    }
+  ],
+  "components": [
+    {
+      "name": "Maschera in plastica per gli 'occhi'",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Parte frontale della testa",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Riflettore per LED",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "LED",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Protezione in plastica per il foro della telecamera (camera CMOS)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Copertura per 'orecchio' sinistro",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "LED (orecchio)",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 14
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "40",
+      "unit": "cm",
+      "page": 12,
+      "context": "altezza del robot I-D01"
+    },
+    {
+      "value": "1 x 0,5",
+      "unit": "m",
+      "page": 12,
+      "context": "tavolo di lavoro"
+    },
+    {
+      "value": "50",
+      "unit": "cm",
+      "page": 12,
+      "context": "altezza della base di compensato/cartone"
+    },
+    {
+      "value": "70",
+      "unit": "cm",
+      "page": 12,
+      "context": "larghezza della base di compensato/cartone"
+    },
+    {
+      "value": "5",
+      "unit": "viti 2,6x6 mm",
+      "page": 14,
+      "context": "fissaggio maschera degli 'occhi'"
+    },
+    {
+      "value": "2",
+      "unit": "viti 2,6x6 mm",
+      "page": 16,
+      "context": "fissaggio riflettore LED nell'orecchio"
+    }
+  ],
+  "summary": "Adds work-area dimensions, an LED explanation, the eye-mask assembly, the first ear LED and the CMOS camera protection; no new electronic part numbers.",
+  "bytes": 622449,
+  "sha256": "7d36ca06613769a16937939a9fbba0cd1e403a655777a0aceb8938c83001c41d",
+  "http_status": 200,
+  "text_layer": true
+}

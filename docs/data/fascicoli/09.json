@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "fascicolo": 9,
+  "title": "SOUND FOLLOWER, 3",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "IL COMPLETAMENTO DELLA SCATOLA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO LA CHIUSURA DELLA SCATOLA; MONTAGGIO IL MOTORE (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "SCHEMA CIRCUITALE; IL 'SISTEMA NERVOSO' DI I-D01"
+    }
+  ],
+  "components": [
+    {
+      "name": "Motore elettrico (movimento sinistra/destra testa)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 15
+    },
+    {
+      "name": "Scheda elettronica (modulo)",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "4",
+      "unit": "viti 2,6x8 mm",
+      "page": 15,
+      "context": "chiusura scatola motore collo"
+    },
+    {
+      "value": "7",
+      "unit": "schede elettroniche principali",
+      "page": 16,
+      "context": "sistema nervoso distribuito"
+    },
+    {
+      "value": "2",
+      "unit": "viti (messe da parte)",
+      "page": 14,
+      "context": "utilizzate in futuro"
+    }
+  ],
+  "summary": "Completes neck motor box and motor installation; overview of seven main boards and distributed nervous system.",
+  "bytes": 599349,
+  "sha256": "9d12289811e714e16932b576764e35b88bfbe64c9376a17db2035a75afabb1a7",
+  "http_status": 200,
+  "text_layer": true
+}

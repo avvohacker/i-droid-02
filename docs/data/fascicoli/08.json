@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "fascicolo": 8,
+  "title": "SOUND FOLLOWER, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "Introduzione alla seconda metà della scatola"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO L'ALBERO CON RUOTE DENTATE; SECONDA METÀ DELLA SCATOLA"
+    },
+    {
+      "page": 16,
+      "title": "RUOTISMI E INGRANAGGI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Seconda metà della scatola del motore del collo",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Albero con ruote dentate",
+      "code": null,
+      "page": 15
+    }
+  ],
+  "measurements": [],
+  "summary": "Adds neck gearbox second half and gear train explanation; no new part numbers.",
+  "bytes": 661202,
+  "sha256": "4e2518528c85e408391b4d1d18edc42c95c7e1df024727640437762e79c6a4d2",
+  "http_status": 200,
+  "text_layer": true
+}

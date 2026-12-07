@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "fascicolo": 10,
+  "title": "SOUND FOLLOWER, 4",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "L'ENCODER PER IL MOTORE DEL COLLO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL DISCO DELL'ENCODER"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL DISCO DELL'ENCODER (CONTINUA); MONTAGGIO IL CIRCUITO DELL'ENCODER"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL CIRCUITO DELL'ENCODER (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Disco forato per encoder",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Circuito per encoder ottico",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Ruota dentata",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto circolare",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto per modulo Sound Follower",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Elemento in plastica a U",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm",
+      "page": 15,
+      "context": "fissaggio disco/ruota alla base collo"
+    },
+    {
+      "value": "1",
+      "unit": "vite 2x6 mm",
+      "page": 16,
+      "context": "fissaggio circuito encoder al supporto"
+    },
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm (messe da parte)",
+      "page": 13,
+      "context": "utilizzate in futuro"
+    }
+  ],
+  "summary": "Adds neck motor encoder assembly (disk, gear, circuit); lists unused parts.",
+  "bytes": 906931,
+  "sha256": "e3ae54fde10b79c4262a3e5ae29de4e1bd2f06e6e9e34019a84e88fed72bd6ad",
+  "http_status": 200,
+  "text_layer": true
+}

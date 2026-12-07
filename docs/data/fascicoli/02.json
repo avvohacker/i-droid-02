@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "fascicolo": 2,
+  "title": "ASSEMBLAGGIO DELLA TESTA, 2",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "MONTAGGIO DEL PRIMO MICROFONO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL MICROFONO POSTERIORE"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL MICROFONO POSTERIORE (CONTINUA); MONTAGGIO IL VANO DELLE BATTERIE"
+    },
+    {
+      "page": 16,
+      "title": "Schema dei principali componenti nella testa"
+    }
+  ],
+  "components": [
+    {
+      "name": "Microfono per modulo Sound Follower",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Vano provvisorio per le batterie",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Supporto del microfono",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Parte posteriore della testa",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 15
+    }
+  ],
+  "measurements": [
+    {
+      "value": "6",
+      "unit": "viti totali (2 da 2,6x6 mm)",
+      "page": 13,
+      "context": "allegato al fascicolo"
+    },
+    {
+      "value": "2",
+      "unit": "viti 2,6x6 mm",
+      "page": 15,
+      "context": "fissaggio supporto microfono"
+    },
+    {
+      "value": "3",
+      "unit": "microfoni",
+      "page": 16,
+      "context": "Sound Follower nella testa"
+    }
+  ],
+  "summary": "Adds first microphone mounting, temporary battery box, and the head component layout; Sound Follower uses three microphones.",
+  "bytes": 1033586,
+  "sha256": "c9040ea937ad4c2103670550ef9c7b87f6b239e25dee4be4fdfd82a846ef637a",
+  "http_status": 200,
+  "text_layer": true
+}

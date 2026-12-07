@@ -7,6 +7,11 @@ title: Fascicoli index
 
 Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we requested and the HTTP status code we observed on 2026-12-06. Phase titles and subjects are short summaries of the first page of each PDF; protected text is not reproduced. Three issues are not hosted at the patterns we tried and are marked as dead links.
 
+
+## Full-text reading (fascicoli 01-10)
+
+Fascicoli 01-10 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [01](../data/fascicoli/01.json), [02](../data/fascicoli/02.json), [03](../data/fascicoli/03.json), [04](../data/fascicoli/04.json), [05](../data/fascicoli/05.json), [06](../data/fascicoli/06.json), [07](../data/fascicoli/07.json), [08](../data/fascicoli/08.json), [09](../data/fascicoli/09.json), [10](../data/fascicoli/10.json). All ten have a text layer; no OCR was used. No contradiction with `docs/hardware/` was found for these ten.
+
 | # | Phase / title on first page | Subject or attached parts (summary) | URL requested | HTTP |
 |---|---|---|---|---|
 | 01 | (introduction) | Work area, tools, "robot file"; general assembly notes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | 200 |

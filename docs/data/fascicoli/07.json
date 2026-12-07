@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "fascicolo": 7,
+  "title": "SOUND FOLLOWER, 1",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "INIZIA UNA NUOVA FASE"
+    },
+    {
+      "page": 14,
+      "title": "PRIMA METÀ DELLA SCATOLA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO LA PRIMA PARTE DELLA SCATOLA"
+    },
+    {
+      "page": 16,
+      "title": "I GRADI DI LIBERTÀ"
+    }
+  ],
+  "components": [
+    {
+      "name": "Prima metà della scatola del motore del collo",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Albero con puleggia e ruote dentate",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cinghia di trasmissione",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [],
+  "summary": "Starts Sound Follower phase: neck motor box first half and transmission belt; introduces degrees of freedom.",
+  "bytes": 732468,
+  "sha256": "e0545e8d1619317d6f7ea5f1caf5e09d5e0f01dd01a1019cfe408a7c97261e6b",
+  "http_status": 200,
+  "text_layer": true
+}
