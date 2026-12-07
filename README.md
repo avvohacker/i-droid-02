@@ -33,3 +33,5 @@ All rights reserved. Third-party material remains under its own licence; see [do
 ## Measurement form
 
 `tools/build_measurement_form.py` generates `docs/measurement-form.md` from the protocol entries in `docs/measure.md` and the schema of `measurements/values.yaml`. Two steps: print the form, fill it in at the bench, then paste the completed YAML block into `measurements/values.yaml` and re-run the generator (together with `tools/build_measurements.py` and `tools/build_gaps.py`) to close the corresponding gap.
+
+Measure-component links: add an entry to `measures/links.yaml` with the measure id, the exact component name from `docs/research/bom.md`, and the source where the link is established; validate with `python3 tools/check_measure_links.py`.

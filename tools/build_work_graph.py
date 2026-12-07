@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_gaps as bg
 import build_measurement_form as bmf
 import build_procurement as bp
+import check_measure_links as cml
 
 
 def risk_band(risk):
@@ -100,6 +101,29 @@ def components_for(mid):
     return out
 
 
+def linked_components(mid):
+    """Component names linked to a measure in measures/links.yaml (if present)."""
+    try:
+        links = cml.load_links()
+    except Exception:
+        return []
+    out = []
+    seen = set()
+    for entry in links:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("measure") != mid:
+            continue
+        comp = entry.get("component")
+        if not isinstance(comp, str) or not comp.strip():
+            continue
+        if comp in seen:
+            continue
+        seen.add(comp)
+        out.append(comp)
+    return out
+
+
 def collect():
     items = bmf.collect()
     out = []
@@ -111,7 +135,16 @@ def collect():
             gaps.append({"title": og["missing"], "location": og["location"], "kind": "own"})
         for g in research_gaps_for(mid):
             gaps.append({"title": g["title"], "location": g["location"], "kind": "research"})
-        comps = components_for(mid)
+        comps = components_for(mid) + linked_components(mid)
+        # deduplicate, preserving order
+        seen_c = set()
+        uniq_c = []
+        for c in comps:
+            if c in seen_c:
+                continue
+            seen_c.add(c)
+            uniq_c.append(c)
+        comps = uniq_c
         out.append({
             "id": mid,
             "title": it["title"],
@@ -169,6 +202,9 @@ def render():
     lines.append("")
     lines.append("Components that become purchasable if all measures of a given risk band are performed. A component is counted only where the data already links it to a measure.")
     lines.append("")
+    not_stated = bands.get("not stated", {}).get("measures", 0)
+    lines.append(f"Measures with no declared risk band: {not_stated} (the FIELD-* entries; the band is a decision for the maintainer, not a value this tool invents).")
+    lines.append("")
     lines.append("| Risk band | Measures | Purchasable components unlocked |")
     lines.append("| --- | --- | --- |")
     for band in ("low", "medium", "medium-high", "high", "not stated"):
@@ -199,11 +235,11 @@ def render():
             lines.append("  - (none declared in the data)")
         lines.append("")
 
-    lines.append("## Measures with no effect")
+    lines.append("## Misura done, sblocco non ancora misurabile")
     lines.append("")
     lines.append(f"Count: {len(no_effect)}.")
     lines.append("")
-    lines.append("These measures unlock no purchasable component in the current data. Either they are not needed for sourcing, or the data that would link them to a part is missing.")
+    lines.append("These measures unlock no purchasable component in the current data: the limit is the missing data, not the measure.")
     lines.append("")
     if no_effect:
         lines.append("| Measure | Risk band | Gaps it still closes |")
@@ -250,6 +286,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit non-zero if work-graph.md is out of date")
     args = parser.parse_args()
+
+    errors = cml.validate()
+    if errors:
+        for e in errors:
+            print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)
 
     content = render()
     if args.check:

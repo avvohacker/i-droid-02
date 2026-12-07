@@ -17,6 +17,8 @@ Measures that close at least one gap: 24.
 
 Components that become purchasable if all measures of a given risk band are performed. A component is counted only where the data already links it to a measure.
 
+Measures with no declared risk band: 10 (the FIELD-* entries; the band is a decision for the maintainer, not a value this tool invents).
+
 | Risk band | Measures | Purchasable components unlocked |
 | --- | --- | --- |
 | low | 3 | 0 |
@@ -260,11 +262,11 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-## Measures with no effect
+## Misura done, sblocco non ancora misurabile
 
 Count: 24.
 
-These measures unlock no purchasable component in the current data. Either they are not needed for sourcing, or the data that would link them to a part is missing.
+These measures unlock no purchasable component in the current data: the limit is the missing data, not the measure.
 
 | Measure | Risk band | Gaps it still closes |
 | --- | --- | --- |

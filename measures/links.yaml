@@ -1,0 +1,16 @@
+# Measure -> purchasable component links.
+#
+# This file is a module to be filled in, not a hypothesis: it starts empty.
+# Each entry records one link that is already established somewhere in the
+# corpus data (a fascicolo, a module page, a measurement note). No link is
+# invented here; the 'source' field must point at where the link comes from.
+#
+# Schema (one entry per link):
+#   - measure:    id of a protocol measure (see docs/measure.md), e.g. M1
+#   - component:  exact component name as printed in docs/research/bom.md
+#   - source:     where the link is established (file path, section, or citation)
+#
+# Validated by tools/check_measure_links.py: 'measure' and 'component' must
+# exist in the corpus data, 'source' must be non-empty.
+
+links: []

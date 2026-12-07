@@ -116,6 +116,7 @@ def collect():
 def render():
     items = collect()
     medium_high = [it for it in items if risk_rank(it["risk"]) <= 1]
+    not_stated = [it for it in items if risk_rank(it["risk"]) == 3]
 
     lines = []
     lines.append("---")
@@ -138,6 +139,7 @@ def render():
     lines.append("")
     lines.append(f"Measurements on the form: {len(items)}.")
     lines.append(f"Medium or medium-high risk: {len(medium_high)}.")
+    lines.append(f"Risk not stated: {len(not_stated)}.")
     lines.append("")
     lines.append("## How to use")
     lines.append("")
