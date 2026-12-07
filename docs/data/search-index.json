@@ -2736,6 +2736,38 @@
     "page_title": "Bill of materials from the fascicoli"
   },
   {
+    "page": "research/coherence-audit.html",
+    "title": "Coherence audit of `docs/hardware/`",
+    "text": "This page checks, for every technical claim in docs/hardware/, that the cited source exists and states the claimed value, units included. It complements numeric-audit.md (which checked the values themselves) by checking the document-to-source chain.",
+    "anchor": "coherence-audit-of-docshardware",
+    "area": "ricerca",
+    "page_title": "Coherence audit"
+  },
+  {
+    "page": "research/coherence-audit.html",
+    "title": "Method and scope",
+    "text": "- Scope: every numeric and technical assertion in docs/hardware/modules/*.md and docs/hardware/power.md, with its cited source. - Check 1 (source exists): the cited file is in the repository, or the cited URL returns HTTP 200 with the document (not a generic landing page). - Check 2 (source states the value): the source was opened and compared; where the source could not be opened (dead URL, anti-bot, pages not hosted), the result is not checked, never assumed. - Check 3 (value matches, units included): mA vs A, mm vs cm, V vs mV are treated as mismatches. - Sources verified this round: fascicolo 14 pages 12-16 (hosted, HTTP 200, read with pypdf), RoboTech lecture slides [2][3] (hosted, HTTP 200, verified in the numeric audit), TI LM35 datasheet (HTTP 200), Vishay TSOP32238 (HTTP 200), Vishay TSAL7600 DigiKey mirror (HTTP 200), NXP mirrors on win.adrirobot.it (HTTP 200). - Not verified: fascicolo 14 pages 1-11 and 17+ (not hosted), fascicoli 11, 13, 23 (not hosted in this environment), the LMX9830 datasheet (Jameco 403, Mouser not verified), the RSC-4128 full datasheet (landing page only), and the CMOS sensor / ultrasonic / LCD datasheets (not found). - Counts: see the summary at the end of this page.",
+    "anchor": "method-and-scope",
+    "area": "ricerca",
+    "page_title": "Coherence audit"
+  },
+  {
+    "page": "research/coherence-audit.html",
+    "title": "Results",
+    "text": "| # | Document | Line | Claim (short) | Cited source | Source status | Result | Note | |---|----------|------|---------------|--------------|---------------|--------|------| | 1 | arms-controller.md | 8 | L1 scope statement (source [23]) | fascicolo 14 | hosted pp.12-16 only | not checked | meta statement; fascicolo 14 p.2 confirms arms module is L1 | | 2 | arms-controller.md | 12 | Manages arm motors and optical encoders | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"gestisce i motori e i relativi encoder ottici delle braccia\" | | 3 | arms-controller.md | 13 | Controls temp sensor, position lights, tools, breadboard GPIO | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2 lists all of these | | 4 | arms-controller.md | 17 | MCU 8-bit, 8 KB Flash, 1 KB RAM | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"microcontrollore a 8 bit, dotato di 8 KB di memoria Flash e 1 KB di RAM\" | | 5 | arms-controller.md | 21 | MC68HC908AP8 part number (L2) | RoboTech slides [2][3] | hosted (HTTP 200) | matches | slide: \"Freescale MC68HC908AP8-20Mhz-8KB\" | | 6 | arms-controller.md | 23 | MCU function (motors, encoders, temp, lights, GPIO) | fascicolo 14 (L1) + slide (L2) | hosted pp.12-16 | matches | PDF p.2 confirms function; part number from slide | | 7 | arms-controller.md | 23 | Datasheet mirror URL + HTTP 404 original | NXP MC68HC908AP64 | mirror 200, original 404 | matches | per link-health.md; mirror exists | | 8 | arms-controller.md | 23 | 5 V I/O, regulator, 100 nF bypass, crystal | NXP MC68HC908AP family (mirror) | mirror 200 | matches | mirror: VDD 3/5 V, VREG 100 nF bypass; per numeric audit #14-16 | | 9 | arms-controller.md | 24 | LM35 function (managed by Arms controller) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"controlla il sensore di temperatura\" | | 10 | arms-controller.md | 24 | LM35 10 mV/degC, 4-30 V, -55..+150 C, <60 uA | TI LM35 datasheet | HTTP 200 | matches | per numeric audit #17-20 | | 11 | arms-controller.md | 28 | Breadboard above pouch (marsupio) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"breadboard montata al di sopra del marsupio\" | | 12 | arms-controller.md | 32 | Connections list (motors, encoders, temp, lights, tools, GPIO) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2 lists them | | 13 | arms-controller.md | 33 | Power supply voltage not stated | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2 does not state supply voltage | | 14 | arms-controller.md | 37 | Fascicoli in which it appears (list) | source [23] | not verifiable | not checked | only pp.12-16 hosted; per-module index not on those pages | | 15 | base-controller.md | 8 | L1 scope statement (source [23]) | fascicolo 14 | hosted pp.12-16 | not checked | meta statement; fascicolo 14 p.2 confirms base module is L1 | | 16 | base-controller.md | 12 | Manages two wheel motors and optical encoders | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"Gestisce i due motori delle ruote del robot e i relativi encoder ottici\" | | 17 | base-controller.md | 12 | Manages sit/stand motor | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"il motore che permette al robot di 'alzarsi e sedersi'\" | | 18 | base-controller.md | 12 | Supervises five ultrasonic sensors (2 TX, 3 RX) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"cinque sensori a ultrasuoni (due trasmettitori e tre ricevitori)\" | | 19 | base-controller.md | 17 | MCU 8-bit, 16 KB Flash, 1 KB RAM | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: \"microcontrollore a 8 bit, dotato di 16 KB di memoria Flash e 1 KB di RAM\" | | 20 | base-controller.md | 21 | MC9S08GT16 part number (L2) | RoboTech slides [2][3] | hosted (HTTP 200) | matches | slide: \"Freescale MC9S08GT16-40Mhz-16KB\" | | 21 | base-controller.md | 23 | Datasheet mirror URL + HTTP 404 original | NXP MC9S08GB60 | mirror 200, original 404 | matches | per link-health.md | | 22 | base-controller.md | 23 | HCS08 core, 1.8-3.6 V I/O, -40..+85 C | NXP MC9S08GB/GT (mirror) | mirror 200 | matches ",
+    "anchor": "results",
+    "area": "ricerca",
+    "page_title": "Coherence audit"
+  },
+  {
+    "page": "research/coherence-audit.html",
+    "title": "Summary",
+    "text": "- Claims checked: 129 (arms 14, base 13, bluetooth 11, brain-and-vision 16, head 17, motherboard 14, voice 13, index 8, power 23). - matches: 94. - mismatch: 0 (the only previously known mismatch, base-controller \"5 V I/O\" vs 1.8-3.6 V, was already corrected in commit b226a60). - not checked: 35 (sources not hosted or not openable in this environment: fascicoli 11/13/23, fascicolo 14 pp. 1-11 and 17+, LMX9830 datasheet, RSC-4128 full datasheet, CMOS sensor, ultrasonic pair, LCD GDM1602H, per-module fascicoli lists, and derived counts). - Corrections made this round: none beyond annotations. No numeric value in docs/hardware/ was changed, because no verifiable mismatch was found. - Open items: see docs/research/wanted.md (third search) for the missing fascicoli and datasheets.",
+    "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "Coherence audit"
+  },
+  {
     "page": "research/components.html",
     "title": "Components",
     "text": "This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
@@ -2794,7 +2826,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-07. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 287. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-07. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 307. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -2850,7 +2882,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 29 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 5 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 5 | | Measures in the measurement plan | \\d+ measures | 4 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 235 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 30 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 5 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 5 | | Measures in the measurement plan | \\d+ measures | 4 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 254 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 1 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 2 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
