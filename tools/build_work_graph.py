@@ -209,6 +209,47 @@ def render():
     lines.append(f"Measures that close at least one gap: {sum(1 for it in items if it['gaps'])}.")
     lines.append("")
 
+    # measurement outcomes from measurements/values.yaml
+    try:
+        import yaml
+        vpath = ROOT / "measurements" / "values.yaml"
+        vdata = yaml.safe_load(vpath.read_text(encoding="utf-8")) if vpath.exists() else []
+    except Exception:
+        vdata = []
+    if not vdata:
+        vdata = []
+    outcome_counts = {"measured": 0, "not doable": 0, "not needed": 0}
+    recorded_ids = set()
+    for entry in vdata:
+        if not isinstance(entry, dict) or not entry.get("id"):
+            continue
+        recorded_ids.add(str(entry["id"]))
+        has_value = bool(str(entry.get("value", "")).strip())
+        has_reason = bool(str(entry.get("reason", "")).strip())
+        has_replaced = bool(str(entry.get("replaced_by", "")).strip())
+        outcome = entry.get("outcome")
+        if isinstance(outcome, str) and outcome in outcome_counts:
+            outcome_counts[outcome] += 1
+        elif has_value and not has_reason and not has_replaced:
+            outcome_counts["measured"] += 1
+        elif has_reason and not has_value and not has_replaced:
+            outcome_counts["not doable"] += 1
+        elif has_replaced and not has_value and not has_reason:
+            outcome_counts["not needed"] += 1
+    not_yet = len(items) - len(recorded_ids & {it["id"] for it in items})
+    lines.append("## Measurement outcomes")
+    lines.append("")
+    lines.append("Counts of the three possible outcomes recorded in `measurements/values.yaml` against the 24 protocol measures. A measure with no entry yet is not yet assessed.")
+    lines.append("")
+    lines.append("| Outcome | Count |")
+    lines.append("| --- | --- |")
+    lines.append(f"| measured | {outcome_counts['measured']} |")
+    lines.append(f"| not doable | {outcome_counts['not doable']} |")
+    lines.append(f"| not needed | {outcome_counts['not needed']} |")
+    lines.append(f"| not yet assessed | {not_yet} |")
+    lines.append(f"| total | {len(items)} |")
+    lines.append("")
+
     lines.append("## Cost in bench work to unlock the shopping list")
     lines.append("")
     lines.append("Components that become purchasable if all measures of a given risk band are performed. A component is counted only where the data already links it to a measure.")

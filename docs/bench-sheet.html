@@ -16,7 +16,7 @@
     .safety ul { margin: 0 0 2mm 4mm; padding: 0; }
     .safety li { margin: 0 0 1.5mm; }
     .measure { border: 1px solid var(--rule); border-radius: 2mm; padding: 2mm 3mm; margin: 0 0 3mm; page-break-inside: avoid; }
-    .measure-head { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 1.5mm; }
+    .measure-head { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 1.5mm; flex-wrap: wrap; }
     .cb { width: 4mm; height: 4mm; border: 1px solid var(--ink); display: inline-block; flex: none; margin-top: 0.5mm; }
     .mid { font-weight: 700; font-size: 10.5pt; }
     .title { font-weight: 600; }
@@ -24,14 +24,18 @@
     .band-low { background: #e8f2e8; }
     .band-medium { background: #f5f0e0; }
     .band-high { background: #f2e0e0; }
+    .band-notstated { background: #ececec; }
     .row { margin: 0.8mm 0; }
     .label { font-weight: 600; }
-    .hand { display: flex; gap: 3mm; margin: 1.5mm 0 0; }
-    .hand span { flex: 1; border-bottom: 1px solid var(--ink); min-height: 5mm; padding: 0 1mm; font-size: 8.5pt; color: #666; }
     .entry { margin: 1.5mm 0 0; }
-    .entry label { font-weight: 600; font-size: 8.5pt; }
+    .entry label { font-weight: 600; font-size: 8.5pt; display: block; margin: 0 0 0.5mm; }
     .measure-input { width: 100%; max-width: 100%; box-sizing: border-box; font: inherit; font-size: 9pt; padding: 1mm 1.5mm; border: 1px solid var(--rule); border-radius: 1mm; background: #fff; }
+    .inputs3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2mm; margin: 1.5mm 0 0; }
+    .inputs3 .entry { margin: 0; }
     .reminder { font-size: 8.5pt; color: #334; background: #f0f4f8; border: 1px solid #c9d3df; border-radius: 1mm; padding: 1mm 2mm; margin: 1.5mm 0 0; }
+    .recorded { border: 1px dashed var(--rule); border-radius: 2mm; padding: 1.5mm 3mm; margin: 0 0 2mm; background: #f7f9fb; }
+    .recorded .mid { font-size: 10pt; }
+    .recorded .outcome { font-size: 8.5pt; font-weight: 700; }
     .copy-bar { margin-top: 4mm; }
     .copy-bar button { font: inherit; font-size: 9pt; padding: 2mm 4mm; border: 1px solid var(--ink); background: #fff; cursor: pointer; border-radius: 1mm; }
     .copy-bar button:hover { background: var(--soft); }
@@ -42,6 +46,7 @@
       body { margin: 0; }
       .sheet { padding: 6mm 8mm; max-width: none; }
       .measure { page-break-inside: avoid; }
+      .measure-input { border: 1px solid #000; background: #fff; }
       a { color: #000; text-decoration: none; }
     }
     @page { size: A4 portrait; margin: 10mm; }
@@ -50,7 +55,7 @@
 <body>
   <div class="sheet">
     <h1>i-Droid 01 bench sheet</h1>
-    <p class="meta">Generated 2026-12-07 from the corpus. Fill in by hand at the bench; copy the results into measurements/values.yaml.</p>
+    <p class="meta">Generated 2026-12-07 from the corpus. Fill in by hand at the bench or type here; copy the results into measurements/values.yaml.</p>
     <h2>Safety reminder (from the corpus only)</h2>
     <div class="safety"><ul>
       <li>Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power (repairs/measurement-plan.md, &quot;Before you touch anything&quot;).</li>
@@ -76,13 +81,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in continuity and resistance mode.</div>
       <div class="row"><span class="label">Measurement point: </span>the three pins documented for the pouch connector (ground, about 4.5 V, about 7.5 V) [23] (fascicolo 23), and the Motherboard power input.</div>
       <div class="row"><span class="label">Expected value (documented): </span>all three pins must show continuity to the Motherboard input; an open circuit on any pin is a fault.</div>
-      <div class="entry"><label for="v-M1">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M1" class="measure-input" data-id="M1" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M1">Measured value: </label>
+          <input type="text" id="v-M1" class="measure-input" data-id="M1" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M1">Unit: </label>
+          <input type="text" id="u-M1" class="measure-input" data-id="M1" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M1">Date: </label>
+          <input type="text" id="d-M1" class="measure-input" data-id="M1" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M1">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M1" class="measure-input" data-id="M1" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M1">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M1" class="measure-input" data-id="M1" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M2">
       <div class="measure-head">
@@ -95,13 +105,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode, or oscilloscope DC-coupled.</div>
       <div class="row"><span class="label">Measurement point: </span>the bus connector or test points on the Motherboard, using the 7.5 V, 4.5 V and 3 V labels from the level L2 slides [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M2">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M2" class="measure-input" data-id="M2" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M2">Measured value: </label>
+          <input type="text" id="v-M2" class="measure-input" data-id="M2" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M2">Unit: </label>
+          <input type="text" id="u-M2" class="measure-input" data-id="M2" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M2">Date: </label>
+          <input type="text" id="d-M2" class="measure-input" data-id="M2" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M2">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M2" class="measure-input" data-id="M2" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M2">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M2" class="measure-input" data-id="M2" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M12">
       <div class="measure-head">
@@ -114,13 +129,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope for the sensor, plus observation of the robot.</div>
       <div class="row"><span class="label">Measurement point: </span>the touch sensor on the top of the head, the bus lines and the motor supply lines [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M12">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M12" class="measure-input" data-id="M12" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M12">Measured value: </label>
+          <input type="text" id="v-M12" class="measure-input" data-id="M12" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M12">Unit: </label>
+          <input type="text" id="u-M12" class="measure-input" data-id="M12" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M12">Date: </label>
+          <input type="text" id="d-M12" class="measure-input" data-id="M12" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M12">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M12" class="measure-input" data-id="M12" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M12">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M12" class="measure-input" data-id="M12" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M3">
       <div class="measure-head">
@@ -133,13 +153,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter or oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>same points as M2.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M3">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M3" class="measure-input" data-id="M3" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M3">Measured value: </label>
+          <input type="text" id="v-M3" class="measure-input" data-id="M3" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M3">Unit: </label>
+          <input type="text" id="u-M3" class="measure-input" data-id="M3" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M3">Date: </label>
+          <input type="text" id="d-M3" class="measure-input" data-id="M3" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M3">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M3" class="measure-input" data-id="M3" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M3">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M3" class="measure-input" data-id="M3" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M4">
       <div class="measure-head">
@@ -152,13 +177,18 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>the clock pin of the bus connector or the I2C bus test point on the Motherboard [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M4">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M4" class="measure-input" data-id="M4" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M4">Measured value: </label>
+          <input type="text" id="v-M4" class="measure-input" data-id="M4" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M4">Unit: </label>
+          <input type="text" id="u-M4" class="measure-input" data-id="M4" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M4">Date: </label>
+          <input type="text" id="d-M4" class="measure-input" data-id="M4" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M4">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M4" class="measure-input" data-id="M4" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M4">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M4" class="measure-input" data-id="M4" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M5">
       <div class="measure-head">
@@ -171,13 +201,18 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope, or logic analyser if available.</div>
       <div class="row"><span class="label">Measurement point: </span>the data pin of the bus connector or the I2C bus test point [2][3].</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M5">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M5" class="measure-input" data-id="M5" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M5">Measured value: </label>
+          <input type="text" id="v-M5" class="measure-input" data-id="M5" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M5">Unit: </label>
+          <input type="text" id="u-M5" class="measure-input" data-id="M5" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M5">Date: </label>
+          <input type="text" id="d-M5" class="measure-input" data-id="M5" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M5">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M5" class="measure-input" data-id="M5" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M5">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M5" class="measure-input" data-id="M5" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M6">
       <div class="measure-head">
@@ -190,13 +225,18 @@
       <div class="row"><span class="label">Instrument: </span>microcontroller or PC I2C scanner, logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>the bus connector, through an I2C adapter connected to the bus lines only, with the robot powered and the adapter not driving the lines.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M6">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M6" class="measure-input" data-id="M6" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M6">Measured value: </label>
+          <input type="text" id="v-M6" class="measure-input" data-id="M6" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M6">Unit: </label>
+          <input type="text" id="u-M6" class="measure-input" data-id="M6" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M6">Date: </label>
+          <input type="text" id="d-M6" class="measure-input" data-id="M6" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M6">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M6" class="measure-input" data-id="M6" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M6">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M6" class="measure-input" data-id="M6" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M7">
       <div class="measure-head">
@@ -209,13 +249,18 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>bus clock and data lines [2][3], plus the Voice module and the Brain &amp; Vision module.</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M7">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M7" class="measure-input" data-id="M7" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M7">Measured value: </label>
+          <input type="text" id="v-M7" class="measure-input" data-id="M7" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M7">Unit: </label>
+          <input type="text" id="u-M7" class="measure-input" data-id="M7" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M7">Date: </label>
+          <input type="text" id="d-M7" class="measure-input" data-id="M7" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M7">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M7" class="measure-input" data-id="M7" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M7">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M7" class="measure-input" data-id="M7" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M9">
       <div class="measure-head">
@@ -228,13 +273,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Arms controller [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M9">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M9" class="measure-input" data-id="M9" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M9">Measured value: </label>
+          <input type="text" id="v-M9" class="measure-input" data-id="M9" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M9">Unit: </label>
+          <input type="text" id="u-M9" class="measure-input" data-id="M9" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M9">Date: </label>
+          <input type="text" id="d-M9" class="measure-input" data-id="M9" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M9">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M9" class="measure-input" data-id="M9" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M9">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M9" class="measure-input" data-id="M9" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M10">
       <div class="measure-head">
@@ -247,13 +297,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Head controller [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M10">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M10" class="measure-input" data-id="M10" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M10">Measured value: </label>
+          <input type="text" id="v-M10" class="measure-input" data-id="M10" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M10">Unit: </label>
+          <input type="text" id="u-M10" class="measure-input" data-id="M10" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M10">Date: </label>
+          <input type="text" id="d-M10" class="measure-input" data-id="M10" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M10">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M10" class="measure-input" data-id="M10" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M10">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M10" class="measure-input" data-id="M10" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M11">
       <div class="measure-head">
@@ -266,13 +321,18 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope.</div>
       <div class="row"><span class="label">Measurement point: </span>the encoder pins on the Base, Arms and Head controllers [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M11">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M11" class="measure-input" data-id="M11" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M11">Measured value: </label>
+          <input type="text" id="v-M11" class="measure-input" data-id="M11" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M11">Unit: </label>
+          <input type="text" id="u-M11" class="measure-input" data-id="M11" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M11">Date: </label>
+          <input type="text" id="d-M11" class="measure-input" data-id="M11" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M11">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M11" class="measure-input" data-id="M11" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M11">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M11" class="measure-input" data-id="M11" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M13">
       <div class="measure-head">
@@ -285,13 +345,18 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in DC voltage mode.</div>
       <div class="row"><span class="label">Measurement point: </span>the camera connector on the Brain &amp; Vision module [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M13">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M13" class="measure-input" data-id="M13" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M13">Measured value: </label>
+          <input type="text" id="v-M13" class="measure-input" data-id="M13" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M13">Unit: </label>
+          <input type="text" id="u-M13" class="measure-input" data-id="M13" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M13">Date: </label>
+          <input type="text" id="d-M13" class="measure-input" data-id="M13" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M13">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M13" class="measure-input" data-id="M13" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M13">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M13" class="measure-input" data-id="M13" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M14">
       <div class="measure-head">
@@ -304,13 +369,18 @@
       <div class="row"><span class="label">Instrument: </span>oscilloscope or logic analyser.</div>
       <div class="row"><span class="label">Measurement point: </span>the camera connector pins [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M14">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M14" class="measure-input" data-id="M14" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M14">Measured value: </label>
+          <input type="text" id="v-M14" class="measure-input" data-id="M14" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M14">Unit: </label>
+          <input type="text" id="u-M14" class="measure-input" data-id="M14" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M14">Date: </label>
+          <input type="text" id="d-M14" class="measure-input" data-id="M14" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M14">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M14" class="measure-input" data-id="M14" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M14">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M14" class="measure-input" data-id="M14" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="M8">
       <div class="measure-head">
@@ -323,203 +393,258 @@
       <div class="row"><span class="label">Instrument: </span>multimeter in current mode, or a current clamp.</div>
       <div class="row"><span class="label">Measurement point: </span>the motor supply line on the Base controller, or the motor connector [23] (fascicolo 14).</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-M8">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-M8" class="measure-input" data-id="M8" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-M8">Measured value: </label>
+          <input type="text" id="v-M8" class="measure-input" data-id="M8" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-M8">Unit: </label>
+          <input type="text" id="u-M8" class="measure-input" data-id="M8" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-M8">Date: </label>
+          <input type="text" id="d-M8" class="measure-input" data-id="M8" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-M8">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-M8" class="measure-input" data-id="M8" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-M8">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-M8" class="measure-input" data-id="M8" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-arms-controller.md-33">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-arms-controller.md-33</span>
         <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/arms-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-arms-controller.md-33">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-arms-controller.md-33">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-arms-controller.md-33">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-arms-controller.md-33">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-arms-controller.md-33">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-arms-controller.md-33">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-arms-controller.md-33" class="measure-input" data-id="FIELD-hardware-modules-arms-controller.md-33" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-base-controller.md-35">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-base-controller.md-35</span>
         <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/base-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-base-controller.md-35">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-base-controller.md-35">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-base-controller.md-35">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-base-controller.md-35">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-base-controller.md-35">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-base-controller.md-35">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-base-controller.md-35" class="measure-input" data-id="FIELD-hardware-modules-base-controller.md-35" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-bluetooth.md-33">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-bluetooth.md-33</span>
         <span class="title">Not stated in the fascicoli [23]. The module&#x27;s interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Not stated in the fascicoli [23]. The module&#x27;s interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/bluetooth.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-bluetooth.md-33">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-bluetooth.md-33">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-bluetooth.md-33">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-bluetooth.md-33">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-bluetooth.md-33">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-bluetooth.md-33">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-bluetooth.md-33" class="measure-input" data-id="FIELD-hardware-modules-bluetooth.md-33" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-brain-and-vision.md-28">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-brain-and-vision.md-28</span>
         <span class="title">CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain &amp; Vision module; function not stated in the slides beyond &quot;CMOS camera&quot;. No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain &amp; Vision module; function not stated in the slides beyond &quot;CMOS camera&quot;. No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-28">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-28">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-brain-and-vision.md-28">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-brain-and-vision.md-28">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-brain-and-vision.md-28">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-brain-and-vision.md-28">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-brain-and-vision.md-28" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-28" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-brain-and-vision.md-37">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-brain-and-vision.md-37</span>
         <span class="title">Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/brain-and-vision.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-37">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-brain-and-vision.md-37">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-brain-and-vision.md-37">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-brain-and-vision.md-37">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-brain-and-vision.md-37">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-brain-and-vision.md-37">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-brain-and-vision.md-37" class="measure-input" data-id="FIELD-hardware-modules-brain-and-vision.md-37" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-head-controller.md-27">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-head-controller.md-27</span>
         <span class="title">Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-27">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-27">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-head-controller.md-27">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-head-controller.md-27">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-head-controller.md-27">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-head-controller.md-27">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-head-controller.md-27" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-27" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-head-controller.md-37">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-head-controller.md-37</span>
         <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/head-controller.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-37">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-head-controller.md-37">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-head-controller.md-37">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-head-controller.md-37">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-head-controller.md-37">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-head-controller.md-37">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-head-controller.md-37" class="measure-input" data-id="FIELD-hardware-modules-head-controller.md-37" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-motherboard.md-35">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-motherboard.md-35</span>
         <span class="title">Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/motherboard.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-motherboard.md-35">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-motherboard.md-35">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-motherboard.md-35">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-motherboard.md-35">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-motherboard.md-35">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-motherboard.md-35">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-motherboard.md-35" class="measure-input" data-id="FIELD-hardware-modules-motherboard.md-35" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-modules-voice.md-34">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-modules-voice.md-34</span>
         <span class="title">Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/modules/voice.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-modules-voice.md-34">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-modules-voice.md-34">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-modules-voice.md-34">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-modules-voice.md-34">Date: </label>
+          <input type="text" id="d-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-modules-voice.md-34">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-modules-voice.md-34">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-modules-voice.md-34" class="measure-input" data-id="FIELD-hardware-modules-voice.md-34" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="measure" data-id="FIELD-hardware-power.md-38">
       <div class="measure-head">
         <span class="cb"></span>
         <span class="mid">FIELD-hardware-power.md-38</span>
         <span class="title">Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2&#x27;s value is retained as RoboTech&#x27;s data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)</span>
-        <span class="band band-low">Not stated in the corpus</span>
+        <span class="band band-notstated">Not stated in the corpus</span>
       </div>
       <div class="row"><span class="label">What to measure: </span>Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2&#x27;s value is retained as RoboTech&#x27;s data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)</div>
       <div class="row"><span class="label">Instrument: </span>not documented</div>
       <div class="row"><span class="label">Measurement point: </span>hardware/power.md</div>
       <div class="row"><span class="label">Expected value (documented): </span>not documented</div>
-      <div class="entry"><label for="v-FIELD-hardware-power.md-38">Measured value (type here, kept in this browser): </label>
-        <input type="text" id="v-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" autocomplete="off" spellcheck="false"></div>
-      <div class="hand">
-        <span>Measured value: </span>
-        <span>Unit: </span>
-        <span>Date: </span>
+      <div class="inputs3">
+        <div class="entry"><label for="v-FIELD-hardware-power.md-38">Measured value: </label>
+          <input type="text" id="v-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" data-field="value" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="u-FIELD-hardware-power.md-38">Unit: </label>
+          <input type="text" id="u-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" data-field="unit" autocomplete="off" spellcheck="false"></div>
+        <div class="entry"><label for="d-FIELD-hardware-power.md-38">Date: </label>
+          <input type="text" id="d-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" data-field="date" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD"></div>
       </div>
+      <div class="entry"><label for="r-FIELD-hardware-power.md-38">Not doable - reason (if it cannot be measured): </label>
+        <input type="text" id="r-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" data-field="reason" autocomplete="off" spellcheck="false"></div>
+      <div class="entry"><label for="b-FIELD-hardware-power.md-38">Not needed - replaced by (if superseded): </label>
+        <input type="text" id="b-FIELD-hardware-power.md-38" class="measure-input" data-id="FIELD-hardware-power.md-38" data-field="replaced_by" autocomplete="off" spellcheck="false"></div>
     </div>
     <div class="copy-bar">
       <button type="button" id="copy-yaml">Copy as YAML</button>
@@ -527,17 +652,20 @@
     </div>
     <script>
       (function () {
-        var KEY = "i-droid-01-bench-sheet:v1";
+        var KEY = "i-droid-01-bench-sheet:v2";
         function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
         function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
         var inputs = document.querySelectorAll(".measure-input");
         var state = load();
         inputs.forEach(function (inp) {
           var id = inp.getAttribute("data-id");
-          if (state[id]) { inp.value = state[id]; }
+          var field = inp.getAttribute("data-field");
+          if (state[id] && state[id][field]) { inp.value = state[id][field]; }
           inp.addEventListener("input", function () {
             var s = load();
-            if (inp.value.trim() === "") { delete s[id]; } else { s[id] = inp.value; }
+            if (!s[id]) { s[id] = {}; }
+            if (inp.value.trim() === "") { delete s[id][field]; } else { s[id][field] = inp.value; }
+            if (Object.keys(s[id]).length === 0) { delete s[id]; }
             save(s);
           });
         });
@@ -546,11 +674,26 @@
           var blocks = [];
           document.querySelectorAll(".measure").forEach(function (m) {
             var id = m.getAttribute("data-id");
-            var val = (s[id] || "").trim();
-            if (!val) { return; }
-            blocks.push("- id: " + id + "\n  value: " + JSON.stringify(val) + "\n  unit: \"\"\n  date: \"\"\n  instrument: \"\"\n  conditions: \"\"");
+            var st = s[id] || {};
+            var value = (st.value || "").trim();
+            var unit = (st.unit || "").trim();
+            var datev = (st.date || "").trim();
+            var reason = (st.reason || "").trim();
+            var replaced = (st.replaced_by || "").trim();
+            var present = [value, reason, replaced].filter(function (x) { return x !== ""; }).length;
+            if (present === 0) { return; }
+            var outcome = "measured";
+            if (reason && !value && !replaced) { outcome = "not doable"; }
+            if (replaced && !value && !reason) { outcome = "not needed"; }
+            var lines = ["- id: " + id, "  outcome: " + outcome];
+            if (value) { lines.push("  value: " + JSON.stringify(value)); }
+            if (unit) { lines.push("  unit: " + JSON.stringify(unit)); }
+            if (datev) { lines.push("  date: " + JSON.stringify(datev)); }
+            if (reason) { lines.push("  reason: " + JSON.stringify(reason)); }
+            if (replaced) { lines.push("  replaced_by: " + JSON.stringify(replaced)); }
+            blocks.push(lines.join("\\n"));
           });
-          var text = blocks.join("\n");
+          var text = blocks.join("\\n");
           var status = document.getElementById("copy-status");
           if (!text) { status.textContent = "No measured values typed yet."; return; }
           function done(msg) { status.textContent = msg; }

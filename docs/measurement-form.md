@@ -13,6 +13,14 @@ Measurements on the form: 24.
 Medium or medium-high risk: 11.
 Risk not stated: 10.
 
+## Outcomes
+
+Each measurement ends in one of three outcomes, recorded in `measurements/values.yaml`:
+
+- `measured`: a value was obtained at the bench; requires `value` and `unit`.
+- `not doable`: the measurement could not be performed; requires `reason`.
+- `not needed`: the measurement is superseded by something else; requires `replaced_by`.
+
 ## How to use
 
 1. Print this page (or open it on a phone at the bench).
@@ -60,15 +68,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M8
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M10 - Motor current, head pan and tilt
@@ -93,15 +104,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M10
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M11 - Encoder signal levels
@@ -126,15 +140,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M11
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M13 - Camera supply voltage
@@ -159,15 +176,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M13
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M14 - Camera data activity
@@ -192,15 +212,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M14
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M3 - Bus line voltages under load
@@ -225,15 +248,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M3
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M4 - Clock presence and frequency on the bus
@@ -258,15 +284,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M4
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M5 - Data activity on the bus
@@ -291,15 +320,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M5
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M6 - I2C address scan
@@ -324,15 +356,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M6
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M7 - Correlation between voice command and bus activity
@@ -357,15 +392,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M7
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M9 - Motor current, arms
@@ -390,15 +428,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M9
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M1 - Continuity of the pouch connector
@@ -423,15 +464,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M1
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M12 - Touch to motion correlation
@@ -456,15 +500,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M12
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### M2 - Bus line voltages at rest
@@ -489,15 +536,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: M2
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-arms-controller.md-33 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
@@ -521,15 +571,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-arms-controller.md-33
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
@@ -553,15 +606,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-base-controller.md-35
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-bluetooth.md-33 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
@@ -585,15 +641,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-bluetooth.md-33
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-brain-and-vision.md-28 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". No public datasheet found in this search for either designation. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
@@ -617,15 +676,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-brain-and-vision.md-28
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-brain-and-vision.md-37 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
@@ -649,15 +711,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-brain-and-vision.md-37
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay.com/docs/81015/tsal7600.pdf); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)
@@ -681,15 +746,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-head-controller.md-27
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
@@ -713,15 +781,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-head-controller.md-37
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
@@ -745,15 +816,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-motherboard.md-35
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-modules-voice.md-34 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
@@ -777,15 +851,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-modules-voice.md-34
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 ### FIELD-hardware-power.md-38 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)
@@ -809,15 +886,18 @@ Fields to fill:
 | Operator | |
 | Note | |
 
-YAML block (copy, fill, paste into `measurements/values.yaml`):
+YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
 - id: FIELD-hardware-power.md-38
+  outcome: measured
   value: ""
   unit: ""
   date: ""
   instrument: ""
   conditions: ""
+  reason: ""
+  replaced_by: ""
 ```
 
 All rights reserved.

@@ -13,6 +13,18 @@ Protocol measures: 24.
 Measures that unlock at least one purchasable component: 0.
 Measures that close at least one gap: 24.
 
+## Measurement outcomes
+
+Counts of the three possible outcomes recorded in `measurements/values.yaml` against the 24 protocol measures. A measure with no entry yet is not yet assessed.
+
+| Outcome | Count |
+| --- | --- |
+| measured | 0 |
+| not doable | 0 |
+| not needed | 0 |
+| not yet assessed | 24 |
+| total | 24 |
+
 ## Cost in bench work to unlock the shopping list
 
 Components that become purchasable if all measures of a given risk band are performed. A component is counted only where the data already links it to a measure.
