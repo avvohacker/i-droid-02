@@ -55,6 +55,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Measurement protocol](measure.html)
 - [Measurement form](measurement-form.html)
 - [Bench sheet](bench-sheet.html)
+- [Bench plan](bench-plan.html)
 - [Work graph](work-graph.html)
 - [Consistency](research/consistency.html)
 - [Assembly sequence](assembly.html)

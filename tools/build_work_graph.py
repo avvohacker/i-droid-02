@@ -230,12 +230,6 @@ def render():
         outcome = entry.get("outcome")
         if isinstance(outcome, str) and outcome in outcome_counts:
             outcome_counts[outcome] += 1
-        elif has_value and not has_reason and not has_replaced:
-            outcome_counts["measured"] += 1
-        elif has_reason and not has_value and not has_replaced:
-            outcome_counts["not doable"] += 1
-        elif has_replaced and not has_value and not has_reason:
-            outcome_counts["not needed"] += 1
     not_yet = len(items) - len(recorded_ids & {it["id"] for it in items})
     lines.append("## Measurement outcomes")
     lines.append("")

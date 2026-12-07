@@ -22,12 +22,19 @@ ROOT = Path(__file__).resolve().parent.parent
 LINKS_PATH = ROOT / "measures" / "links.yaml"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_measurement_form as bmf
+import build_gaps as bg
 import build_procurement as bp
 
 
 def valid_measures():
-    return {it["id"] for it in bmf.collect()}
+    ids = set()
+    for it in bg.measurement_gaps():
+        if it.get("_id"):
+            ids.add(str(it["_id"]))
+    for it in bg.empty_field_gaps():
+        if it.get("_id"):
+            ids.add(str(it["_id"]))
+    return ids
 
 
 def valid_components():

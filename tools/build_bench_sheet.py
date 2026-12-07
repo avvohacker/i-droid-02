@@ -54,23 +54,16 @@ def load_existing_values():
 
 
 def infer_outcome(entry):
-    has_value = bool(str(entry.get("value", "")).strip())
-    has_reason = bool(str(entry.get("reason", "")).strip())
-    has_replaced = bool(str(entry.get("replaced_by", "")).strip())
-    if has_value and not has_reason and not has_replaced:
-        return "measured"
-    if has_reason and not has_value and not has_replaced:
-        return "not doable"
-    if has_replaced and not has_value and not has_reason:
-        return "not needed"
     outcome = entry.get("outcome")
     if isinstance(outcome, str) and outcome in OUTCOMES:
         return outcome
-    return "measured"
+    return None
 
 
 def recorded_summary(entry):
     outcome = infer_outcome(entry)
+    if outcome is None:
+        return "Recorded entry (outcome not stated in YAML)"
     if outcome == "measured":
         rem = "Measured: " + str(entry.get("value", ""))
         if entry.get("unit"):

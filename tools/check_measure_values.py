@@ -43,20 +43,6 @@ def load_values(path=None):
     raise ValueError("top-level value must be a list")
 
 
-def infer_outcome(entry):
-    has_value = bool(str(entry.get("value", "")).strip())
-    has_reason = bool(str(entry.get("reason", "")).strip())
-    has_replaced = bool(str(entry.get("replaced_by", "")).strip())
-    present = [x for x in (has_value, has_reason, has_replaced) if x]
-    if len(present) != 1:
-        return None
-    if has_value:
-        return "measured"
-    if has_reason:
-        return "not doable"
-    return "not needed"
-
-
 def validate(root=None):
     if root is None:
         root = ROOT
@@ -83,19 +69,17 @@ def validate(root=None):
         if extra:
             errors.append(f"entry {idx}: unexpected keys {sorted(extra)}")
         outcome = entry.get("outcome")
-        if outcome is not None:
-            if not isinstance(outcome, str) or outcome not in OUTCOMES:
-                errors.append(
-                    f"entry {idx}: 'outcome' must be one of {list(OUTCOMES)}"
-                )
-                outcome = None
-        if outcome is None:
-            outcome = infer_outcome(entry)
-            if outcome is None:
-                errors.append(
-                    f"entry {idx}: cannot infer outcome; set 'outcome' or fill "
-                    f"exactly one of 'value', 'reason', 'replaced_by'"
-                )
+        if not isinstance(outcome, str) or not outcome.strip():
+            errors.append(
+                f"entry {idx}: 'outcome' is required and must be one of "
+                f"{list(OUTCOMES)}"
+            )
+            outcome = None
+        elif outcome not in OUTCOMES:
+            errors.append(
+                f"entry {idx}: 'outcome' must be one of {list(OUTCOMES)}"
+            )
+            outcome = None
         if outcome == "measured":
             if not str(entry.get("value", "")).strip():
                 errors.append(f"entry {idx}: outcome 'measured' requires a non-empty 'value'")
