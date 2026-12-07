@@ -54,7 +54,7 @@ Last updated: 2026-12-06.
 
 - Fascicoli 15, 28 and 29 are not hosted (HTTP 404); their subjects and component lists are unknown. Tracked in [wanted.md](research/wanted.html); a monthly workflow re-checks their URLs.
 - No manufacturer part number is stated in any fascicolo; the bill of materials records "not stated in the fascicoli" for every row.
-- Battery cell size is stated only at level L2 (8 AAA cells [2][3]); level L1 is silent.
+- Battery cell size resolved by direct owner observation (L0, source [24]): AA cells, in agreement with level L1; level L2 states 8 AAA cells and that value is retained as RoboTech's data.
 - Microphone count is 4 at both levels, with the functional split (3 + 1) coming from level L1 only.
 - No hands-on inspection, electrical measurement or firmware dump of a real unit.
 
@@ -67,7 +67,7 @@ See [Next steps](next-steps.html).
 ### Facts that must agree
 - Modules: 7 electronic modules, consistent across fascicolo 14, hardware/modules/*, assembly/index.md and coverage.md.
 - Microphones: 4 in total (3 Sound Follower + 1 Voice), consistent between L1 and L2; functional split stated only at L1.
-- Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in this cantiere; the disagreement itself is retained as unresolved.
+- Battery cells: L1 (fascicolo 14) states 8 AA cells; L2 and community reports state 8 AAA cells. This was a real disagreement: methodology.md, research/hardware.md and research/known-issues.md previously said L1 was silent. Corrected in an earlier cantiere; the disagreement is now resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data.
 - Cell voltages: 4.5 V (3 cells) and 7.5 V (5 cells), consistent between power.md, troubleshooting.md and assembly/tests.md.
 - Phases: 9 build phases, consistent between overview.md and sources.md.
 - Corpus counts: 75 fascicoli, 72 hosted (HTTP 200), 3 dead (15, 28, 29); 297 component rows plus 3 hand-tool rows; 72 of 72 PDFs yielded text. Consistent across coverage.md, bom.md, status.md and sources.md.
@@ -86,7 +86,7 @@ See [Next steps](next-steps.html).
 - Maximum click distance from index.md: 1; every page is linked directly from the index.
 
 ### Corrections made in this cantiere
-1. methodology.md: L1 is not silent on cell size; fascicolo 14 states 8 AA cells. L2 states 8 AAA cells. Disagreement retained.
+1. methodology.md: L1 is not silent on cell size; fascicolo 14 states 8 AA cells. L2 states 8 AAA cells. Disagreement resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value retained as RoboTech's data.
 2. research/hardware.md: same correction.
 3. research/known-issues.md: original cells now reported as 8 AA (fascicolo 14) vs 8 AAA (L2/community).
 4. Added docs/path.md as a reasoned reading path.

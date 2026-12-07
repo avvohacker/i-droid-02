@@ -37,7 +37,7 @@ FAMILIES = [
     {
         "name": "Battery cell size",
         "pattern": r"8 (?:AA|AAA) cells",
-        "legitimate": "Legitimate source disagreement: level L1 (fascicolo 14) states 8 AA cells, level L2 (RoboTech slides) states 8 AAA cells. Recorded as unresolved in methodology.md, hardware/power.md and status.md.",
+        "legitimate": "Legitimate source disagreement, now resolved: level L1 (fascicolo 14) states 8 AA cells, level L2 (RoboTech slides) states 8 AAA cells; direct owner observation (L0, source [24], 2026-12-06) matches level L1. Level L2's value is retained as RoboTech's data. Recorded in methodology.md, hardware/power.md and status.md.",
     },
     {
         "name": "Fascicoli hosted vs total",

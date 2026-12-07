@@ -9,7 +9,7 @@ This page is our own synthesis of how the robot works. Every statement below is 
 
 ## Power path
 
-- The final battery compartment holds eight cells [23] (fascicolo 14). Level L1 says AA cells; level L2 says AAA cells; the disagreement is retained and not resolved [23][2][3].
+- The final battery compartment holds eight cells [23] (fascicolo 14). Level L1 says AA cells; level L2 says AAA cells; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data [23][2][3][24].
 - The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23).
 - The pouch (marsupio) connector carries three pins: ground, about 4.5 V and about 7.5 V [23] (fascicolo 23). A general switch is on the pouch [23] (fascicolo 23).
 - The Motherboard "supplies the correct voltage to all other modules" and is the origin of its name [23] (fascicolo 14). It monitors the voltage of both battery groups and makes that information available over the communication bus [23] (fascicolo 14).
@@ -83,7 +83,7 @@ Solid arrows show connections stated in the fascicoli or in the RoboTech slides.
 - It does not claim that the three missing fascicoli (15, 28, 29) have been read; their subjects are unknown.
 - It does not claim that the CMOS sensor, the ultrasonic pair or the LCD module have public datasheets; they do not, in our search.
 - It does not claim that the motors or encoders have part numbers; none is stated in any source we have read.
-- It does not claim that the battery cell size is resolved; level L1 says AA, level L2 says AAA.
+- It claims the battery cell size is resolved by direct owner observation (L0, source [24]): AA cells, in agreement with level L1; level L2 says AAA and that value is retained as RoboTech's data.
 
 ## Gap cards
 

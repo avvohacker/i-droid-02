@@ -46,7 +46,7 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
 
 - Eight cells in two groups: three cells (about 4.5 V) and five cells (about 7.5 V); rechargeable values are about 3.6 V and 6 V [23].
 - Pouch connector: pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V [23].
-- Cell size is disputed between sources (AA vs AAA); record what your unit has.
+- Cell size: resolved in favour of AA by direct owner observation (L0, source [24]); level L2 states AAA and that value is retained as RoboTech's data. Record what your unit has.
 
 ## Three low-risk checks (do these first)
 

@@ -50,6 +50,10 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pypdf`; every one yielded extractable text (0 image-only). The resulting component list is in [docs/research/bom.md](research/bom.md): 297 component rows across 68 of the 72 fascicoli, with phase, fascicolo number and source [23] for each row. No part number is stated in any fascicolo we read.
 
+## G. Owner observation
+
+24. Owner of an i-Droid 01 unit, direct observation, 2026-12-06. Notes: the cells used in the unit were AA size. Source level: L0 (direct observation on a real unit), distinct from L1 and L2. Cited as [24].
+
 ## Access note
 
 Some sources are in Italian or Polish; quotations are kept in the original language. We did not reproduce protected text; only short factual summaries and links are given.

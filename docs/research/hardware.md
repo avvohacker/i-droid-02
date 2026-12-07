@@ -46,7 +46,7 @@ I-Droid 01 uses distributed control across 9 microcontrollers [2][3]:
 
 ## Power
 
-- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2][3] state 8 AAA cells, 1.5 V each, giving 4.5 V for electronics, 7.5 V for motors and about 4 hours autonomy. The two levels disagree on the cell size; the disagreement is recorded and not resolved here.
+- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2][3] state 8 AAA cells, 1.5 V each, giving 4.5 V for electronics, 7.5 V for motors and about 4 hours autonomy. The two levels disagreed on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data.
 - Community upgrade to LiPo cells has been reported (see [known-issues.md](known-issues.html)) [15].
 
 ## What we do not know

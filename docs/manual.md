@@ -39,7 +39,7 @@ Work area and tools:
 
 Power, before you open the box:
 
-- The cell size is a declared disagreement between sources: L1 states 8 AA cells (fascicolo 14), L2 states 8 AAA cells (RoboTech slides). Measure a real cell before assuming either (G).
+- The cell size was a declared disagreement between sources: L1 states 8 AA cells (fascicolo 14), L2 states 8 AAA cells (RoboTech slides). Resolved in favour of L1 by direct owner observation (L0, source [24], 2026-12-06); L2's value is retained as RoboTech's data. (G).
 - With disposable AA cells the three-cell group reads about 4.5 V and the five-cell group about 7.5 V at the battery compartment plates (L1, fascicolo 23).
 - At the three-pin pouch connector, pin 1 is ground, pin 2 about 4.5 V, pin 3 about 7.5 V (L1, fascicolo 23).
 
@@ -174,7 +174,7 @@ Further fault-finding notes are in `troubleshooting.html`.
 
 - Fascicoli 15, 28 and 29 are not hosted; their subjects and component lists are unknown (G).
 - Issues 54 and 55 are testing and software fascicoli with no component list (G).
-- The cell size (AA vs AAA) is a declared disagreement between sources, not resolved (G).
+- The cell size (AA vs AAA) was a declared disagreement between sources, resolved in favour of AA by direct owner observation (L0, source [24]); L2's AAA value is retained as RoboTech's data (G).
 - No fascicolo states a manufacturer part number for any motor, encoder, gear or sensor (G).
 - 345 gaps are open in total: 300 part numbers not stated, 5 components without a public datasheet, 24 empty fields in module cards, 14 measurements not yet performed, 3 fascicoli not hosted, 5 dead or blocked links (see `gaps.html`).
 - 24 measurements are still open (see `measure.html`).

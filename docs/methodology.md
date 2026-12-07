@@ -11,6 +11,7 @@ This page states how a fact gets into this repository, which source it came from
 
 | Level | Sources | What it is |
 |---|---|---|
+| L0 | Direct observation on a real i-Droid 01 unit, by us or by an owner who reports what they see (source [24] and future entries in measurements/values.yaml) | First-hand evidence from the hardware itself |
 | L1 | De Agostini fascicoli (source [23]), the De Agostini build manual, and the official RoboTech build sheets | The manufacturer's own documentation for the kit as sold |
 | L2 | RoboTech lecture slides and Sant'Anna material (sources [2][3][4]) | Designer and teaching material from the people who built the robot |
 | L3 | Component manufacturer datasheets (to be added as they are found) | Data for a specific part number |
@@ -23,6 +24,7 @@ If the highest level that could answer a question is silent, the next level is c
 
 ## How each level is written
 
+- **L0** is written as an observation: "the owner observed ...", "measured on a real unit ...". It is first-hand evidence from a specific unit and is not by itself a statement about every unit.
 - **L1 and L2** are written as fact: "the fascicolo states ...", "RoboTech's slides state ...".
 - **L3** is written as data about the component: "the datasheet for part X gives ...".
 - **L4** is written as a third-party account: "Palingenesis reports ...", "the Instructables project describes ...".
@@ -34,7 +36,8 @@ If the highest level that could answer a question is silent, the next level is c
 
 - L1 states: fascicolo 14 says the compartment "dovrà contenere otto pile di tipo AA" [23]; fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size.
 - L2 states: RoboTech's lecture slides [2][3] say the robot is powered by 8 AAA cells.
-- Conclusion: the two levels disagree on the cell size (AA in fascicolo 14, AAA in the slides). The disagreement is recorded and not resolved here; a build that follows only the fascicoli reads AA, but the slides and the community report AAA.
+- L0 states: direct owner observation (source [24], 2026-12-06): the cells used in the unit were AA size.
+- Conclusion: the disagreement is resolved in favour of level L1. Level L1 states 8 AA cells; level L2 states 8 AAA cells; the owner's direct observation (L0, source [24]) matches level L1. Level L2's value is retained as RoboTech's data, not as an error in their slides. The history of the disagreement is kept so a reader can see both sources and the observation that closed it.
 
 ### Number of microphones
 
