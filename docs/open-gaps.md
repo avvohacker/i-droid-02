@@ -93,9 +93,10 @@ Outcome column added 2026-12-07 after a second search round. States: `found` (a 
 ### Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403)
 
 - Needed: a working mirror or replacement source for the Jameco LMX9830 datasheet PDF, or marking the citation as unverifiable (link-audit.md).
-- Outcome (2026-12-07 search round): `found`. Living replacement: https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf (HTTP 200, 46 pages, Rev. C). Additional mirrors: datasheet4u.com and ibselectronics.com (both list the LMX9830).
+- Outcome (2026-12-07 search round): `no replacement found`. Candidate mirror https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf (reported HTTP 200, 46 pages, Rev. C) was not verified in this environment (timeout/anti-bot) and is not counted as a replacement. Additional listings (datasheet4u.com, ibselectronics.com) were not verified either.
 - Searches performed: Jameco (HTTP 403), Wayback (no snapshot), Mouser (HTTP 200), Texas Instruments (HTTP 404), alldatasheet (HTTP 403), datasheet4u (listing), ibselectronics (listing).
-- Closure recognized by: the URL no longer appears in the dead or blocked list of `research/link-audit.md` and the citation in the corpus is updated.
+- Original dead URL (seen on 2026-12-07): https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403).
+- Closure not achieved: the citation is marked unverifiable. The original dead URL and the date it was seen dead remain recorded here.
 
 ### Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403)
 
@@ -107,6 +108,7 @@ Outcome column added 2026-12-07 after a second search round. States: `found` (a 
 
 - Needed: a working mirror or replacement source for the Vishay TSAL7600 datasheet (the part is obsolete), or marking the citation as unverifiable (link-audit.md).
 - Outcome (2026-12-07 search round): `found`. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/20120626104957/https://www.vishay.com/docs/81015/tsal7600.pdf and https://web.archive.org/web/20170807105027/https://www.vishay.com/docs/81015/tsal7600.pdf. Additional mirrors: distyparts, octopart, advonics, avitel.com.ua, futuranet.it, mouser.
+- Original dead URL (seen on 2026-12-07): https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404).
 - Closure recognized by: the URL no longer appears in the dead or blocked list of `research/link-audit.md` and the citation in the corpus is updated.
 
 ## How to use this page

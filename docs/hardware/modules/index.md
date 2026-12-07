@@ -14,7 +14,7 @@ This page gives, for each of the seven electronic modules, the components identi
 | Brain & Vision | Freescale MC9328MXL (i.MXL) | L2 | Public (NXP) |
 | Brain & Vision | CMOS image sensor: Sino-Pro SP2030x / Pixel Plus P02030NC | L2 | Not found |
 | Bluetooth | National / TI LMX9830 | L2 | Public (TI) |
-| Voice | Sensory RSC-4128 | L2 | Public (third-party archive) |
+| Voice | Sensory RSC-4128 | L2 | Landing page only (third-party archive) |
 | Arms controller | Freescale MC68HC908AP8 | L2 | Public (NXP) |
 | Arms controller | National / TI LM35 | L2 | Public (TI, active) |
 | Base controller | Freescale MC9S08GT16 | L2 | Public (NXP) |

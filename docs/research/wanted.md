@@ -71,9 +71,9 @@ No scan or copy of the three missing fascicoli was found. No protected content w
 ### Dead links (second round)
 - http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403): no Wayback snapshot of the index. Individual fascicolo PDFs (01, 02, 05, 06, ...) are archived (example: https://web.archive.org/web/20260209115956/https://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf). Partial mirror: https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/. Result: mirror only.
 - https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf (HTTP 418): paper "The Fifth EURON/EUnited Robotics Technology Transfer Award" (M. Haegele, K. Kyriakopoulos, IEEE R&A Magazine, Sep 2008). No Wayback snapshot. Metadata mirrors: Semantic Scholar (https://www.semanticscholar.org/author/M.-Haegele/2065877306) and RoboTech recognitions page (https://www.robotechsrl.com/recognitions-awards). PDF paywalled. Result: mirror only.
-- https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403): LMX9830 datasheet available on Mouser at https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf (HTTP 200). Result: found.
+- https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403, seen dead on 2026-12-07): no verified replacement found (Mouser candidate https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf not verified in this environment). Result: no replacement found.
 - https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403): Wayback snapshot at https://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 200). Result: found.
-- https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404): Vishay TSAL7600 datasheet available on DigiKey at https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200); Wayback snapshots also respond HTTP 200 (2012, 2017). Result: found.
+- https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404, seen dead on 2026-12-07): replacement https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200); Wayback snapshots also respond HTTP 200 (2012, 2017). Citation updated. Result: found.
 
 No URL in the corpus was replaced; proposed replacements are recorded in docs/open-gaps.md.
 
