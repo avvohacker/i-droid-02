@@ -82,6 +82,8 @@ def collect():
             if not s.startswith("- "):
                 continue
             stmt = s[2:].strip()
+            if re.fullmatch(r"\[[^\]]+\]\([^)]+\)", stmt):
+                continue
             lv = levels_of(stmt)
             count, nums = source_count_of(stmt)
             facts.append({
