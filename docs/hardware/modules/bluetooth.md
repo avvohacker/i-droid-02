@@ -24,6 +24,12 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state "Bluetooth: National LMX9830A" without describing the function. The module integrates radio, baseband and a Bluetooth stack (GAP, SDAP, SPP) with a UART command/data interface up to 921.6 kbps (datasheet). Datasheet: public, TI LMX9830, SNOSAU0C (original URL https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf returned HTTP 403 on 2026-12-07; no verified replacement found). Restoration data: 6.1 x 9.1 x 1.2 mm BGA, 3.3 V operation, class 2, -40 to +85 C. Status: legacy module; production status not verified in this search. Functional substitute criterion: Bluetooth serial-port module with UART interface, 3.3 V logic and class 2 range, with an integrated stack; verify voltage translation and antenna.
 
+## Imported values (fascicolo sources)
+
+These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
+
+- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz, 79 channels of 1 MHz, 1-3 Mbps throughput, 1-100 m range.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

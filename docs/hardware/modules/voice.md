@@ -24,6 +24,15 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 - Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB Flash Simultaneous R/W". The device is described in the third-party archive listing only as a speech-recognition processor; the peripheral and electrical details below are recorded from an unverified third-party copy of the 49-page datasheet and are not confirmed by an available source. Datasheet: landing page only — full datasheet not available (third-party archive listing, 49 pages: https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html). Manufacturer page not found. Restoration data: VDD 2.7-3.6 V, 26 mA typical at 3 V, sleep under 20 uA, 14 MHz system clock from a 3.57 MHz crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
 
+## Imported values (fascicolo sources)
+
+These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
+
+- Vocabulary (fascicoli 14, p. 13 and 17, p. 13): about 40 terms, more than 50 combinable commands.
+- Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message.
+- Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power.
+- Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

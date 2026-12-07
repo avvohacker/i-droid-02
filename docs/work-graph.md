@@ -184,7 +184,7 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-### FIELD-hardware-modules-arms-controller.md-33 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - Risk: not stated in the corpus
 - Risk band: not stated
@@ -202,7 +202,7 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-### FIELD-hardware-modules-bluetooth.md-33 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 
 - Risk: not stated in the corpus
 - Risk band: not stated
@@ -220,7 +220,7 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-### FIELD-hardware-modules-brain-and-vision.md-37 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - Risk: not stated in the corpus
 - Risk band: not stated
@@ -256,7 +256,7 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-### FIELD-hardware-modules-voice.md-34 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
 - Risk: not stated in the corpus
 - Risk band: not stated
@@ -296,15 +296,15 @@ These measures unlock no purchasable component in the current data: the limit is
 | M1 | low | M1 - Continuity of the pouch connector has not been measured on a real unit., Gap - bus protocol |
 | M12 | low | M12 - Touch to motion correlation has not been measured on a real unit., Gap - neural network to motor mapping |
 | M2 | low | M2 - Bus line voltages at rest has not been measured on a real unit., Gap - bus protocol, Manual gap note |
-| FIELD-hardware-modules-arms-controller.md-33 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
+| FIELD-hardware-modules-arms-controller.md-39 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-base-controller.md-35 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
-| FIELD-hardware-modules-bluetooth.md-33 | not stated | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) |
+| FIELD-hardware-modules-bluetooth.md-39 | not stated | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-brain-and-vision.md-28 | not stated | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) |
-| FIELD-hardware-modules-brain-and-vision.md-37 | not stated | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
+| FIELD-hardware-modules-brain-and-vision.md-45 | not stated | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-head-controller.md-27 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL https://www.vishay.com/docs/81015/tsal7600.pdf returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-head-controller.md-37 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-motherboard.md-35 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
-| FIELD-hardware-modules-voice.md-34 | not stated | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. |
+| FIELD-hardware-modules-voice.md-43 | not stated | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. |
 | FIELD-hardware-power.md-38 | not stated | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) |
 
 ## Gaps nothing closes
@@ -671,15 +671,15 @@ M12 -> Gap - neural network to motor mapping -> (none)
 M2 -> M2 - Bus line voltages at rest has not been measured on a real unit. -> (none)
 M2 -> Gap - bus protocol -> (none)
 M2 -> Manual gap note -> (none)
-FIELD-hardware-modules-arms-controller.md-33 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
+FIELD-hardware-modules-arms-controller.md-39 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-base-controller.md-35 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
-FIELD-hardware-modules-bluetooth.md-33 -> Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) -> (none)
+FIELD-hardware-modules-bluetooth.md-39 -> Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-brain-and-vision.md-28 -> CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) -> (none)
-FIELD-hardware-modules-brain-and-vision.md-37 -> Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
+FIELD-hardware-modules-brain-and-vision.md-45 -> Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-head-controller.md-27 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL https://www.vishay.com/docs/81015/tsal7600.pdf returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-head-controller.md-37 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-motherboard.md-35 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
-FIELD-hardware-modules-voice.md-34 -> Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. -> (none)
+FIELD-hardware-modules-voice.md-43 -> Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. -> (none)
 FIELD-hardware-power.md-38 -> Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) -> (none)
 ```
 

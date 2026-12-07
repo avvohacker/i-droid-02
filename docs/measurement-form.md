@@ -550,9 +550,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-arms-controller.md-33 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-arms-controller.md-33
+- Code: FIELD-hardware-modules-arms-controller.md-39
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/arms-controller.md
 - Instrument: not documented
@@ -574,7 +574,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-arms-controller.md-33
+- id: FIELD-hardware-modules-arms-controller.md-39
   outcome: measured
   value: ""
   unit: ""
@@ -620,9 +620,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-bluetooth.md-33 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-bluetooth.md-33
+- Code: FIELD-hardware-modules-bluetooth.md-39
 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/bluetooth.md
 - Instrument: not documented
@@ -644,7 +644,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-bluetooth.md-33
+- id: FIELD-hardware-modules-bluetooth.md-39
   outcome: measured
   value: ""
   unit: ""
@@ -690,9 +690,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-37 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-37
+- Code: FIELD-hardware-modules-brain-and-vision.md-45
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -714,7 +714,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-37
+- id: FIELD-hardware-modules-brain-and-vision.md-45
   outcome: measured
   value: ""
   unit: ""
@@ -830,9 +830,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-voice.md-34 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
-- Code: FIELD-hardware-modules-voice.md-34
+- Code: FIELD-hardware-modules-voice.md-43
 - What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 - Where to touch: hardware/modules/voice.md
 - Instrument: not documented
@@ -854,7 +854,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-voice.md-34
+- id: FIELD-hardware-modules-voice.md-43
   outcome: measured
   value: ""
   unit: ""

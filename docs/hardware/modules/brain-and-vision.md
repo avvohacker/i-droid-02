@@ -27,6 +27,14 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: "Freescale MC9328MXL 150 MHz, 16 MB Flash, 16 MB SDRAM"; fascicolo 14 describes the module's behaviour but not the part number). Datasheet: public, NXP/Freescale MC9328MXL data sheet Rev. 8 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf; official product page https://www.nxp.com/products/i.MXL, HTTP 200, product page, no datasheet link; original URL https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf returned HTTP 404 on 2026-12-07). Restoration data: ARM920T core up to 200 MHz, core voltage 1.7-1.98 V, I/O voltage 1.7-3.3 V, 225/256 MAPBGA. Status: obsolete. No direct replacement stated in the slides; functional substitute criterion is an ARM-class applications processor with SDRAM and flash, an LCD controller and a camera interface, plus a Linux 2.4 board support package.
 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use.
 
+## Imported values (fascicolo sources)
+
+These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
+
+- Camera (fascicolo 46, p. 14, single source): 640x480 pixels, 307200 total pixels, 5.2 micrometres per pixel, 30 fps maximum, 26.7 fps used by I-Droid01, 27 MHz maximum processing, 24 MHz used by I-Droid01, 9-bit ADC, 5:6:5 RGB output.
+- Processor and memory (fascicolo 47, pp. 14-15, single source): 32-bit processor, 150 MHz clock, 16 MB RAM (maximum 133 MHz), 16 MB Flash (20 years data retention, 100 ns access time, 240 us write time per 16 bits), USB transceiver at 12 Mb/s.
+- Neural network (fascicolo 70, p. 14, single source): 20x20 self-organising map (20 neurons per side), 28 emotional stimuli, 8 emotional states.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].
