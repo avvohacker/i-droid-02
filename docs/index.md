@@ -97,6 +97,10 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Sources wanted](research/sources-wanted.html) - sources still missing.
 - [BOM sample](research/bom-sample.html) - sample rows from the bill of materials.
 
+- [Numeric gaps](research/gaps.html) - gaps in the numeric data for `docs/hardware/`.
+- [Link health (research)](research/link-health.html) - status of third-party technical document URLs.
+- [Source drift (research)](research/source-drift.html) - notes from full-text reading of the fascicoli.
+- [Site audit 2026-12-07](research/site-audit-2026-12-07.html) - audit of the published site.
 ## Next steps
 
 See [Next steps](next-steps.html).

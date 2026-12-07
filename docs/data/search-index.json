@@ -1402,7 +1402,7 @@
   {
     "page": "index.html",
     "title": "Working documentation",
-    "text": "- Coherence audit - cross-checks of facts repeated across the corpus. - Coverage by area - fascicolo and measurement counts by robot area. - Gaps - full generated gap list. - Link health - link audit results. - Source drift - tracked upstream source changes. - Sources wanted - sources still missing. - BOM sample - sample rows from the bill of materials.",
+    "text": "- Coherence audit - cross-checks of facts repeated across the corpus. - Coverage by area - fascicolo and measurement counts by robot area. - Gaps - full generated gap list. - Link health - link audit results. - Source drift - tracked upstream source changes. - Sources wanted - sources still missing. - BOM sample - sample rows from the bill of materials. - Numeric gaps - gaps in the numeric data for docs/hardware/. - Link health (research) - status of third-party technical document URLs. - Source drift (research) - notes from full-text reading of the fascicoli. - Site audit 2026-12-07 - audit of the published site.",
     "anchor": "working-documentation",
     "area": "ricerca",
     "page_title": "i-Droid 02"
@@ -4266,7 +4266,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 75. - Sections in the client-side search index: 582. - Internal relative links checked: 282; broken: 0. - Orphan pages (not linked from any Markdown file): 4. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 198. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 75. - Sections in the client-side search index: 582. - Internal relative links checked: 286; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 198. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

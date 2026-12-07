@@ -173,6 +173,7 @@ def main():
     args = parser.parse_args()
 
     content = render()
+    checked, broken, orphans = audit_links()
     if args.check:
         try:
             existing = OUTPUT.read_text(encoding="utf-8")
@@ -180,6 +181,9 @@ def main():
             existing = ""
         if existing != content:
             print("status.md is out of date", file=__import__("sys").stderr)
+            raise SystemExit(1)
+        if orphans:
+            print(f"unreachable pages: {orphans}", file=__import__("sys").stderr)
             raise SystemExit(1)
         print("status.md is up to date")
         return
