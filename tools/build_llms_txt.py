@@ -58,6 +58,7 @@ This site is a documentation corpus for the i-Droid 01 educational robot: hardwa
 - [Link health](https://avvohacker.github.io/i-droid-02/link-health.html): status of every URL cited in the corpus.
 - [Source drift](https://avvohacker.github.io/i-droid-02/source-drift.html): content fingerprints of the cited sources.
 - [Changelog](https://avvohacker.github.io/i-droid-02/changelog.html): commit history of the corpus.
+- [Evidence map](https://avvohacker.github.io/i-droid-02/evidence-map.html): source level and independence of each statement.
 - [Known issues](https://avvohacker.github.io/i-droid-02/research/known-issues.html): recorded faults and open questions.
 - [Wanted](https://avvohacker.github.io/i-droid-02/research/wanted.html): material still needed.
 - [Sources sweep](https://avvohacker.github.io/i-droid-02/research/sources-sweep.html): sweep of external sources.

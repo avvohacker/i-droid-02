@@ -43,6 +43,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Link health](link-health.html)
 - [Source drift](source-drift.html)
 - [Changelog](changelog.html)
+- [Evidence map](evidence-map.html)
 - [Wanted list](research/wanted.html)
 - [Sources sweep](research/sources-sweep.html)
 - [Search](search.html)
