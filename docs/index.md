@@ -90,6 +90,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 ## Working documentation
 
 - [Coherence audit](research/coherence-audit.html) - cross-checks of facts repeated across the corpus.
+- [Full coherence audit](research/coherence-audit-full.html) - every fascicolo card against `docs/hardware/`.
 - [Coverage by area](research/coverage-by-area.html) - fascicolo and measurement counts by robot area.
 - [Gaps](gaps.html) - full generated gap list.
 - [Link health](link-health.html) - link audit results.
