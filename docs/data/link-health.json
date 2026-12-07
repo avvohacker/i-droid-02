@@ -14,9 +14,14 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/gaps.md:419: | 1 | Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403). | research/link-audit.md | Find a working mirror or replacement source, or mark the citation as unverifiable. | needs source |",
+        "docs/research/link-audit.md:26: | http://win.adrirobot.it/id_01/istruzioni/ | HTTP 403 |",
+        "docs/sources.md:49: 23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by..."
+      ],
       "status": 403
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf": {
@@ -30,9 +35,13 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 204,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:12: | 01 | (introduction) | Work area, tools, \"robot file\"; general assembly notes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | 200 |",
+        "docs/sources.md:24: 10. win.adrirobot.it, *Fascicolo 1 - pagine 12-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf."
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf": {
@@ -46,9 +55,13 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 509,
+      "ms": 204,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:13: | 02 | ASSEMBLAGGIO DELLA TESTA, 2 | First microphone, temporary battery box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf | 200 |",
+        "docs/sources.md:25: 11. win.adrirobot.it, *Fascicolo 2 - pagine 13-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf."
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf": {
@@ -61,9 +74,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:14: | 03 | ASSEMBLAGGIO DELLA TESTA, 3 | Neck motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf": {
@@ -79,6 +95,9 @@
       "ms": 205,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:15: | 04 | ASSEMBLAGGIO DELLA TESTA, 4 | Second ear with LED, battery compartment cover | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf": {
@@ -92,9 +111,13 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 620,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:16: | 05 | ASSEMBLAGGIO DELLA TESTA, 5 | Third microphone, second eye LED circuit | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf | 200 |",
+        "docs/sources.md:26: 12. win.adrirobot.it, *Fascicolo 5 - pagine 13-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf."
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf": {
@@ -108,9 +131,13 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 239,
+      "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:17: | 06 | ASSEMBLAGGIO DELLA TESTA, 6 | Head sub-assemblies | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf | 200 |",
+        "docs/sources.md:27: 13. win.adrirobot.it, *Fascicolo 6 - pagine 11-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf."
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf": {
@@ -123,9 +150,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 218,
+      "ms": 204,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:18: | 07 | SOUND FOLLOWER, 1 | Start of Sound Follower module | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf": {
@@ -138,9 +168,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:19: | 08 | SOUND FOLLOWER, 2 | Neck motor box elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf": {
@@ -153,9 +186,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 405,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:20: | 09 | SOUND FOLLOWER, 3 | Neck motor box completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf": {
@@ -168,9 +204,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:21: | 10 | SOUND FOLLOWER, 4 | Neck motor encoder | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf": {
@@ -183,9 +222,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 206,
+      "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:22: | 11 | SOUND FOLLOWER, 5 | Pouch (marsupio), proximity sensors | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf": {
@@ -198,9 +240,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 211,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:23: | 12 | SOUND FOLLOWER, 6 | Second half of pouch box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf": {
@@ -213,9 +258,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 208,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:24: | 13 | SOUND FOLLOWER, 7 | Electronics in pouch; module overview | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf": {
@@ -228,9 +276,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 207,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:25: | 14 | (no phase heading) | Seven electronic modules described | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf": {
@@ -243,9 +294,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 219,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:27: | 16 | SOUND FOLLOWER, 10 | Sound Follower test | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf": {
@@ -258,9 +312,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 217,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:28: | 17 | SOUND FOLLOWER, 11 | Torso support; end of Sound Follower phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf": {
@@ -273,9 +330,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:29: | 18 | MOTHERBOARD-VOICE, 2 | Left arm motor | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf": {
@@ -288,9 +348,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:30: | 19 | MOTHERBOARD-VOICE, 3 | Closing boxes | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf": {
@@ -303,9 +366,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 205,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:31: | 20 | (no phase heading) | Complex structure, delicate parts | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf": {
@@ -318,9 +384,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:32: | 21 | MOTHERBOARD-VOICE, 5 | Right arm motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf": {
@@ -333,9 +402,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:33: | 22 | MOTHERBOARD-VOICE, 6 | Right box closure | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf": {
@@ -348,9 +420,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 299,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:34: | 23 | MOTHERBOARD-VOICE, 7 | Display | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf": {
@@ -363,9 +438,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:35: | 24 | MOTHERBOARD-VOICE, 8 | Keypad circuit | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf": {
@@ -378,9 +456,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:36: | 25 | MOTHERBOARD-VOICE, 9 | Torso speaker | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf": {
@@ -393,9 +474,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:37: | 26 | MOTHERBOARD-VOICE, 10 | Three cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf": {
@@ -408,9 +492,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:38: | 27 | MOTHERBOARD-VOICE, 11 | Arm movement and voice system | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf": {
@@ -423,9 +510,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:41: | 30 | MOTHERBOARD-VOICE, 14 | Pelvis elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf": {
@@ -438,9 +528,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:42: | 31 | (no phase heading) | First CD software, Bluetooth control | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf": {
@@ -453,9 +546,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:43: | 32 | MOTHERBOARD-VOICE, 16 | Hip motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf": {
@@ -468,9 +564,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 226,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:44: | 33 | MOTHERBOARD-VOICE, 17 | Voice module board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf": {
@@ -486,6 +585,9 @@
       "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:45: | 34 | LOCOMOZIONE-BLUETOOTH, 1 | Start Bluetooth/locomotion phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf": {
@@ -498,9 +600,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 223,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:46: | 35 | (no phase heading) | Arm propulsor movement | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf": {
@@ -513,9 +618,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 308,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:47: | 36 | LOCOMOZIONE-BLUETOOTH, 3 | Right front wheel LEDs | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf": {
@@ -528,9 +636,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:48: | 37 | LOCOMOZIONE-BLUETOOTH, 4 | Right wheel encoder disk | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf": {
@@ -543,9 +654,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 612,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:49: | 38 | LOCOMOZIONE-BLUETOOTH, 5 | Right wheel motor | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf": {
@@ -558,9 +672,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:50: | 39 | LOCOMOZIONE-BLUETOOTH, 6 | Right transmission cover | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf": {
@@ -573,9 +690,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 205,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:51: | 40 | LOCOMOZIONE-BLUETOOTH, 7 | Passive rear wheel | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf": {
@@ -588,9 +708,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 400,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:52: | 41 | LOCOMOZIONE-BLUETOOTH, 8 | Rear wheel spheres/bearings | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf": {
@@ -603,9 +726,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 606,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:53: | 42 | LOCOMOZIONE-BLUETOOTH, 9 | Bluetooth module board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf": {
@@ -618,9 +744,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:54: | 43 | (no phase heading) | Bluetooth communication with phone/PC | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf": {
@@ -633,9 +762,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:55: | 44 | (no phase heading) | I-Droid01 PC Control software | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf": {
@@ -648,9 +780,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 207,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:56: | 45 | (no phase heading) | Electronic boards overview | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf": {
@@ -663,9 +798,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 198,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:57: | 46 | (no phase heading) | Vision system, CMOS camera | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf": {
@@ -678,9 +816,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 198,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:58: | 47 | (no phase heading) | Brain & Vision board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf": {
@@ -693,9 +834,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:59: | 48 | LOCOMOZIONE-BRAIN & VISION, 6 | Left front wheel transmission | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf": {
@@ -711,6 +855,9 @@
       "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:60: | 49 | LOCOMOZIONE-BRAIN & VISION, 7 | Base composition | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf": {
@@ -723,9 +870,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:61: | 50 | LOCOMOZIONE-BRAIN & VISION, 8 | Connection elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf": {
@@ -738,9 +888,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:62: | 51 | LOCOMOZIONE-BRAIN & VISION, 9 | CMOS camera cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf": {
@@ -753,9 +906,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:63: | 52 | LOCOMOZIONE-BRAIN & VISION, 10 | Brain & Vision board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf": {
@@ -771,6 +927,9 @@
       "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:64: | 53 | LOCOMOZIONE-BRAIN & VISION, 11 | CMOS camera in head | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf": {
@@ -786,6 +945,9 @@
       "ms": 204,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:65: | 54 | COLLAUDO DEL MODULO B&V, 1 | Brain & Vision testing | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf": {
@@ -798,9 +960,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:66: | 55 | COLLAUDO DEL MODULO B&V, 2 | Word sets, voice recognition | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf": {
@@ -813,9 +978,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 204,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:67: | 56 | LOCOMOZIONE-NAVIGAZIONE, 3 | Right wheel structure | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf": {
@@ -828,9 +996,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 207,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:68: | 57 | LOCOMOZIONE-NAVIGAZIONE, 4 | Wheels completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf": {
@@ -843,9 +1014,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 207,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:69: | 58 | LOCOMOZIONE-NAVIGAZIONE, 5 | Rear torso part | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf": {
@@ -858,9 +1032,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 205,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:70: | 59 | LOCOMOZIONE-NAVIGAZIONE, 6 | Backpack first element | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf": {
@@ -873,9 +1050,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:71: | 60 | LOCOMOZIONE-NAVIGAZIONE, 7 | Base board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf": {
@@ -888,9 +1068,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:72: | 61 | LOCOMOZIONE-NAVIGAZIONE, 8 | Ultrasonic sensor cylinders | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf": {
@@ -906,6 +1089,9 @@
       "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:73: | 62 | LOCOMOZIONE-NAVIGAZIONE, 9 | Second ultrasonic receiver | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf": {
@@ -918,9 +1104,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:74: | 63 | LOCOMOZIONE-NAVIGAZIONE, 10 | Third ultrasonic receiver | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf": {
@@ -933,9 +1122,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:75: | 64 | BREADBOARD, 1 | Start breadboard/sensor phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf": {
@@ -948,9 +1140,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 198,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:76: | 65 | BREADBOARD, 2 | Breadboard | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf": {
@@ -963,9 +1158,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 199,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:77: | 66 | BREADBOARD, 3 | Breadboard circuits | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf": {
@@ -978,9 +1176,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:78: | 67 | BREADBOARD, 4 | Connection cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf": {
@@ -993,9 +1194,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 207,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:79: | 68 | BRACCIA E HAND TOOL, 1 | Left arm board | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf": {
@@ -1008,9 +1212,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:80: | 69 | BRACCIA E HAND TOOL, 2 | Left arm components | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf": {
@@ -1023,9 +1230,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 208,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:81: | 70 | BRACCIA E HAND TOOL, 3 | Left forearm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf": {
@@ -1038,9 +1248,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 204,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:82: | 71 | BRACCIA E HAND TOOL, 4 | First hand tool (tray) | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf": {
@@ -1053,9 +1266,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 219,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:83: | 72 | BRACCIA E HAND TOOL, 5 | Right arm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf": {
@@ -1068,9 +1284,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 206,
+      "ms": 202,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:84: | 73 | BRACCIA E HAND TOOL, 6 | Right forearm | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf": {
@@ -1083,9 +1302,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 201,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:85: | 74 | BRACCIA E HAND TOOL, 7 | Second hand tool (torch) | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf": {
@@ -1098,9 +1320,12 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 203,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/fascicoli.md:86: | 75 | BRACCIA E HAND TOOL, 8 | Backpack rear; body completion | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf | 200 |"
+      ],
       "status": 200
     },
     "https://avvohacker.github.io/i-droid-02/": {
@@ -1113,9 +1338,12 @@
       "final": "https://avvohacker.github.io/i-droid-02/",
       "level": "site",
       "moved": false,
-      "ms": 15,
+      "ms": 38,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/status.md:51: - GitHub Pages is enabled with source \"GitHub Actions\". Workflow `.github/workflows/pages.yml` builds `docs/` with Jekyll and deploys it. Run 47692395494 completed with all three jobs successful; `https://avvohacker.github.io/i-droid-02/..."
+      ],
       "status": 200
     },
     "https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html": {
@@ -1128,9 +1356,12 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html",
       "level": "site",
       "moved": false,
-      "ms": 54,
+      "ms": 80,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/cite.md:26: > \"Motherboard\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html, accessed 6 December 2026."
+      ],
       "status": 200
     },
     "https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html": {
@@ -1143,9 +1374,12 @@
       "final": "https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html",
       "level": "site",
       "moved": false,
-      "ms": 52,
+      "ms": 93,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/cite.md:34: > \"Measurement sheet\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html, accessed 6 December 2026. The measured values are recorded there as taken on the bench; they are not derived from the fasci..."
+      ],
       "status": 200
     },
     "https://avvohacker.github.io/i-droid-02/research/overview.html": {
@@ -1158,9 +1392,12 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/overview.html",
       "level": "site",
       "moved": false,
-      "ms": 47,
+      "ms": 81,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/cite.md:30: > \"i-Droid 01 overview\", section \"Hardware\", i-Droid 02 corpus, https://avvohacker.github.io/i-droid-02/research/overview.html, accessed 6 December 2026."
+      ],
       "status": 200
     },
     "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf": {
@@ -1173,9 +1410,12 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 630,
+      "ms": 433,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:13: 2. Teti, G. (RoboTech), *I-Droid01 Humanoid Robot* lecture slides, Corso di Percezione Robotica, Universita di Pisa, 2007. URL: https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf."
+      ],
       "status": 200
     },
     "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf": {
@@ -1188,9 +1428,12 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 647,
+      "ms": 440,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:14: 3. Teti, G. (RoboTech), *I-Droid 01 Humanoid Robot* lecture slides, 2008. URL: https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf."
+      ],
       "status": 200
     },
     "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf": {
@@ -1203,9 +1446,12 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 658,
+      "ms": 737,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:15: 4. Teti, G. (RoboTech), *I-Droid 01 Humanoid Robot* lecture slides, 2009. URL: https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf."
+      ],
       "status": 200
     },
     "https://github.com/GeoSn0w/iDroid-Resurrected": {
@@ -1218,9 +1464,12 @@
       "final": "https://github.com/GeoSn0w/iDroid-Resurrected",
       "level": "L4",
       "moved": false,
-      "ms": 293,
+      "ms": 346,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:45: 22. GeoSn0w/iDroid-Resurrected is also unrelated. URL: https://github.com/GeoSn0w/iDroid-Resurrected."
+      ],
       "status": 200
     },
     "https://github.com/Palingenesis/I-Droid-01": {
@@ -1233,9 +1482,12 @@
       "final": "https://github.com/Palingenesis/I-Droid-01",
       "level": "L4",
       "moved": false,
-      "ms": 14,
+      "ms": 354,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:33: 16. Palingenesis, *I-Droid-01* repository, GitHub, licence GPL-3.0. URL: https://github.com/Palingenesis/I-Droid-01. Notes: PC and Android applications."
+      ],
       "status": 200
     },
     "https://github.com/iDroid-Project/openiBoot": {
@@ -1248,9 +1500,12 @@
       "final": "https://github.com/iDroid-Project/openiBoot",
       "level": "L4",
       "moved": false,
-      "ms": 16,
+      "ms": 371,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:44: 21. iDroid-Project on GitHub (openiBoot etc.) is about porting iOS concepts to other devices, not the De Agostini robot. URL: https://github.com/iDroid-Project/openiBoot. Listed only to avoid confusion."
+      ],
       "status": 200
     },
     "https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf": {
@@ -1265,9 +1520,14 @@
       "final": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4624593",
       "level": "L2",
       "moved": true,
-      "ms": 148,
+      "ms": 4653,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/gaps.md:420: | 2 | Dead or blocked link: https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf (HTTP 418). | research/link-audit.md | Find a working mirror or replacement source, or mark the citation as unverifiable. | needs source |",
+        "docs/research/link-audit.md:27: | https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf | HTTP 418 |",
+        "docs/sources.md:16: 5. IEEE, *The Fifth EURON/EUnited Robotics Technology Transfer Award* (PDF). URL: https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf."
+      ],
       "status": 200
     },
     "https://robotyka.pl/robot-i-droid-01-w-twoim-domu": {
@@ -1281,9 +1541,14 @@
       "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
       "level": "L2",
       "moved": true,
-      "ms": 1104,
+      "ms": 1188,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:38: | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | HTTP 429 | 2026-12-06 |",
+        "docs/research/link-audit.md:45: | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ |",
+        "docs/sources.md:28: 14. robotyka.pl, *Robot I-Droid 01 w twoim domu*, 2006-03-04. URL: https://robotyka.pl/robot-i-droid-01-w-twoim-domu. Notes: Polish edition, 75 issues, price schedule, i-droid.pl referenced."
+      ],
       "status": 200
     },
     "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/": {
@@ -1296,9 +1561,13 @@
       "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
       "level": "external",
       "moved": false,
-      "ms": 583,
+      "ms": 581,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:39: | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ | HTTP 429 | 2026-12-06 |",
+        "docs/research/link-audit.md:45: | https://robotyka.pl/robot-i-droid-01-w-twoim-domu | https://robotyka.pl/robot-i-droid-01-w-twoim-domu/ |"
+      ],
       "status": 200
     },
     "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html": {
@@ -1311,9 +1580,12 @@
       "final": "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html",
       "level": "L4",
       "moved": false,
-      "ms": 232,
+      "ms": 84,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:34: 17. Palingenesis blog post on i-Droid 01. URL: https://timsblogplace.blogspot.com/2020/12/i-droid-01.html."
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/robot-commerciali/": {
@@ -1326,9 +1598,12 @@
       "final": "https://www.adrirobot.it/robot-commerciali/",
       "level": "L2",
       "moved": false,
-      "ms": 410,
+      "ms": 309,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:22: 8. Adriano (adrirobot.it), *Robot di tipo commerciale - Presentazione*. URL: https://www.adrirobot.it/robot-commerciali/."
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli": {
@@ -1342,9 +1617,13 @@
       "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
       "level": "L2",
       "moved": true,
-      "ms": 937,
-      "snapshot": "http://web.archive.org/web/20260808011755/https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
-      "snapshot_date": "20260808011755",
+      "ms": 1328,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:46: | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/ |",
+        "docs/sources.md:21: 7. Adriano (adrirobot.it), *Robot DeAgostini con componenti allegati a fascicoli*. URL: https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli."
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/": {
@@ -1357,9 +1636,12 @@
       "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
       "level": "external",
       "moved": false,
-      "ms": 415,
+      "ms": 311,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:46: | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli | https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/ |"
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01": {
@@ -1373,9 +1655,13 @@
       "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "level": "L2",
       "moved": true,
-      "ms": 1017,
+      "ms": 904,
       "snapshot": "http://web.archive.org/web/20260207065536/https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "snapshot_date": "20260207065536",
+      "snippets": [
+        "docs/research/link-audit.md:47: | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01 | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/ |",
+        "docs/sources.md:20: 6. Adriano (adrirobot.it), *Robot I Droid 01*, 2020-05-04. URL: https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01. Notes: 75 fascicoli, 8.90 EUR, 9 build phases, RoboTech design."
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/": {
@@ -1388,9 +1674,12 @@
       "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "level": "external",
       "moved": false,
-      "ms": 306,
+      "ms": 308,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:47: | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01 | https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/ |"
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/tag/i-droid-01": {
@@ -1404,9 +1693,13 @@
       "final": "https://www.adrirobot.it/tag/i-droid-01/",
       "level": "L2",
       "moved": true,
-      "ms": 923,
+      "ms": 711,
       "snapshot": "http://web.archive.org/web/20260711104946/https://www.adrirobot.it/tag/i-droid-01/",
       "snapshot_date": "20260711104946",
+      "snippets": [
+        "docs/research/link-audit.md:48: | https://www.adrirobot.it/tag/i-droid-01 | https://www.adrirobot.it/tag/i-droid-01/ |",
+        "docs/sources.md:23: 9. Adriano (adrirobot.it), tag *i-droid 01*. URL: https://www.adrirobot.it/tag/i-droid-01."
+      ],
       "status": 200
     },
     "https://www.adrirobot.it/tag/i-droid-01/": {
@@ -1419,9 +1712,12 @@
       "final": "https://www.adrirobot.it/tag/i-droid-01/",
       "level": "external",
       "moved": false,
-      "ms": 411,
+      "ms": 307,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/link-audit.md:48: | https://www.adrirobot.it/tag/i-droid-01 | https://www.adrirobot.it/tag/i-droid-01/ |"
+      ],
       "status": 200
     },
     "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01": {
@@ -1434,9 +1730,12 @@
       "final": "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01",
       "level": "L4",
       "moved": false,
-      "ms": 140,
+      "ms": 145,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:32: 15. Palingenesis, *I-Droid 01 Is Not Dead Yet. [AKA I-Qbot 01]*, Instructables, 2022-11-01, licence CC BY-NC-SA 4.0. URL: https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01. Notes: LiPo battery upgrade, MH MINI 360 st..."
+      ],
       "status": 200
     },
     "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf": {
@@ -1452,9 +1751,16 @@
       "final": "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf",
       "level": "external",
       "moved": false,
-      "ms": 26,
+      "ms": 22,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/gaps.md:421: | 3 | Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). | research/link-audit.md | Find a working mirror or replacement source, or mark the citation as unverifiable. | needs source |",
+        "docs/hardware/modules/bluetooth.md:25: - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without describing the function. The module integrates radio, b...",
+        "docs/research/consistency.md:124: - `hardware/modules/bluetooth.md:25` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
+        "docs/research/consistency.md:125: - `hardware/modules/bluetooth.md:25` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
+        "docs/research/link-audit.md:28: | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | HTTP 403 |"
+      ],
       "status": 403
     },
     "https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf": {
@@ -1470,9 +1776,18 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
       "level": "external",
       "moved": false,
-      "ms": 21,
+      "ms": 16,
       "snapshot": "http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
       "snapshot_date": "20240915180858",
+      "snippets": [
+        "docs/hardware/modules/arms-controller.md:23: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights, arm tools and breadboard GPIO (function stated in f...",
+        "docs/hardware/modules/head-controller.md:26: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); processes the three microphone signals for sound direction, manages pan and tilt motors and their encoders, the touch sensor, and the...",
+        "docs/hardware/modules/motherboard.md:24: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); monitors battery voltage on both rails, drives the alphanumeric display and the three-button keypad (function stated in fascicolo 14,...",
+        "docs/research/consistency.md:119: - `hardware/modules/arms-controller.md:23` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights...",
+        "docs/research/consistency.md:120: - `hardware/modules/arms-controller.md:23` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights...",
+        "docs/research/consistency.md:129: - `hardware/modules/head-controller.md:26` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); processes the three microphone signals for sound direction, manages pan and tilt...",
+        "docs/research/consistency.md:131: - `hardware/modules/motherboard.md:24` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); monitors battery voltage on both rails, drives the alphanumeric display and the thre..."
+      ],
       "status": 404
     },
     "https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf": {
@@ -1486,9 +1801,14 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
       "level": "external",
       "moved": false,
-      "ms": 19,
+      "ms": 18,
       "snapshot": "http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
       "snapshot_date": "20250210100659",
+      "snippets": [
+        "docs/hardware/modules/brain-and-vision.md:27: - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz, 16 MB Flash, 16 MB SDRAM\"; fascicolo 14 describes the module's behaviour but not the part n...",
+        "docs/research/consistency.md:126: - `hardware/modules/brain-and-vision.md:27` - `1.98 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz, 16 MB Flash, 16 MB SDRAM\"; fascico...",
+        "docs/research/consistency.md:127: - `hardware/modules/brain-and-vision.md:27` - `3.3 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz, 16 MB Flash, 16 MB SDRAM\"; fascicol..."
+      ],
       "status": 404
     },
     "https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf": {
@@ -1502,9 +1822,14 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
       "level": "external",
       "moved": false,
-      "ms": 24,
+      "ms": 23,
       "snapshot": "http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
       "snapshot_date": "20260905083136",
+      "snippets": [
+        "docs/hardware/modules/base-controller.md:24: - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB flash and 40 MHz clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (function stated in fasc...",
+        "docs/research/consistency.md:122: - `hardware/modules/base-controller.md:24` - `5 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB flash and 40 MHz clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and...",
+        "docs/research/consistency.md:123: - `hardware/modules/base-controller.md:24` - `5 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB flash and 40 MHz clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and..."
+      ],
       "status": 404
     },
     "https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html": {
@@ -1518,9 +1843,14 @@
       "final": "https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html",
       "level": "external",
       "moved": false,
-      "ms": 1049,
+      "ms": 696,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/hardware/modules/voice.md:25: - Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state \"Voice: Sensory RSC-4128, 1 MB Flash Simultaneou...",
+        "docs/research/consistency.md:132: - `hardware/modules/voice.md:25` - `6 V` - - Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state \"Voic...",
+        "docs/research/consistency.md:133: - `hardware/modules/voice.md:25` - `3 V` - - Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state \"Voic..."
+      ],
       "status": 200
     },
     "https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/": {
@@ -1538,6 +1868,11 @@
       "ms": 18,
       "snapshot": "http://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/",
       "snapshot_date": "20250708220553",
+      "snippets": [
+        "docs/gaps.md:422: | 4 | Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403). | research/link-audit.md | Find a working mirror or replacement source, or mark the citation as unverifia...",
+        "docs/research/link-audit.md:29: | https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ | HTTP 403 |",
+        "docs/sources.md:35: 18. Reddit r/robotics, *Does anyone remember i-Droid 01 / i-QBot 01?*, 2025-07-08. URL: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/. Notes: owner reports on programming limits and PC connec..."
+      ],
       "status": 403
     },
     "https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf": {
@@ -1550,9 +1885,12 @@
       "final": "https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 543,
+      "ms": 421,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:12: 1. RoboTech srl, *SERVICE ROBOTICS* presentation (PDF), 2015. URL: https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf. Notes: confirms i-Droid 01 was sold 2005-2011 in Italy, Poland, Japan, Spai..."
+      ],
       "status": 200
     },
     "https://www.ti.com/lit/ds/symlink/lm35.pdf": {
@@ -1566,9 +1904,13 @@
       "final": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
       "level": "external",
       "moved": false,
-      "ms": 46,
+      "ms": 35,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/hardware/modules/arms-controller.md:24: - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, level L1; part number from level L2). Datasheet: public, TI LM35 (https://www.ti.com/lit/ds/...",
+        "docs/research/consistency.md:121: - `hardware/modules/arms-controller.md:24` - `30 V` - - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, level L1; part number from level L2). ..."
+      ],
       "status": 200
     },
     "https://www.vishay.com/docs/81015/tsal7600.pdf": {
@@ -1585,9 +1927,20 @@
       "final": "https://www.vishay.com/docs/81015/tsal7600.pdf",
       "level": "external",
       "moved": false,
-      "ms": 92,
+      "ms": 99,
       "snapshot": "http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
       "snapshot_date": "20170807105027",
+      "snippets": [
+        "docs/gaps.md:379: | 11 | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vi...",
+        "docs/gaps.md:423: | 5 | Dead or blocked link: https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404). | research/link-audit.md | Find a working mirror or replacement source, or mark the citation as unverifiable. | needs source |",
+        "docs/hardware/modules/head-controller.md:27: - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay....",
+        "docs/measure.md:302: ### FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public bu...",
+        "docs/measure.md:304: - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, ht...",
+        "docs/research/consistency.md:130: - `hardware/modules/head-controller.md:27` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
+        "docs/research/consistency.md:163: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:164: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
+        "docs/research/link-audit.md:30: | https://www.vishay.com/docs/81015/tsal7600.pdf | HTTP 404 |"
+      ],
       "status": 404
     },
     "https://www.vishay.com/docs/82489/tsop322.pdf": {
@@ -1603,9 +1956,18 @@
       "final": "https://www.vishay.com/docs/82489/tsop322.pdf",
       "level": "external",
       "moved": false,
-      "ms": 102,
+      "ms": 91,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/gaps.md:379: | 11 | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vi...",
+        "docs/hardware/modules/head-controller.md:27: - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, https://www.vishay....",
+        "docs/measure.md:302: ### FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public bu...",
+        "docs/measure.md:304: - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, ht...",
+        "docs/research/consistency.md:130: - `hardware/modules/head-controller.md:27` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
+        "docs/research/consistency.md:163: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-27 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:164: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o..."
+      ],
       "status": 200
     },
     "https://www.youtube.com/@idroidrepair382/about": {
@@ -1618,9 +1980,12 @@
       "final": "https://www.youtube.com/@idroidrepair382/about",
       "level": "L4",
       "moved": false,
-      "ms": 255,
+      "ms": 249,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/sources.md:40: 20. iDroid Repair, YouTube channel (@idroidrepair382). URL: https://www.youtube.com/@idroidrepair382/about."
+      ],
       "status": 200
     },
     "https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w": {
@@ -1634,9 +1999,14 @@
       "final": "https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w",
       "level": "L4",
       "moved": false,
-      "ms": 471,
+      "ms": 469,
       "snapshot": null,
       "snapshot_date": null,
+      "snippets": [
+        "docs/research/consistency.md:204: - `sources.md:39` - `12V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w.",
+        "docs/research/consistency.md:205: - `sources.md:39` - `230V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w.",
+        "docs/sources.md:39: 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w."
+      ],
       "status": 200
     }
   }

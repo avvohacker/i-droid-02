@@ -96,13 +96,18 @@ def collect_urls():
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for m in URL_RE.finditer(text):
-            url = clean_url(m.group(0))
-            if not url:
-                continue
-            rel = path.relative_to(ROOT).as_posix()
-            entry = found.setdefault(url, {"level": level_for_url(url, source_levels), "cited": set()})
-            entry["cited"].add(rel)
+        for line_number, line in enumerate(text.splitlines(), 1):
+            for m in URL_RE.finditer(line):
+                url = clean_url(m.group(0))
+                if not url:
+                    continue
+                rel = path.relative_to(ROOT).as_posix()
+                entry = found.setdefault(url, {"level": level_for_url(url, source_levels), "cited": set(), "snippets": set()})
+                entry["cited"].add(rel)
+                snippet = line.strip()
+                if len(snippet) > 240:
+                    snippet = snippet[:237] + "..."
+                entry["snippets"].add(f"{rel}:{line_number}: {snippet}")
     return found
 
 
@@ -204,21 +209,25 @@ def render(data):
     lines.append(f"- Recoverable from the Internet Archive: {recoverable}.")
     lines.append(f"- Checked on: {checked}.")
     lines.append("")
-    if dead or moved:
-        lines.append("## No known copy")
+    if dead:
+        lines.append("## Cited but not retrievable")
         lines.append("")
-        lines.append("URLs that are dead and have no Internet Archive snapshot. The corpus fact that depended on them is now unverified.")
+        lines.append("URLs that are dead and have no Internet Archive snapshot. For each, the facts of the corpus that depend on it and the date of the check are listed; the original citation is left unchanged.")
         lines.append("")
         missing = [u for u, r in results.items() if r["dead"] and not r.get("snapshot")]
         if missing:
-            lines.append("| URL | Level | Cited in | Status |")
-            lines.append("|---|---|---|---|")
             for u in sorted(missing):
                 r = results[u]
-                cited = ", ".join(sorted(r["cited"]))
                 status = r["error"] if r["error"] else str(r["status"])
-                lines.append(f"| {u} | {r['level']} | {cited} | {status} |")
-            lines.append("")
+                lines.append(f"### {u}")
+                lines.append("")
+                lines.append(f"Level: {r['level']}. Status: {status}. Checked on: {checked}.")
+                lines.append("")
+                lines.append("Facts that depend on this link:")
+                lines.append("")
+                for s in r.get("snippets", []):
+                    lines.append(f"- {s}")
+                lines.append("")
         else:
             lines.append("None.")
             lines.append("")
@@ -260,6 +269,7 @@ def run_network():
         return url, {
             "level": found[url]["level"],
             "cited": sorted(found[url]["cited"]),
+            "snippets": sorted(found[url]["snippets"]),
             "status": res["status"],
             "final": res["final"],
             "ms": res["ms"],
