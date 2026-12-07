@@ -50,6 +50,9 @@ jobs:
       - name: Check consistency.md is up to date
         run: python3 tools/check_consistency.py --check
 
+      - name: Check citation completeness
+        run: python3 tools/check_citations.py --check
+
       - name: Check assembly.md is up to date
         run: python3 tools/build_assembly.py --check
 
