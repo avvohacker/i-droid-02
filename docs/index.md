@@ -67,6 +67,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Bench plan](bench-plan.html)
 - [Work graph](work-graph.html)
 - [Consistency](research/consistency.html)
+- [Numeric consistency](research/numeric-consistency.html)
 - [Assembly sequence](assembly.html)
 - [Accessibility](accessibility.html)
 - [Methodology and source hierarchy](methodology.html)
