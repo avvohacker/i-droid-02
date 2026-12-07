@@ -283,7 +283,7 @@ def main():
     if reachable_not_cited < 0:
         reachable_not_cited = 0
 
-    MIN_COMPARED = 193
+    MIN_COMPARED = 194
     print(f"Compared {compared_measures} measures ({compared_tokens} cited tokens); {len(failures)} discrepancies.")
     print("")
     print("Measure coverage")

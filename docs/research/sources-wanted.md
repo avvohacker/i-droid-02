@@ -60,3 +60,5 @@ official, freely available source remain listed with the exact reason.
 - Fascicolo 11, page 14: `5` `fori` (key: fascicolo 11, page 14, value 5, unit fori).
 - Fascicolo 13, page 10: `12` `viti` (key: fascicolo 13, page 10, value 12, unit viti).
 - Fascicolo 18, page 14: `5` `elementi con ruote dentate` (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate).
+
+- Fascicolo 1, page 12: `1 x 0,5` `m` (key: fascicolo 1, page 12, value 1 x 0,5, unit m). Page 12 of fascicolo 1 is not cited in any hardware card; no reference to add.

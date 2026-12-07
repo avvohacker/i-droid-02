@@ -309,7 +309,7 @@ These measures unlock no purchasable component in the current data: the limit is
 
 ## Gaps nothing closes
 
-Count: 320.
+Count: 315.
 
 These gaps are not closed by any measure: they need a document, a fascicolo or a source, not a bench test. This is the list of things to search for, not to measure.
 
@@ -630,11 +630,6 @@ These gaps are not closed by any measure: they need a document, a fascicolo or a
 | 313 | Fascicolo 15 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
 | 314 | Fascicolo 28 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
 | 315 | Fascicolo 29 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
-| 316 | Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403). | research/link-audit.md | needs source |
-| 317 | Dead or blocked link: https://ieeexplore.ieee.org/iel5/100/4624568/04624593.pdf (HTTP 418). | research/link-audit.md | needs source |
-| 318 | Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). | research/link-audit.md | needs source |
-| 319 | Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403). | research/link-audit.md | needs source |
-| 320 | Dead or blocked link: https://www.vishay.com/docs/81015/tsal7600.pdf (HTTP 404). | research/link-audit.md | needs source |
 
 ## Text graph
 
