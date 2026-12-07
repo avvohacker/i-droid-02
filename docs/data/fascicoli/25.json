@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "fascicolo": 25,
+  "title": "MOTHERBOARD-VOICE, 9",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf",
+  "pages_printed": "11-16",
+  "page_count": 6,
+  "sections": [
+    {
+      "page": 11,
+      "title": "LO SPEAKER DEL TORSO DI I-D01"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO LO SPEAKER"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO LO SPEAKER (CONTINUA); SUGGERIMENTI"
+    },
+    {
+      "page": 14,
+      "title": "DESCRIZIONE TECNICA; DELL'ANALOGICO E DEL DIGITALE"
+    },
+    {
+      "page": 15,
+      "title": "DELL'ANALOGICO E DEL DIGITALE (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "DELL'ANALOGICO E DEL DIGITALE (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Speaker",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Supporto con fessura ad H per lo speaker",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Vite",
+      "code": "2x6 mm",
+      "page": 11
+    },
+    {
+      "name": "Vite",
+      "code": "3x8 mm",
+      "page": 11
+    },
+    {
+      "name": "Supporto per la Motherboard, il modulo Base e il Brain & Vision",
+      "code": null,
+      "page": 11
+    }
+  ],
+  "measurements": [
+    {
+      "value": "8",
+      "unit": "ohm",
+      "page": 11,
+      "context": "impedenza dello speaker"
+    },
+    {
+      "value": "0,25",
+      "unit": "watt",
+      "page": 11,
+      "context": "potenza in uscita dello speaker (circa)"
+    },
+    {
+      "value": "2",
+      "unit": "viti 2x6 mm",
+      "page": 11,
+      "context": "fissaggio del supporto dello speaker"
+    },
+    {
+      "value": "10",
+      "unit": "viti 2x6 mm",
+      "page": 11,
+      "context": "allegate al fascicolo"
+    },
+    {
+      "value": "2",
+      "unit": "viti 3x8 mm",
+      "page": 11,
+      "context": "allegate al fascicolo"
+    },
+    {
+      "value": "4,5",
+      "unit": "volt",
+      "page": 15,
+      "context": "gruppo da tre batterie AA 'usa e getta' (tensione di riferimento)"
+    },
+    {
+      "value": "7,5",
+      "unit": "volt",
+      "page": 15,
+      "context": "gruppo da cinque batterie AA 'usa e getta' (tensione di riferimento)"
+    }
+  ],
+  "summary": "Adds the speaker (8 ohm, ~0,25 W) with H-slot support and two 2x6 mm screws, plus a support for the Motherboard/Base/Brain & Vision module and spare screws (10 of 2x6 mm, 2 of 3x8 mm); lists set-aside hardware; explains analog vs digital signals in I-Droid01.",
+  "bytes": 1539473,
+  "sha256": "f2d46718f3cb5ef53a94894a84729abae83124c0e956200887a8b9433a5bcfb7",
+  "http_status": 200,
+  "text_layer": true
+}

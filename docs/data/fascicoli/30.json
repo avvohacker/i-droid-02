@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "fascicolo": 30,
+  "title": "MOTHERBOARD-VOICE, 14",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "ALTRI ELEMENTI DEL BACINO; IL PRIMO CD-ROM DI I-DROID01"
+    },
+    {
+      "page": 14,
+      "title": "GUIDA AL CD-ROM; IL PRIMO CD-ROM DI I-DROID01"
+    },
+    {
+      "page": 15,
+      "title": "IL PRIMO CD-ROM DI I-DROID01 (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "IL PRIMO CD-ROM DI I-DROID01 (CONTINUA)"
+    }
+  ],
+  "components": [
+    {
+      "name": "Circuito per l'encoder ottico (bacino)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Elemento numero 8 della sequenza di ingranaggi (bacino)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Elemento numero 6 della sequenza di ingranaggi (bacino)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cinghia di trasmissione (bacino)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Disco per l'encoder (bacino)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "CD-ROM (software di controllo, simulatore, tutorial, manuali, video di montaggio)",
+      "code": null,
+      "page": 13
+    }
+  ],
+  "measurements": [],
+  "summary": "Adds basin motor box parts (optical encoder circuit, gear elements 6 and 8, transmission belt, encoder disk) kept aside, plus the first CD-ROM with control software for PC and mobile phone, a 3D simulator, a programming tutorial (Logo), assembly videos and technical manuals; requires Java 2 Runtime Environment and Bluetooth module for full use.",
+  "bytes": 783872,
+  "sha256": "f796020bf78af3f7d340c918f5763673d5b049ab3271f1eb14ba88185b242bb7",
+  "http_status": 200,
+  "text_layer": true
+}

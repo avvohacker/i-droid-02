@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "fascicolo": 22,
+  "title": "MOTHERBOARD-VOICE, 6",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf",
+  "pages_printed": "13-16",
+  "page_count": 4,
+  "sections": [
+    {
+      "page": 13,
+      "title": "CHIUSURA DELLA SCATOLA DESTRA; MONTAGGIO GLI ELEMENTI INTERNI"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO GLI ELEMENTI INTERNI (CONTINUA); MONTAGGIO LUBRIFICAZIONE DEGLI INGRANAGGI"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO COMPLETAMENTO DELLA SCATOLA"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO CHIUSURA DELLA SCATOLA"
+    }
+  ],
+  "components": [
+    {
+      "name": "Seconda parte della scatola del motore (braccio destro)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Albero con vite senza fine e puleggia",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Albero di movimento del braccio destro",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Bustina di grasso lubrificante",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x8 mm",
+      "page": 13
+    },
+    {
+      "name": "Vite",
+      "code": "2,6x6 mm",
+      "page": 13
+    },
+    {
+      "name": "Disco per l'encoder",
+      "code": "R",
+      "page": 13
+    },
+    {
+      "name": "Cinghia di trasmissione",
+      "code": null,
+      "page": 13
+    }
+  ],
+  "measurements": [
+    {
+      "value": "5",
+      "unit": "viti 2,6x8 mm",
+      "page": 13,
+      "context": "allegate al fascicolo"
+    },
+    {
+      "value": "3",
+      "unit": "viti 2,6x6 mm",
+      "page": 13,
+      "context": "allegate al fascicolo"
+    },
+    {
+      "value": "5",
+      "unit": "viti 2,6x8 mm",
+      "page": 16,
+      "context": "fissaggio delle due metà della scatola"
+    },
+    {
+      "value": "3",
+      "unit": "viti 2,6x6 mm",
+      "page": 16,
+      "context": "fissaggio del coperchio della sede del disco dell'encoder"
+    }
+  ],
+  "summary": "Completes and closes the right arm motor box: adds the second half, the arm movement shaft with worm gear and pulley, the arm movement shaft with large gear, lubricant grease, five 2,6x8 mm and three 2,6x6 mm screws, the R-marked encoder disk and the transmission belt; lubrication notes and R/L alignment mark.",
+  "bytes": 1421152,
+  "sha256": "b8f1f08433f40e9861da72cddaed138722b6e578e3616347a0093bfebd3df1b6",
+  "http_status": 200,
+  "text_layer": true
+}

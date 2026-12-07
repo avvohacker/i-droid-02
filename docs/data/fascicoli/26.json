@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "fascicolo": 26,
+  "title": "MOTHERBOARD-VOICE, 10",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "ALCUNI CAVI DI COLLEGAMENTO"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO I DUE CAVI; DATI IL CAVO DELL'ALIMENTAZIONE"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO GLI ALTRI ELEMENTI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Cavo a venti fili (marsupio-Base e marsupio-Arms)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cavo a sei fili (Motherboard-Voice)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Cavo a tre fili (alimentazione della Motherboard)",
+      "code": null,
+      "page": 14
+    }
+  ],
+  "measurements": [
+    {
+      "value": "20",
+      "unit": "fili",
+      "page": 14,
+      "context": "cavo di collegamento marsupio-Base e marsupio-Arms"
+    },
+    {
+      "value": "6",
+      "unit": "fili",
+      "page": 14,
+      "context": "cavo di collegamento Motherboard-Voice"
+    },
+    {
+      "value": "3",
+      "unit": "fili",
+      "page": 14,
+      "context": "cavo di alimentazione della Motherboard"
+    }
+  ],
+  "summary": "Adds three internal communication cables: a 20-wire cable (marsupio-Base and marsupio-Arms), a 6-wire cable (Motherboard-Voice, set aside for now) and a 3-wire power cable for the Motherboard; describes routing two cables through a torso slot and the torso's role as mechanical/electronic hub.",
+  "bytes": 1083000,
+  "sha256": "110d1c5ca266f40fd419e3f253a4e0a88b5a6825e244d13cbd7b0960b3ccc2e8",
+  "http_status": 200,
+  "text_layer": true
+}

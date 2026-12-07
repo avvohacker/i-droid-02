@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "fascicolo": 27,
+  "title": "MOTHERBOARD-VOICE, 11",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf",
+  "pages_printed": "12-16",
+  "page_count": 5,
+  "sections": [
+    {
+      "page": 12,
+      "title": "MICROFONO DEL TORSO ED ENCODER; MONTAGGIO IL MICROFONO"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO LA SCATOLA DEL MOTORE DEL COLLO; MONTAGGIO IL MICROFONO (CONTINUA)"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO L'ENCODER DESTRO"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO L'ENCODER SINISTRO; L'ENCODER DESTRO (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "LE SCATOLE DEI MOTORI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Circuito per l'encoder ottico del braccio destro",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Supporto per il microfono",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Circuito per l'encoder ottico del braccio sinistro",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Cavo a cinque fili",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Cavo a tre fili",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Cavo a due fili",
+      "code": null,
+      "page": 12
+    },
+    {
+      "name": "Microfono per il modulo Voice",
+      "code": null,
+      "page": 12
+    }
+  ],
+  "measurements": [
+    {
+      "value": "3",
+      "unit": "viti 3x8 mm flangiate",
+      "page": 13,
+      "context": "fissaggio della scatola del motore del collo (due ora, una più tardi)"
+    },
+    {
+      "value": "1",
+      "unit": "vite 3x8 mm flangiata",
+      "page": 16,
+      "context": "fissaggio di ciascuna scatola dei motori delle braccia"
+    }
+  ],
+  "summary": "Adds the torso microphone for the Voice module with its support, two optical encoder circuits (right/left) with 5/3/2-wire cables, and installs the neck motor box and both arm motor boxes into the torso; explains encoder disk alignment (R mark on right, L on left) and final fixation with 3x8 mm flanged screws.",
+  "bytes": 1285338,
+  "sha256": "7f695ed954a936c00e53a841b03706af0c1477bdf71a0e16a93551ee70f50c5f",
+  "http_status": 200,
+  "text_layer": true
+}

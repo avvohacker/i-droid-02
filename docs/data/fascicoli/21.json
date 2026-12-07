@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "fascicolo": 21,
+  "title": "MOTHERBOARD-VOICE, 5",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "IL MOTORE DEL BRACCIO DESTRO; MONTAGGIO LE RUOTE E LA METÀ DELLA SCATOLA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO I PRIMI TRE ELEMENTI"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO GLI ALTRI ELEMENTI"
+    }
+  ],
+  "components": [
+    {
+      "name": "Motore elettrico per braccio destro",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Elemento con ruote grande/media",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Elemento con ruote grande/piccola",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Elemento con ruote media/piccola",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Albero metallico con molla e due ruote dentate",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Albero con piccola ruota dentata",
+      "code": null,
+      "page": 16
+    }
+  ],
+  "measurements": [],
+  "summary": "Adds the right arm electric motor (technically identical to the left, distinguished only by cable colour) and assembles the five gear elements and two axles into the right motor box in mirror image of the left; the encoder cover is kept aside.",
+  "bytes": 1095764,
+  "sha256": "cba99b19bf58745521b31e5fc4c60397be88a4b8d73c011f5b2d1122a59099b2",
+  "http_status": 200,
+  "text_layer": true
+}
