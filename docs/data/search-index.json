@@ -2962,7 +2962,7 @@
   {
     "page": "research/consistency.html",
     "title": "Measures in the measurement plan",
-    "text": "Values found: 10 measures, 14 measures, 194 measures, 20 measures, 24 measures. Reason: Single value (14 measures, M1 to M14); no differing occurrence. Occurrences: - bench-plan.md:12 - 14 measures - Estimated bench time for the 14 measures that carry a declared time in repairs/measurement-plan.md: about 5 hours (300 minutes). The 10 FIELD-* measures carry no declared time in the corpus, so no time is assigned to them and no total for all 24 is stated; the mean declared time per measure among the 14 is about 21 minutes (300 / 14). - bench-plan.md:27 - 24 measures - Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10). - bench-plan.md:93 - 10 measures - What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus. - research/measure-coverage.md:8 - 194 measures - Coverage of the 194 measures recorded in docs/data/fascicoli/*.json against the - research/measure-coverage.md:32 - 20 measures - Classification of 20 measures chosen from different fascicoli, searched across",
+    "text": "Values found: 10 measures, 14 measures, 194 measures, 20 measures, 24 measures. Reason: Single value (14 measures, M1 to M14); no differing occurrence. Occurrences: - bench-plan.md:12 - 14 measures - Estimated bench time for the 14 measures that carry a declared time in repairs/measurement-plan.md: about 5 hours (300 minutes). The 10 FIELD-* measures carry no declared time in the corpus, so no time is assigned to them and no total for all 24 is stated; the mean declared time per measure among the 14 is about 21 minutes (300 / 14). - bench-plan.md:27 - 24 measures - Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10). - bench-plan.md:93 - 10 measures - What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus. - research/measure-coverage.md:8 - 194 measures - Coverage of the 194 measures recorded in docs/data/fascicoli/*.json against the - research/measure-coverage.md:29 - 20 measures - Classification of 20 measures chosen from different fascicoli, searched across",
     "anchor": "measures-in-the-measurement-plan",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -3610,7 +3610,7 @@
   {
     "page": "research/measure-coverage.html",
     "title": "Measure coverage",
-    "text": "Coverage of the 194 measures recorded in docs/data/fascicoli/*.json against the Markdown pages of docs/. | Category | Count | |---|---:| | Total measures in JSON | 194 | | Compared in verifiable form (imported-value bullets) | 36 | | Reachable in Markdown but not cited in a verifiable form | 157 | | Not verifiable (value absent from every Markdown page) | 1 | The single non-verifiable measure is fascicolo 1, page 12: 1 x 0,5 m (worktable). It appears in no Markdown page, so a reader cannot check it without reopening the fascicolo. tools/verify_measures.py enforces a minimum of 36 compared measures; the count may grow when more measures are cited in a verifiable form, but it must not go back below 36. Note: a minimum of 37 was requested, but the current maximum verifiable count is 36. Reaching 37 requires adding one more verifiable citation, which is a content change and is out of scope for this turn.",
+    "text": "Coverage of the 194 measures recorded in docs/data/fascicoli/*.json against the Markdown pages of docs/. | Category | Count | |---|---:| | Total measures in JSON | 194 | | Compared in verifiable form (imported-value bullets) | 193 | | Reachable in Markdown but not cited in a verifiable form | 0 | | Not verifiable (value absent from every Markdown page) | 1 | The single non-verifiable measure is fascicolo 1, page 12: 1 x 0,5 m (worktable). It appears in no Markdown page, so a reader cannot check it without reopening the fascicolo. tools/verify_measures.py enforces a minimum of 193 compared measures; the count may grow when more measures are cited in a verifiable form, but it must not go back below 193.",
     "anchor": "measure-coverage",
     "area": "ricerca",
     "page_title": "Measure coverage"
@@ -4064,6 +4064,14 @@
     "page_title": "Sources wanted"
   },
   {
+    "page": "research/sources-wanted.html",
+    "title": "Measures to reconcile to a page",
+    "text": "- Fascicolo 1, page 12: 40 cm (key: fascicolo 1, page 12, value 40, unit cm). - Fascicolo 11, page 14: 5 fori (key: fascicolo 11, page 14, value 5, unit fori). - Fascicolo 13, page 10: 12 viti (key: fascicolo 13, page 10, value 12, unit viti). - Fascicolo 18, page 14: 5 elementi con ruote dentate (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate).",
+    "anchor": "measures-to-reconcile-to-a-page",
+    "area": "ricerca",
+    "page_title": "Sources wanted"
+  },
+  {
     "page": "research/wanted.html",
     "title": "Wanted: material we still need",
     "text": "This page lists what is missing from the hosted collection and from the documentation, and what would be needed to close each gap. Source levels follow methodology.md.",
@@ -4450,7 +4458,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 79. - Sections in the client-side search index: 605. - Internal relative links checked: 290; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 79. - Sections in the client-side search index: 606. - Internal relative links checked: 290; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

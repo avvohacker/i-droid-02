@@ -53,3 +53,10 @@ official, freely available source remain listed with the exact reason.
   content are not publicly available. Blocked: original media only.
 - IEEE paper on the RoboTech I-Droid 01 kit (award announcement): behind an
   IEEE paywall; no official free copy located. Blocked: paywalled.
+
+## Measures to reconcile to a page
+
+- Fascicolo 1, page 12: `40` `cm` (key: fascicolo 1, page 12, value 40, unit cm).
+- Fascicolo 11, page 14: `5` `fori` (key: fascicolo 11, page 14, value 5, unit fori).
+- Fascicolo 13, page 10: `12` `viti` (key: fascicolo 13, page 10, value 12, unit viti).
+- Fascicolo 18, page 14: `5` `elementi con ruote dentate` (key: fascicolo 18, page 14, value 5, unit elementi con ruote dentate).

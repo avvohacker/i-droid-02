@@ -86,7 +86,7 @@ Occurrences:
 - `bench-plan.md:27` - `24 measures` - Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10).
 - `bench-plan.md:93` - `10 measures` - What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus.
 - `research/measure-coverage.md:8` - `194 measures` - Coverage of the 194 measures recorded in `docs/data/fascicoli/*.json` against the
-- `research/measure-coverage.md:32` - `20 measures` - Classification of 20 measures chosen from different fascicoli, searched across
+- `research/measure-coverage.md:29` - `20 measures` - Classification of 20 measures chosen from different fascicoli, searched across
 
 ### Bus voltages
 
@@ -305,7 +305,7 @@ Occurrences:
 - `research/manual-review.md:41` - `7.5 V` - - Section 5 (Power and verification): "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14)" attributes the 3 V rail to L1, but the 3 V line appears only in the level L2 bus description; minimum correction: cite L1 for the 7.5 V and 4.5 V rails and L2 for the 3 V line. Status: applied in commit a82d85e.
 - `research/manual-review.md:41` - `4.5 V` - - Section 5 (Power and verification): "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14)" attributes the 3 V rail to L1, but the 3 V line appears only in the level L2 bus description; minimum correction: cite L1 for the 7.5 V and 4.5 V rails and L2 for the 3 V line. Status: applied in commit a82d85e.
 - `research/manual-review.md:41` - `3 V` - - Section 5 (Power and verification): "The Motherboard supplies all modules from the 7.5 V, 4.5 V and 3 V rails (L1, fascicolo 14)" attributes the 3 V rail to L1, but the 3 V line appears only in the level L2 bus description; minimum correction: cite L1 for the 7.5 V and 4.5 V rails and L2 for the 3 V line. Status: applied in commit a82d85e.
-- `research/measure-coverage.md:44` - `4.5 V` - | 23 | 15 | 4,5 volt | present-different-format | 4.5 V |
+- `research/measure-coverage.md:41` - `4.5 V` - | 23 | 15 | 4,5 volt | present-different-format | 4.5 V |
 - `research/numeric-audit.md:44` - `4.5 V` - | 4 | power.md | 4.5 V (3 cells, disposable) | fascicolo 23 | 200 | confirmed | fasc. 23: "circa 4,5 volt (il gruppo da tre)" |
 - `research/numeric-audit.md:45` - `7.5 V` - | 5 | power.md | 7.5 V (5 cells, disposable) | fascicolo 23 | 200 | confirmed | fasc. 23: "circa 7,5 volt (il gruppo da cinque)" |
 - `research/numeric-audit.md:46` - `6 V` - | 6 | power.md | 3.6 V / 6 V (rechargeable) | fascicolo 23 | 200 | confirmed | fasc. 23: "circa 3,6 e 6 volt rispettivamente" |

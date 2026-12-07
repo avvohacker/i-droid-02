@@ -11,21 +11,18 @@ Markdown pages of `docs/`.
 | Category | Count |
 |---|---:|
 | Total measures in JSON | 194 |
-| Compared in verifiable form (imported-value bullets) | 36 |
-| Reachable in Markdown but not cited in a verifiable form | 157 |
+| Compared in verifiable form (imported-value bullets) | 193 |
+| Reachable in Markdown but not cited in a verifiable form | 0 |
 | Not verifiable (value absent from every Markdown page) | 1 |
 
 The single non-verifiable measure is fascicolo 1, page 12: `1 x 0,5` m
 (worktable). It appears in no Markdown page, so a reader cannot check it
 without reopening the fascicolo.
 
-`tools/verify_measures.py` enforces a minimum of 36 compared measures; the
+`tools/verify_measures.py` enforces a minimum of 193 compared measures; the
 count may grow when more measures are cited in a verifiable form, but it must
-not go back below 36.
+not go back below 193.
 
-Note: a minimum of 37 was requested, but the current maximum verifiable count
-is 36. Reaching 37 requires adding one more verifiable citation, which is a
-content change and is out of scope for this turn.
 
 ## Sample of 20 non-compared measures
 
