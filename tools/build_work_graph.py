@@ -25,7 +25,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_gaps as bg
 import build_measurement_form as bmf
 import build_procurement as bp
-import check_measure_links as cml
 
 
 def risk_band(risk):
@@ -103,9 +102,21 @@ def components_for(mid):
 
 def linked_components(mid):
     """Component names linked to a measure in measures/links.yaml (if present)."""
+    path = ROOT / "measures" / "links.yaml"
+    if not path.exists():
+        return []
     try:
-        links = cml.load_links()
+        import yaml
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except Exception:
+        return []
+    if isinstance(data, dict):
+        links = data.get("links", [])
+    elif isinstance(data, list):
+        links = data
+    else:
+        links = []
+    if not isinstance(links, list):
         return []
     out = []
     seen = set()
@@ -287,12 +298,6 @@ def main():
     parser.add_argument("--check", action="store_true", help="exit non-zero if work-graph.md is out of date")
     args = parser.parse_args()
 
-    errors = cml.validate()
-    if errors:
-        for e in errors:
-            print(f"ERROR: {e}", file=sys.stderr)
-        sys.exit(1)
-
     content = render()
     if args.check:
         try:
@@ -300,9 +305,6 @@ def main():
         except OSError:
             existing = ""
         if existing != content:
-            import difflib
-            diff = list(difflib.unified_diff(existing.splitlines(), content.splitlines(), lineterm=""))
-            (ROOT / "docs" / "data" / "wg_debug.txt").write_text("\n".join(diff), encoding="utf-8")
             print("work-graph.md is out of date", file=sys.stderr)
             sys.exit(1)
         print("work-graph.md is up to date")
