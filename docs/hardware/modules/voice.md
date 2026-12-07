@@ -28,7 +28,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
-- Vocabulary (fascicoli 14, p. 13 and 17, p. 13): about 40 terms, more than 50 combinable commands.
+- Vocabulary (fascicolo 17, p. 13, single source): about 40 terms, more than 50 combinable commands.
 - Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message.
 - Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power.
 - Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.

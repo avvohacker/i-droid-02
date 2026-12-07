@@ -27,7 +27,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
-- Interface socket voltages (fascicolo 69, p. 15, single source): socket 1 gives 6 V with rechargeable cells or 7.5 V with alkaline cells; socket 4 gives 3 V for the electronics; 0 V reference.
+- Interface socket voltages (fascicolo 69, p. 16, single source): socket 1 gives 6 V with rechargeable cells or 7.5 V with alkaline cells; socket 4 gives 3 V for the electronics; 0 V reference.
 
 ## Mounting location
 

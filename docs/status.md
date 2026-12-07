@@ -14,7 +14,7 @@ Last updated: 2026-12-07.
 - Internal relative links checked: 288; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 72 of 75 expected; 72 marked read.
-- Measurements with a numeric value, unit and page: 198.
+- Measurements with a numeric value, unit and page: 194.
 - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).
 
 ## Done

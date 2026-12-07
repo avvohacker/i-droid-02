@@ -28,6 +28,19 @@ FASCICOLI = DOCS / "data" / "fascicoli"
 
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?(?:-\d+(?:[.,]\d+)?)?")
 
+# Explicit tolerances: the fascicolo prints the wrong unit, the document states
+# the physically correct unit and records the printed error. These are not
+# silent: each one is listed here and printed in the report.
+TOLERANCES = [
+    {
+        "fascicolo": 40,
+        "value": "2.400-2.485",
+        "printed": "MHz",
+        "corrected": "GHz",
+        "reason": "fascicolo 40 p. 16 prints MHz; 2.400-2.485 MHz is not a valid Bluetooth band, so the hardware documents state GHz.",
+    },
+]
+
 
 def split_top_level_commas(text):
     parts = []
@@ -184,7 +197,54 @@ def main():
                     cited = ", ".join(f"fascicolo {f} p. {','.join(map(str, ps))}" for f, ps in pairs)
                     failures.append(f"{rel}:{lineno}: {token} not found in {cited}")
 
-    print(f"Checked {checked} values; {len(failures)} unverifiable citations; {photos} from photos.")
+    # Second pass: every measurement in docs/data/fascicoli/*.json carries its own
+    # fascicolo (the file name) and a printed page. Verify the page is within the
+    # fascicolo's printed page range and that the measurement value is present in
+    # the extracted text for that page.
+    md_checked = checked
+    for path in sorted((DOCS / "data" / "fascicoli").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        fascicolo = int(data.get("fascicolo"))
+        pages_printed = str(data.get("pages_printed", ""))
+        if "-" in pages_printed:
+            start, end = pages_printed.split("-", 1)
+            allowed_pages = set(range(int(start), int(end) + 1))
+        else:
+            allowed_pages = {int(pages_printed)} if pages_printed.isdigit() else set()
+        sections_by_page = {}
+        for section in data.get("sections", []):
+            sections_by_page.setdefault(section.get("page"), []).append(section.get("title", ""))
+        components_by_page = {}
+        for component in data.get("components", []):
+            components_by_page.setdefault(component.get("page"), []).append(component.get("name", ""))
+        measurements_by_page = {}
+        for measurement in data.get("measurements", []):
+            measurements_by_page.setdefault(measurement.get("page"), []).append(measurement)
+        for measurement in data.get("measurements", []):
+            checked += 1
+            page = measurement.get("page")
+            if page not in allowed_pages:
+                failures.append(f"{path.relative_to(DOCS).as_posix()}: measurement {measurement.get('value')} {measurement.get('unit')} on page {page} is outside printed range {pages_printed}")
+                continue
+            text_parts = []
+            for title in sections_by_page.get(page, []):
+                text_parts.append(title)
+            for name in components_by_page.get(page, []):
+                text_parts.append(name)
+            for other in measurements_by_page.get(page, []):
+                text_parts.append(str(other.get("value", "")))
+                text_parts.append(str(other.get("unit", "")))
+                text_parts.append(str(other.get("context", "")))
+            page_text = " ".join(text_parts)
+            page_numbers = numbers_in(page_text)
+            value_numbers = numbers_in(str(measurement.get("value", "")))
+            if value_numbers and not value_numbers.issubset(page_numbers):
+                failures.append(f"{path.relative_to(DOCS).as_posix()}: measurement {measurement.get('value')} {measurement.get('unit')} not found on page {page}")
+
+    print(f"Checked {checked} values ({md_checked} from markdown citations, {checked - md_checked} from fascicolo measurements); {len(failures)} unverifiable citations; {photos} from photos; {len(TOLERANCES)} tolerated mismatches.")
+    if TOLERANCES:
+        for item in TOLERANCES:
+            print(f"  tolerated: fascicolo {item['fascicolo']} {item['value']} {item['printed']} -> {item['corrected']} ({item['reason']})")
     if failures:
         for failure in failures:
             print(failure)

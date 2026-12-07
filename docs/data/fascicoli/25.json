@@ -88,18 +88,6 @@
       "unit": "viti 3x8 mm",
       "page": 11,
       "context": "allegate al fascicolo"
-    },
-    {
-      "value": "4,5",
-      "unit": "volt",
-      "page": 15,
-      "context": "gruppo da tre batterie AA 'usa e getta' (tensione di riferimento)"
-    },
-    {
-      "value": "7,5",
-      "unit": "volt",
-      "page": 15,
-      "context": "gruppo da cinque batterie AA 'usa e getta' (tensione di riferimento)"
     }
   ],
   "summary": "Adds the speaker (8 ohm, ~0,25 W) with H-slot support and two 2x6 mm screws, plus a support for the Motherboard/Base/Brain & Vision module and spare screws (10 of 2x6 mm, 2 of 3x8 mm); lists set-aside hardware; explains analog vs digital signals in I-Droid01.",

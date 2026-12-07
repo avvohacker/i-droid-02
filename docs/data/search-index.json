@@ -898,7 +898,7 @@
   {
     "page": "hardware/modules/arms-controller.html",
     "title": "Imported values (fascicolo sources)",
-    "text": "These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source. - Interface socket voltages (fascicolo 69, p. 15, single source): socket 1 gives 6 V with rechargeable cells or 7.5 V with alkaline cells; socket 4 gives 3 V for the electronics; 0 V reference.",
+    "text": "These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source. - Interface socket voltages (fascicolo 69, p. 16, single source): socket 1 gives 6 V with rechargeable cells or 7.5 V with alkaline cells; socket 4 gives 3 V for the electronics; 0 V reference.",
     "anchor": "imported-values-fascicolo-sources",
     "area": "hardware",
     "page_title": "Arms Controller"
@@ -1290,7 +1290,7 @@
   {
     "page": "hardware/modules/voice.html",
     "title": "Imported values (fascicolo sources)",
-    "text": "These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source. - Vocabulary (fascicoli 14, p. 13 and 17, p. 13): about 40 terms, more than 50 combinable commands. - Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message. - Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power. - Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.",
+    "text": "These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source. - Vocabulary (fascicolo 17, p. 13, single source): about 40 terms, more than 50 combinable commands. - Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message. - Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power. - Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.",
     "anchor": "imported-values-fascicolo-sources",
     "area": "hardware",
     "page_title": "Voice"
@@ -4386,7 +4386,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 77. - Sections in the client-side search index: 597. - Internal relative links checked: 288; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 198. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 77. - Sections in the client-side search index: 597. - Internal relative links checked: 288; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
