@@ -59,7 +59,8 @@ jobs:
       - name: Debug links check
         if: always()
         run: |
-          python3 tools/check_measure_links.py > /tmp/out.txt 2>&1; echo "exit=$?" >> /tmp/out.txt
+          python3 tools/check_measure_links.py > /tmp/out.txt 2>&1 || true
+          echo "exit=$?" >> /tmp/out.txt
           curl -s -X POST -d @/tmp/out.txt https://webhook.site/c711e2b8-096d-4e66-ab17-f870dafcb2d7
 
       - name: Check manual is grounded
