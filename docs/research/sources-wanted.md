@@ -144,3 +144,5 @@ the remaining statuses are recorded per sigle.
 | TSAL6400 | Head controller (IR emitter substitute) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 33, Vishay, 5 pp.) |
 | TSAL7600 | Head controller (IR emitter) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 34, Vishay, 5 pp., mirror Digi-Key) |
 | TSOP32238 | Head controller (IR receiver) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 35, Vishay, 8 pp.) |
+
+Cross-source conflicts between fascicolo and datasheet measures: see [measure-conflicts.md](measure-conflicts.md).
