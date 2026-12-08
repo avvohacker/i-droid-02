@@ -254,7 +254,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-bluetooth.md-46 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/bluetooth.md
@@ -284,7 +284,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-51 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/brain-and-vision.md

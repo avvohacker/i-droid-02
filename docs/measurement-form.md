@@ -620,9 +620,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-bluetooth.md-46 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-bluetooth.md-43
+- Code: FIELD-hardware-modules-bluetooth.md-46
 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/bluetooth.md
 - Instrument: not documented
@@ -644,7 +644,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-bluetooth.md-43
+- id: FIELD-hardware-modules-bluetooth.md-46
   outcome: measured
   value: ""
   unit: ""
@@ -690,9 +690,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-51 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-50
+- Code: FIELD-hardware-modules-brain-and-vision.md-51
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -714,7 +714,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-50
+- id: FIELD-hardware-modules-brain-and-vision.md-51
   outcome: measured
   value: ""
   unit: ""

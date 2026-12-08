@@ -38,6 +38,7 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 ## Imported values (datasheet sources)
 
 - MC9328MXL (scheda MC9328MXL, p. 1): ARM920T core up to 200 MHz; core voltage 1.7-1.98 V; I/O voltage 1.7-3.3 V; 225/256 MAPBGA package.
+- Conflict note (explained): the fascicolo states 150 MHz for the i.MXL (fascicolo 14, p. 13) while the datasheet lists a maximum core clock of 200 MHz (scheda MC9328MXL, p. 1); the two figures are the operating clock used on the robot and the device maximum, not the same quantity.
 - PO2030N (scheda PO2030N, p. 2): 1/4.5 inch, 640 x 480 pixels; core 2.5 V; I/O 2.5-2.8 V (max 3.1 V); 27 MHz master clock; 30 fps; 32 mA active, 30 uW standby; operating -30 to 40 C; image area 3.37 x 2.54 mm; pixel 5.2 um.
 
 ## Mounting location

@@ -33,6 +33,9 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 ## Imported values (datasheet sources)
 
 - LMX9830 (scheda LMX9830, p. 3): dimensions 6.1 x 9.1 x 1.2 mm; radio supply 3.3 V (p. 6); UART 2.4-921.6 kbps (pp. 1, 13); input sensitivity better than -80 dBm (pp. 1-2); operating -40 to 85 C (p. 23); theoretical max data rate 704 kbps (p. 1).
+- Conflict note (explained): radio band stated as 2.400-2.485 MHz (fascicolo 40, p. 16) is a printing error for GHz; the datasheet confirms the 2.4 GHz ISM band (scheda LMX9830, p. 1).
+- Conflict note (explained): throughput 1-3 Mbps (fascicolo 40, p. 16) is the radio link rate, while 704 kbps (scheda LMX9830, p. 1) is the theoretical maximum over RFComm; they are different layers of the same stack.
+- Conflict note (explained): range 1-100 m (fascicolo 40, p. 16) is the generic Bluetooth class 1-3 range, while about 30 m (scheda LMX9830, p. 1) is the class 2 open-field figure for this device.
 
 ## Mounting location
 
