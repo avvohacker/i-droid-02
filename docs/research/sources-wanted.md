@@ -115,16 +115,32 @@ HD44780-compatible, LMX9830, LMX9830A, MC68HC908AP, MC68HC908AP64,
 MC68HC908AP8, MC9328MXL, MC9S08GB, MC9S08GB60, MC9S08GT16, P02030NC,
 PO2030N, SP2030x, RSC-4128, TSAL6400, TSAL7600, TSOP32238.
 
-Sigles that already had a saved datasheet: LMX9830 (source 25).
+Sigle status after the 2026-12-08 datasheet pass is in the table below.
+LMX9830 (source 25) and MC68HC908AP64 (source 26) were already saved;
+the remaining statuses are recorded per sigle.
 
-Sigles with no public document found:
-- CUR10G1A-40 / CUT10G1A-40 (ChinaSound ultrasonic pair): no public
-  datasheet located; only the component name appears in the fascicoli.
-- P02030NC / SP2030x / PO2030N (CMOS image sensor): no public datasheet
-  located; only designations appear in the fascicoli.
-- RSC-4128 (Sensory voice IC): landing page only; no full datasheet
-  located.
+## Component sigle datasheet status (2026-12-08)
 
-The remaining sigles (ARM920T, GDM1602H, LMX9830A, MC68HC908AP*,
-MC9328MXL, MC9S08*, TSAL*, TSOP32238) have public datasheets cited in the
-hardware cards; one of them (MC68HC908AP64) was saved as source 26.
+| Sigle | Area | Fascicolo / page | Status |
+|---|---|---|---|
+| ARM920T | Brain & Vision (core of MC9328MXL) | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | datasheet saved (source 27, mirror radioaktiv.ru, 350 pp.) |
+| CUR10G1A-40 | Base controller (ultrasonic receiver) | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | not found (no public datasheet; only the designation appears in the fascicoli) |
+| CUT10G1A-40 | Base controller (ultrasonic transmitter) | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | not found (no public datasheet; only the designation appears in the fascicoli) |
+| GDM1602H | Motherboard (16x2 LCD) | fascicolo 14, p. 14 (display); part number from RoboTech slides [2][3] | datasheet saved (source 28, manufacturer PDF, 1 p.) |
+| HD44780-compatible | Motherboard (LCD interface class) | functional substitute criterion in docs/hardware/modules/motherboard.md | not found (interface class, no single part number cited) |
+| LMX9830 | Bluetooth module | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | datasheet saved (source 25, mirror radioaktiv.ru, 55 pp.) |
+| LMX9830A | Bluetooth module (variant named in the slides) | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | datasheet saved (source 25; no separate LMX9830A datasheet found, LMX9830 Rev. C is the closest public document and does not list the A suffix) |
+| MC68HC908AP | Arms / Head / Motherboard / Bluetooth MCUs | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | datasheet saved (source 26, MC68HC908AP family, 322 pp.) |
+| MC68HC908AP64 | Arms / Head / Motherboard / Bluetooth MCUs | fascicolo 14, p. 12 (motherboard); datasheet p. 86 for the 20 MHz clock | datasheet saved (source 26, 322 pp.) |
+| MC68HC908AP8 | Arms / Head / Motherboard / Bluetooth MCUs | fascicolo 14 (pp. 12-16 hosted); part number from RoboTech slides [2][3] | datasheet saved (source 26, MC68HC908AP family, 322 pp.) |
+| MC9328MXL | Brain & Vision (i.MXL) | fascicolo 14, pp. 12-16 (module behaviour); part number from RoboTech slides [2][3] | datasheet saved (source 29, mirror win.adrirobot.it, 86 pp.) |
+| MC9S08GB | Base controller MCU family | fascicolo 14, pp. 12-16 (module behaviour); part number from RoboTech slides [2][3] | datasheet saved (source 30, MC9S08GB/GT family, 290 pp.) |
+| MC9S08GB60 | Base controller MCU | fascicolo 14, pp. 12-16 (module behaviour); part number from RoboTech slides [2][3] | datasheet saved (source 30, MC9S08GB/GT family, 290 pp.) |
+| MC9S08GT16 | Base controller MCU | fascicolo 14, p. 16 (base controller); part number from RoboTech slides [2][3] | datasheet saved (source 30, MC9S08GB/GT family, 290 pp.) |
+| P02030NC | Brain & Vision (CMOS camera) | fascicolo 53 (CMOS camera, prose); designation from RoboTech slides [2][3] | datasheet saved (source 31, Pixelplus PO2030N brief, 9 pp., mirror win.adrirobot.it) |
+| PO2030N | Brain & Vision (CMOS camera) | fascicolo 53 (CMOS camera, prose); designation from RoboTech slides [2][3] | datasheet saved (source 31, Pixelplus PO2030N brief, 9 pp., mirror win.adrirobot.it) |
+| SP2030x | Brain & Vision (CMOS camera) | fascicolo 53 (CMOS camera, prose); designation from RoboTech slides [2][3] | not found (no public datasheet for the Sino-Pro designation) |
+| RSC-4128 | Voice (speech recognition) | fascicolo 14, p. 13 (voice); part number from RoboTech slides [2][3] | datasheet saved (source 32, third-party mirror maxim4u.com, 49 pp.; manufacturer page not located) |
+| TSAL6400 | Head controller (IR emitter substitute) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 33, Vishay, 5 pp.) |
+| TSAL7600 | Head controller (IR emitter) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 34, Vishay, 5 pp., mirror Digi-Key) |
+| TSOP32238 | Head controller (IR receiver) | not stated in the fascicoli; listed among sensors in RoboTech slides [2][3] | datasheet saved (source 35, Vishay, 8 pp.) |

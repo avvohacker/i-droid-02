@@ -10,7 +10,7 @@ Last updated: 2026-12-08.
 ## Repository metrics
 
 - Markdown pages under `docs/`: 80.
-- Sections in the client-side search index: 609.
+- Sections in the client-side search index: 611.
 - Internal relative links checked: 291; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 72 of 75 expected; 72 marked read.

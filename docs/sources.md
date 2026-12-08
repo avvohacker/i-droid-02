@@ -78,6 +78,75 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
 
 24. Owner of an i-Droid 01 unit, direct observation, 2026-12-06. Notes: the cells used in the unit were AA size. Source level: L0 (direct observation on a real unit), distinct from L1 and L2. Cited as [24].
 
+## J. Component datasheets saved 2026-12-08
+
+27. ARM Limited, *ARM920T Technical Reference Manual* (ARM DDI 0151C, Rev. 1),
+    saved as `sources/arm920t.pdf` (2,222,868 bytes,
+    sha256 65199edd00518c20348580b5dc7f17c0e7855a5f0511cc14198b1db41b4713b6,
+    350 pages, captured 2026-12-08). Mirror URL used:
+    http://radioaktiv.ru/ds/atmel/ARM_920T_TRM.pdf. Notes: ARM920T core used
+    inside the Freescale MC9328MXL; the official ARM documentation site requires
+    a login to download the PDF, so the mirror above was used. Source level L2.
+
+28. Xiamen Ocular, *GDM1602H 16x2 character LCD module* datasheet, saved as
+    `sources/gdm1602h.pdf` (473,561 bytes,
+    sha256 61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6,
+    1 page, captured 2026-12-08). URL:
+    http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf. Notes: 16x2
+    module, 5 V (also 3.3 V), 65.5 x 36.7 mm outline; built-in KS0066U or
+    equivalent controller. Source level L2.
+
+29. Freescale/NXP, *MC9328MXL (i.MXL) Applications Processor Data Sheet* Rev. 8,
+    saved as `sources/mc9328mxl.pdf` (1,604,945 bytes,
+    sha256 a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4,
+    86 pages, captured 2026-12-08). Mirror URL used:
+    http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf. Notes:
+    ARM920T core up to 200 MHz, core voltage 1.7-1.98 V, I/O voltage 1.7-3.3 V,
+    225/256 MAPBGA. Source level L2.
+
+30. Freescale/NXP, *MC9S08GB/GT Family Data Sheet* Rev. 2.3, saved as
+    `sources/mc9s08gb60.pdf` (1,346,157 bytes,
+    sha256 2c965e29c88c08c1d1bd26c1a28fc13664ea187dd0ff60d0e782b4e1ccb96a91,
+    290 pages, captured 2026-12-08). Mirror URL used:
+    http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf. Notes:
+    HCS08 core, 5 V I/O, -40 to +85 C; covers MC9S08GB and MC9S08GT16.
+    Source level L2.
+
+31. Pixelplus, *PO2030N 1/4.5 inch VGA single-chip CMOS image sensor* brief
+    datasheet, saved as `sources/po2030n.pdf` (125,333 bytes,
+    sha256 ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945,
+    9 pages, captured 2026-12-08). Mirror URL used:
+    https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf. Notes: the
+    official Pixelplus product pages were not located; this brief is the only
+    public document found for the P02030NC / PO2030N designation. Source level L2.
+
+32. Sensory, *RSC-4128 Speech Recognition Processor* datasheet, saved as
+    `sources/rsc4128.pdf` (711,843 bytes,
+    sha256 1246f159325eb692f949c689e2e16a7da5c1a20ca0c19da319b2cb384882935a,
+    49 pages, captured 2026-12-08). Mirror URL used:
+    http://www.maxim4u.com/download.php?id=1659738&pdfid=D1BD6C2AD05C234ACEADE1A19B2BBBC1&file=0331%5Crsc-4128_2030182.pdf.
+    Notes: third-party mirror (maxim4u.com); the manufacturer page was not
+    located. Source level L2.
+
+33. Vishay Semiconductors, *TSAL6400 High Power Infrared Emitting Diode, 940 nm,
+    GaAlAs, MQW* datasheet, saved as `sources/tsal6400.pdf` (102,832 bytes,
+    sha256 b0442bb4bee3eee052c73289c0af3b69d309b63fae05b4fd4c898bb20ba4425f,
+    5 pages, captured 2026-12-08). URL:
+    https://www.vishay.com/docs/81011/tsal6400.pdf. Source level L2.
+
+34. Vishay Semiconductors, *TSAL7600 Infrared Emitting Diode* datasheet, saved
+    as `sources/tsal7600.pdf` (98,754 bytes,
+    sha256 adbea8ea75a66f35e2e5768bae58f416341fe6a878e80059041c410de9d46527,
+    5 pages, captured 2026-12-08). Mirror URL used:
+    https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf.
+    Source level L2.
+
+35. Vishay Semiconductors, *TSOP32238 38 kHz IR Receiver Module* datasheet, saved
+    as `sources/tsop32238.pdf` (256,613 bytes,
+    sha256 4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24,
+    8 pages, captured 2026-12-08). URL:
+    https://www.vishay.com/docs/82489/tsop322.pdf. Source level L2.
+
 ## Access note
 
 Some sources are in Italian or Polish; quotations are kept in the original language. We did not reproduce protected text; only short factual summaries and links are given.
