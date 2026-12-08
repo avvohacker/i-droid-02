@@ -105,3 +105,26 @@ official, freely available source remain listed with the exact reason.
 - Searched for certification (Bluetooth qualification) data sheets: the
   LMX9830 is pre-qualified as a Bluetooth integrated component (datasheet,
   p. 1); no separate certification record with technical data was found.
+
+
+## Component sigle extracted (2026-12-07)
+
+Extracted 21 component sigles of at least five characters from the fascicoli
+and hardware cards: ARM920T, CUR10G1A-40, CUT10G1A-40, GDM1602H,
+HD44780-compatible, LMX9830, LMX9830A, MC68HC908AP, MC68HC908AP64,
+MC68HC908AP8, MC9328MXL, MC9S08GB, MC9S08GB60, MC9S08GT16, P02030NC,
+PO2030N, SP2030x, RSC-4128, TSAL6400, TSAL7600, TSOP32238.
+
+Sigles that already had a saved datasheet: LMX9830 (source 25).
+
+Sigles with no public document found:
+- CUR10G1A-40 / CUT10G1A-40 (ChinaSound ultrasonic pair): no public
+  datasheet located; only the component name appears in the fascicoli.
+- P02030NC / SP2030x / PO2030N (CMOS image sensor): no public datasheet
+  located; only designations appear in the fascicoli.
+- RSC-4128 (Sensory voice IC): landing page only; no full datasheet
+  located.
+
+The remaining sigles (ARM920T, GDM1602H, LMX9830A, MC68HC908AP*,
+MC9328MXL, MC9S08*, TSAL*, TSOP32238) have public datasheets cited in the
+hardware cards; one of them (MC68HC908AP64) was saved as source 26.

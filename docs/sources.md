@@ -63,6 +63,17 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     (p. 6); -40 to +85 C (p. 23). The official TI and Mouser URLs returned
     HTTP 404 / connection errors on 2026-12-07.
 
+## I. Microcontroller (MC68HC908AP64)
+
+26. Freescale/NXP, *MC68HC908AP Family Data Sheet* (Rev. 4), saved as
+    `sources/mc68hc908ap64.pdf` (1,992,435 bytes,
+    sha256 278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2,
+    322 pages, captured 2026-12-07). Mirror URL used:
+    http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf.
+    Notes: 8-bit MCU, 8 KB flash, 20 MHz clock (p. 86), 5 V I/O with on-chip
+    regulator and 100 nF bypass. Used on the Motherboard and Arms/Head
+    controllers; monitors battery voltage on both rails.
+
 ## G. Owner observation
 
 24. Owner of an i-Droid 01 unit, direct observation, 2026-12-06. Notes: the cells used in the unit were AA size. Source level: L0 (direct observation on a real unit), distinct from L1 and L2. Cited as [24].
