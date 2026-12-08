@@ -1,0 +1,24 @@
+{
+  "sigle": "MC68HC908AP64",
+  "source": "mc68hc908ap64.json",
+  "measurements": [
+    {
+      "value": "5",
+      "unit": "V",
+      "page": 297,
+      "context": "I/O supply voltage (nominal)"
+    },
+    {
+      "value": "2.5",
+      "unit": "V",
+      "page": 27,
+      "context": "on-chip regulator output (VREG)"
+    },
+    {
+      "value": "100",
+      "unit": "nF",
+      "page": 27,
+      "context": "regulator bypass capacitor"
+    }
+  ]
+}

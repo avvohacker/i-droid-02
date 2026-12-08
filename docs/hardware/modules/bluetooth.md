@@ -30,6 +30,10 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 - Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels of 1 MHz, 1-3 Mbps throughput, 1-100 m range.
 
+## Imported values (datasheet sources)
+
+- LMX9830 (scheda LMX9830, p. 3): dimensions 6.1 x 9.1 x 1.2 mm; radio supply 3.3 V (p. 6); UART 2.4-921.6 kbps (pp. 1, 13); input sensitivity better than -80 dBm (pp. 1-2); operating -40 to 85 C (p. 23); theoretical max data rate 704 kbps (p. 1).
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

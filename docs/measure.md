@@ -224,7 +224,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-arms-controller.md-43 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/arms-controller.md
@@ -239,7 +239,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-base-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/base-controller.md
@@ -254,7 +254,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/bluetooth.md
@@ -284,7 +284,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/brain-and-vision.md
@@ -314,7 +314,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-head-controller.md-44 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/head-controller.md
@@ -329,7 +329,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-motherboard.md-40 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/motherboard.md
@@ -344,7 +344,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-47 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
 - What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 - Where on the unit: hardware/modules/voice.md

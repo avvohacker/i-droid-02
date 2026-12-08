@@ -905,6 +905,14 @@
   },
   {
     "page": "hardware/modules/arms-controller.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V I/O; on-chip regulator 2.5 V (p. 27); 100 nF bypass.",
+    "anchor": "imported-values-datasheet-sources",
+    "area": "hardware",
+    "page_title": "Arms Controller"
+  },
+  {
+    "page": "hardware/modules/arms-controller.html",
     "title": "Mounting location",
     "text": "- The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli.",
     "anchor": "mounting-location",
@@ -956,6 +964,14 @@
     "title": "Identified components (level L2)",
     "text": "Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers. - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB flash and 40 MHz clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC9S08GB/GT Rev. 2.3 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf; official product page link retired, source not reachable at 2026-12-08, HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: HCS08 core, 1.8-3.6 V I/O (per datasheet VDD range), -40 to +85 C. Status: legacy HCS08. Functional substitute criterion: 8-bit (or better) MCU with at least 16 KB flash, timers and an ADC; verify 5 V I/O and clock. - ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm range, 55 degree beam, 40 kHz. Functional substitute criterion: 40 kHz ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz drive circuit; verify acoustic and electrical compatibility.",
     "anchor": "identified-components-level-l2",
+    "area": "hardware",
+    "page_title": "Base Controller"
+  },
+  {
+    "page": "hardware/modules/base-controller.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- MC9S08GT16 (scheda MC9S08GB60, p. 1): I/O supply 1.8-3.6 V; operating -40 to 85 C; HCS08 core up to 40 MHz.",
+    "anchor": "imported-values-datasheet-sources",
     "area": "hardware",
     "page_title": "Base Controller"
   },
@@ -1025,6 +1041,14 @@
   },
   {
     "page": "hardware/modules/bluetooth.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- LMX9830 (scheda LMX9830, p. 3): dimensions 6.1 x 9.1 x 1.2 mm; radio supply 3.3 V (p. 6); UART 2.4-921.6 kbps (pp. 1, 13); input sensitivity better than -80 dBm (pp. 1-2); operating -40 to 85 C (p. 23); theoretical max data rate 704 kbps (p. 1).",
+    "anchor": "imported-values-datasheet-sources",
+    "area": "hardware",
+    "page_title": "Bluetooth Module"
+  },
+  {
+    "page": "hardware/modules/bluetooth.html",
     "title": "Mounting location",
     "text": "- Not stated in the fascicoli [23].",
     "anchor": "mounting-location",
@@ -1089,6 +1113,14 @@
   },
   {
     "page": "hardware/modules/brain-and-vision.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- MC9328MXL (scheda MC9328MXL, p. 1): ARM920T core up to 200 MHz; core voltage 1.7-1.98 V; I/O voltage 1.7-3.3 V; 225/256 MAPBGA package. - PO2030N (scheda PO2030N, p. 2): 1/4.5 inch, 640 x 480 pixels; core 2.5 V; I/O 2.5-2.8 V (max 3.1 V); 27 MHz master clock; 30 fps; 32 mA active, 30 uW standby; operating -30 to 40 C; image area 3.37 x 2.54 mm; pixel 5.2 um.",
+    "anchor": "imported-values-datasheet-sources",
+    "area": "hardware",
+    "page_title": "Brain & Vision"
+  },
+  {
+    "page": "hardware/modules/brain-and-vision.html",
     "title": "Mounting location",
     "text": "- Not stated in the fascicoli [23].",
     "anchor": "mounting-location",
@@ -1140,6 +1172,14 @@
     "title": "Identified components (level L2)",
     "text": "Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers. - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB flash and 20 MHz clock (slide); processes the three microphone signals for sound direction, manages pan and tilt motors and their encoders, the touch sensor, and the eye and ear LEDs (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V I/O, on-chip regulator with 100 nF bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller. - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage.",
     "anchor": "identified-components-level-l2",
+    "area": "hardware",
+    "page_title": "Head Controller (Sound Follower)"
+  },
+  {
+    "page": "hardware/modules/head-controller.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V I/O; on-chip regulator 2.5 V (p. 27); 100 nF bypass. - TSAL7600 (scheda TSAL7600, p. 1): 940 nm; reverse voltage 5 V (max); forward current 100 mA (max); peak forward 200 mA; surge 1.5 A; power dissipation 160 mW; operating -40 to 85 C; storage -40 to 100 C; soldering 260 C; thermal resistance 230 K/W; radiant intensity 25 mW/sr (typical); angle 30 deg. - TSOP32238 (scheda TSOP32238, p. 2): supply 2.0-5.5 V; supply current 0.35 mA (typical); dimensions 6.0 x 6.95 x 5.6 mm; carrier 38 kHz; operating -25 to 85 C. - TSAL6400 (scheda TSAL6400, p. 1): 940 nm; reverse voltage 5 V (max); forward current 100 mA (max); peak forward 200 mA; surge 1.5 A; power dissipation 160 mW; operating -40 to 85 C; storage -40 to 100 C; soldering 260 C; thermal resistance 230 K/W; radiant intensity 50 mW/sr (typical); angle 25 deg.",
+    "anchor": "imported-values-datasheet-sources",
     "area": "hardware",
     "page_title": "Head Controller (Sound Follower)"
   },
@@ -1233,6 +1273,14 @@
   },
   {
     "page": "hardware/modules/motherboard.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V I/O; on-chip regulator 2.5 V (p. 27); 100 nF bypass. - GDM1602H (scheda GDM1602H, p. 1): supply 4.7-5.5 V (5 V version) or 2.7-5.3 V (3.3 V version); supply current 1.5-4 mA; module 65.5 x 36.7 mm; viewing area 54.0 x 14.4 mm; character 2.55 x 4.99 mm.",
+    "anchor": "imported-values-datasheet-sources",
+    "area": "hardware",
+    "page_title": "Motherboard"
+  },
+  {
+    "page": "hardware/modules/motherboard.html",
     "title": "Mounting location",
     "text": "- Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23].",
     "anchor": "mounting-location",
@@ -1292,6 +1340,14 @@
     "title": "Imported values (fascicolo sources)",
     "text": "These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source. - Vocabulary (fascicolo 17, p. 13, single source): about 40 terms, more than 50 combinable commands. - Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message. - Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power. - Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.",
     "anchor": "imported-values-fascicolo-sources",
+    "area": "hardware",
+    "page_title": "Voice"
+  },
+  {
+    "page": "hardware/modules/voice.html",
+    "title": "Imported values (datasheet sources)",
+    "text": "- RSC-4128 (scheda RSC4128, p. 1): VDD 2.7-3.6 V; typical current 26 mA at 3 V; sleep under 20 uA; system clock 14 MHz from 3.57 MHz crystal.",
+    "anchor": "imported-values-datasheet-sources",
     "area": "hardware",
     "page_title": "Voice"
   },
@@ -1386,7 +1442,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 80 | | Sections in the search index | 611 | | Structured fascicolo cards | 72 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 194 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 291 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 80 | | Sections in the search index | 618 | | Structured fascicolo cards | 72 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 261 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 291 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -1753,25 +1809,25 @@
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-arms-controller.md-43 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/arms-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/arms-controller.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-arms-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-arms-controllermd-43-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-base-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/base-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/base-controller.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-base-controllermd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-base-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/bluetooth.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/bluetooth.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-bluetoothmd-39-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-bluetoothmd-43-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
@@ -1785,9 +1841,9 @@
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/brain-and-vision.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/brain-and-vision.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-brain-and-visionmd-45-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-brain-and-visionmd-50-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
@@ -1801,25 +1857,25 @@
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-head-controller.md-44 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/head-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/head-controller.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-head-controllermd-37-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-head-controllermd-44-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-motherboard.md-40 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where on the unit: hardware/modules/motherboard.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/motherboard.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-motherboardmd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-motherboardmd-40-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
   {
     "page": "measure.html",
-    "title": "FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
+    "title": "FIELD-hardware-modules-voice.md-47 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
     "text": "- What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. - Where on the unit: hardware/modules/voice.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Source: hardware/modules/voice.md | Field | Value | | --- | --- | | Measured value | | | Date | | | Conditions | |",
-    "anchor": "field-hardware-modules-voicemd-43-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
+    "anchor": "field-hardware-modules-voicemd-47-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
     "area": "ricerca",
     "page_title": "Measurement protocol"
   },
@@ -1985,25 +2041,25 @@
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-arms-controller.md-39 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/arms-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/arms-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-arms-controller.md-39 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-arms-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-arms-controller.md-43 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-arms-controller.md-43 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/arms-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/arms-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-arms-controller.md-43 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-arms-controllermd-43-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-base-controller.md-35 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/base-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/base-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-base-controller.md-35 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-base-controllermd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-base-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-base-controller.md-39 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/base-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/base-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-base-controller.md-39 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-base-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-bluetooth.md-39 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/bluetooth.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/bluetooth.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-bluetooth.md-39 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-bluetoothmd-39-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-bluetooth.md-43 - What to measure: Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/bluetooth.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/bluetooth.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-bluetooth.md-43 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-bluetoothmd-43-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
@@ -2017,9 +2073,9 @@
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-brain-and-vision.md-45 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/brain-and-vision.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/brain-and-vision.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-brain-and-vision.md-45 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-brain-and-visionmd-45-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-brain-and-vision.md-50 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/brain-and-vision.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/brain-and-vision.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-brain-and-vision.md-50 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-brain-and-visionmd-50-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
@@ -2033,25 +2089,25 @@
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-head-controller.md-37 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/head-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/head-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-head-controller.md-37 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-head-controllermd-37-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-head-controller.md-44 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-head-controller.md-44 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/head-controller.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/head-controller.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-head-controller.md-44 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-head-controllermd-44-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
-    "text": "- Code: FIELD-hardware-modules-motherboard.md-35 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/motherboard.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/motherboard.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-motherboard.md-35 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-motherboardmd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "title": "FIELD-hardware-modules-motherboard.md-40 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "text": "- Code: FIELD-hardware-modules-motherboard.md-40 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) - Where to touch: hardware/modules/motherboard.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/motherboard.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-motherboard.md-40 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-motherboardmd-40-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
   {
     "page": "measurement-form.html",
-    "title": "FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
-    "text": "- Code: FIELD-hardware-modules-voice.md-43 - What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. - Where to touch: hardware/modules/voice.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/voice.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-voice.md-43 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
-    "anchor": "field-hardware-modules-voicemd-43-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
+    "title": "FIELD-hardware-modules-voice.md-47 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
+    "text": "- Code: FIELD-hardware-modules-voice.md-47 - What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. - Where to touch: hardware/modules/voice.md - Instrument: not documented - Unit: not documented - Expected value (documented): not documented - Risk: Not stated in the corpus - Source: hardware/modules/voice.md Fields to fill: | Field | Value | | --- | --- | | Observed value | | | Unit | | | Date | | | Operator | | | Note | | YAML block (copy, fill, paste into measurements/values.yaml). Set outcome to one of measured, not doable, not needed and fill the matching field; the validator rejects an entry whose supporting field is empty. - id: FIELD-hardware-modules-voice.md-47 outcome: measured value: \"\" unit: \"\" date: \"\" instrument: \"\" conditions: \"\" reason: \"\" replaced_by: \"\"",
+    "anchor": "field-hardware-modules-voicemd-47-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
     "area": "ricerca",
     "page_title": "Measurement form"
   },
@@ -2938,7 +2994,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-08. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 347. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-08. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 367. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -2986,7 +3042,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 30 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 3 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 3 | | Measures in the measurement plan | \\d+ measures | 5 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 297 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 0 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 30 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 3 | | Component rows in the bill of materials | \\d+ component rows | 4 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 3 | | Measures in the measurement plan | \\d+ measures | 5 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 317 | | Microphone count | 4 microphones | 5 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 0 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4498,7 +4554,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 80. - Sections in the client-side search index: 611. - Internal relative links checked: 291; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 80. - Sections in the client-side search index: 618. - Internal relative links checked: 291; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
@@ -4785,25 +4841,25 @@
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-arms-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-arms-controller.md-43 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) (hardware/modules/arms-controller.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-arms-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-arms-controllermd-43-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-base-controller.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-base-controller.md-39 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) (hardware/modules/base-controller.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-base-controllermd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-base-controllermd-39-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-bluetooth.md-39 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-bluetooth.md-43 - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) (hardware/modules/bluetooth.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-bluetoothmd-39-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-bluetoothmd-43-not-stated-in-the-fascicoli-23-the-modules-interface-to-the-rest-of-the-robot-is-not-described-in-the-fascicoli-we-read-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
@@ -4817,9 +4873,9 @@
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-brain-and-vision.md-45 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-brain-and-vision.md-50 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) (hardware/modules/brain-and-vision.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-brain-and-visionmd-45-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-brain-and-visionmd-50-other-connections-power-supply-voltage-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
@@ -4833,25 +4889,25 @@
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-head-controller.md-37 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-head-controller.md-44 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) (hardware/modules/head-controller.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-head-controllermd-37-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-head-controllermd-44-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-motherboard.md-35 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
+    "title": "FIELD-hardware-modules-motherboard.md-40 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) (hardware/modules/motherboard.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-motherboardmd-35-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
+    "anchor": "field-hardware-modules-motherboardmd-40-power-supply-voltage-pinout-and-signal-levels-not-stated-in-the-fascicoli-23-ambiguous-classified-as-needs-measurement",
     "area": "ricerca",
     "page_title": "Work graph"
   },
   {
     "page": "work-graph.html",
-    "title": "FIELD-hardware-modules-voice.md-43 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
+    "title": "FIELD-hardware-modules-voice.md-47 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].",
     "text": "- Risk: not stated in the corpus - Risk band: not stated - Gaps closed: - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (hardware/modules/voice.md) - Purchasable components unlocked: - (none declared in the data)",
-    "anchor": "field-hardware-modules-voicemd-43-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
+    "anchor": "field-hardware-modules-voicemd-47-microphone-and-speaker-connections-the-fascicoli-name-a-microphone-for-the-voice-module-issue-27-and-a-speaker-issue-25-but-pinout-and-signal-levels-are-not-stated-23",
     "area": "ricerca",
     "page_title": "Work graph"
   },
@@ -4866,7 +4922,7 @@
   {
     "page": "work-graph.html",
     "title": "Misura done, sblocco non ancora misurabile",
-    "text": "Count: 24. These measures unlock no purchasable component in the current data: the limit is the missing data, not the measure. | Measure | Risk band | Gaps it still closes | | --- | --- | --- | | M8 | medium-high | M8 - Motor current, base wheels has not been measured on a real unit., Gap - motor electrical data | | M10 | medium | M10 - Motor current, head pan and tilt has not been measured on a real unit., Gap - motor electrical data | | M11 | medium | M11 - Encoder signal levels has not been measured on a real unit., Gap - motor electrical data | | M13 | medium | M13 - Camera supply voltage has not been measured on a real unit., Gap - camera interface | | M14 | medium | M14 - Camera data activity has not been measured on a real unit., Gap - camera interface | | M3 | medium | M3 - Bus line voltages under load has not been measured on a real unit., Gap - bus protocol, Manual gap note | | M4 | medium | M4 - Clock presence and frequency on the bus has not been measured on a real unit., Gap - bus addresses and timing | | M5 | medium | M5 - Data activity on the bus has not been measured on a real unit., Gap - bus addresses and timing | | M6 | medium | M6 - I2C address scan has not been measured on a real unit., Gap - bus addresses and timing | | M7 | medium | M7 - Correlation between voice command and bus activity has not been measured on a real unit., Gap - voice command subscriber | | M9 | medium | M9 - Motor current, arms has not been measured on a real unit., Gap - motor electrical data | | M1 | low | M1 - Continuity of the pouch connector has not been measured on a real unit., Gap - bus protocol | | M12 | low | M12 - Touch to motion correlation has not been measured on a real unit., Gap - neural network to motor mapping | | M2 | low | M2 - Bus line voltages at rest has not been measured on a real unit., Gap - bus protocol, Manual gap note | | FIELD-hardware-modules-arms-controller.md-39 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-base-controller.md-35 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-bluetooth.md-39 | not stated | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-brain-and-vision.md-28 | not stated | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMOS camera\". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-brain-and-vision.md-45 | not stated | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-head-controller.md-27 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http:/",
+    "text": "Count: 24. These measures unlock no purchasable component in the current data: the limit is the missing data, not the measure. | Measure | Risk band | Gaps it still closes | | --- | --- | --- | | M8 | medium-high | M8 - Motor current, base wheels has not been measured on a real unit., Gap - motor electrical data | | M10 | medium | M10 - Motor current, head pan and tilt has not been measured on a real unit., Gap - motor electrical data | | M11 | medium | M11 - Encoder signal levels has not been measured on a real unit., Gap - motor electrical data | | M13 | medium | M13 - Camera supply voltage has not been measured on a real unit., Gap - camera interface | | M14 | medium | M14 - Camera data activity has not been measured on a real unit., Gap - camera interface | | M3 | medium | M3 - Bus line voltages under load has not been measured on a real unit., Gap - bus protocol, Manual gap note | | M4 | medium | M4 - Clock presence and frequency on the bus has not been measured on a real unit., Gap - bus addresses and timing | | M5 | medium | M5 - Data activity on the bus has not been measured on a real unit., Gap - bus addresses and timing | | M6 | medium | M6 - I2C address scan has not been measured on a real unit., Gap - bus addresses and timing | | M7 | medium | M7 - Correlation between voice command and bus activity has not been measured on a real unit., Gap - voice command subscriber | | M9 | medium | M9 - Motor current, arms has not been measured on a real unit., Gap - motor electrical data | | M1 | low | M1 - Continuity of the pouch connector has not been measured on a real unit., Gap - bus protocol | | M12 | low | M12 - Touch to motion correlation has not been measured on a real unit., Gap - neural network to motor mapping | | M2 | low | M2 - Bus line voltages at rest has not been measured on a real unit., Gap - bus protocol, Manual gap note | | FIELD-hardware-modules-arms-controller.md-43 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-base-controller.md-39 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-bluetooth.md-43 | not stated | Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-brain-and-vision.md-28 | not stated | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMOS camera\". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-brain-and-vision.md-50 | not stated | Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | | FIELD-hardware-modules-head-controller.md-27 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http:/",
     "anchor": "misura-done-sblocco-non-ancora-misurabile",
     "area": "ricerca",
     "page_title": "Work graph"
@@ -4882,7 +4938,7 @@
   {
     "page": "work-graph.html",
     "title": "Text graph",
-    "text": "One line per link measure -> gap -> component, for copying and filtering with grep. M8 -> M8 - Motor current, base wheels has not been measured on a real unit. -> (none) M8 -> Gap - motor electrical data -> (none) M10 -> M10 - Motor current, head pan and tilt has not been measured on a real unit. -> (none) M10 -> Gap - motor electrical data -> (none) M11 -> M11 - Encoder signal levels has not been measured on a real unit. -> (none) M11 -> Gap - motor electrical data -> (none) M13 -> M13 - Camera supply voltage has not been measured on a real unit. -> (none) M13 -> Gap - camera interface -> (none) M14 -> M14 - Camera data activity has not been measured on a real unit. -> (none) M14 -> Gap - camera interface -> (none) M3 -> M3 - Bus line voltages under load has not been measured on a real unit. -> (none) M3 -> Gap - bus protocol -> (none) M3 -> Manual gap note -> (none) M4 -> M4 - Clock presence and frequency on the bus has not been measured on a real unit. -> (none) M4 -> Gap - bus addresses and timing -> (none) M5 -> M5 - Data activity on the bus has not been measured on a real unit. -> (none) M5 -> Gap - bus addresses and timing -> (none) M6 -> M6 - I2C address scan has not been measured on a real unit. -> (none) M6 -> Gap - bus addresses and timing -> (none) M7 -> M7 - Correlation between voice command and bus activity has not been measured on a real unit. -> (none) M7 -> Gap - voice command subscriber -> (none) M9 -> M9 - Motor current, arms has not been measured on a real unit. -> (none) M9 -> Gap - motor electrical data -> (none) M1 -> M1 - Continuity of the pouch connector has not been measured on a real unit. -> (none) M1 -> Gap - bus protocol -> (none) M12 -> M12 - Touch to motion correlation has not been measured on a real unit. -> (none) M12 -> Gap - neural network to motor mapping -> (none) M2 -> M2 - Bus line voltages at rest has not been measured on a real unit. -> (none) M2 -> Gap - bus protocol -> (none) M2 -> Manual gap note -> (none) FIELD-hardware-modules-arms-controller.md-39 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-base-controller.md-35 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-bluetooth.md-39 -> Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-brain-and-vision.md-28 -> CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMOS camera\". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-brain-and-vision.md-45 -> Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-head-controller.md-27 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data",
+    "text": "One line per link measure -> gap -> component, for copying and filtering with grep. M8 -> M8 - Motor current, base wheels has not been measured on a real unit. -> (none) M8 -> Gap - motor electrical data -> (none) M10 -> M10 - Motor current, head pan and tilt has not been measured on a real unit. -> (none) M10 -> Gap - motor electrical data -> (none) M11 -> M11 - Encoder signal levels has not been measured on a real unit. -> (none) M11 -> Gap - motor electrical data -> (none) M13 -> M13 - Camera supply voltage has not been measured on a real unit. -> (none) M13 -> Gap - camera interface -> (none) M14 -> M14 - Camera data activity has not been measured on a real unit. -> (none) M14 -> Gap - camera interface -> (none) M3 -> M3 - Bus line voltages under load has not been measured on a real unit. -> (none) M3 -> Gap - bus protocol -> (none) M3 -> Manual gap note -> (none) M4 -> M4 - Clock presence and frequency on the bus has not been measured on a real unit. -> (none) M4 -> Gap - bus addresses and timing -> (none) M5 -> M5 - Data activity on the bus has not been measured on a real unit. -> (none) M5 -> Gap - bus addresses and timing -> (none) M6 -> M6 - I2C address scan has not been measured on a real unit. -> (none) M6 -> Gap - bus addresses and timing -> (none) M7 -> M7 - Correlation between voice command and bus activity has not been measured on a real unit. -> (none) M7 -> Gap - voice command subscriber -> (none) M9 -> M9 - Motor current, arms has not been measured on a real unit. -> (none) M9 -> Gap - motor electrical data -> (none) M1 -> M1 - Continuity of the pouch connector has not been measured on a real unit. -> (none) M1 -> Gap - bus protocol -> (none) M12 -> M12 - Touch to motion correlation has not been measured on a real unit. -> (none) M12 -> Gap - neural network to motor mapping -> (none) M2 -> M2 - Bus line voltages at rest has not been measured on a real unit. -> (none) M2 -> Gap - bus protocol -> (none) M2 -> Manual gap note -> (none) FIELD-hardware-modules-arms-controller.md-43 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-base-controller.md-39 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-bluetooth.md-43 -> Not stated in the fascicoli [23]. The module's interface to the rest of the robot is not described in the fascicoli we read [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-brain-and-vision.md-28 -> CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMOS camera\". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-brain-and-vision.md-50 -> Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none) FIELD-hardware-modules-head-controller.md-27 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data",
     "anchor": "text-graph",
     "area": "ricerca",
     "page_title": "Work graph"

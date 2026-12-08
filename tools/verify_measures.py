@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 HARDWARE = DOCS / "hardware"
 FASCICOLI = DOCS / "data" / "fascicoli"
+DATASHEETS = DOCS / "data" / "datasheets"
 
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?(?:-\d+(?:[.,]\d+)?)?")
 
@@ -270,10 +271,26 @@ def main():
                 value = normalize_measure(str(measurement.get("value", "")).strip())
                 if value and value in all_md_norm:
                     reachable += 1
+    if DATASHEETS.exists():
+        for json_path in sorted(DATASHEETS.glob("*.json")):
+            data = json.loads(json_path.read_text(encoding="utf-8"))
+            for measurement in data.get("measurements", []):
+                mtext = measure_text(measurement)
+                if mtext and mtext in all_md_norm:
+                    reachable += 1
+                else:
+                    value = normalize_measure(str(measurement.get("value", "")).strip())
+                    if value and value in all_md_norm:
+                        reachable += 1
     total_measures = sum(
         len(json.loads(p.read_text(encoding="utf-8")).get("measurements", []))
         for p in FASCICOLI.glob("*.json")
     )
+    if DATASHEETS.exists():
+        total_measures += sum(
+            len(json.loads(p.read_text(encoding="utf-8")).get("measurements", []))
+            for p in DATASHEETS.glob("*.json")
+        )
     not_verifiable = total_measures - reachable
     # A measure counts as compared when its value is reachable in the
     # Markdown corpus under the normalization above; imported-value bullets
@@ -283,7 +300,7 @@ def main():
     if reachable_not_cited < 0:
         reachable_not_cited = 0
 
-    MIN_COMPARED = 194
+    MIN_COMPARED = 261
     print(f"Compared {compared_measures} measures ({compared_tokens} cited tokens); {len(failures)} discrepancies.")
     print("")
     print("Measure coverage")

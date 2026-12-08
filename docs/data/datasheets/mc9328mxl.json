@@ -1,0 +1,30 @@
+{
+  "sigle": "MC9328MXL",
+  "source": "mc9328mxl.json",
+  "measurements": [
+    {
+      "value": "200",
+      "unit": "MHz",
+      "page": 1,
+      "context": "ARM920T core clock (max)"
+    },
+    {
+      "value": "1.7-1.98",
+      "unit": "V",
+      "page": 1,
+      "context": "core supply voltage"
+    },
+    {
+      "value": "1.7-3.3",
+      "unit": "V",
+      "page": 1,
+      "context": "I/O supply voltage"
+    },
+    {
+      "value": "225/256",
+      "unit": "MAPBGA",
+      "page": 1,
+      "context": "package"
+    }
+  ]
+}

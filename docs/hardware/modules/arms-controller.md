@@ -29,6 +29,10 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 - Interface socket voltages (fascicolo 69, p. 16, single source): socket 1 gives 6 V with rechargeable cells or 7.5 V with alkaline cells; socket 4 gives 3 V for the electronics; 0 V reference.
 
+## Imported values (datasheet sources)
+
+- MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V I/O; on-chip regulator 2.5 V (p. 27); 100 nF bypass.
+
 ## Mounting location
 
 - The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli.

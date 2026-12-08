@@ -1,0 +1,72 @@
+{
+  "sigle": "PO2030N",
+  "source": "po2030n.json",
+  "measurements": [
+    {
+      "value": "1/4.5",
+      "unit": "inch",
+      "page": 2,
+      "context": "image sensor optical format"
+    },
+    {
+      "value": "640 x 480",
+      "unit": "pixels",
+      "page": 2,
+      "context": "active pixel array"
+    },
+    {
+      "value": "2.5",
+      "unit": "V",
+      "page": 2,
+      "context": "core supply voltage"
+    },
+    {
+      "value": "2.5-2.8",
+      "unit": "V",
+      "page": 2,
+      "context": "I/O supply voltage (max 3.1 V)"
+    },
+    {
+      "value": "27",
+      "unit": "MHz",
+      "page": 2,
+      "context": "master clock (max)"
+    },
+    {
+      "value": "30",
+      "unit": "fps",
+      "page": 2,
+      "context": "frame rate (max)"
+    },
+    {
+      "value": "32",
+      "unit": "mA",
+      "page": 2,
+      "context": "power consumption (active)"
+    },
+    {
+      "value": "30",
+      "unit": "uW",
+      "page": 2,
+      "context": "power consumption (standby)"
+    },
+    {
+      "value": "-30 to 40",
+      "unit": "degC",
+      "page": 2,
+      "context": "operating temperature range"
+    },
+    {
+      "value": "3.37 x 2.54",
+      "unit": "mm",
+      "page": 2,
+      "context": "image area"
+    },
+    {
+      "value": "5.2",
+      "unit": "um",
+      "page": 2,
+      "context": "pixel size"
+    }
+  ]
+}

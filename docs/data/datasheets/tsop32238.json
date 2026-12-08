@@ -1,0 +1,36 @@
+{
+  "sigle": "TSOP32238",
+  "source": "tsop32238.json",
+  "measurements": [
+    {
+      "value": "2.0-5.5",
+      "unit": "V",
+      "page": 2,
+      "context": "supply voltage range"
+    },
+    {
+      "value": "0.35",
+      "unit": "mA",
+      "page": 2,
+      "context": "supply current (typical)"
+    },
+    {
+      "value": "6.0 x 6.95 x 5.6",
+      "unit": "mm",
+      "page": 2,
+      "context": "package dimensions (W x H x D)"
+    },
+    {
+      "value": "38",
+      "unit": "kHz",
+      "page": 1,
+      "context": "carrier frequency"
+    },
+    {
+      "value": "-25 to 85",
+      "unit": "degC",
+      "page": 1,
+      "context": "operating temperature range"
+    }
+  ]
+}

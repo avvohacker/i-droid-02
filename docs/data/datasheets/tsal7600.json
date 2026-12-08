@@ -1,0 +1,78 @@
+{
+  "sigle": "TSAL7600",
+  "source": "tsal7600.json",
+  "measurements": [
+    {
+      "value": "940",
+      "unit": "nm",
+      "page": 1,
+      "context": "peak wavelength"
+    },
+    {
+      "value": "5",
+      "unit": "V",
+      "page": 1,
+      "context": "reverse voltage (max)"
+    },
+    {
+      "value": "100",
+      "unit": "mA",
+      "page": 1,
+      "context": "forward current (max)"
+    },
+    {
+      "value": "200",
+      "unit": "mA",
+      "page": 1,
+      "context": "peak forward current (max)"
+    },
+    {
+      "value": "1.5",
+      "unit": "A",
+      "page": 1,
+      "context": "surge forward current (max)"
+    },
+    {
+      "value": "160",
+      "unit": "mW",
+      "page": 1,
+      "context": "power dissipation (max)"
+    },
+    {
+      "value": "-40 to 85",
+      "unit": "degC",
+      "page": 1,
+      "context": "operating temperature range"
+    },
+    {
+      "value": "-40 to 100",
+      "unit": "degC",
+      "page": 1,
+      "context": "storage temperature range"
+    },
+    {
+      "value": "260",
+      "unit": "degC",
+      "page": 1,
+      "context": "soldering temperature (max)"
+    },
+    {
+      "value": "230",
+      "unit": "K/W",
+      "page": 1,
+      "context": "thermal resistance junction/ambient"
+    },
+    {
+      "value": "25",
+      "unit": "mW/sr",
+      "page": 1,
+      "context": "radiant intensity (typical)"
+    },
+    {
+      "value": "30",
+      "unit": "deg",
+      "page": 1,
+      "context": "angle of half intensity"
+    }
+  ]
+}

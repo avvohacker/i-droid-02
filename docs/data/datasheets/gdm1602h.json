@@ -1,0 +1,42 @@
+{
+  "sigle": "GDM1602H",
+  "source": "gdm1602h.json",
+  "measurements": [
+    {
+      "value": "4.7-5.5",
+      "unit": "V",
+      "page": 1,
+      "context": "supply voltage (5 V version)"
+    },
+    {
+      "value": "1.5-4",
+      "unit": "mA",
+      "page": 1,
+      "context": "supply current (typical)"
+    },
+    {
+      "value": "65.5 x 36.7",
+      "unit": "mm",
+      "page": 1,
+      "context": "module dimensions"
+    },
+    {
+      "value": "54.0 x 14.4",
+      "unit": "mm",
+      "page": 1,
+      "context": "viewing area"
+    },
+    {
+      "value": "2.55 x 4.99",
+      "unit": "mm",
+      "page": 1,
+      "context": "character size"
+    },
+    {
+      "value": "2.7-5.3",
+      "unit": "V",
+      "page": 1,
+      "context": "supply voltage (3.3 V version)"
+    }
+  ]
+}

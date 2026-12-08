@@ -35,6 +35,11 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 - Processor and memory (fascicolo 47, pp. 14-15, single source): 32-bit processor, 150 MHz clock, 16 MB RAM (maximum 133 MHz), 16 MB Flash (20 years data retention, 100 ns access time, 240 us write time per 16 bits), USB transceiver at 12 Mb/s.
 - Neural network (fascicolo 70, p. 14, single source): 20x20 self-organising map (20 neurons per side), 28 emotional stimuli, 8 emotional states.
 
+## Imported values (datasheet sources)
+
+- MC9328MXL (scheda MC9328MXL, p. 1): ARM920T core up to 200 MHz; core voltage 1.7-1.98 V; I/O voltage 1.7-3.3 V; 225/256 MAPBGA package.
+- PO2030N (scheda PO2030N, p. 2): 1/4.5 inch, 640 x 480 pixels; core 2.5 V; I/O 2.5-2.8 V (max 3.1 V); 27 MHz master clock; 30 fps; 32 mA active, 30 uW standby; operating -30 to 40 C; image area 3.37 x 2.54 mm; pixel 5.2 um.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

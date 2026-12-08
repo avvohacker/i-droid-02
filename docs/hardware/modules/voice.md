@@ -33,6 +33,10 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 - Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power.
 - Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.
 
+## Imported values (datasheet sources)
+
+- RSC-4128 (scheda RSC4128, p. 1): VDD 2.7-3.6 V; typical current 26 mA at 3 V; sleep under 20 uA; system clock 14 MHz from 3.57 MHz crystal.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].
