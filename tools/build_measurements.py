@@ -39,7 +39,9 @@ def parse_measurement_plan():
             continue
         m = re.match(r"^- (What to measure|Where to touch|Instrument|Expected or interval):\s*(.+)$", line.strip())
         if m:
-            sections[current]["fields"][m.group(1)] = m.group(2).strip()
+            # a copied field keeps no source mark: the relative register
+            # link only resolves from the plan page itself (build_gaps)
+            sections[current]["fields"][m.group(1)] = bg.strip_source_marks(m.group(2).strip())
     return sections
 
 

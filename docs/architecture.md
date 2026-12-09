@@ -5,13 +5,18 @@ title: Architecture
 
 # Architecture of i-Droid 01 (synthesis)
 
+
+Measures on this page: 10 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page is our own synthesis of how the robot works. Every statement below is either a fact already recorded in this repository, with its level and source, or it is marked as a gap. Nothing here is measured on a real unit.
 
 ## Power path
 
 - The final battery compartment holds eight cells [23] (fascicolo 14). Level L1 says AA cells; level L2 says AAA cells; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data [23][2][3][24].
-- The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V from the group of three and about 7.5 V from the group of five with disposable cells, or about 3.6 V and 6 V with rechargeable cells [23] (fascicolo 23).
-- The pouch (marsupio) connector carries three pins: ground, about 4.5 V and about 7.5 V [23] (fascicolo 23). A general switch is on the pouch [23] (fascicolo 23).
+- The cells are split into two groups, of three and five cells, feeding different rails [23] (fascicolo 23): about 4.5 V [fonte](measures.json#F23-002) from the group of three and about 7.5 V [fonte](measures.json#F23-003) from the group of five with disposable cells, or about 3.6 V [fonte](measures.json#F23-004) and 6 V [fonte](measures.json#F23-005) with rechargeable cells [23] (fascicolo 23).
+- The pouch (marsupio) connector carries three pins: ground, about 4.5 V [fonte](measures.json#F23-002) and about 7.5 V [fonte](measures.json#F23-003) [23] (fascicolo 23). A general switch is on the pouch [23] (fascicolo 23).
 - The Motherboard "supplies the correct voltage to all other modules" and is the origin of its name [23] (fascicolo 14). It monitors the voltage of both battery groups and makes that information available over the communication bus [23] (fascicolo 14).
 
 ## The seven modules
@@ -20,7 +25,7 @@ This page is our own synthesis of how the robot works. Every statement below is 
 - **Base controller** [23] (fascicolo 14): two wheel motors and their optical encoders, the sit/stand motor, five ultrasonic sensors (two transmitters, three receivers); sensor information is made available on the communication bus.
 - **Arms controller** [23] (fascicolo 14): arm motors and their optical encoders, temperature sensor, position lights, arm tools and general-purpose I/O on the breadboard.
 - **Head controller (Sound Follower)** [23] (fascicolo 14): three microphones, pan and tilt motors and their optical encoders, touch sensor on the top of the head, eye and ear LEDs. It receives the touch sensor and forwards the information to all other modules over the bus, in particular to the Brain & Vision module.
-- **Voice module** [23] (fascicolo 14): voice recognition (speaker-independent), speech synthesis, recording and playback; a biometric password can be configured. Its functions are available to the other modules through the communication bus. It is built around a voice-specific microcontroller with 1 MB of external flash [23] (fascicolo 14).
+- **Voice module** [23] (fascicolo 14): voice recognition (speaker-independent), speech synthesis, recording and playback; a biometric password can be configured. Its functions are available to the other modules through the communication bus. It is built around a voice-specific microcontroller with 1 MB [fonte](measures.json#F14-005) of external flash [23] (fascicolo 14).
 - **Bluetooth module** [23] (fascicolo 14): wireless communication with mobile phones, PDAs and compatible personal computers; compatible with the Bluetooth 1.2 core specification; class 2 device, with a practical open-field range of about thirty metres. Its interface to the rest of the robot is not described in the fascicoli we read.
 - **Brain & Vision module** [23] (fascicolo 14): the most "powerful" module. It manages the behaviour of I-Droid and its "emotional system" through a software neural network that evolves over time on the basis of the sensory inputs received. It is directly connected to the CMOS camera, from which it receives and processes images, and can recognise the presence and movement of faces, hands or other coloured objects. It is necessary for advanced programming of the robot.
 
@@ -50,7 +55,7 @@ This page is our own synthesis of how the robot works. Every statement below is 
 - The Brain & Vision module is necessary for advanced programming of the robot [23] (fascicolo 14).
 - It manages behaviour and the "emotional system" through a software neural network that evolves over time on the basis of sensory inputs; changes in the neural network change the robot's mood and therefore its behaviour [23] (fascicolo 14).
 - It receives and processes images from the CMOS camera and can recognise the presence and movement of faces, hands or other coloured objects [23] (fascicolo 14).
-- The level L2 slides identify its processor as a Freescale MC9328MXL (i.MXL) at 150 MHz with 16 MB of flash and 16 MB of RAM, running embedded Linux 2.4 with a C compiler [2][3].
+- The level L2 slides identify its processor as a Freescale MC9328MXL (i.MXL) at 150 MHz [fonte](measures.json#F14-006) with 16 MB [fonte](measures.json#F14-007) of flash and 16 MB [fonte](measures.json#F14-007) of RAM, running embedded Linux 2.4 with a C compiler [2][3].
 - A user program can be stored on the robot, but reprogramming the main operating system is reported as not supported by the original software [18] (forum opinion, unverified).
 
 ## Diagram

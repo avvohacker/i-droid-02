@@ -5,6 +5,11 @@ title: Software
 
 # Software
 
+
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Sources: RoboTech lecture slides [2][3][4] and community sources [15][16][18].
 
 ## Operating system and runtime
@@ -15,10 +20,10 @@ Sources: RoboTech lecture slides [2][3][4] and community sources [15][16][18].
 
 ## Voice
 
-- Voice recognition: Sensory RSC-4128, 1 MB Flash, simultaneous read/write [2][3].
+- Voice recognition: Sensory RSC-4128, 1 MB [fonte](../measures.json#F14-005) Flash, simultaneous read/write [2][3].
 - 84 speaker-independent commands, 1 speaker-dependent biometric password [2][3].
 - 220 preloaded phrases and sounds [2][3].
-- Up to 10 recordable messages of 16 seconds each [2][3].
+- Up to 10 recordable messages of 16 seconds [fonte](../measures.json#F43-001) each [2][3].
 - 11 wordsets, 6 languages reported: Italian, Japanese, Polish, Dutch, Spanish, Portuguese [3].
 
 ## User interfaces

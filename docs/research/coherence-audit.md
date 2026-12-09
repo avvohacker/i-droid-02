@@ -5,6 +5,11 @@ title: Coherence audit
 
 # Coherence audit of `docs/hardware/`
 
+
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page checks, for every technical claim in `docs/hardware/`, that the cited source exists and states the claimed value, units included. It complements `numeric-audit.md` (which checked the values themselves) by checking the document-to-source chain.
 
 ## Method and scope
@@ -155,7 +160,7 @@ This page checks, for every technical claim in `docs/hardware/`, that the cited 
 
 - Claims checked: 129 (arms 14, base 13, bluetooth 11, brain-and-vision 16, head 17, motherboard 14, voice 13, index 8, power 23).
 - `matches`: 94.
-- `mismatch`: 0 (the only previously known mismatch, base-controller "5 V I/O" vs 1.8-3.6 V, was already corrected in commit `b226a60`).
+- `mismatch`: 0 (the only previously known mismatch, base-controller "5 V [fonte](../measures.json#MC68HC908AP64-001) I/O" vs 1.8-3.6 V [fonte](../measures.json#MC9S08GB60-001), was already corrected in commit `b226a60`).
 - `verified`: 20 (9 L1 scope statements, 11 power-supply claims now confirmed against the hosted fascicoli 11, 13 and 23).
 - `contradicted`: 2 (row 50 CMOS sensor: a public 9-page brief exists; row 80 GDM1602H: a public 1-page datasheet exists).
 - `blocked`: 12 (LMX9830 official 404 / Mouser anti-bot; per-module fascicoli lists; RSC-4128 full datasheet anti-bot; fascicolo 13 page with "Vano definitivo per otto batterie"; row 110).

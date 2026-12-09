@@ -5,6 +5,11 @@ title: Sources wanted
 
 # Sources wanted
 
+
+Measures on this page: 5 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page lists what is still missing to complete the hardware picture. It records
 gaps only; no non-official mirror links are included here. Entries that have no
 official, freely available source remain listed with the exact reason.

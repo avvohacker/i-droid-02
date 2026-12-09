@@ -5,10 +5,15 @@ title: Known issues
 
 # Known issues
 
+
+Measures on this page: 7 with source (fonte), 4 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 ## Battery
 
-- Original cells: fascicolo 14 states 8 AA cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. The disagreement is resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data. After 16+ years, original NiMH/alkaline cells are usually dead [15].
-- Community fix: upgrade to LiPo cells, 6 cells, about 27 x 9 x 56 mm (quadcopter size), with a MH MINI 360 step-down converter set to 5 V output for logic voltage and two 1N4001 protection diodes [15]. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable [15]. (Reported by one owner; not verified by us [15].)
+- Original cells: fascicolo 14 states 8 AA [fonte](../measures.json#F11-004) cells [23]; level L2 and community reports state 8 AAA cells [2][3][15]. The disagreement is resolved in favour of AA by direct owner observation (L0, source [24]); level L2's value is retained as RoboTech's data. After 16+ years, original NiMH/alkaline cells are usually dead [15].
+- Community fix: upgrade to LiPo cells, 6 cells senza fonte, about 27 x 9 x 56 mm senza fonte (quadcopter size), with a MH MINI 360 step-down converter set to 5 V [fonte](../measures.json#MC68HC908AP64-001) output for logic voltage and two 1N4001 protection diodes [15]. The buck output must be set to 5 V [fonte](../measures.json#MC68HC908AP64-001) and the logic pin checked before connecting the robot's power cable [15]. (Reported by one owner; not verified by us [15].)
 
 ## Control software
 
@@ -18,7 +23,7 @@ title: Known issues
 
 ## Mechanical
 
-- Small screws and plastic parts are easy to lose during assembly; the original manual recommends a 1 m x 0.5 m work area [10].
+- Small screws and plastic parts are easy to lose during assembly; the original manual recommends a 1 m [fonte](../measures.json#F01-002) x 0.5 m [fonte](../measures.json#F01-003) work area [10].
 
 ## Programming
 
@@ -36,8 +41,8 @@ title: Known issues
 
 All entries below are third-party reports. They are not reproduced or verified by us.
 
-- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm (quadcopter size), a MH MINI 360 step-down converter set to 5 V for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us [15].
+- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm senza fonte (quadcopter size), a MH MINI 360 step-down converter set to 5 V [fonte](../measures.json#MC68HC908AP64-001) for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V [fonte](../measures.json#MC68HC908AP64-001) and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us [15].
 - **Replacement control software** (level L4, sources [15][16]): Palingenesis published Windows PC and Android control software, plus IR remote control support, under GPL-3.0. The repository contains compiled binaries only; no source code is visible in the tree we retrieved [16].
 - **Android compatibility** (level L4, source [15]): Sony phones were reported to have problems with the Android app [15].
-- **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V operation, solar panels, and an autonomous control attempt. Described on the author's YouTube channel; not reproduced by us [19].
+- **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V senza fonte operation, solar panels, and an autonomous control attempt. Described on the author's YouTube channel; not reproduced by us [19].
 - **Repair videos** (level L4, source [20]): the iDroid Repair channel documents repair work on i-Droid units; the procedures shown are third-party accounts [20].

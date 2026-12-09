@@ -1,0 +1,143 @@
+{
+  "fonte": 350,
+  "pages": {
+    "docs/architecture.md": {
+      "fonte": 10,
+      "senza fonte": 0
+    },
+    "docs/assembly/index.md": {
+      "fonte": 2,
+      "senza fonte": 0
+    },
+    "docs/bench-plan.md": {
+      "fonte": 3,
+      "senza fonte": 0
+    },
+    "docs/field-card.md": {
+      "fonte": 15,
+      "senza fonte": 0
+    },
+    "docs/hardware/modules/arms-controller.md": {
+      "fonte": 19,
+      "senza fonte": 1
+    },
+    "docs/hardware/modules/base-controller.md": {
+      "fonte": 12,
+      "senza fonte": 5
+    },
+    "docs/hardware/modules/bluetooth.md": {
+      "fonte": 22,
+      "senza fonte": 2
+    },
+    "docs/hardware/modules/brain-and-vision.md": {
+      "fonte": 41,
+      "senza fonte": 2
+    },
+    "docs/hardware/modules/head-controller.md": {
+      "fonte": 42,
+      "senza fonte": 1
+    },
+    "docs/hardware/modules/motherboard.md": {
+      "fonte": 16,
+      "senza fonte": 1
+    },
+    "docs/hardware/modules/voice.md": {
+      "fonte": 18,
+      "senza fonte": 0
+    },
+    "docs/hardware/power.md": {
+      "fonte": 6,
+      "senza fonte": 0
+    },
+    "docs/manual.md": {
+      "fonte": 34,
+      "senza fonte": 1
+    },
+    "docs/methodology.md": {
+      "fonte": 1,
+      "senza fonte": 1
+    },
+    "docs/path.md": {
+      "fonte": 3,
+      "senza fonte": 0
+    },
+    "docs/programming.md": {
+      "fonte": 3,
+      "senza fonte": 0
+    },
+    "docs/repairs/measurement-plan.md": {
+      "fonte": 8,
+      "senza fonte": 0
+    },
+    "docs/repairs/replacements.md": {
+      "fonte": 2,
+      "senza fonte": 0
+    },
+    "docs/research/bom.md": {
+      "fonte": 0,
+      "senza fonte": 1
+    },
+    "docs/research/coherence-audit.md": {
+      "fonte": 2,
+      "senza fonte": 0
+    },
+    "docs/research/components.md": {
+      "fonte": 0,
+      "senza fonte": 3
+    },
+    "docs/research/coverage-by-area.md": {
+      "fonte": 2,
+      "senza fonte": 0
+    },
+    "docs/research/gaps/bus-protocol.md": {
+      "fonte": 6,
+      "senza fonte": 0
+    },
+    "docs/research/hardware.md": {
+      "fonte": 11,
+      "senza fonte": 3
+    },
+    "docs/research/known-issues.md": {
+      "fonte": 7,
+      "senza fonte": 4
+    },
+    "docs/research/open-questions.md": {
+      "fonte": 1,
+      "senza fonte": 0
+    },
+    "docs/research/overview.md": {
+      "fonte": 6,
+      "senza fonte": 4
+    },
+    "docs/research/software.md": {
+      "fonte": 2,
+      "senza fonte": 0
+    },
+    "docs/research/source-drift.md": {
+      "fonte": 22,
+      "senza fonte": 0
+    },
+    "docs/research/sources-wanted.md": {
+      "fonte": 5,
+      "senza fonte": 0
+    },
+    "docs/search.md": {
+      "fonte": 1,
+      "senza fonte": 0
+    },
+    "docs/sources.md": {
+      "fonte": 19,
+      "senza fonte": 3
+    },
+    "docs/start-here.md": {
+      "fonte": 3,
+      "senza fonte": 0
+    },
+    "docs/troubleshooting.md": {
+      "fonte": 6,
+      "senza fonte": 2
+    }
+  },
+  "pages_touched": 34,
+  "senza fonte": 34
+}

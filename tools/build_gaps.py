@@ -82,6 +82,20 @@ def bom_gaps():
     return items
 
 
+SOURCE_MARK_RE = re.compile(
+    r"\s*\[fonte\]\([^)]*\)|\s+senza fonte(?=[\s.;,:)]|$)")
+
+
+def strip_source_marks(text):
+    """Remove `fonte` / `senza fonte` marks (tools/build_source_marks.py).
+
+    Quoted lines are copied into generated pages at a different depth, so a
+    relative register link such as `../../measures.json#...` would point
+    outside `docs/`. The mark is generated on the source page only.
+    """
+    return SOURCE_MARK_RE.sub("", text)
+
+
 def datasheet_gaps():
     items = []
     for path in sorted((ROOT / "docs" / "hardware").rglob("*.md")):
@@ -90,7 +104,7 @@ def datasheet_gaps():
                 continue
             rel = path.relative_to(ROOT / "docs").as_posix()
             items.append({
-                "missing": md_escape(line.strip().lstrip("- ").rstrip()),
+                "missing": md_escape(strip_source_marks(line.strip().lstrip("- ").rstrip())),
                 "location": rel,
                 "closure": "Locate a public datasheet or measure the part on a real unit before choosing a substitute.",
                 "status": NEEDS_SOURCE,
@@ -114,7 +128,7 @@ def empty_field_gaps():
             if "part number" in low:
                 continue
             rel = path.relative_to(ROOT / "docs").as_posix()
-            text = line.strip().lstrip("- ").rstrip()
+            text = strip_source_marks(line.strip().lstrip("- ").rstrip())
             has_measurement = any(term in low for term in MEASUREMENT_TERMS)
             has_source = any(term in low for term in SOURCE_TERMS)
             if has_measurement:

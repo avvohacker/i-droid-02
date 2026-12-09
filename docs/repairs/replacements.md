@@ -5,11 +5,16 @@ title: Replacements
 
 # Replacements for aged parts
 
+
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 What the fascicoli say about the components that age badly in a robot of this era, what to use today instead, and what changes. Sources are the hosted fascicoli (level L1, source [23]); every factual statement carries its fascicolo number. Short Italian quotations are reproduced verbatim. No brand is presented as necessary: replacements are expressed as selection criteria (capacity, voltage, pitch, current, dimensions).
 
 ## 1. Electrolytic capacitors and other passive components
 
-- What the fascicoli say: the only passive value stated is "2 resistori da 10 kΩ" on the breadboard (fascicolo 66, L1). No capacitor values, voltages or types are declared anywhere in the fascicoli we have. The BOM lists boards and connectors but not component-level electrical data [23].
+- What the fascicoli say: the only passive value stated is "2 resistori [fonte](../measures.json#F66-002) da 10 k [fonte](../measures.json#F66-002)Ω" on the breadboard (fascicolo 66, L1). No capacitor values, voltages or types are declared anywhere in the fascicoli we have. The BOM lists boards and connectors but not component-level electrical data [23].
 - Replacement criterion: read the value and voltage rating printed on the component or on the board silkscreen, then match capacitance, voltage rating, ESR (equivalent series resistance), temperature rating and physical size. If the silkscreen is illegible, treat the part as unknown and measure before ordering.
 - What is gained: modern equivalents with better temperature ratings and lower ESR.
 - What is lost or changed: a different ESR or ripple current rating can change regulator stability; the fascicoli do not describe the power-supply circuits in enough detail to predict this.

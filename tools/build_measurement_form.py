@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "docs" / "measurement-form.md"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_gaps as bg
 import build_measurements as bm
 
 PLAN_PATH = ROOT / "docs" / "repairs" / "measurement-plan.md"
@@ -45,7 +46,9 @@ def parse_plan():
             line.strip(),
         )
         if m:
-            sections[current]["fields"][m.group(1)] = m.group(2).strip()
+            # a copied field keeps no source mark: the relative register
+            # link only resolves from the plan page itself (build_gaps)
+            sections[current]["fields"][m.group(1)] = bg.strip_source_marks(m.group(2).strip())
     return sections
 
 

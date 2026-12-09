@@ -130,6 +130,9 @@ def extracted_page(fascicolo, page):
 
 
 def numbers_in(text):
+    # Ignore source-mark links: the register id in `measures.json#F14-006`
+    # is not a value on the page (see tools/build_source_marks.py).
+    text = re.sub(r"\[fonte\]\([^)]*\)", "", text)
     found = set()
     for match in NUMBER_RE.finditer(text):
         found.add(match.group(0).replace(",", "."))

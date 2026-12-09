@@ -5,6 +5,11 @@ title: Power
 
 # Power
 
+
+Measures on this page: 6 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page records only what the fascicoli (level L1, source [23]) state about the power system. Gaps are stated explicitly.
 
 ## Battery pack
@@ -16,9 +21,9 @@ This page records only what the fascicoli (level L1, source [23]) state about th
 
 ## Voltages stated by the fascicoli
 
-- For disposable AA cells, the group of three cells should provide about 4.5 V and the group of five cells about 7.5 V [23] (fascicolo 23).
-- For rechargeable cells the voltages are lower: about 3.6 V and 6 V respectively [23] (fascicolo 23).
-- The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V (disposable AA cells) [23] (fascicolo 23).
+- For disposable AA cells, the group of three cells should provide about 4.5 V [fonte](../measures.json#F23-002) and the group of five cells about 7.5 V [fonte](../measures.json#F23-003) [23] (fascicolo 23).
+- For rechargeable cells the voltages are lower: about 3.6 V [fonte](../measures.json#F23-004) and 6 V [fonte](../measures.json#F23-005) respectively [23] (fascicolo 23).
+- The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V [fonte](../measures.json#F23-002), pin 3 about 7.5 V [fonte](../measures.json#F23-003) (disposable AA cells) [23] (fascicolo 23).
 - The power cable from the pouch to the head carries power to the Sound Follower board [23] (fascicolo 23).
 
 ## Switches and charging

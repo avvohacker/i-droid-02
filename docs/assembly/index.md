@@ -5,6 +5,11 @@ title: Assembly index
 
 # Assembly index
 
+
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page groups the 75 fascicoli by the phase heading printed on their first page. For each phase it lists the issues that compose it, how many component rows the phase contributes to [bom.md](../research/bom.html), and what to have ready before starting. Source level for the phase names and subjects is L1 (source [23]); the component counts are derived from the same source.
 
 See also [Assembly tests](tests.html) and [Troubleshooting](../troubleshooting.html).
@@ -35,7 +40,7 @@ See also [Assembly tests](tests.html) and [Troubleshooting](../troubleshooting.h
 
 ## What to have ready before starting
 
-- A work area of about 1 m x 0.5 m, as the original manual recommends [10] (level L1).
+- A work area of about 1 m [fonte](../measures.json#F01-002) x 0.5 m [fonte](../measures.json#F01-003), as the original manual recommends [10] (level L1).
 - The tools named in each fascicolo's "COSA TI SERVE" section; the fascicoli list screwdrivers and tweezers among them [23].
 - A tester (multimeter) for checking the battery and pouch voltages [23] (fascicolo 23).
 - The parts bags for the phase, taken from the bill of materials [bom.md](../research/bom.html).

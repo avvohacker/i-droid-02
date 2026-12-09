@@ -5,6 +5,11 @@ title: Sources
 
 # Sources
 
+
+Measures on this page: 19 with source (fonte), 3 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 All URLs below were retrieved and read by us on **2026-12-06** unless a different date is stated. Summaries are ours; protected text is not reproduced. Third-party material keeps its own licence.
 
 ## A. Designer and manufacturer (RoboTech srl)
@@ -25,7 +30,7 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 11. win.adrirobot.it, *Fascicolo 2 - pagine 13-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf.
 12. win.adrirobot.it, *Fascicolo 5 - pagine 13-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf.
 13. win.adrirobot.it, *Fascicolo 6 - pagine 11-16* (PDF). URL: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf.
-14. robotyka.pl, *Robot I-Droid 01 w twoim domu*, 2006-03-04. URL: https://robotyka.pl/robot-i-droid-01-w-twoim-domu. Notes: Polish edition, 75 issues, price schedule, i-droid.pl referenced.
+14. robotyka.pl, *Robot I-Droid 01 w senza fonte twoim domu*, 2006-03-04. URL: https://robotyka.pl/robot-i-droid-01-w-twoim-domu. Notes: Polish edition, 75 issues, price schedule, i-droid.pl referenced.
 
 ## C. Community projects and fixes
 
@@ -36,7 +41,7 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 ## D. Video
 
-19. Rafał Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w.
+19. Rafał Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w.
 20. iDroid Repair, YouTube channel (@idroidrepair382). URL: https://www.youtube.com/@idroidrepair382/about.
 
 ## E. Not relevant / false positives
@@ -58,9 +63,9 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 1a3882339829de60947cb29fe9db3d4ef9362b8bd3c93225dd58f38d962b47d4,
     55 pages, captured 2026-12-07). Mirror URL used:
     http://radioaktiv.ru/ds/ti/snosau0b.pdf. Notes: class 2 Bluetooth 2.0
-    module; UART 2.4 to 921.6 kbps (pp. 1, 13); input sensitivity better
-    than -80 dBm (pp. 1-2); 6.1 x 9.1 x 1.2 mm (p. 3); 3.3 V radio supply
-    (p. 6); -40 to +85 C (p. 23). The official TI and Mouser URLs returned
+    module; UART 2.4 to 921.6 kbps [fonte](measures.json#LMX9830-003) (pp. 1, 13); input sensitivity better
+    than -80 dBm [fonte](measures.json#LMX9830-004) (pp. 1-2); 6.1 x 9.1 x 1.2 mm [fonte](measures.json#LMX9830-001) (p. 3); 3.3 V [fonte](measures.json#LMX9830-002) radio supply
+    (p. 6); -40 to +85 C [fonte](measures.json#LMX9830-005) (p. 23). The official TI and Mouser URLs returned
     HTTP 404 / connection errors on 2026-12-07.
 
 ## I. Microcontroller (MC68HC908AP64)
@@ -70,8 +75,8 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2,
     322 pages, captured 2026-12-07). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf.
-    Notes: 8-bit MCU, 8 KB flash, 20 MHz clock (p. 86), 5 V I/O with on-chip
-    regulator and 100 nF bypass. Used on the Motherboard and Arms/Head
+    Notes: 8-bit MCU, 8 KB [fonte](measures.json#F14-001) flash, 20 MHz senza fonte clock (p. 86), 5 V [fonte](measures.json#MC68HC908AP64-001) I/O with on-chip
+    regulator and 100 nF [fonte](measures.json#MC68HC908AP64-003) bypass. Used on the Motherboard and Arms/Head
     controllers; monitors battery voltage on both rails.
 
 ## G. Owner observation
@@ -93,7 +98,7 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6,
     1 page, captured 2026-12-08). URL:
     http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf. Notes: 16x2
-    module, 5 V (also 3.3 V), 65.5 x 36.7 mm outline; built-in KS0066U or
+    module, 5 V [fonte](measures.json#MC68HC908AP64-001) (also 3.3 V [fonte](measures.json#LMX9830-002)), 65.5 x 36.7 mm [fonte](measures.json#GDM1602H-003) outline; built-in KS0066U or
     equivalent controller. Source level L2.
 
 29. Freescale/NXP, *MC9328MXL (i.MXL) Applications Processor Data Sheet* Rev. 8,
@@ -101,7 +106,7 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4,
     86 pages, captured 2026-12-08). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf. Notes:
-    ARM920T core up to 200 MHz, core voltage 1.7-1.9 V, I/O voltage 1.7-3.3 V,
+    ARM920T core up to 200 MHz [fonte](measures.json#MC9328MXL-001), core voltage 1.7-1.9 V [fonte](measures.json#MC9328MXL-002), I/O voltage 1.7-3.3 V [fonte](measures.json#MC9328MXL-003),
     225/256 MAPBGA. Source level L2.
 
 30. Freescale/NXP, *MC9S08GB/GT Family Data Sheet* Rev. 2.3, saved as
@@ -109,10 +114,10 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 2c965e29c88c08c1d1bd26c1a28fc13664ea187dd0ff60d0e782b4e1ccb96a91,
     290 pages, captured 2026-12-08). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf. Notes:
-    HCS08 core, 5 V I/O, -40 to +85 C; covers MC9S08GB and MC9S08GT16.
+    HCS08 core, 5 V [fonte](measures.json#MC68HC908AP64-001) I/O, -40 to +85 C [fonte](measures.json#LMX9830-005); covers MC9S08GB and MC9S08GT16.
     Source level L2.
 
-31. Pixelplus, *PO2030N 1/4.5 inch VGA single-chip CMOS image sensor* brief
+31. Pixelplus, *PO2030N 1/4.5 inch [fonte](measures.json#PO2030N-001) VGA single-chip CMOS image sensor* brief
     datasheet, saved as `sources/po2030n.pdf` (125,333 bytes,
     sha256 ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945,
     9 pages, captured 2026-12-08). Mirror URL used:
@@ -128,7 +133,7 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     Notes: third-party mirror (maxim4u.com); the manufacturer page was not
     located. Source level L2.
 
-33. Vishay Semiconductors, *TSAL6400 High Power Infrared Emitting Diode, 940 nm,
+33. Vishay Semiconductors, *TSAL6400 High Power Infrared Emitting Diode, 940 nm [fonte](measures.json#TSAL6400-001),
     GaAlAs, MQW* datasheet, saved as `sources/tsal6400.pdf` (102,832 bytes,
     sha256 b0442bb4bee3eee052c73289c0af3b69d309b63fae05b4fd4c898bb20ba4425f,
     5 pages, captured 2026-12-08). URL:
@@ -141,7 +146,7 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf.
     Source level L2.
 
-35. Vishay Semiconductors, *TSOP32238 38 kHz IR Receiver Module* datasheet, saved
+35. Vishay Semiconductors, *TSOP32238 38 kHz [fonte](measures.json#TSOP32238-004) IR Receiver Module* datasheet, saved
     as `sources/tsop32238.pdf` (256,613 bytes,
     sha256 4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24,
     8 pages, captured 2026-12-08). URL:

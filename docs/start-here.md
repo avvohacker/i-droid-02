@@ -5,6 +5,11 @@ title: Start here
 
 # Start here
 
+
+Measures on this page: 3 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page is for a person who has the robot on the bench and does not know where to begin.
 It lists the six working documents in the order to open them.
 It adds no new data: every warning is quoted from the corpus with its source.
@@ -33,7 +38,7 @@ The following points are taken from the corpus; no advice beyond them is added.
 - Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power (repairs/measurement-plan.md, "Before you touch anything").
 - Remove the battery pouch from the robot before probing its connector (repairs/measurement-plan.md, "Before you touch anything").
 - Use insulated probe tips and clip leads; never hold a bare probe on a pin with one hand while the other hand is on the chassis (repairs/measurement-plan.md, "Before you touch anything").
-- Never short the 7.5 V, 4.5 V or 3 V bus lines together or to ground (repairs/measurement-plan.md, "Before you touch anything").
+- Never short the 7.5 V [fonte](measures.json#F23-003), 4.5 V [fonte](measures.json#F23-002) or 3 V [fonte](measures.json#F06-004) bus lines together or to ground (repairs/measurement-plan.md, "Before you touch anything").
 - Do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop (repairs/measurement-plan.md, "Before you touch anything").
 - Do not apply an external voltage to any pin; measure only (repairs/measurement-plan.md, "Before you touch anything").
 - Do not apply full battery voltage immediately; start with a current-limited bench supply at a low current limit (repairs/replacements.md, section 8).

@@ -5,13 +5,18 @@ title: Troubleshooting
 
 # Troubleshooting
 
+
+Measures on this page: 6 with source (fonte), 2 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page collects symptoms reported or implied by the fascicoli, with the phase in which they manifest, the plausible causes stated in the fascicoli, and the checks to perform in order. Where the fascicoli do not state a cause or a check, the line reads "not stated in the fascicoli". Source level is L1 (source [23]) unless marked otherwise. Community fixes are in a separate section marked level L4 and are not reproduced by us.
 
 ## Symptom: robot does not power on
 
 - **Phase in which it manifests:** from the SOUND FOLLOWER phase onward, once the pouch is in use.
 - **Plausible causes according to the fascicoli:** batteries not inserted, wrong polarity, switch not in the ON position, or poor contact between the battery compartment plates and the pouch elements [23] (fascicolo 23).
-- **Checks in order:** verify the batteries are inserted with the correct polarity; verify the switch is in the ON position; measure the three-cell plate (about 4.5 V) and the five-cell plate (about 7.5 V) with a tester; measure the three pouch pins (pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V); if a pin reads zero while the compartment voltages are correct, check the contact between the compartment plates and the pouch elements and re-measure with the switch ON [23] (fascicolo 23).
+- **Checks in order:** verify the batteries are inserted with the correct polarity; verify the switch is in the ON position; measure the three-cell plate (about 4.5 V [fonte](measures.json#F23-002)) and the five-cell plate (about 7.5 V [fonte](measures.json#F23-003)) with a tester; measure the three pouch pins (pin 1 ground, pin 2 about 4.5 V [fonte](measures.json#F23-002), pin 3 about 7.5 V [fonte](measures.json#F23-003)); if a pin reads zero while the compartment voltages are correct, check the contact between the compartment plates and the pouch elements and re-measure with the switch ON [23] (fascicolo 23).
 - **If no cause is found:** not stated in the fascicoli.
 
 ## Symptom: head does not tilt up and down
@@ -96,8 +101,8 @@ This page collects symptoms reported or implied by the fascicoli, with the phase
 
 All entries below are third-party reports. They are not reproduced or verified by us.
 
-- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm, a MH MINI 360 step-down converter set to 5 V for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us.
+- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm senza fonte, a MH MINI 360 step-down converter set to 5 V [fonte](measures.json#MC68HC908AP64-001) for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V [fonte](measures.json#MC68HC908AP64-001) and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us.
 - **Replacement control software** (level L4, sources [15][16]): Palingenesis published Windows PC and Android control software, plus IR remote control support, under GPL-3.0. The repository contains compiled binaries only.
 - **Android compatibility** (level L4, source [15]): Sony phones were reported to have problems with the Android app.
-- **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V operation, solar panels, and an autonomous control attempt.
+- **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V senza fonte operation, solar panels, and an autonomous control attempt.
 - **Repair videos** (level L4, source [20]): the iDroid Repair channel documents repair work on i-Droid units.

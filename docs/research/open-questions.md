@@ -5,6 +5,11 @@ title: Open questions
 
 # Open questions
 
+
+Measures on this page: 1 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Two contradictions are recorded here and left open. No value is chosen as correct. Each table lists every fascicolo statement that asserts a value, every `docs/hardware/` statement that asserts the other value, and what would be needed to close the question.
 
 ## 1. Bluetooth range: 30 m vs 1-100 m

@@ -5,6 +5,11 @@ title: Bluetooth Module
 
 # Bluetooth Module
 
+
+Measures on this page: 22 with source (fonte), 2 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Level of every statement below is L1 unless marked otherwise (source [23], fascicolo 14).
 
 ## Function
@@ -22,20 +27,20 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
-- National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state "Bluetooth: National LMX9830A" without describing the function. The module integrates radio, baseband and a Bluetooth stack (GAP, SDAP, SPP) with a UART command/data interface up to 921.6 kbps (datasheet). Datasheet: public, TI LMX9830, SNOSAU0B (Rev. B), saved as sources/lmx9830.pdf (mirror URL http://radioaktiv.ru/ds/ti/snosau0b.pdf; official TI and Mouser URLs returned HTTP 404 / connection errors on 2026-12-07). Restoration data: 6.1 x 9.1 x 1.2 mm (p. 3), 3.3 V radio supply (p. 6), class 2, UART 2.4 to 921.6 kbps (pp. 1, 13), input sensitivity better than -80 dBm (pp. 1-2), -40 to +85 C (p. 23). Status: legacy module; production status not verified in this search. Functional substitute criterion: Bluetooth serial-port module with UART interface, 3.3 V logic and class 2 range, with an integrated stack; verify voltage translation and antenna.
+- National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state "Bluetooth: National LMX9830A" without describing the function. The module integrates radio, baseband and a Bluetooth stack (GAP, SDAP, SPP) with a UART command/data interface up to 921.6 kbps [fonte](../../measures.json#LMX9830-003) (datasheet). Datasheet: public, TI LMX9830, SNOSAU0B (Rev. B), saved as sources/lmx9830.pdf (mirror URL http://radioaktiv.ru/ds/ti/snosau0b.pdf; official TI and Mouser URLs returned HTTP 404 / connection errors on 2026-12-07). Restoration data: 6.1 x 9.1 x 1.2 mm [fonte](../../measures.json#LMX9830-001) (p. 3), 3.3 V [fonte](../../measures.json#LMX9830-002) radio supply (p. 6), class 2, UART 2.4 to 921.6 kbps [fonte](../../measures.json#LMX9830-003) (pp. 1, 13), input sensitivity better than -80 dBm [fonte](../../measures.json#LMX9830-004) (pp. 1-2), -40 to +85 C [fonte](../../measures.json#LMX9830-005) (p. 23). Status: legacy module; production status not verified in this search. Functional substitute criterion: Bluetooth serial-port module with UART interface, 3.3 V [fonte](../../measures.json#LMX9830-002) logic and class 2 range, with an integrated stack; verify voltage translation and antenna.
 
 ## Imported values (fascicolo sources)
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
-- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels of 1 MHz, 1-3 Mbps throughput, 1-100 m range.
+- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels [fonte](../../measures.json#F40-002) of 1 MHz senza fonte, 1-3 Mbps [fonte](../../measures.json#F40-004) throughput, 1-100 m [fonte](../../measures.json#F40-003) range.
 
 ## Imported values (datasheet sources)
 
-- LMX9830 (scheda LMX9830, p. 3): dimensions 6.1 x 9.1 x 1.2 mm; radio supply 3.3 V (p. 6); UART 2.4-921.6 kbps (pp. 1, 13); input sensitivity better than -80 dBm (pp. 1-2); operating -40 to 85 C (p. 23); theoretical max data rate 704 kbps (p. 1).
-- Conflict note (explained): radio band stated as 2.400-2.485 MHz (fascicolo 40, p. 16) is a printing error for GHz; the datasheet confirms the 2.4 GHz ISM band (scheda LMX9830, p. 1).
-- Conflict note (explained): throughput 1-3 Mbps (fascicolo 40, p. 16) is the radio link rate, while 704 kbps (scheda LMX9830, p. 1) is the theoretical maximum over RFComm; they are different layers of the same stack.
-- Conflict note (explained): range 1-100 m (fascicolo 40, p. 16) is the generic Bluetooth class 1-3 range, while about 30 m (scheda LMX9830, p. 1) is the class 2 open-field figure for this device.
+- LMX9830 (scheda LMX9830, p. 3): dimensions 6.1 x 9.1 x 1.2 mm [fonte](../../measures.json#LMX9830-001); radio supply 3.3 V [fonte](../../measures.json#LMX9830-002) (p. 6); UART 2.4-921.6 kbps [fonte](../../measures.json#LMX9830-003) (pp. 1, 13); input sensitivity better than -80 dBm [fonte](../../measures.json#LMX9830-004) (pp. 1-2); operating -40 to 85 C [fonte](../../measures.json#LMX9830-005) (p. 23); theoretical max data rate 704 kbps [fonte](../../measures.json#LMX9830-006) (p. 1).
+- Conflict note (explained): radio band stated as 2.400-2.485 MHz (fascicolo 40, p. 16) is a printing error for GHz; the datasheet confirms the 2.4 GHz [fonte](../../measures.json#LMX9830-007) ISM band (scheda LMX9830, p. 1).
+- Conflict note (explained): throughput 1-3 Mbps [fonte](../../measures.json#F40-004) (fascicolo 40, p. 16) is the radio link rate, while 704 kbps [fonte](../../measures.json#LMX9830-006) (scheda LMX9830, p. 1) is the theoretical maximum over RFComm; they are different layers of the same stack.
+- Conflict note (explained): range 1-100 m [fonte](../../measures.json#F40-003) (fascicolo 40, p. 16) is the generic Bluetooth class 1-3 range, while about 30 m [fonte](../../measures.json#F14-013) (scheda LMX9830, p. 1) is the class 2 open-field figure for this device.
 
 ## Mounting location
 

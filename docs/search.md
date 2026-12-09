@@ -5,6 +5,11 @@ title: Search
 
 # Search
 
+
+Measures on this page: 1 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Search the whole site by word or phrase. The search runs in your browser; no external service is used.
 
 <div id="search-app">

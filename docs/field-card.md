@@ -5,6 +5,11 @@ title: Field card
 
 # i-Droid 01 field card
 
+
+Measures on this page: 15 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Print this page in A4 portrait. Keep the robot powered off while probing.
 
 <style>
@@ -44,8 +49,8 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
 
 ## Battery pack
 
-- Eight cells in two groups: three cells (about 4.5 V) and five cells (about 7.5 V); rechargeable values are about 3.6 V and 6 V [23].
-- Pouch connector: pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V [23].
+- Eight cells in two groups: three cells (about 4.5 V [fonte](measures.json#F23-002)) and five cells (about 7.5 V [fonte](measures.json#F23-003)); rechargeable values are about 3.6 V [fonte](measures.json#F23-004) and 6 V [fonte](measures.json#F23-005) [23].
+- Pouch connector: pin 1 ground, pin 2 about 4.5 V [fonte](measures.json#F23-002), pin 3 about 7.5 V [fonte](measures.json#F23-003) [23].
 - Cell size: resolved in favour of AA by direct owner observation (L0, source [24]); level L2 states AAA and that value is retained as RoboTech's data. Record what your unit has.
 
 ## Three low-risk checks (do these first)
@@ -59,8 +64,8 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
 ## First checks in order
 
 1. Batteries inserted with correct polarity; switch ON.
-2. Measure the three-cell plate (about 4.5 V) and the five-cell plate (about 7.5 V).
-3. Measure the three pouch pins (ground, about 4.5 V, about 7.5 V).
+2. Measure the three-cell plate (about 4.5 V [fonte](measures.json#F23-002)) and the five-cell plate (about 7.5 V [fonte](measures.json#F23-003)).
+3. Measure the three pouch pins (ground, about 4.5 V [fonte](measures.json#F23-002), about 7.5 V [fonte](measures.json#F23-003)).
 4. If a pin reads zero while the plates are correct, check the contact between compartment plates and pouch elements.
 5. Only then power the bus and measure M2.
 
@@ -77,7 +82,7 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
 
 ## Five common faults and one-line remedies
 
-1. No power: check polarity, switch, plates and pouch pins (about 4.5 V / 7.5 V).
+1. No power: check polarity, switch, plates and pouch pins (about 4.5 V [fonte](measures.json#F23-002) / 7.5 V [fonte](measures.json#F23-003)).
 2. Yellow or red eye LEDs flash at start: repeat head belt, gear and encoder disc checks.
 3. Touch on the head does nothing: wait 10-15 s after power, do not touch during calibration.
 4. Voice locked or no response: check no biometric password is active, or reactivate with the setting voice.
@@ -85,7 +90,7 @@ Print this page in A4 portrait. Keep the robot powered off while probing.
 
 ## Notes
 
-- Bus level L2 (RoboTech slides): I2C with 7.5 V, 4.5 V and 3 V lines; addresses and speed not declared.
+- Bus level L2 (RoboTech slides): I2C with 7.5 V [fonte](measures.json#F23-003), 4.5 V [fonte](measures.json#F23-002) and 3 V [fonte](measures.json#F06-004) lines; addresses and speed not declared.
 - Six gaps remain open; see the gap cards and the measurement plan.
 
 <div class="footer-urls">

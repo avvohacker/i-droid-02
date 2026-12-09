@@ -5,6 +5,11 @@ title: Bill of materials from the fascicoli
 
 # Bill of materials derived from the fascicoli
 
+
+Measures on this page: 0 with source (fonte), 1 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page lists every component, sub-assembly, fastener, consumable and hand tool that the hosted fascicoli state as being supplied with an issue. It is derived by reading the text of the 72 hosted PDFs with `pypdf` (see [status.md](../status.html)). Source level for every row is L1 (De Agostini fascicoli, [23]). Component names are given in English with the original Italian fascicolo wording in parentheses; verbatim Italian quotations in the discrepancies section are not translated. No part number is given in any fascicolo we read, so the "Part number" column is "not stated in the fascicoli" for every row. Electronic part numbers that do appear in RoboTech's lecture material (for example the microcontrollers listed in [hardware.md](hardware.html)) are not taken from the fascicoli and are not repeated here.
 
 ## Extraction result
@@ -412,7 +417,7 @@ These are the hand tools that the fascicoli themselves list as supplied items. T
 2. **No component list.** Issues 54 and 55 are testing/software fascicoli and list no components. Issues 47 and 53 describe a single component in prose (the Brain & Vision board and the CMOS camera) without a numbered list; both are included as one row each.
 3. **No phase heading printed.** Issues 14, 20, 31, 35, 43, 44, 45, 46, 47 and 53 carry no phase heading on the first page we read; their phase column says "(no phase heading printed)".
 4. **Possible contradiction: battery size.** The hardware overview taken from RoboTech's lecture material says 8 AAA cells [2][3], while fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size; the cell size is not stated in the fascicoli. Resolved in favour of AA by direct owner observation (L0, source [24]); level L2's AAA value is retained as RoboTech's data.
-5. **Possible contradiction: number of microphones.** The lecture material says 4 microphones [2][3]; the fascicoli we read deliver three microphones for the Sound Follower module in the head (issues 02, 04 and 05) plus one microphone for the Voice module (issue 27). Whether these are the same four units or whether one is a spare is not stated in the fascicoli.
+5. **Possible contradiction: number of microphones.** The lecture material says 4 microphones senza fonte [2][3]; the fascicoli we read deliver three microphones for the Sound Follower module in the head (issues 02, 04 and 05) plus one microphone for the Voice module (issue 27). Whether these are the same four units or whether one is a spare is not stated in the fascicoli.
 6. **Motor and encoder part numbers.** No fascicolo states a manufacturer part number for any motor, encoder, gear or sensor. The microcontroller part numbers in [hardware.md](hardware.html) come from RoboTech's lecture slides [2][3], not from the fascicoli.
 7. **Fascicolo 20 is a specification sheet, not a parts list:** its numbered list mixes a prose description of the arm motor box with the gear elements; we retained only the gear elements and the two box halves.
 8. **Hand tools are now included.** Fascicolo 74 lists two torch halves and a LED with cable as components, plus a pair of tweezers under "COSA TI SERVE"; fascicoli 26 and 75 list a magnetic cross-head screwdriver. These three tool items are collected in the separate manual-tools section above rather than in the parts list.

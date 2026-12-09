@@ -37,6 +37,12 @@ jobs:
       - name: Check search index freshness
         run: python3 tools/build_search_index.py --check
 
+      - name: Check source marks are up to date
+        run: python3 tools/build_source_marks.py --check
+
+      - name: Check source marks verifier test
+        run: python3 -m unittest tools.test_source_marks
+
       - name: Check status.md is up to date
         run: python3 tools/build_status.py --check
 

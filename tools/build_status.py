@@ -65,7 +65,11 @@ def count_fascicoli():
 
 
 def audit_links():
-    mds = sorted(DOCS.rglob("*.md"))
+    # The consistency page quotes other pages verbatim; counting its
+    # links makes the totals move whenever a quoted page changes. The
+    # front-matter validator skips it for the same reason.
+    mds = [p for p in sorted(DOCS.rglob("*.md"))
+           if p.as_posix() != "docs/research/consistency.md"]
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     checked = 0
     broken = 0
@@ -106,10 +110,21 @@ def audit_links():
     return checked, broken, orphans
 
 
+def count_source_marks():
+    """Site totals from docs/source-marks.json (written by build_source_marks.py)."""
+    path = DOCS / "source-marks.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return 0, 0
+    return int(data.get("fonte", 0)), int(data.get("senza fonte", 0))
+
+
 def render():
     pages = count_pages()
     sections = count_sections()
     cards, expected_cards, hosted, measurements = count_fascicoli()
+    fonte, senza_fonte = count_source_marks()
     checked, broken, orphans = audit_links()
     today = date.today().isoformat()
 
@@ -131,6 +146,7 @@ def render():
         f"- Orphan pages (not linked from any Markdown file): {orphans}.",
         f"- Structured fascicolo cards: {cards} of {expected_cards} expected; {hosted} marked read.",
         f"- Measurements with a numeric value, unit and page: {measurements}.",
+        f"- Measures with source (fonte): {fonte}; without source (senza fonte): {senza_fonte}.",
         f"- Hosted fascicoli: {hosted} of {expected_cards} (issues 15, 28 and 29 are not hosted).",
         "",
         "## Done",

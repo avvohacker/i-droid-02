@@ -5,6 +5,11 @@ title: Measurement plan
 
 # Measurement plan for the open gaps
 
+
+Measures on this page: 8 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page turns the five open gaps into short, repeatable measurements. It is our own method. No value is invented: where a source does not state an expected value, the card says "record the observed value" and asks for a comparison, not a target.
 
 ## Before you touch anything
@@ -12,7 +17,7 @@ This page turns the five open gaps into short, repeatable measurements. It is ou
 - Work with the battery pack removed from the robot and the general switch off until a measurement explicitly requires power.
 - Remove the battery pouch from the robot before probing its connector, so a slip cannot short the pouch against the chassis.
 - Use insulated probe tips and clip leads; never hold a bare probe on a pin with one hand while the other hand is on the chassis.
-- Never short the 7.5 V, 4.5 V or 3 V bus lines together or to ground; the Motherboard supplies all modules from those rails [23] (fascicolo 14).
+- Never short the 7.5 V [fonte](../measures.json#F23-003), 4.5 V [fonte](../measures.json#F23-002) or 3 V [fonte](../measures.json#F06-004) bus lines together or to ground; the Motherboard supplies all modules from those rails [23] (fascicolo 14).
 - Do not measure current by putting a meter in series with a motor while the motor is driving a load unless the motor is mechanically free to stop; a stalled motor can draw more than the wiring is sized for.
 - Do not apply an external voltage to any pin; measure only.
 - Photograph each probe point before and after, with the meter reading visible.
@@ -22,7 +27,7 @@ This page turns the five open gaps into short, repeatable measurements. It is ou
 
 ### M1 - Continuity of the pouch connector
 - What to measure: continuity and resistance between each of the three pouch pins and the corresponding point on the Motherboard.
-- Where to touch: the three pins documented for the pouch connector (ground, about 4.5 V, about 7.5 V) [23] (fascicolo 23), and the Motherboard power input.
+- Where to touch: the three pins documented for the pouch connector (ground, about 4.5 V [fonte](../measures.json#F23-002), about 7.5 V [fonte](../measures.json#F23-003)) [23] (fascicolo 23), and the Motherboard power input.
 - Instrument: multimeter in continuity and resistance mode.
 - Expected or interval: all three pins must show continuity to the Motherboard input; an open circuit on any pin is a fault.
 - Risk: low.
@@ -31,7 +36,7 @@ This page turns the five open gaps into short, repeatable measurements. It is ou
 
 ### M2 - Bus line voltages at rest
 - What to measure: DC voltage of the three bus lines with the robot powered and idle.
-- Where to touch: the bus connector or test points on the Motherboard, using the 7.5 V, 4.5 V and 3 V labels from the level L2 slides [2][3].
+- Where to touch: the bus connector or test points on the Motherboard, using the 7.5 V [fonte](../measures.json#F23-003), 4.5 V [fonte](../measures.json#F23-002) and 3 V [fonte](../measures.json#F06-004) labels from the level L2 slides [2][3].
 - Instrument: multimeter in DC voltage mode, or oscilloscope DC-coupled.
 - Expected or interval: record the observed value; compare it with the battery group voltages [23] (fascicolo 23). No declared value exists for the regulated rails.
 - Risk: low if probes are insulated.

@@ -5,6 +5,11 @@ title: Methodology and source hierarchy
 
 # Methodology and source hierarchy
 
+
+Measures on this page: 1 with source (fonte), 1 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page states how a fact gets into this repository, which source it came from, and how strongly it is supported. Every factual statement in the repository's own prose is expected to name its level and its source; a statement that cannot be tied to a level and a source is not written.
 
 ## Source levels
@@ -37,12 +42,12 @@ If the highest level that could answer a question is silent, the next level is c
 - L1 states: fascicolo 14 says the compartment "dovrà contenere otto pile di tipo AA" [23]; fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size.
 - L2 states: RoboTech's lecture slides [2][3] say the robot is powered by 8 AAA cells.
 - L0 states: direct owner observation (source [24], 2026-12-06): the cells used in the unit were AA size.
-- Conclusion: the disagreement is resolved in favour of level L1. Level L1 states 8 AA cells; level L2 states 8 AAA cells; the owner's direct observation (L0, source [24]) matches level L1. Level L2's value is retained as RoboTech's data, not as an error in their slides. The history of the disagreement is kept so a reader can see both sources and the observation that closed it.
+- Conclusion: the disagreement is resolved in favour of level L1. Level L1 states 8 AA [fonte](measures.json#F11-004) cells; level L2 states 8 AAA cells; the owner's direct observation (L0, source [24]) matches level L1. Level L2's value is retained as RoboTech's data, not as an error in their slides. The history of the disagreement is kept so a reader can see both sources and the observation that closed it.
 
 ### Number of microphones
 
 - L1 states: the fascicoli deliver three microphones for the Sound Follower module in the head (issues 02, 04 and 05) plus one microphone for the Voice module (issue 27): four microphones in total.
-- L2 states: RoboTech's lecture slides [2][3] say the robot has 4 microphones.
+- L2 states: RoboTech's lecture slides [2][3] say the robot has 4 microphones senza fonte.
 - Conclusion (levels L1 and L2 agree, sources [23] and [2][3]): the count is 4. The fascicoli add a functional split that the slides do not give: 3 Sound Follower microphones plus 1 Voice microphone. There is no disagreement between the two levels on the count; the open question is whether the four units named in the slides are exactly those four, and that is not stated.
 
 ## What this repository does not do

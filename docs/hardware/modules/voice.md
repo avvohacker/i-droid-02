@@ -5,6 +5,11 @@ title: Voice
 
 # Voice
 
+
+Measures on this page: 18 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Level of every statement below is L1 unless marked otherwise (source [23], fascicolo 14).
 
 ## Function
@@ -16,26 +21,26 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Electronics
 
-- Based on a microcontroller specific to voice applications and an external 1 MB Flash memory [23] (fascicolo 14).
+- Based on a microcontroller specific to voice applications and an external 1 MB [fonte](../../measures.json#F14-005) Flash memory [23] (fascicolo 14).
 
 ## Identified components (level L2)
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
-- Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB Flash Simultaneous R/W". The device is described in the third-party archive listing only as a speech-recognition processor; the peripheral and electrical details below are recorded from an unverified third-party copy of the 49-page datasheet and are not confirmed by an available source. Datasheet: landing page only — full datasheet not available (third-party archive listing, 49 pages: link retired, source not reachable at 2026-12-08). Manufacturer page not found. Restoration data: VDD 2.4-3.6 V, 12 mA typical at 3 V, sleep under 20 uA, 14.32 MHz system clock from a 3.58 MHz crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
+- Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB [fonte](../../measures.json#F14-005) Flash Simultaneous R/W". The device is described in the third-party archive listing only as a speech-recognition processor; the peripheral and electrical details below are recorded from an unverified third-party copy of the 49-page datasheet and are not confirmed by an available source. Datasheet: landing page only — full datasheet not available (third-party archive listing, 49 pages: link retired, source not reachable at 2026-12-08). Manufacturer page not found. Restoration data: VDD 2.4-3.6 V [fonte](../../measures.json#RSC4128-001), 12 mA [fonte](../../measures.json#RSC4128-002) typical at 3 V [fonte](../../measures.json#F06-004), sleep under 20 uA [fonte](../../measures.json#RSC4128-003), 14.32 MHz [fonte](../../measures.json#RSC4128-004) system clock from a 3.58 MHz [fonte](../../measures.json#RSC4128-005) crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
 
 ## Imported values (fascicolo sources)
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
 - Vocabulary (fascicolo 17, p. 13, single source): about 40 terms, more than 50 combinable commands.
-- Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds per recorded message.
-- Speaker (fascicolo 25, p. 11, single source): 8 ohm impedance, about 0.25 W output power.
-- Speaking distance (fascicolo 33, p. 14, single source): about 60 cm ideal distance to speak to I-Droid01.
+- Recording (fascicoli 43 and 44, p. 15, single source per fascicolo): maximum 16 seconds [fonte](../../measures.json#F43-001) per recorded message.
+- Speaker (fascicolo 25, p. 11, single source): 8 ohm [fonte](../../measures.json#F25-001) impedance, about 0.25 W [fonte](../../measures.json#F25-002) output power.
+- Speaking distance (fascicolo 33, p. 14, single source): about 60 cm [fonte](../../measures.json#F33-001) ideal distance to speak to I-Droid01.
 
 ## Imported values (datasheet sources)
 
-- RSC-4128 (scheda RSC4128, p. 1): VDD 2.4-3.6 V; typical current 12 mA at 3 V; sleep under 20 uA; system clock 14.32 MHz from 3.58 MHz crystal.
+- RSC-4128 (scheda RSC4128, p. 1): VDD 2.4-3.6 V [fonte](../../measures.json#RSC4128-001); typical current 12 mA [fonte](../../measures.json#RSC4128-002) at 3 V [fonte](../../measures.json#F06-004); sleep under 20 uA [fonte](../../measures.json#RSC4128-003); system clock 14.32 MHz [fonte](../../measures.json#RSC4128-004) from 3.58 MHz [fonte](../../measures.json#RSC4128-005) crystal.
 
 ## Mounting location
 

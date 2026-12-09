@@ -5,6 +5,11 @@ title: Programming
 
 # Programming I-Droid01
 
+
+Measures on this page: 3 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 What the fascicoli teach about programming the robot, what they do not say, and which routes exist today to try it. Sources are the hosted fascicoli (level L1, source [23]); every factual statement below carries its fascicolo number. Short Italian quotations are reproduced verbatim.
 
 ## 1. What the fascicoli teach
@@ -43,7 +48,7 @@ Fascicolo 66 adds that the third CD contains "il nuovo firmware da installare a 
 
 ## 2. The Brain & Vision operating system
 
-Fascicolo 14 states that the B&V module contains a Freescale DragonBall i.MXL microprocessor at 150 MHz with 16 MB Flash and 16 MB RAM, and that "il sistema operativo installato su questo modulo è di tipo Linux embedded, in particolare dotato di kernel Linux 2.4 con appositi ampliamenti e alcune modifiche ad-hoc" (fascicolo 14, L1). The module is "necessario per la programmazione avanzata del robot" (fascicolo 14, L1).
+Fascicolo 14 states that the B&V module contains a Freescale DragonBall i.MXL microprocessor at 150 MHz [fonte](measures.json#F14-006) with 16 MB [fonte](measures.json#F14-007) Flash and 16 MB [fonte](measures.json#F14-007) RAM, and that "il sistema operativo installato su questo modulo è di tipo Linux embedded, in particolare dotato di kernel Linux 2.4 con appositi ampliamenti e alcune modifiche ad-hoc" (fascicolo 14, L1). The module is "necessario per la programmazione avanzata del robot" (fascicolo 14, L1).
 
 What the fascicoli say about loading a program onto the module:
 

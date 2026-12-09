@@ -5,6 +5,11 @@ title: Bench plan
 
 # Bench plan: order of work
 
+
+Measures on this page: 3 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Last updated: 2026-12-07.
 
 This page is the order in which to run the 24 open measurements. It is not the list (that is `measurement-form.html` and `bench-sheet.html`); it is the sequence, grouped by preparation so that two measurements needing the same disassembly are done in one sitting. No time, risk or preparation step is invented: where the corpus does not state it, the entry says so.
@@ -34,7 +39,7 @@ Preparation: battery pack removed from the robot and general switch off until a 
 - M2 - Bus line voltages at rest. Risk: low if probes are insulated. Time: 10 minutes. Instrument: multimeter in DC voltage mode, or oscilloscope DC-coupled. Power: yes (robot powered and idle). Expected: record the observed value; compare with battery group voltages. No declared value exists.
 - M3 - Bus line voltages under load. Risk: medium. Time: 20 minutes. Instrument: multimeter or oscilloscope. Power: yes (one motor at a time). Expected: record the observed value and the drop from M2. No declared value exists.
 
-What can go wrong: shorting the 7.5 V, 4.5 V or 3 V bus lines together or to ground; a probe slip on the pouch connector; a weak or wrong battery type changing the rails. Covered by: `repairs/measurement-plan.md`, "Before you touch anything" (battery removed until power required; pouch removed before probing; insulated probes; never short the rails; record battery type and charge state).
+What can go wrong: shorting the 7.5 V [fonte](measures.json#F23-003), 4.5 V [fonte](measures.json#F23-002) or 3 V [fonte](measures.json#F06-004) bus lines together or to ground; a probe slip on the pouch connector; a weak or wrong battery type changing the rails. Covered by: `repairs/measurement-plan.md`, "Before you touch anything" (battery removed until power required; pouch removed before probing; insulated probes; never short the rails; record battery type and charge state).
 
 ## Group B - Bus electronics on the Motherboard (no disassembly beyond opening the bus connector)
 
