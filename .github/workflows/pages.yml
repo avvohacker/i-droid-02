@@ -32,7 +32,7 @@ jobs:
           python-version: "3.x"
 
       - name: Install Python dependencies
-        run: python3 -m pip install --quiet pyyaml
+        run: python3 -m pip install --quiet pyyaml pypdf
 
       - name: Check search index freshness
         run: python3 tools/build_search_index.py --check
