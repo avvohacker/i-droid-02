@@ -102,6 +102,32 @@ class TestVerifyProseClaims(unittest.TestCase):
         self.assertEqual(report["counts"].get("contradicted", 0), 0)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_new_measure_without_source_is_no_source(self):
+        # Negative proof: a new physical measure with no source in the
+        # registry must land in no-source, not pass as a false alarm,
+        # duplicate or with-source, and must not fail the check.
+        _, measures, sources = _sentence_and_registry()
+        page = (
+            "---\nlayout: default\ntitle: Test\n---\n\n"
+            "The spare wheel of the robot is 77 mm wide.\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir(parents=True)
+            (docs / "test-page.md").write_text(page, encoding="utf-8")
+            report = check_pages(docs, measures, sources)
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "verify_prose_claims.py"),
+                 "--check", "--docs-dir", str(docs)],
+                capture_output=True, text=True)
+        hits = [r for r in report["results"] if r.get("claim") == "77 mm"]
+        self.assertEqual(len(hits), 1, report["results"])
+        self.assertEqual(hits[0]["verdict"], "unregistered")
+        self.assertEqual(hits[0].get("subgroup"), "no-source")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("unregistered-no-source: 1", proc.stdout)
+        self.assertIn("77 mm [no-source]", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

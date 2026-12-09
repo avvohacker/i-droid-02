@@ -3426,6 +3426,22 @@
       "qualifier": "max"
     },
     {
+      "id": "LMX9830-007",
+      "sigla": "LMX9830",
+      "grandezza": "radio band (ISM)",
+      "valore": "2.4",
+      "unità": "GHz",
+      "source_key": "LMX9830",
+      "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
+      "qualifier": ""
+    },
+    {
       "id": "MC68HC908AP64-001",
       "sigla": "MC68HC908AP64",
       "grandezza": "I/O supply voltage (nominal)",
@@ -3760,6 +3776,22 @@
       "datasheet_verdict": null,
       "no_page_reason": null,
       "qualifier": ""
+    },
+    {
+      "id": "PO2030N-012",
+      "sigla": "PO2030N",
+      "grandezza": "I/O supply voltage (max)",
+      "valore": "3.1",
+      "unità": "V",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
+      "qualifier": "max"
     },
     {
       "id": "RSC4128-001",

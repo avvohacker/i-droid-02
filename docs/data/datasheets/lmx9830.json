@@ -49,6 +49,14 @@
       "context": "theoretical maximum data rate over RFComm",
       "source_key": "LMX9830",
       "source_page": 1
+    },
+    {
+      "value": "2.4",
+      "unit": "GHz",
+      "page": 1,
+      "context": "radio band (ISM)",
+      "source_key": "LMX9830",
+      "source_page": 1
     }
   ]
 }

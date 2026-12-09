@@ -35,6 +35,33 @@ Verdicts, one per claim:
                    fails, exit code 1)
     prose          the sentence carries no verifiable number-plus-unit claim
 
+Every "unregistered" claim is also put in one of four groups ("subgroup"):
+
+    false-alarm    the sentence does not really state a unit-bearing fact
+                   about the robot: the word after the number is not a
+                   known physical unit (a URL fragment, a count of files,
+                   a proper name, and so on). These are read errors of the
+                   tool, not missing measures.
+    duplicate-unit the same measure is in the registry, but written in a
+                   different unit, or as one part of a multi-number
+                   registry value (one side of a dimension, one end of a
+                   range). There is nothing to add; the claim only needs a
+                   link to the measure it restates.
+    with-source    a real measure that has a source already in the
+                   registry. These are added to the registry with a
+                   document, page, and line, and must then verify as the
+                   other measures do.
+    no-source      a real measure with no source anywhere in the registry.
+                   It is listed, never added, and never removed from the
+                   page. Removing a sentence from the site is a maintainer
+                   decision, not a tool decision.
+
+The subgroup is decided by machine only where the rules are certain. A
+claim with a physical unit that matches no registry measure, in no unit
+conversion and no part of a larger value, falls in "no-source" if no part
+is named in the sentence, and also if the named part has no measure at all
+in the registry.
+
 A contradiction needs a strong link: the sentence must name the part (the
 exact part code, for example "LMX9830", or its module name) and the same
 quantity (for example it must say "supply voltage" near the number, as the
@@ -152,6 +179,7 @@ UNIT_ALIASES = {
     "centimetre": "cm", "centimeter": "cm", "centimetres": "cm",
     "centimeters": "cm", "cm": "cm",
     "metre": "m", "meter": "m", "metres": "m", "meters": "m", "m": "m",
+    "metri": "m", "centimetri": "cm", "millimetri": "mm",
     "milligram": "mg", "milligrams": "mg", "mg": "mg",
     "gram": "g", "grams": "g", "g": "g",
     "kilogram": "kg", "kilograms": "kg", "kg": "kg",
@@ -162,6 +190,8 @@ UNIT_ALIASES = {
     "second": "s", "seconds": "s", "secondi": "s", "sec": "s", "s": "s",
     "millisecond": "ms", "milliseconds": "ms", "ms": "ms",
     "microsecond": "us", "microseconds": "us", "us": "us",
+    "microsecondi": "us", "millisecondi": "ms", "nanosecondi": "ns",
+    "minuto": "min", "minuti": "min", "minute": "min", "minutes": "min",
     "nanosecond": "ns", "nanoseconds": "ns", "ns": "ns",
     "fps": "fps", "fotogrammi/s": "fps",
     "inch": "inch", "inches": "inch",
@@ -499,6 +529,216 @@ def claim_numbers_match(claim_number, measure):
     return bool(claim_canon & inside)
 
 
+# Units that state a physical or countable quantity of the robot. A word
+# after a number that is not in this set is not a measure claim at all.
+PHYSICAL_UNITS = {
+    "v", "ma", "ua", "mw", "uw", "a", "khz", "mhz", "ghz", "hz",
+    "kbps", "mbps", "mb/s", "kb", "mb", "gb", "byte", "bit",
+    "mm", "cm", "m", "nm", "um", "inch",
+    "s", "ms", "us", "ns", "min", "fps",
+    "dbm", "k/w", "mw/sr", "pix", "c", "deg",
+    "nf", "pf", "uf", "ohm", "w", "g", "kg", "mg",
+    "mv",
+    "canali", "viti", "batterie", "microfoni", "resistori", "sensori",
+    "emittenti", "ricevitori", "trasmettitori",
+}
+
+# Lines of a dimension list whose words name a quantity of the robot, not
+# the size of something else (a pixel size on a web page, a CSS width).
+WEB_SIZE_WORDS = ("pixel", "pixels", "tables", "table", "cards", "card",
+                  "css", "width:")
+
+
+def _converted_numbers(number):
+    """The same value in the other unit of a simple conversion pair.
+
+    Only exact, lossless conversions are used: metres to centimetres,
+    GHz to MHz, Mbps to kbps, inches to millimetres. A claim in one unit
+    is a duplicate of a registry measure in the other unit when the
+    converted numbers match exactly.
+    """
+    out = {}
+    try:
+        parts = [float(part) for part in canonical_number(number).split("-")]
+    except ValueError:
+        return out
+    if any(part <= 0 for part in parts):
+        return out
+    def fmt(values):
+        return "-".join(("%g" % value) for value in values)
+    out[("m", "cm")] = fmt([p * 100 for p in parts])
+    out[("cm", "m")] = fmt([p / 100 for p in parts])
+    out[("mm", "cm")] = fmt([p / 10 for p in parts])
+    out[("cm", "mm")] = fmt([p * 10 for p in parts])
+    out[("ghz", "mhz")] = fmt([p * 1000 for p in parts])
+    out[("mhz", "ghz")] = fmt([p / 1000 for p in parts])
+    out[("mbps", "kbps")] = fmt([p * 1000 for p in parts])
+    out[("kbps", "mbps")] = fmt([p / 1000 for p in parts])
+    out[("inch", "mm")] = fmt([round(p * 25.4, 6) for p in parts])
+    out[("mm", "inch")] = fmt([round(p / 25.4, 6) for p in parts])
+    out[("kg", "g")] = fmt([p * 1000 for p in parts])
+    out[("g", "kg")] = fmt([p / 1000 for p in parts])
+    out[("s", "ms")] = fmt([p * 1000 for p in parts])
+    out[("ms", "s")] = fmt([p / 1000 for p in parts])
+    out[("us", "ms")] = fmt([p / 1000 for p in parts])
+    out[("ms", "us")] = fmt([p * 1000 for p in parts])
+    out[("us", "s")] = fmt([p / 1000000 for p in parts])
+    return out
+
+
+def _is_range_value(value):
+    text = norm_text(str(value or ""))
+    return "-" in text or " to " in text
+
+
+def _component_of(sentence, number, unit, canon_unit, raw_text, index):
+    """A registry measure that already carries this number.
+
+    Covers the number inside a multi-number value: one side of a
+    dimension ("14.4 mm" inside "54.0 x 14.4 mm"), one end of a range
+    ("85 C" inside "-40 to 85 degC"), one component of a fraction
+    ("4.5 inch" inside "1/4.5 inch"), one side of a pixel array.
+    The sentence must name the part when the candidate measures are many.
+    When the number occurs in only one registry measure of this unit,
+    the link is already unique, so no part name is needed ("36.7 mm"
+    occurs only in the GDM1602H module dimensions).
+    """
+    by_claim, by_sigla = index
+    named = sentence_siglas(sentence, set(by_sigla))
+    if named:
+        candidates = []
+        for sigla in named:
+            candidates.extend(by_sigla.get(sigla, []))
+    else:
+        candidates = _all_measures(index)
+    claim_parts = canonical_number(number).split("-")
+    is_range_claim = len(claim_parts) > 1
+    found = []
+    for measure in candidates:
+        for reg_number, reg_unit, _m in measure_claims(measure):
+            if reg_unit != canon_unit:
+                continue
+            if reg_number == canonical_number(number):
+                continue
+            inside = {canonical_number(n) for n in _numbers_inside(measure)}
+            claim_canon = {canonical_number(p) for p in claim_parts}
+            if is_range_claim:
+                # A range claim restates a registry measure only when the
+                # whole range is that measure, or follows by a unit
+                # conversion handled elsewhere. Sharing one end is not
+                # enough: "40-41 cm" is not the single value "40 cm".
+                continue
+            if claim_canon & inside:
+                found.append(measure)
+    if named:
+        return found[0] if found else None
+    return found[0] if len(found) == 1 else None
+
+
+def _duplicate_match(sentence, number, unit, canon_unit, raw_text, index, page=""):
+    """The registry measure that this claim restates, in another form."""
+    converted = _converted_numbers(number)
+    for (from_unit, to_unit), conv_number in converted.items():
+        if from_unit != canon_unit:
+            continue
+        matches = index[0].get((conv_number, to_unit), [])
+        if matches:
+            return matches[0]
+    component = _component_of(sentence, number, unit, canon_unit, raw_text, index)
+    if component is not None:
+        return component
+    # Component of a range on a module page, or a single end of a range
+    # whose full registry value is unique for this number and unit. A
+    # single end of a range ("85 C" of "-40 to 85") restates the registry
+    # range, so it links to it, and the full range claim itself stays a
+    # separate claim.
+    if page.endswith(("bluetooth.md", "brain-and-vision.md", "motherboard.md",
+                      "head-controller.md", "base-controller.md",
+                      "arms-controller.md", "sources.md")):
+        claim_canon = {canonical_number(p) for p in canonical_number(number).split("-")}
+        range_hits = []
+        for measure in _all_measures(index):
+            if not _is_range_value(measure.get("valore", "")):
+                continue
+            for _reg_number, reg_unit, _m in measure_claims(measure):
+                if reg_unit != canon_unit:
+                    continue
+                inside = {canonical_number(n) for n in _numbers_inside(measure)}
+                if claim_canon <= inside and claim_canon != inside:
+                    range_hits.append(measure)
+        if len(range_hits) == 1:
+            return range_hits[0]
+    return _component_of(sentence, number, unit, canon_unit, raw_text, index)
+
+
+def _all_measures(index):
+    seen = {}
+    for measures in index[1].values():
+        for measure in measures:
+            seen[measure.get("id", id(measure))] = measure
+    return list(seen.values())
+
+
+def _has_source(sentence, number, unit, canon_unit, index):
+    """True when a named part has a measure for this quantity in the registry.
+
+    The source is the document already in the registry. When the named
+    part has no measure for the quantity, the claim has no source in the
+    registry and stays unregistered. A sentence that names no part can
+    never be shown to have a source.
+    """
+    by_claim, by_sigla = index
+    named = sentence_siglas(sentence, set(by_sigla))
+    if not named:
+        return False
+    sentence_tokens = tokens_of(sentence)
+    generic = {"range", "operating", "supply", "voltage", "rated"}
+    for sigla in named:
+        for measure in by_sigla.get(sigla, []):
+            overlap = (tokens_of(measure.get("grandezza", "")) & sentence_tokens) - generic
+            if not any(len(token) > 3 for token in overlap):
+                continue
+            for reg_number, reg_unit, _m in measure_claims(measure):
+                if reg_unit == canon_unit:
+                    return True
+    return False
+
+
+def unregistered_subgroup(sentence, number, unit, canon_unit, raw_text, index, page=""):
+    """One of false-alarm, duplicate-unit, with-source, no-source.
+
+    Order matters: a claim is first checked for being a real measure
+    claim, then for being a restatement of a registry measure, then for
+    having a named part with a source in the registry.
+    """
+    if canon_unit not in PHYSICAL_UNITS:
+        return "false-alarm", None
+    folded = ascii_fold(sentence)
+    if canon_unit == "min":
+        # Bench durations and estimates are planning numbers, not robot
+        # measures.
+        return "false-alarm", None
+    if canon_unit == "s" and any(word in folded for word in (
+            "poll", "timeout", "wait", "bench")):
+        return "false-alarm", None
+    if canon_unit == "c" and any(word in folded for word in ("sha256", "ddi")):
+        # A letter of a hash or of a document code, not a temperature.
+        return "false-alarm", None
+    if canon_unit == "pix" and any(word in folded for word in WEB_SIZE_WORDS):
+        # A web page size, not a sensor resolution: "a card under 600
+        # pixels" is a layout rule of the site, not a robot measure.
+        if "sensor" not in folded and "cmos" not in folded and "image" not in folded:
+            return "false-alarm", None
+    if unit.startswith("/") or "%" in unit and canonical_number(number).startswith("0"):
+        return "false-alarm", None
+    duplicate = _duplicate_match(sentence, number, unit, canon_unit, raw_text, index, page)
+    if duplicate is not None:
+        return "duplicate-unit", duplicate
+    if _has_source(sentence, number, unit, canon_unit, index):
+        return "with-source", None
+    return "no-source", None
+
+
 def classify_claim(sentence, number, unit, canon_unit, raw_text, index):
     """Return (verdict, matched measures, detail) for one claim."""
     by_claim, by_sigla = index
@@ -655,6 +895,17 @@ def check_pages(docs_dir, measures, sources_registry):
                         "measure_ids": [m.get("id") for m in matched],
                         "detail": detail,
                     }
+                    if verdict == "unregistered":
+                        subgroup, duplicate = unregistered_subgroup(
+                            sentence, number, unit, canon_unit, raw_text, index, rel)
+                        result["subgroup"] = subgroup
+                        if duplicate is not None:
+                            result["detail"] = (
+                                f"duplicate of registry measure {duplicate.get('id')}: "
+                                f"{duplicate.get('valore')} {duplicate.get('unità')} "
+                                f"({duplicate.get('grandezza')}, {duplicate.get('sigla')})")
+                            result["measure_ids"] = [duplicate.get("id")]
+                        counts[subgroup] += 1
                     results.append(result)
                     counts[verdict] += 1
             else:
@@ -708,6 +959,8 @@ def main():
     print(f"Sentences examined: {report['sentences']}")
     print(f"verified: {counts.get('verified', 0)}")
     print(f"unregistered: {counts.get('unregistered', 0)}")
+    for group in ("false-alarm", "duplicate-unit", "with-source", "no-source"):
+        print(f"  unregistered-{group}: {counts.get(group, 0)}")
     print(f"contradicted: {counts.get('contradicted', 0)}")
     print(f"prose (no number-plus-unit claim; counted apart, never hidden): {report['prose']}")
 
@@ -720,11 +973,20 @@ def main():
 
     unregistered = [r for r in report["results"] if r["verdict"] == "unregistered"]
     if unregistered:
+        print("\nUnregistered groups (one example per group):")
+        for group in ("false-alarm", "duplicate-unit", "with-source", "no-source"):
+            example = next((r for r in unregistered if r.get("subgroup") == group), None)
+            if example is not None:
+                print(f"  {group}: {example['page']}:{example['line']}: "
+                      f"{example.get('claim', '')} — {example['sentence'][:140]}")
         print("\nUnregistered claims (page states a number+unit with no "
               "matching measure in the registry; work to do, not a failure):")
         for item in unregistered:
             print(f"  {item['page']}:{item['line']}: {item['sentence']}")
-            print(f"    missing measure: {item.get('claim', '')}")
+            suffix = f" [{item['subgroup']}]" if item.get("subgroup") else ""
+            print(f"    missing measure: {item.get('claim', '')}{suffix}")
+            if item.get("detail"):
+                print(f"    link: {item['detail']}")
 
     if args.check and contradicted:
         sys.exit(1)
