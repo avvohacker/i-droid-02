@@ -64,6 +64,9 @@ jobs:
       - name: Check measures.json is up to date
         run: python3 tools/build_measures_json.py --check
 
+      - name: Check source files are recorded
+        run: python3 tools/record_source_files.py --check
+
       - name: Check assembly.md is up to date
         run: python3 tools/build_assembly.py --check
 

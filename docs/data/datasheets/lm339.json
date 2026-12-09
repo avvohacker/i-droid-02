@@ -1,0 +1,22 @@
+{
+  "sigle": "LM339",
+  "source": "lm339.json",
+  "measurements": [
+    {
+      "value": "2-30",
+      "unit": "V",
+      "page": 1,
+      "context": "supply voltage (LM339)",
+      "source_key": "LM339",
+      "source_page": 1
+    },
+    {
+      "value": "2-36",
+      "unit": "V",
+      "page": 1,
+      "context": "supply voltage (B version)",
+      "source_key": "LM339",
+      "source_page": 1
+    }
+  ]
+}

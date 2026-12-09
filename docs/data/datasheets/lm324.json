@@ -1,0 +1,22 @@
+{
+  "sigle": "LM324",
+  "source": "lm324.json",
+  "measurements": [
+    {
+      "value": "3-30",
+      "unit": "V",
+      "page": 6,
+      "context": "supply voltage range (LM324)",
+      "source_key": "LM324",
+      "source_page": 6
+    },
+    {
+      "value": "3-36",
+      "unit": "V",
+      "page": 1,
+      "context": "supply voltage range (B, BA versions)",
+      "source_key": "LM324",
+      "source_page": 1
+    }
+  ]
+}

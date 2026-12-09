@@ -55,7 +55,7 @@ Companion page: [numeric-audit.md](numeric-audit.html).
   gives QVDD 1.70-1.90 V at 150 MHz and 1.80-2.00 V at 200 MHz. The hardware
   pages now cite the page-3 headline range 1.7-1.9 V; the 200 MHz table row
   is recorded here because a single headline range does not cover it.
-- Measure source pages: all 261 measures carry `source_key` and
+- Measure source pages: all 269 measures carry `source_key` and
   `source_page` in their JSON cards and in `docs/measures.json`
   (see `tools/verify_measure_pages.py`). For 22 of the 194 fascicolo
   measures the same quantity is also stated in a datasheet already in this
@@ -67,6 +67,18 @@ Companion page: [numeric-audit.md](numeric-audit.html).
   covers the quantity, or the quantity belongs to a component for which this
   repository holds no datasheet (motors, encoders, microphones, speaker,
   ultrasonic pair, keypad). Do not fill these pages by guesswork.
+- Public datasheets downloaded this round and recorded in
+  `docs/data/sources-files.json` (bytes, sha256, pages, text safety) by
+  `tools/record_source_files.py`: LM35, LM324 and LM339 (TI, public PDF).
+  Their measures are now in `docs/data/datasheets/` and verify on the page
+  (`ok`). The TSOP32238 file already in `sources/` is the Vishay TSOP322
+  family datasheet, so no second copy was added. Searched but not
+  downloaded, recorded as `metadata-only` with a reason: ChinaSound
+  CUR10G1A-40 and CUT10G1A-40 (no public PDF for the exact part numbers),
+  and the motor+encoder units, microphones and speaker (no manufacturer
+  part number is stated anywhere, so no datasheet surface exists). The LM35
+  confirms no fascicolo measure directly: the only temperature-sensor
+  fascicolo measures are screw counts for its mounting.
 - Cited NXP datasheet URLs (MC68HC908AP64, MC9S08GB60, MC9328MXL) return
   HTTP 404; values were re-verified against public mirrors and confirmed. The
   cited URLs should be updated to working mirrors in a separate link-health

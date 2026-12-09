@@ -76,7 +76,7 @@ Occurrences:
 
 ### Measures in the measurement plan
 
-Values found: 10 measures, 14 measures, 172 measures, 194 measures, 20 measures, 24 measures, 261 measures.
+Values found: 10 measures, 14 measures, 172 measures, 194 measures, 20 measures, 24 measures, 269 measures.
 
 Reason: Single value (14 measures, M1 to M14); no differing occurrence.
 
@@ -85,7 +85,7 @@ Occurrences:
 - `bench-plan.md:12` - `14 measures` - Estimated bench time for the 14 measures that carry a declared time in `repairs/measurement-plan.md`: about 5 hours (300 minutes). The 10 FIELD-* measures carry no declared time in the corpus, so no time is assigned to them and no total for all 24 is stated; the mean declared time per measure among the 14 is about 21 minutes (300 / 14).
 - `bench-plan.md:27` - `24 measures` - Total: 24 measures (3 + 4 + 1 + 4 + 2 + 10).
 - `bench-plan.md:93` - `10 measures` - What can go wrong: an unknown pinout raises the risk of shorting a pin or applying an external voltage to it; no per-module probe procedure exists in the corpus. The general rules apply (do not apply an external voltage to any pin; measure only; measure only), but specific failure modes for these 10 measures are not covered in the corpus.
-- `research/gaps.md:58` - `261 measures` - - Measure source pages: all 261 measures carry `source_key` and
+- `research/gaps.md:58` - `269 measures` - - Measure source pages: all 269 measures carry `source_key` and
 - `research/gaps.md:65` - `172 measures` - 172 measures stay `no-page`, each with a `no_page_reason` on its JSON card:
 - `research/measure-coverage.md:8` - `194 measures` - Coverage of the 194 measures recorded in `docs/data/fascicoli/*.json` against the
 - `research/measure-coverage.md:25` - `20 measures` - Classification of 20 measures chosen from different fascicoli, searched across

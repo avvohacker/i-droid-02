@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "sources_dir": "sources/",
+  "files": [
+    {
+      "file": "sources/arm920t.pdf",
+      "bytes": 2222868,
+      "sha256": "65199edd00518c20348580b5dc7f17c0e7855a5f0511cc14198b1db41b4713b6",
+      "status": "downloaded",
+      "pages": 350,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/gdm1602h.pdf",
+      "bytes": 473561,
+      "sha256": "61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6",
+      "status": "downloaded",
+      "pages": 1,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/lm324.pdf",
+      "bytes": 3960013,
+      "sha256": "0bab94efe643ef3e09a32e4415fc8e4262611e82043dbd04da077f9f3113b5c9",
+      "status": "downloaded",
+      "pages": 65,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/lm339.pdf",
+      "bytes": 2549986,
+      "sha256": "7e3a0db6ff596fd4b4bf93561ca1155578c886ff0c9a7d2f4b319eca38d6583e",
+      "status": "downloaded",
+      "pages": 54,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/lm35.pdf",
+      "bytes": 1416803,
+      "sha256": "889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1",
+      "status": "downloaded",
+      "pages": 38,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/lmx9830.pdf",
+      "bytes": 2303707,
+      "sha256": "1a3882339829de60947cb29fe9db3d4ef9362b8bd3c93225dd58f38d962b47d4",
+      "status": "downloaded",
+      "pages": 55,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/mc68hc908ap64.pdf",
+      "bytes": 1992435,
+      "sha256": "278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2",
+      "status": "downloaded",
+      "pages": 322,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/mc9328mxl.pdf",
+      "bytes": 1604945,
+      "sha256": "a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4",
+      "status": "downloaded",
+      "pages": 86,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/mc9s08gb60.pdf",
+      "bytes": 1346157,
+      "sha256": "2c965e29c88c08c1d1bd26c1a28fc13664ea187dd0ff60d0e782b4e1ccb96a91",
+      "status": "downloaded",
+      "pages": 290,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/po2030n.pdf",
+      "bytes": 125333,
+      "sha256": "ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945",
+      "status": "downloaded",
+      "pages": 9,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/rsc4128.pdf",
+      "bytes": 711843,
+      "sha256": "1246f159325eb692f949c689e2e16a7da5c1a20ca0c19da319b2cb384882935a",
+      "status": "downloaded",
+      "pages": 49,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/tsal6400.pdf",
+      "bytes": 102832,
+      "sha256": "b0442bb4bee3eee052c73289c0af3b69d309b63fae05b4fd4c898bb20ba4425f",
+      "status": "downloaded",
+      "pages": 5,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/tsal7600.pdf",
+      "bytes": 98754,
+      "sha256": "adbea8ea75a66f35e2e5768bae58f416341fe6a878e80059041c410de9d46527",
+      "status": "downloaded",
+      "pages": 5,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/tsop32238.pdf",
+      "bytes": 256613,
+      "sha256": "4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24",
+      "status": "downloaded",
+      "pages": 8,
+      "text_extractable": true
+    }
+  ],
+  "metadata_only": [
+    {
+      "sigla": "CUR10G1A-40",
+      "manufacturer": "ChinaSound (Changzhou China Sound Electronics)",
+      "role": "40 kHz ultrasonic receiver, Base controller",
+      "status": "metadata-only",
+      "reason": "No public datasheet found: searches for the exact part number return only generic 40 kHz ultrasonic listings and other models (e.g. UC10-TR40ASP); no PDF for CUR10G1A-40 was reachable. Treated as not reachable in any downloadable form.",
+      "url_searched": "https://www.procureinc.com/manufacturer/Chinasound_Electronics"
+    },
+    {
+      "sigla": "CUT10G1A-40",
+      "manufacturer": "ChinaSound (Changzhou China Sound Electronics)",
+      "role": "40 kHz ultrasonic transmitter, Base controller",
+      "status": "metadata-only",
+      "reason": "No public datasheet found: searches for the exact part number return only generic 40 kHz ultrasonic listings and other models; no PDF for CUT10G1A-40 was reachable. Treated as not reachable in any downloadable form.",
+      "url_searched": "https://www.procureinc.com/manufacturer/Chinasound_Electronics"
+    },
+    {
+      "sigla": "Motor + Encoder (no part number)",
+      "manufacturer": "not identified",
+      "role": "DC gearmotors with optical encoder circuit (head, arms, base)",
+      "status": "metadata-only",
+      "reason": "No manufacturer part number is stated anywhere in the repository sources (RoboTech slides say only 'Motors and Encoders'), so no datasheet surface exists to search. A document may exist with the parts as spares, but it is not reachable: no model, no file.",
+      "url_searched": null
+    },
+    {
+      "sigla": "Microphone (Sound Follower / Voice, no part number)",
+      "manufacturer": "not identified",
+      "role": "microphones for sound localisation and speech recognition",
+      "status": "metadata-only",
+      "reason": "No manufacturer part number is stated in the repository sources; the microphones are named only as 'Microphone for Sound Follower module'. Without a model there is no datasheet to download.",
+      "url_searched": null
+    },
+    {
+      "sigla": "Speaker (no part number)",
+      "manufacturer": "not identified",
+      "role": "torso speaker, Voice module (8 ohm, about 0.25 W)",
+      "status": "metadata-only",
+      "reason": "No manufacturer part number is stated in the repository sources; fascicolo 25 gives only 8 ohm and about 0.25 W. Without a model there is no datasheet to download.",
+      "url_searched": null
+    }
+  ]
+}

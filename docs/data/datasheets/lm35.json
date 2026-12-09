@@ -1,0 +1,38 @@
+{
+  "sigle": "LM35",
+  "source": "lm35.json",
+  "measurements": [
+    {
+      "value": "10",
+      "unit": "mV/°C",
+      "page": 1,
+      "context": "linear scale factor",
+      "source_key": "LM35",
+      "source_page": 1
+    },
+    {
+      "value": "4-30",
+      "unit": "V",
+      "page": 1,
+      "context": "operating supply voltage range",
+      "source_key": "LM35",
+      "source_page": 1
+    },
+    {
+      "value": "60",
+      "unit": "μA",
+      "page": 1,
+      "context": "supply current (less than)",
+      "source_key": "LM35",
+      "source_page": 1
+    },
+    {
+      "value": "-55 to 150",
+      "unit": "°C",
+      "page": 1,
+      "context": "rated temperature range",
+      "source_key": "LM35",
+      "source_page": 1
+    }
+  ]
+}
