@@ -73,6 +73,12 @@ jobs:
       - name: Check source files verifier test
         run: python3 -m unittest tools.test_source_files
 
+      - name: Check prose claims against the registries
+        run: python3 tools/verify_prose_claims.py --check
+
+      - name: Check prose claims verifier test
+        run: python3 -m unittest tools.test_prose_claims
+
       - name: Check assembly.md is up to date
         run: python3 tools/build_assembly.py --check
 
