@@ -1450,7 +1450,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 82 | | Sections in the search index | 620 | | Structured fascicolo cards | 72 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1156 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 82 | | Sections in the search index | 620 | | Structured fascicolo cards | 73 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1155 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -4074,7 +4074,7 @@
   {
     "page": "research/sources-wanted.html",
     "title": "Missing fascicoli",
-    "text": "- Fascicolo 15: subject and attached parts unknown. Searched: http://win.adrirobot.it/id_01/istruzioni/ (direct PDF probes for Fascicolo_15-pagine_*.pdf), http://win.adrirobot.it/id_01/fase_1..9/, https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01, https://paranormalgroup.forumfree.it/?t=59915243, web search for \"i-Droid 01 fascicolo 15\". Found: no trace. no trace. - Fascicolo 28: subject known (Motherboard installation), attached parts unknown. Searched: http://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Display.pdf (mentions \"montaggio fino a Motherboard (fascicolo 28)\"), direct PDF probes for Fascicolo_28-pagine_*.pdf (all HTTP 404), web search for \"i-Droid 01 fascicolo 28\". Found: the fascicolo exists and its subject is stated, but no scanned copy is hosted. exists but not accessible. - Fascicolo 29: subject and attached parts unknown. Searched: direct PDF probes for Fascicolo_29-pagine_*.pdf, http://win.adrirobot.it/id_01/moduli/arms/scheda_arms.htm, http://win.adrirobot.it/id_01/principale/id_01.htm, web search for \"i-Droid 01 fascicolo 29\". Found: no trace. no trace.",
+    "text": "- Fascicolo 15: subject and attached parts unknown. Searched: http://win.adrirobot.it/id_01/istruzioni/ (direct PDF probes for Fascicolo_15-pagine_*.pdf), http://win.adrirobot.it/id_01/fase_1..9/, https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01, web search for \"i-Droid 01 fascicolo 15\". Found: PDF exists at http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf (HTTP 200, 10 pages, pages 05-16). Text not extractable with available tools; no measurements registered. JSON entry created in docs/data/fascicoli/15.json. - Fascicolo 28: subject known (Motherboard installation), attached parts unknown. Searched: http://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Display.pdf (mentions \"montaggio fino a Motherboard (fascicolo 28)\"), direct PDF probes for Fascicolo_28-pagine_*.pdf (all HTTP 404), web search for \"i-Droid 01 fascicolo 28\". Found: the fascicolo exists and its subject is stated (\"Motherboard installation\"), but no scanned copy is hosted. Exists but not accessible. - Fascicolo 29: subject and attached parts unknown. Searched: direct PDF probes for Fascicolo_29-pagine_*.pdf, http://win.adrirobot.it/id_01/moduli/arms/scheda_arms.htm, http://win.adrirobot.it/id_01/principale/id_01.htm, web search for \"i-Droid 01 fascicolo 29\". Found: no trace. (From presentation page table: \"29 |R uota con numero 1, ruota con numero 2, ruota con numero 3, albero con due ruote dentate (con numero 4), albero con vite senza fine e puleggia, ruota con numero 5, ruota con numero 7 |08/03/2006 |\", suggesting wheels topic. No scanned copy found.)",
     "anchor": "missing-fascicoli",
     "area": "ricerca",
     "page_title": "Sources wanted"
@@ -4146,7 +4146,7 @@
   {
     "page": "research/sources-wanted.html",
     "title": "Component sigle extracted (2026-12-07)",
-    "text": "Extracted 21 component sigles of at least five characters from the fascicoli and hardware cards: ARM920T, CUR10G1A-40, CUT10G1A-40, GDM1602H, HD44780-compatible, LMX9830, LMX9830A, MC68HC908AP, MC68HC908AP64, MC68HC908AP8, MC9328MXL, MC9S08GB, MC9S08GB60, MC9S08GT16, P02030NC, PO2030N, SP2030x, RSC-4128, TSAL6400, TSAL7600, TSOP32238. Sigle status after the 2026-12-08 datasheet pass is in the table below. LMX9830 (source 25) and MC68HC908AP64 (source 26) were already saved; the remaining statuses are recorded per sigle.",
+    "text": "Extracted 21 component sigles of at least five characters from the fascicoli and hardware cards: ARM920T, CUR10G1A-40, CUT10G1A-40, GDM1602H, HD44780-compatible, LMX9830, LMX9830A, MC68HC908AP, MC68HC908AP64, MC68HC908AP8, MC9328MXL, MC9S08GB, MC9S08GB60, MC9S08GT16, P02030NC, PO2030N, SP2030x, RSC-4128, TSAL6400, TSAL7600, TSOP32238. Sigles status after the 2026-12-08 datasheet pass is in the table below.",
     "anchor": "component-sigle-extracted-2026-12-07",
     "area": "ricerca",
     "page_title": "Sources wanted"
@@ -4570,7 +4570,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 82. - Sections in the client-side search index: 620. - Internal relative links checked: 1156; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 72 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 350; without source (senza fonte): 34. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 82. - Sections in the client-side search index: 620. - Internal relative links checked: 1155; broken: 0. - Orphan pages (not linked from any Markdown file): 1. - Structured fascicolo cards: 73 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 350; without source (senza fonte): 34. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
