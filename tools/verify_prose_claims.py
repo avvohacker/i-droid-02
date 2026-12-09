@@ -718,6 +718,14 @@ def main():
             print(f"  {item['page']}:{item['line']}: {item['sentence']}")
             print(f"    claim: {item.get('claim', '')}; registry: {item['detail']}")
 
+    unregistered = [r for r in report["results"] if r["verdict"] == "unregistered"]
+    if unregistered:
+        print("\nUnregistered claims (page states a number+unit with no "
+              "matching measure in the registry; work to do, not a failure):")
+        for item in unregistered:
+            print(f"  {item['page']}:{item['line']}: {item['sentence']}")
+            print(f"    missing measure: {item.get('claim', '')}")
+
     if args.check and contradicted:
         sys.exit(1)
 
