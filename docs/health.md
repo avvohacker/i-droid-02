@@ -15,7 +15,7 @@ Counts grow only when a source is actually checked and recorded; absence from a 
 | Sections in the search index | 619 |
 | Structured fascicolo cards | 72 |
 | Measurements with value, unit and page | 194 |
-| Measurements compared by the control | 266 |
+| Measurements compared by the control | 267 |
 | Citations total | 224 |
 | Citations verified | 224 |
 | Internal relative links checked | 292 |

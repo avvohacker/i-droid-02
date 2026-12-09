@@ -137,6 +137,9 @@ LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 CODE_RE = re.compile(r"`([^`]*)`")
 HTML_RE = re.compile(r"<[^>]+>")
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+# A page citation such as "p. 1" or "pp. 1-2" must not end a sentence, or
+# the part code in the same line is lost. Protect it before splitting.
+PAGE_CITE_RE = re.compile(r"\b(pp|p)\.\s", re.IGNORECASE)
 
 SHA256_RE = re.compile(r"sha256\s*[:#]?\s*([0-9a-f]{64})", re.IGNORECASE)
 # e.g. "sources/lmx9830.pdf (2,303,707 bytes, ... 55 pages"
@@ -145,7 +148,7 @@ BYTES_PAGES_RE = re.compile(
     r"(?:[^\n]{0,120}?(\d+)\s*pages)?")
 
 NUMBER_UNIT_RE = re.compile(
-    r"(?<![\w.])(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)"
+    r"(?<![\w.])([-+]?\d+(?:[.,]\d+)?(?:\s*(?:to|[-–—])\s*[-+]?\d+(?:[.,]\d+)?)?)"
     r"\s*([A-Za-zµμΩ°/%]+(?:/[A-Za-z0-9µμΩ°%]+)?)")
 
 STOP_UNITS = {
@@ -302,6 +305,7 @@ def norm_text(text):
     value = value.replace("–", "-").replace("—", "-").replace("−", "-")
     value = value.replace("×", "x").replace("µ", "u").replace("μ", "u")
     value = value.replace(",", ".")
+    value = re.sub(r"\+(\d)", r"\1", value)
     value = re.sub(r"(\d)\s+to\s+(\d)", r"\1-\2", value)
     value = re.sub(r"(\d)\s+a\s+(\d)", r"\1-\2", value)
     value = re.sub(r"\s+", " ", value.lower()).strip()
@@ -319,15 +323,80 @@ def canonical_unit(unit):
     return UNIT_ALIASES.get(raw, raw)
 
 
-def canonical_number(num):
-    text = norm_text(num).replace(" ", "")
-    parts = text.split("-")
+def _range_parts(number):
+    """Canonical parts of a range claim, with the sign of each end kept.
+
+    A range such as "-40 to 85" becomes ("-40", "85"). A single number
+    stays a one-tuple. "-30 to 40" becomes ("-30", "40").
+    """
+    text = norm_text(number)
+    parts = []
+    for part in text.split("-"):
+        part = part.strip().lstrip("+")
+        if not part:
+            continue
+        parts.append(part)
+    # A leading minus was lost by the split above ("-40-85" -> ["", "40",
+    # "85"]); restore it on the first end when the raw text starts with it.
+    if text.startswith("-") and parts and not parts[0].startswith("-"):
+        parts[0] = "-" + parts[0]
     out = []
     for part in parts:
+        part = part.lstrip("+")
+        sign = ""
+        if part.startswith("-"):
+            sign, part = "-", part[1:]
         if "." in part:
             part = part.rstrip("0").rstrip(".")
-        out.append(part)
-    return "-".join(out)
+        out.append(sign + part)
+    return tuple(out)
+
+
+def canonical_number(num):
+    return "-".join(_range_parts(num))
+
+
+def _range_endpoints(number):
+    """The two ends of a range claim as canonical strings, or None."""
+    parts = _range_parts(number)
+    return parts if len(parts) == 2 else None
+
+
+def _registry_range_parts(measure):
+    """The two ends of a registry range value, or None for a single value.
+
+    Registry values write a range as "-40 to 85" or "1.7-3.3". Both
+    forms split into two signed ends here.
+    """
+    value = str(measure.get("valore", ""))
+    match = re.search(
+        r"([-+]?\d+(?:[.,]\d+)?)\s*(?:to|[-–—])\s*([-+]?\d+(?:[.,]\d+)?)", value)
+    if not match:
+        return None
+    ends = []
+    for group in match.groups():
+        raw = group.replace(",", ".").lstrip("+")
+        sign = ""
+        if raw.startswith("-"):
+            sign, raw = "-", raw[1:]
+        if "." in raw:
+            raw = raw.rstrip("0").rstrip(".")
+        ends.append(sign + raw)
+    return tuple(ends)
+
+
+def _abs_range_key(number):
+    """A range key with each end stripped of its sign.
+
+    A page range "-40 to 85 C" and a registry range "-40 to 85 degC"
+    must meet even though the page drops the minus sign in the claim text
+    ("40-85") and the registry keeps it ("-40"). Comparing absolute ends
+    is safe here: a no-source range has no registry range at all, and a
+    contradicted verdict still needs the part code and the same quantity
+    family, which `classify_claim` checks first.
+    """
+    parts = _range_parts(number)
+    return tuple(p.lstrip("-") for p in parts)
 
 
 def is_number_token(token):
@@ -347,7 +416,9 @@ def sentences_of(text):
 
     Table rows (lines starting with a pipe) are data rows, not sentences:
     they are returned separately so the caller can count them apart.
+    Page citations ("p. 1", "pp. 1-2") do not end a sentence.
     """
+    text = PAGE_CITE_RE.sub(lambda mk: mk.group(1) + "\u0001", text)
     text = FRONTMATTER_RE.sub("", text, count=1)
     kept = []
     table_rows = 0
@@ -372,13 +443,13 @@ def sentences_of(text):
         parts = SENTENCE_RE.split(buffer)
         if len(parts) > 1:
             for part in parts[:-1]:
-                part = part.strip()
+                part = part.replace("\u0001", ". ").strip()
                 if part:
                     sentences.append((start_line, part))
             buffer = parts[-1].strip()
             start_line = lineno
     if buffer.strip():
-        sentences.append((start_line, buffer.strip()))
+        sentences.append((start_line, buffer.replace("\u0001", ". ").strip()))
     return sentences, table_rows
 
 
@@ -415,7 +486,7 @@ def measure_claims(measure):
     low = value.strip().lower()
     if low in ("", "null", "none"):
         return []
-    num_match = re.search(r"-?\d+(?:[.,]\d+)?(?:\s*[-–—]\s*-?\d+(?:[.,]\d+)?)?", value)
+    num_match = re.search(r"-?\d+(?:[.,]\d+)?(?:\s*(?:to|[-–—])\s*-?\d+(?:[.,]\d+)?)?", value)
     if not num_match:
         return []
     number = num_match.group(0)
@@ -438,7 +509,12 @@ def measure_claims(measure):
 
 
 def build_registry_index(measures):
-    """Index measures by (canonical number, canonical unit) and by sigla."""
+    """Index measures by (canonical number, canonical unit) and by sigla.
+
+    A range value is also indexed under its unsigned ends, so a page
+    range "40-85 C" (the minus sign is read as the range separator)
+    meets the registry range "-40 to 85 degC".
+    """
     by_claim = {}
     by_sigla = {}
     for measure in measures:
@@ -446,6 +522,10 @@ def build_registry_index(measures):
         by_sigla.setdefault(sigla, []).append(measure)
         for number, unit, item in measure_claims(measure):
             by_claim.setdefault((number, unit), []).append(item)
+            ends = _range_endpoints(number)
+            if ends is not None:
+                key = ("-".join(p.lstrip("-") for p in ends), unit)
+                by_claim.setdefault(key, []).append(item)
     return by_claim, by_sigla
 
 
@@ -523,7 +603,21 @@ def _numbers_inside(measure):
 
 def claim_numbers_match(claim_number, measure):
     """True when the page number appears inside the registry value, even as
-    one component (e.g. "5.6" inside "6.0 x 6.95 x 5.6 mm")."""
+    one component (e.g. "5.6" inside "6.0 x 6.95 x 5.6 mm").
+
+    A range claim matches only when both ends match the registry range
+    (ends compared without their sign, as in `_abs_range_key`). Sharing
+    one end is not enough: "30-40" is not the range "-30 to 40" read as
+    a component, and "40-41" is not the single value "40".
+    """
+    claim_parts = _range_parts(claim_number)
+    if len(claim_parts) == 2:
+        reg_ends = _registry_range_parts(measure)
+        if reg_ends is None:
+            return False
+        claim_abs = tuple(p.lstrip("-") for p in claim_parts)
+        reg_abs = tuple(p.lstrip("-") for p in reg_ends)
+        return claim_abs == reg_abs
     claim_canon = {canonical_number(part) for part in claim_number.split("-")}
     inside = {canonical_number(n) for n in _numbers_inside(measure)}
     return bool(claim_canon & inside)
@@ -611,7 +705,7 @@ def _component_of(sentence, number, unit, canon_unit, raw_text, index):
             candidates.extend(by_sigla.get(sigla, []))
     else:
         candidates = _all_measures(index)
-    claim_parts = canonical_number(number).split("-")
+    claim_parts = _range_parts(number)
     is_range_claim = len(claim_parts) > 1
     found = []
     for measure in candidates:
@@ -652,19 +746,16 @@ def _duplicate_match(sentence, number, unit, canon_unit, raw_text, index, page="
     # single end of a range ("85 C" of "-40 to 85") restates the registry
     # range, so it links to it, and the full range claim itself stays a
     # separate claim.
-    if page.endswith(("bluetooth.md", "brain-and-vision.md", "motherboard.md",
-                      "head-controller.md", "base-controller.md",
-                      "arms-controller.md", "sources.md")):
-        claim_canon = {canonical_number(p) for p in canonical_number(number).split("-")}
+    if len(_range_parts(number)) == 2:
+        claim_abs = _abs_range_key(number)
         range_hits = []
         for measure in _all_measures(index):
-            if not _is_range_value(measure.get("valore", "")):
+            if _registry_range_parts(measure) is None:
                 continue
-            for _reg_number, reg_unit, _m in measure_claims(measure):
+            for reg_number, reg_unit, _m in measure_claims(measure):
                 if reg_unit != canon_unit:
                     continue
-                inside = {canonical_number(n) for n in _numbers_inside(measure)}
-                if claim_canon <= inside and claim_canon != inside:
+                if _abs_range_key(reg_number) == claim_abs:
                     range_hits.append(measure)
         if len(range_hits) == 1:
             return range_hits[0]
@@ -752,11 +843,16 @@ def classify_claim(sentence, number, unit, canon_unit, raw_text, index):
     # a sheer dimension string such as "6.0 x 6.95 x 5.6". It never
     # verifies a range: "1.7 V" inside the range "1.7-1.9 V" states a
     # different claim than the registry states.
+    # Exception: a full page range that matches a registry range end for
+    # end (signs ignored) verifies. "-40 to 85 C" and "-40 to 85 degC"
+    # are the same claim; the sign is a printing detail, not a value.
     for sigla in named:
         for measure in by_sigla.get(sigla, []):
             if len(_numbers_inside(measure)) < 2:
                 continue
-            if "-" in str(measure.get("valore", "")) or "to" in norm_text(str(measure.get("valore", ""))):
+            if _registry_range_parts(measure) is not None and len(key[0].split("-")) < 2:
+                # A single number inside a registry range states a
+                # different claim than the range itself.
                 continue
             if claim_numbers_match(key[0], measure):
                 for reg_number, reg_unit, _m in measure_claims(measure):
@@ -774,8 +870,12 @@ def classify_claim(sentence, number, unit, canon_unit, raw_text, index):
             if not sentence_has_family(sentence, family):
                 continue
             for reg_number, reg_unit, _m in measure_claims(measure):
-                if reg_unit == canon_unit and reg_number != key[0]:
-                    candidates.append((measure, reg_number))
+                if reg_unit != canon_unit or reg_number == key[0]:
+                    continue
+                if len(_range_parts(key[0])) == 2 and _registry_range_parts(measure) is not None:
+                    if _abs_range_key(key[0]) == _abs_range_key(reg_number):
+                        continue
+                candidates.append((measure, reg_number))
     if candidates:
         # Prefer the candidate whose quantity words the sentence shares.
         best = None

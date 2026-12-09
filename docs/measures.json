@@ -3490,6 +3490,22 @@
       "qualifier": ""
     },
     {
+      "id": "MC68HC908AP64-004",
+      "sigla": "MC68HC908AP64",
+      "grandezza": "Operating temperature range",
+      "valore": "-40 to 85",
+      "unità": "degC",
+      "source_key": "MC68HC908AP64",
+      "source_page": 298,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
+      "qualifier": ""
+    },
+    {
       "id": "MC9328MXL-001",
       "sigla": "MC9328MXL",
       "grandezza": "ARM920T core clock (max)",

@@ -25,6 +25,14 @@
       "context": "regulator bypass capacitor",
       "source_key": "MC68HC908AP64",
       "source_page": 27
+    },
+    {
+      "value": "-40 to 85",
+      "unit": "degC",
+      "page": 298,
+      "context": "Operating temperature range",
+      "source_key": "MC68HC908AP64",
+      "source_page": 298
     }
   ]
 }

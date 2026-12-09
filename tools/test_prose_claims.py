@@ -129,5 +129,38 @@ class TestVerifyProseClaims(unittest.TestCase):
         self.assertIn("77 mm [no-source]", proc.stdout)
 
 
+class TestRangesAndCitations(unittest.TestCase):
+    def _check_page(self, page_text):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir(parents=True)
+            (docs / "test-page.md").write_text(page_text, encoding="utf-8")
+            _, measures, sources = _sentence_and_registry()
+            return check_pages(docs, measures, sources)
+
+    def test_negative_range_verifies_for_its_part(self):
+        page = (
+            "---\nlayout: default\ntitle: Test\n---\n\n"
+            "The TSAL6400 (scheda TSAL6400, p. 1) operating range is "
+            "-40 to 85 C.\n"
+        )
+        report = self._check_page(page)
+        hits = [r for r in report["results"] if r.get("claim") == "-40-85 c"]
+        self.assertEqual(len(hits), 1, report["results"])
+        self.assertEqual(hits[0]["verdict"], "verified")
+        self.assertIn("TSAL6400-007", hits[0]["measure_ids"])
+        self.assertEqual(report["counts"].get("contradicted", 0), 0)
+
+    def test_range_sharing_one_end_does_not_verify(self):
+        page = (
+            "---\nlayout: default\ntitle: Test\n---\n\n"
+            "The spare part height is 40-41 cm.\n"
+        )
+        report = self._check_page(page)
+        hits = [r for r in report["results"] if r.get("claim") == "40-41 cm"]
+        self.assertEqual(len(hits), 1, report["results"])
+        self.assertEqual(hits[0]["verdict"], "unregistered")
+
+
 if __name__ == "__main__":
     unittest.main()
