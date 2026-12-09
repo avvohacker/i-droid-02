@@ -48,7 +48,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 59",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -56,7 +57,8 @@
       "page": 14,
       "context": "componenti allegati (tipo flangiato)",
       "source_key": "fascicolo 59",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -64,7 +66,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 59",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the first half of the backpack box and screws; shows battery compartment removal for ultrasonic sensor installation.",

@@ -12,9 +12,15 @@ source_page, and checks that the measure's value appears on that page.
 
 Verdicts:
     ok            value found on the declared page
+    ok-datasheet  fascicolo measure whose datasheet counterpart value is
+                  found on the declared datasheet page (verdict "matches")
+    conflict      fascicolo and datasheet values differ; both sources and
+                  pages are recorded, no source is chosen over the other
     page-mismatch value found in the same document, but on a different page
     value-missing  value not found anywhere in the document
-    no-page       source_page is missing/invalid, or the source file is absent
+    no-page       source file is absent from the repository (for fascicolo
+                  measures: the fascicolo PDF is not shipped). Every no-page
+                  measure must carry a no_page_reason in its JSON card.
 """
 
 import argparse
@@ -105,11 +111,24 @@ def all_pages_text(path):
     return out
 
 
+def _value_on_page(value, text):
+    value_numbers = numbers_in(value)
+    if not value_numbers:
+        needle = norm(value)
+        return bool(needle) and needle in norm(text)
+    return value_numbers.issubset(numbers_in(text))
+
+
 def classify(measure):
     source_key = measure.get("source_key")
     source_page = measure.get("source_page")
     value = measure.get("valore", measure.get("value", ""))
     path = source_path(source_key)
+
+    # Fascicolo measures: the fascicolo PDF is not in the repository, so the
+    # only verifiable page is the datasheet page recorded on the measure.
+    if str(source_key or "").lower().startswith("fascicolo"):
+        return _classify_fascicolo(measure, value)
 
     # no-page: missing/invalid page or missing source file
     try:
@@ -148,6 +167,51 @@ def classify(measure):
     return "value-missing"
 
 
+def _classify_fascicolo(measure, value):
+    """Verdict for a fascicolo measure (its own PDF is not in the repo)."""
+    datasheet_key = measure.get("datasheet_key")
+    datasheet_page = measure.get("datasheet_page")
+    path = source_path(datasheet_key) if datasheet_key else None
+    try:
+        page_number = int(datasheet_page)
+    except (TypeError, ValueError):
+        page_number = None
+    if path is None or page_number is None:
+        return "no-page"
+
+    pages = all_pages_text(path)
+    if page_number < 1 or page_number > len(pages):
+        return "no-page"
+
+    recorded = measure.get("datasheet_verdict") or ""
+    if recorded == "conflict":
+        # Both values are recorded with their sources; the datasheet value
+        # must still be present on its page.
+        target = measure.get("datasheet_value") or value
+        if _value_on_page(target, pages[page_number - 1]):
+            return "conflict"
+        return "value-missing"
+    if recorded in ("different-quantity",):
+        # The datasheet covers a related but different quantity (for
+        # example class 2 operation instead of a range in metres). The
+        # recorded datasheet value must be present on its page.
+        target = measure.get("datasheet_value") or value
+        if _value_on_page(target, pages[page_number - 1]):
+            return "ok-datasheet"
+        return "value-missing"
+
+    # Default: the datasheet counterpart must carry the same numeric value
+    # as the fascicolo measure and be present on the declared page.
+    target = measure.get("datasheet_value")
+    if target is None:
+        target = value
+    if _value_on_page(target, pages[page_number - 1]):
+        if numbers_in(target) == numbers_in(value):
+            return "ok-datasheet"
+        return "conflict"
+    return "value-missing"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true",
@@ -161,7 +225,8 @@ def main():
     data = json.loads(MEASURES.read_text(encoding="utf-8"))
     measures = data.get("measures", data if isinstance(data, list) else [])
 
-    counts = {"ok": 0, "page-mismatch": 0, "value-missing": 0, "no-page": 0}
+    counts = {"ok": 0, "ok-datasheet": 0, "conflict": 0,
+              "page-mismatch": 0, "value-missing": 0, "no-page": 0}
     offenders = []
     for m in measures:
         verdict = classify(m)
@@ -169,12 +234,15 @@ def main():
         if verdict in ("page-mismatch", "value-missing"):
             offenders.append((m.get("id"), m.get("source_key"), m.get("source_page"),
                              m.get("valore", m.get("value")), verdict))
+        if verdict == "no-page" and not m.get("no_page_reason"):
+            offenders.append((m.get("id"), m.get("source_key"), m.get("source_page"),
+                             m.get("valore", m.get("value")), "no-page without no_page_reason"))
 
     total = len(measures)
     with_page = sum(1 for m in measures if m.get("source_page") is not None)
     print(f"measures: {total}")
     print(f"with source_page: {with_page}")
-    for verdict in ("ok", "page-mismatch", "value-missing", "no-page"):
+    for verdict in ("ok", "ok-datasheet", "conflict", "page-mismatch", "value-missing", "no-page"):
         print(f"{verdict}: {counts[verdict]}")
 
     if offenders:
@@ -182,7 +250,8 @@ def main():
         for oid, key, page, value, verdict in offenders:
             print(f"  {oid} ({key}, p.{page}): {value!r} -> {verdict}")
 
-    if args.check and (counts["page-mismatch"] or counts["value-missing"]):
+    missing_reason = any(o[4] == "no-page without no_page_reason" for o in offenders)
+    if args.check and (counts["page-mismatch"] or counts["value-missing"] or missing_reason):
         sys.exit(1)
 
 

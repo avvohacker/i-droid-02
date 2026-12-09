@@ -59,7 +59,8 @@
       "page": 10,
       "context": "fissaggio del supporto del display al torso",
       "source_key": "fascicolo 23",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "4,5",
@@ -67,7 +68,8 @@
       "page": 15,
       "context": "gruppo da tre batterie AA 'usa e getta'",
       "source_key": "fascicolo 23",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "7,5",
@@ -75,7 +77,8 @@
       "page": 15,
       "context": "gruppo da cinque batterie AA 'usa e getta'",
       "source_key": "fascicolo 23",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "3,6",
@@ -83,7 +86,8 @@
       "page": 15,
       "context": "gruppo da tre batterie ricaricabili (circa)",
       "source_key": "fascicolo 23",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -91,7 +95,8 @@
       "page": 15,
       "context": "gruppo da cinque batterie ricaricabili (circa)",
       "source_key": "fascicolo 23",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "4,5",
@@ -99,7 +104,8 @@
       "page": 16,
       "context": "pin centrale del connettore a tre pin del marsupio",
       "source_key": "fascicolo 23",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "7,5",
@@ -107,7 +113,8 @@
       "page": 16,
       "context": "pin di destra del connettore a tre pin del marsupio",
       "source_key": "fascicolo 23",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the LCD display and its support plate with two 2,6x8 mm screws; describes removing head, neck motor box, temporary base and pouch to install the display; explains LCD operation and tester-based power checks (4,5 V / 7,5 V on the three/five-battery groups, 3,6 V / 6 V rechargeable, same on the marsupio's three-pin connector).",

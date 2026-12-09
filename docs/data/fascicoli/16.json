@@ -60,7 +60,8 @@
       "page": 11,
       "context": "fissaggio del supporto rettangolare",
       "source_key": "fascicolo 16",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -68,7 +69,8 @@
       "page": 11,
       "context": "fissaggio della scatola del motore al torso",
       "source_key": "fascicolo 16",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "8",
@@ -76,7 +78,8 @@
       "page": 16,
       "context": "test del Sound Follower",
       "source_key": "fascicolo 16",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -84,7 +87,8 @@
       "page": 16,
       "context": "provenienza del suono (avanti, centro-destra, destra, dietro, sinistra, centro-sinistra)",
       "source_key": "fascicolo 16",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     }
   ],
   "summary": "Adds the torso front half, rectangular support, two 2,6x8 mm and four 3x8 mm flanged screws; describes mounting the neck motor box and head to the torso, cable lengths, and the Sound Follower test procedure with six sound directions and LED error codes.",

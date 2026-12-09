@@ -53,7 +53,8 @@
       "page": 14,
       "context": "fissaggio della scatola del marsupio",
       "source_key": "fascicolo 12",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -61,7 +62,8 @@
       "page": 14,
       "context": "fissaggio del supporto rettangolare alla scatola",
       "source_key": "fascicolo 12",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -69,7 +71,8 @@
       "page": 14,
       "context": "viti che fissano le due metà della scatola",
       "source_key": "fascicolo 12",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "8",
@@ -77,7 +80,8 @@
       "page": 14,
       "context": "vano definitivo delle batterie (ricaricabili o usa-e-getta)",
       "source_key": "fascicolo 12",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -85,7 +89,8 @@
       "page": 15,
       "context": "vano provvisorio nella testa (da rimuovere)",
       "source_key": "fascicolo 12",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the pouch lower half, rectangular support, four 2,6x8 mm and two 3x8 mm screws; states eight AA cells (three in the temporary head box), four screw holes and the U-shaped support from fascicolo 10; explains battery capacity in Ah and diodes.",

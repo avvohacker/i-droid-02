@@ -57,7 +57,8 @@
       "page": 10,
       "context": "fissaggio del coperchio della puleggia",
       "source_key": "fascicolo 32",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -65,7 +66,8 @@
       "page": 12,
       "context": "chiusura della scatola del bacino",
       "source_key": "fascicolo 32",
-      "source_page": 12
+      "source_page": 12,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -73,7 +75,8 @@
       "page": 13,
       "context": "fissaggio del supporto per i cavi",
       "source_key": "fascicolo 32",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Completes the basin motor box by adding the basin electric motor (which raises/lowers the torso), lubricating and closing the box with the 8 screws 2.6x8 mm, routing motor and encoder cables; also documents Bluetooth simulator setup between two PCs or PC and phone.",

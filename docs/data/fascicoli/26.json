@@ -43,7 +43,8 @@
       "page": 14,
       "context": "cavo di collegamento marsupio-Base e marsupio-Arms",
       "source_key": "fascicolo 26",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -51,7 +52,8 @@
       "page": 14,
       "context": "cavo di collegamento Motherboard-Voice",
       "source_key": "fascicolo 26",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "3",
@@ -59,7 +61,8 @@
       "page": 14,
       "context": "cavo di alimentazione della Motherboard",
       "source_key": "fascicolo 26",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     }
   ],
   "summary": "Adds three internal communication cables: a 20-wire cable (marsupio-Base and marsupio-Arms), a 6-wire cable (Motherboard-Voice, set aside for now) and a 3-wire power cable for the Motherboard; describes routing two cables through a torso slot and the torso's role as mechanical/electronic hub.",

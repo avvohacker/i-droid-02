@@ -117,7 +117,8 @@
       "page": 14,
       "context": "fissaggio scheda alla testa",
       "source_key": "fascicolo 6",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -125,7 +126,8 @@
       "page": 16,
       "context": "fissaggio due metà della testa",
       "source_key": "fascicolo 6",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -133,7 +135,8 @@
       "page": 16,
       "context": "fissaggio testa al piedistallo",
       "source_key": "fascicolo 6",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -141,7 +144,8 @@
       "page": 16,
       "context": "collaudo testa",
       "source_key": "fascicolo 6",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "10-15",
@@ -149,7 +153,8 @@
       "page": 16,
       "context": "attesa taratura sensore",
       "source_key": "fascicolo 6",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds head completion, capacitive touch sensor, PCB connector map, ear installation, temporary 3xAA battery test.",

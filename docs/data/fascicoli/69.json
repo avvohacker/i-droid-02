@@ -78,7 +78,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 69",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -86,7 +87,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 69",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -94,7 +96,8 @@
       "page": 16,
       "context": "fissaggio della scheda d'interfaccia",
       "source_key": "fascicolo 69",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -102,7 +105,8 @@
       "page": 16,
       "context": "socket 1 (batterie ricaricabili)",
       "source_key": "fascicolo 69",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "7,5",
@@ -110,7 +114,8 @@
       "page": 16,
       "context": "socket 1 (batterie alcaline)",
       "source_key": "fascicolo 69",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -118,7 +123,8 @@
       "page": 16,
       "context": "socket 4 (alimentazione elettronica)",
       "source_key": "fascicolo 69",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "0",
@@ -126,7 +132,8 @@
       "page": 16,
       "context": "riferimento di voltaggio",
       "source_key": "fascicolo 69",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     }
   ],
   "summary": "Builds the left arm and interface board; documents supply voltages (6/7,5 V, 3 V, 0 V).",

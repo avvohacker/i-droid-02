@@ -94,7 +94,8 @@
       "page": 10,
       "context": "totale allegato al fascicolo",
       "source_key": "fascicolo 13",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "6",
@@ -102,7 +103,8 @@
       "page": 10,
       "context": "fissaggio circuito di alimentazione e connettori caricabatteria",
       "source_key": "fascicolo 13",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -110,7 +112,8 @@
       "page": 10,
       "context": "fissaggio connettore di comunicazione con la breadboard",
       "source_key": "fascicolo 13",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -118,7 +121,8 @@
       "page": 10,
       "context": "fissaggio supporti con piastre per il vano delle batterie",
       "source_key": "fascicolo 13",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds pouch internals: battery-compartment support plates, two charger connectors, pouch-to-body communication circuit, power circuit with connector, general switch, breadboard bus connector, and 12 screws (6 of 2,3x6, 2 of 2,6x6, 4 of 2,6x8 mm); describes charger connectors and switch location.",

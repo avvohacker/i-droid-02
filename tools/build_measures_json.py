@@ -45,6 +45,12 @@ def load_measures():
                 "unità": m.get("unit", ""),
                 "source_key": m.get("source_key", f"fascicolo {n}"),
                 "source_page": m.get("source_page", m.get("page")),
+                "datasheet_key": m.get("datasheet_key"),
+                "datasheet_page": m.get("datasheet_page"),
+                "datasheet_value": m.get("datasheet_value"),
+                "datasheet_unit": m.get("datasheet_unit"),
+                "datasheet_verdict": m.get("datasheet_verdict"),
+                "no_page_reason": m.get("no_page_reason"),
                 "qualifier": qualifier_from_context(m.get("context", "")),
             })
     # datasheets
@@ -60,6 +66,12 @@ def load_measures():
                 "unità": m.get("unit", ""),
                 "source_key": m.get("source_key", sigla),
                 "source_page": m.get("source_page", m.get("page")),
+                "datasheet_key": m.get("datasheet_key"),
+                "datasheet_page": m.get("datasheet_page"),
+                "datasheet_value": m.get("datasheet_value"),
+                "datasheet_unit": m.get("datasheet_unit"),
+                "datasheet_verdict": m.get("datasheet_verdict"),
+                "no_page_reason": m.get("no_page_reason"),
                 "qualifier": qualifier_from_context(m.get("context", "")),
             })
     return measures

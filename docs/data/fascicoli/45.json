@@ -53,7 +53,8 @@
       "page": 16,
       "context": "componenti allegati",
       "source_key": "fascicolo 45",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Describes the Brain & Vision module and the CMOS camera; adds the left-wheel encoder circuit, position LEDs, connection element, screws and grease.",

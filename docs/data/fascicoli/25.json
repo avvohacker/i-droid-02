@@ -65,7 +65,8 @@
       "page": 11,
       "context": "impedenza dello speaker",
       "source_key": "fascicolo 25",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "0,25",
@@ -73,7 +74,8 @@
       "page": 11,
       "context": "potenza in uscita dello speaker (circa)",
       "source_key": "fascicolo 25",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -81,7 +83,8 @@
       "page": 11,
       "context": "fissaggio del supporto dello speaker",
       "source_key": "fascicolo 25",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "10",
@@ -89,7 +92,8 @@
       "page": 11,
       "context": "allegate al fascicolo",
       "source_key": "fascicolo 25",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -97,7 +101,8 @@
       "page": 11,
       "context": "allegate al fascicolo",
       "source_key": "fascicolo 25",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the speaker (8 ohm, ~0,25 W) with H-slot support and two 2x6 mm screws, plus a support for the Motherboard/Base/Brain & Vision module and spare screws (10 of 2x6 mm, 2 of 3x8 mm); lists set-aside hardware; explains analog vs digital signals in I-Droid01.",

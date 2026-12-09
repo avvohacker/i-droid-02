@@ -60,7 +60,8 @@
       "page": 11,
       "context": "fissaggio del supporto cilindrico all'elemento di connessione",
       "source_key": "fascicolo 38",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -68,7 +69,8 @@
       "page": 11,
       "context": "fissaggio del motore alla parte destra del bacino",
       "source_key": "fascicolo 38",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the right front wheel motor and its cylindrical shaft support, assembling the transmission (gears, pulley, belt) and fixing the motor with 3 screws 2.6x6 mm and 2 screws 2.6x4 mm; verifies belt drive without slippage.",

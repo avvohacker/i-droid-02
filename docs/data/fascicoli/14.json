@@ -91,7 +91,12 @@
       "page": 12,
       "context": "Head Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 12
+      "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -99,7 +104,12 @@
       "page": 12,
       "context": "Head Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 12
+      "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "8",
@@ -107,7 +117,12 @@
       "page": 12,
       "context": "Motherboard microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 12
+      "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -115,7 +130,12 @@
       "page": 12,
       "context": "Motherboard microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 12
+      "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -123,7 +143,8 @@
       "page": 13,
       "context": "Voice external Flash memory",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "150",
@@ -131,7 +152,12 @@
       "page": 13,
       "context": "Brain & Vision Freescale DragonBall i.MXL",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC9328MXL",
+      "datasheet_page": 3,
+      "datasheet_value": "150",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "16",
@@ -139,7 +165,8 @@
       "page": 13,
       "context": "Brain & Vision",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "16",
@@ -147,7 +174,8 @@
       "page": 13,
       "context": "Brain & Vision",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "16",
@@ -155,7 +183,12 @@
       "page": 13,
       "context": "Base Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC9S08GB60",
+      "datasheet_page": 18,
+      "datasheet_value": "16",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -163,7 +196,12 @@
       "page": 13,
       "context": "Base Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC9S08GB60",
+      "datasheet_page": 18,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "8",
@@ -171,7 +209,12 @@
       "page": 13,
       "context": "Arms Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -179,7 +222,12 @@
       "page": 13,
       "context": "Arms Controller microcontroller",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "30",
@@ -187,7 +235,12 @@
       "page": 13,
       "context": "Bluetooth classe 2 in campo aperto (circa)",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "Class 2",
+      "datasheet_unit": "approx. 30 m in open field",
+      "datasheet_verdict": "different-quantity"
     },
     {
       "value": "5",
@@ -195,7 +248,8 @@
       "page": 13,
       "context": "Base Controller (2 trasmettitori, 3 ricevitori)",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "2",
@@ -203,7 +257,8 @@
       "page": 13,
       "context": "sensori a ultrasuoni",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "3",
@@ -211,7 +266,8 @@
       "page": 13,
       "context": "sensori a ultrasuoni",
       "source_key": "fascicolo 14",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "8",
@@ -219,7 +275,8 @@
       "page": 14,
       "context": "vano definitivo delle batterie",
       "source_key": "fascicolo 14",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -227,7 +284,8 @@
       "page": 14,
       "context": "vano provvisorio nella testa",
       "source_key": "fascicolo 14",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds technical descriptions of all seven modules (Head Controller, Motherboard, Voice, Bluetooth, Brain & Vision, Base Controller, Arms Controller) with microcontroller and memory specs, plus the eight-AA battery compartment installation with four cables; no contradictions with docs/hardware/.",

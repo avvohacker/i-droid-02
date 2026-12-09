@@ -54,7 +54,8 @@
       "page": 13,
       "context": "fissaggio del supporto della telecamera",
       "source_key": "fascicolo 53",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Installs the CMOS camera in the head and connects it to the Brain & Vision board via the cables from fascicolo 51.",

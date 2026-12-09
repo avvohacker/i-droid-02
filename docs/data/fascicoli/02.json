@@ -57,7 +57,8 @@
       "page": 13,
       "context": "allegato al fascicolo",
       "source_key": "fascicolo 2",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -65,7 +66,8 @@
       "page": 15,
       "context": "fissaggio supporto microfono",
       "source_key": "fascicolo 2",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -73,7 +75,8 @@
       "page": 16,
       "context": "Sound Follower nella testa",
       "source_key": "fascicolo 2",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds first microphone mounting, temporary battery box, and the head component layout; Sound Follower uses three microphones.",

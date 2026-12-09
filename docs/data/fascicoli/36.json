@@ -53,7 +53,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 36",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -61,7 +62,8 @@
       "page": 14,
       "context": "due coppie di LED bianchi, una per ruota",
       "source_key": "fascicolo 36",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the right wheel connection element, optical encoder circuit, a pair of white position LEDs and 2 screws 2.6x8 mm, installing the LEDs in the right basin; also explains the three-wheel locomotion layout (two driven front wheels plus passive rear wheel).",

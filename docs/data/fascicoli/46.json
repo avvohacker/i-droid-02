@@ -83,7 +83,12 @@
       "page": 14,
       "context": "risoluzione del sensore CMOS",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "640 x 480",
+      "datasheet_unit": "pixels",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "307200",
@@ -91,7 +96,8 @@
       "page": 14,
       "context": "totale pixel recettivi",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "5.2",
@@ -99,7 +105,12 @@
       "page": 14,
       "context": "lato del pixel",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "5.2",
+      "datasheet_unit": "um",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "30",
@@ -107,7 +118,12 @@
       "page": 14,
       "context": "ricambio massimo",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "30",
+      "datasheet_unit": "fps",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "27",
@@ -115,7 +131,12 @@
       "page": 14,
       "context": "frequenza massima di elaborazione",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "27",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "26.7",
@@ -123,7 +144,8 @@
       "page": 14,
       "context": "refresh massimo usato da I-D01",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "24",
@@ -131,7 +153,8 @@
       "page": 14,
       "context": "elaborazione usata da I-D01",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "9",
@@ -139,7 +162,8 @@
       "page": 14,
       "context": "convertitore analogico-digitale",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "5:6:5",
@@ -147,7 +171,12 @@
       "page": 14,
       "context": "formato dell'immagine in uscita",
       "source_key": "fascicolo 46",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "5:6:5",
+      "datasheet_unit": "RGB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -155,7 +184,8 @@
       "page": 16,
       "context": "componenti allegati",
       "source_key": "fascicolo 46",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Describes the CMOS camera (640x480, 5.2 um pixel, 30 fps, 9-bit, RGB 5:6:5) and adds the left front wheel transmission parts.",

@@ -62,7 +62,8 @@
       "page": 13,
       "context": "componenti allegati",
       "source_key": "fascicolo 50",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds PC-B&V connection board with RS232/USB ports, cables and screws; introduces the second CD-ROM (Visual C-like Editor, OS, advanced control software).",

@@ -68,7 +68,8 @@
       "page": 14,
       "context": "fissaggio del supporto per i cavi",
       "source_key": "fascicolo 37",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the right wheel transmission parts (coarse and fine gears, drive shaft with gear, pulley, transmission belt), encoder disk and cable support, installing the encoder disk and circuit in the right basin; notes that wheel encoder disks have a full ring of holes unlike other encoders.",

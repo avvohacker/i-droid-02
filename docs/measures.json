@@ -9,6 +9,12 @@
       "unità": "cm",
       "source_key": "fascicolo 1",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -19,6 +25,12 @@
       "unità": "m",
       "source_key": "fascicolo 1",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -29,6 +41,12 @@
       "unità": "cm",
       "source_key": "fascicolo 1",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -39,6 +57,12 @@
       "unità": "cm",
       "source_key": "fascicolo 1",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -49,6 +73,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 1",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -59,6 +89,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 1",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -69,6 +105,12 @@
       "unità": "viti totali (2 da 2,6x6 mm)",
       "source_key": "fascicolo 2",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -79,6 +121,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 2",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -89,6 +137,12 @@
       "unità": "microfoni",
       "source_key": "fascicolo 2",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -99,6 +153,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 3",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -109,6 +169,12 @@
       "unità": "vite 2x6 mm",
       "source_key": "fascicolo 3",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -119,6 +185,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 4",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -129,6 +201,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 5",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -139,6 +217,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 6",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -149,6 +233,12 @@
       "unità": "viti 3x8 mm",
       "source_key": "fascicolo 6",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -159,6 +249,12 @@
       "unità": "viti 3x8 mm flangiate",
       "source_key": "fascicolo 6",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -169,6 +265,12 @@
       "unità": "batterie 1,5 V tipo AA",
       "source_key": "fascicolo 6",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -179,6 +281,12 @@
       "unità": "secondi",
       "source_key": "fascicolo 6",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -189,6 +297,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 9",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -199,6 +313,12 @@
       "unità": "schede elettroniche principali",
       "source_key": "fascicolo 9",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -209,6 +329,12 @@
       "unità": "viti (messe da parte)",
       "source_key": "fascicolo 9",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -219,6 +345,12 @@
       "unità": "viti 3x8 mm",
       "source_key": "fascicolo 10",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -229,6 +361,12 @@
       "unità": "vite 2x6 mm",
       "source_key": "fascicolo 10",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -239,6 +377,12 @@
       "unità": "viti 3x8 mm (messe da parte)",
       "source_key": "fascicolo 10",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -249,6 +393,12 @@
       "unità": "fori",
       "source_key": "fascicolo 11",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -259,6 +409,12 @@
       "unità": "emettitori",
       "source_key": "fascicolo 11",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -269,6 +425,12 @@
       "unità": "ricevitori",
       "source_key": "fascicolo 11",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -279,6 +441,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 11",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -289,6 +457,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 12",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -299,6 +473,12 @@
       "unità": "viti 3x8 mm",
       "source_key": "fascicolo 12",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -309,6 +489,12 @@
       "unità": "fori",
       "source_key": "fascicolo 12",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -319,6 +505,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 12",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -329,6 +521,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 12",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -339,6 +537,12 @@
       "unità": "viti",
       "source_key": "fascicolo 13",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -349,6 +553,12 @@
       "unità": "viti 2,3x6 mm",
       "source_key": "fascicolo 13",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -359,6 +569,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 13",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -369,6 +585,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 13",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -379,6 +601,12 @@
       "unità": "KB Flash",
       "source_key": "fascicolo 14",
       "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -389,6 +617,12 @@
       "unità": "KB RAM",
       "source_key": "fascicolo 14",
       "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -399,6 +633,12 @@
       "unità": "KB Flash",
       "source_key": "fascicolo 14",
       "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -409,6 +649,12 @@
       "unità": "KB RAM",
       "source_key": "fascicolo 14",
       "source_page": 12,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -419,6 +665,12 @@
       "unità": "MB Flash",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -429,6 +681,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "MC9328MXL",
+      "datasheet_page": 3,
+      "datasheet_value": "150",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -439,6 +697,12 @@
       "unità": "MB Flash",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -449,6 +713,12 @@
       "unità": "MB RAM",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -459,6 +729,12 @@
       "unità": "KB Flash",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "MC9S08GB60",
+      "datasheet_page": 18,
+      "datasheet_value": "16",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -469,6 +745,12 @@
       "unità": "KB RAM",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "MC9S08GB60",
+      "datasheet_page": 18,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -479,6 +761,12 @@
       "unità": "KB Flash",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -489,6 +777,12 @@
       "unità": "KB RAM",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -499,6 +793,12 @@
       "unità": "metri",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "Class 2",
+      "datasheet_unit": "approx. 30 m in open field",
+      "datasheet_verdict": "different-quantity",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -509,6 +809,12 @@
       "unità": "sensori a ultrasuoni",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -519,6 +825,12 @@
       "unità": "trasmettitori",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -529,6 +841,12 @@
       "unità": "ricevitori",
       "source_key": "fascicolo 14",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -539,6 +857,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 14",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -549,6 +873,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 14",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -559,6 +889,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 16",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -569,6 +905,12 @@
       "unità": "viti 3x8 mm flangiate",
       "source_key": "fascicolo 16",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -579,6 +921,12 @@
       "unità": "batterie AA",
       "source_key": "fascicolo 16",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -589,6 +937,12 @@
       "unità": "direzioni",
       "source_key": "fascicolo 16",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -599,6 +953,12 @@
       "unità": "termini",
       "source_key": "fascicolo 17",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -609,6 +969,12 @@
       "unità": "comandi",
       "source_key": "fascicolo 17",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -619,6 +985,12 @@
       "unità": "KB Flash",
       "source_key": "fascicolo 17",
       "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -629,6 +1001,12 @@
       "unità": "KB RAM",
       "source_key": "fascicolo 17",
       "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -639,6 +1017,12 @@
       "unità": "viti 3x8 mm flangiate",
       "source_key": "fascicolo 17",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -649,6 +1033,12 @@
       "unità": "elementi con ruote dentate",
       "source_key": "fascicolo 18",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -659,6 +1049,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 19",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -669,6 +1065,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 19",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -679,6 +1081,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 19",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -689,6 +1097,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 19",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -699,6 +1113,12 @@
       "unità": "mm",
       "source_key": "fascicolo 20",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -709,6 +1129,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 22",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -719,6 +1145,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 22",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -729,6 +1161,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 22",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -739,6 +1177,12 @@
       "unità": "viti 2,6x6 mm",
       "source_key": "fascicolo 22",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -749,6 +1193,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 23",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -759,6 +1209,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -769,6 +1225,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -779,6 +1241,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -789,6 +1257,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -799,6 +1273,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -809,6 +1289,12 @@
       "unità": "volt",
       "source_key": "fascicolo 23",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -819,6 +1305,12 @@
       "unità": "pulsanti",
       "source_key": "fascicolo 24",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -829,6 +1321,12 @@
       "unità": "fili",
       "source_key": "fascicolo 24",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -839,6 +1337,12 @@
       "unità": "viti 2,6x8 mm",
       "source_key": "fascicolo 24",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -849,6 +1353,12 @@
       "unità": "ohm",
       "source_key": "fascicolo 25",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -859,6 +1369,12 @@
       "unità": "watt",
       "source_key": "fascicolo 25",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -869,6 +1385,12 @@
       "unità": "viti 2x6 mm",
       "source_key": "fascicolo 25",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -879,6 +1401,12 @@
       "unità": "viti 2x6 mm",
       "source_key": "fascicolo 25",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -889,6 +1417,12 @@
       "unità": "viti 3x8 mm",
       "source_key": "fascicolo 25",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -899,6 +1433,12 @@
       "unità": "fili",
       "source_key": "fascicolo 26",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -909,6 +1449,12 @@
       "unità": "fili",
       "source_key": "fascicolo 26",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -919,6 +1465,12 @@
       "unità": "fili",
       "source_key": "fascicolo 26",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -929,6 +1481,12 @@
       "unità": "viti 3x8 mm flangiate",
       "source_key": "fascicolo 27",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -939,6 +1497,12 @@
       "unità": "vite 3x8 mm flangiata",
       "source_key": "fascicolo 27",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -949,6 +1513,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 31",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -959,6 +1529,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 32",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -969,6 +1545,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 32",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -979,6 +1561,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 32",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -989,6 +1577,12 @@
       "unità": "cm",
       "source_key": "fascicolo 33",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -999,6 +1593,12 @@
       "unità": "viti da 3x8 mm di tipo flangiato",
       "source_key": "fascicolo 34",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1009,6 +1609,12 @@
       "unità": "vite da 2,6x6 mm",
       "source_key": "fascicolo 34",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1019,6 +1625,12 @@
       "unità": "viti da 3,8x8 mm",
       "source_key": "fascicolo 34",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1029,6 +1641,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 35",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1039,6 +1657,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 36",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1049,6 +1673,12 @@
       "unità": "LED di posizione (due coppie)",
       "source_key": "fascicolo 36",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1059,6 +1689,12 @@
       "unità": "vite da 2,6x8 mm",
       "source_key": "fascicolo 37",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1069,6 +1705,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 38",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1079,6 +1721,12 @@
       "unità": "viti da 2,6x4 mm",
       "source_key": "fascicolo 38",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1089,6 +1737,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 39",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1099,6 +1753,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 40",
       "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "2.4",
+      "datasheet_unit": "GHz ISM band",
+      "datasheet_verdict": "conflict",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1109,6 +1769,12 @@
       "unità": "canali",
       "source_key": "fascicolo 40",
       "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 11,
+      "datasheet_value": "79",
+      "datasheet_unit": "channels",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1119,6 +1785,12 @@
       "unità": "m",
       "source_key": "fascicolo 40",
       "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "Class 2",
+      "datasheet_unit": "class 2 operation (no range in metres stated)",
+      "datasheet_verdict": "different-quantity",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1129,6 +1801,12 @@
       "unità": "Mbps",
       "source_key": "fascicolo 40",
       "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "704",
+      "datasheet_unit": "kbps RFComm max.",
+      "datasheet_verdict": "conflict",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1139,6 +1817,12 @@
       "unità": "secondi",
       "source_key": "fascicolo 43",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1149,6 +1833,12 @@
       "unità": "secondi",
       "source_key": "fascicolo 44",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1159,6 +1849,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 45",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1169,6 +1865,12 @@
       "unità": "pixel",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "640 x 480",
+      "datasheet_unit": "pixels",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1179,6 +1881,12 @@
       "unità": "pixel",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1189,6 +1897,12 @@
       "unità": "micrometri",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "5.2",
+      "datasheet_unit": "um",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1199,6 +1913,12 @@
       "unità": "fotogrammi/s",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "30",
+      "datasheet_unit": "fps",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1209,6 +1929,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "27",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1219,6 +1945,12 @@
       "unità": "fotogrammi/s",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1229,6 +1961,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1239,6 +1977,12 @@
       "unità": "bit",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1249,6 +1993,12 @@
       "unità": "RGB",
       "source_key": "fascicolo 46",
       "source_page": 14,
+      "datasheet_key": "PO2030N",
+      "datasheet_page": 2,
+      "datasheet_value": "5:6:5",
+      "datasheet_unit": "RGB",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1259,6 +2009,12 @@
       "unità": "vite da 2,6x8 mm",
       "source_key": "fascicolo 46",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1269,6 +2025,12 @@
       "unità": "bit",
       "source_key": "fascicolo 47",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1279,6 +2041,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 47",
       "source_page": 14,
+      "datasheet_key": "MC9328MXL",
+      "datasheet_page": 3,
+      "datasheet_value": "150",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches",
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1289,6 +2057,12 @@
       "unità": "MB",
       "source_key": "fascicolo 47",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1299,6 +2073,12 @@
       "unità": "MHz",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1309,6 +2089,12 @@
       "unità": "MB",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1319,6 +2105,12 @@
       "unità": "anni",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1329,6 +2121,12 @@
       "unità": "ns",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1339,6 +2137,12 @@
       "unità": "microsecondi",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1349,6 +2153,12 @@
       "unità": "Mb/s",
       "source_key": "fascicolo 47",
       "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1359,6 +2169,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 47",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1369,6 +2185,12 @@
       "unità": "viti da 2,6x4 mm",
       "source_key": "fascicolo 47",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1379,6 +2201,12 @@
       "unità": "viti da 2,6x4 mm",
       "source_key": "fascicolo 48",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1389,6 +2217,12 @@
       "unità": "vite da 2,6x8 mm",
       "source_key": "fascicolo 48",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1399,6 +2233,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 48",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1409,6 +2249,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 49",
       "source_page": 9,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1419,6 +2265,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 49",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1429,6 +2281,12 @@
       "unità": "viti da 3,8x8 mm",
       "source_key": "fascicolo 49",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1439,6 +2297,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 50",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1449,6 +2313,12 @@
       "unità": "viti da 2,6x10 mm",
       "source_key": "fascicolo 51",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1459,6 +2329,12 @@
       "unità": "viti da 2x6 mm",
       "source_key": "fascicolo 52",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1469,6 +2345,12 @@
       "unità": "viti da 2,6x10 mm",
       "source_key": "fascicolo 53",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1479,6 +2361,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 55",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1489,6 +2377,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 56",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1499,6 +2393,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 57",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1509,6 +2409,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 58",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1519,6 +2425,12 @@
       "unità": "viti da 3x8 mm",
       "source_key": "fascicolo 59",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1529,6 +2441,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 59",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1539,6 +2457,12 @@
       "unità": "viti da 2,3x6 mm",
       "source_key": "fascicolo 59",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1549,6 +2473,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 64",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1559,6 +2489,12 @@
       "unità": "viti da 2x6 mm",
       "source_key": "fascicolo 66",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1569,6 +2505,12 @@
       "unità": "resistori da 10 kΩ",
       "source_key": "fascicolo 66",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1579,6 +2521,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 66",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1589,6 +2537,12 @@
       "unità": "viti da 2,3x6 mm",
       "source_key": "fascicolo 68",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1599,6 +2553,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 69",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1609,6 +2569,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 69",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1619,6 +2585,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 69",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1629,6 +2601,12 @@
       "unità": "V",
       "source_key": "fascicolo 69",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1639,6 +2617,12 @@
       "unità": "V",
       "source_key": "fascicolo 69",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1649,6 +2633,12 @@
       "unità": "V",
       "source_key": "fascicolo 69",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1659,6 +2649,12 @@
       "unità": "V",
       "source_key": "fascicolo 69",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1669,6 +2665,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 70",
       "source_page": 8,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1679,6 +2681,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 70",
       "source_page": 8,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1689,6 +2697,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 70",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1699,6 +2713,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 70",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": "min"
     },
     {
@@ -1709,6 +2729,12 @@
       "unità": "neuroni per lato (reticolo 20x20)",
       "source_key": "fascicolo 70",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1719,6 +2745,12 @@
       "unità": "stimoli emotivi",
       "source_key": "fascicolo 70",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1729,6 +2761,12 @@
       "unità": "stati emotivi",
       "source_key": "fascicolo 70",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1739,6 +2777,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 71",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1749,6 +2793,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 71",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1759,6 +2809,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 72",
       "source_page": 9,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1769,6 +2825,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 72",
       "source_page": 9,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1779,6 +2841,12 @@
       "unità": "viti (sensore di temperatura)",
       "source_key": "fascicolo 72",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1789,6 +2857,12 @@
       "unità": "viti (scheda Arms)",
       "source_key": "fascicolo 72",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1799,6 +2873,12 @@
       "unità": "viti (due parti del torso)",
       "source_key": "fascicolo 72",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1809,6 +2889,12 @@
       "unità": "viti (scheda B&V)",
       "source_key": "fascicolo 72",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1819,6 +2905,12 @@
       "unità": "viti (supporto schede)",
       "source_key": "fascicolo 72",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1829,6 +2921,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 72",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1839,6 +2937,12 @@
       "unità": "viti da 2,6x8 mm flangiate",
       "source_key": "fascicolo 72",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1849,6 +2953,12 @@
       "unità": "viti da 2,6x8 mm flangiate",
       "source_key": "fascicolo 72",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1859,6 +2969,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 73",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1869,6 +2985,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 73",
       "source_page": 10,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1879,6 +3001,12 @@
       "unità": "vite da 2,6x6 mm",
       "source_key": "fascicolo 73",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1889,6 +3017,12 @@
       "unità": "viti da 2,6x6 mm",
       "source_key": "fascicolo 73",
       "source_page": 11,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1899,6 +3033,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 73",
       "source_page": 12,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1909,6 +3049,12 @@
       "unità": "viti da 3x10 mm",
       "source_key": "fascicolo 73",
       "source_page": 16,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1919,6 +3065,12 @@
       "unità": "LED con cavo di collegamento (connettore analogo USB)",
       "source_key": "fascicolo 74",
       "source_page": 14,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1929,6 +3081,12 @@
       "unità": "viti da 2,6x8 mm",
       "source_key": "fascicolo 75",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
       "qualifier": ""
     },
     {
@@ -1939,6 +3097,12 @@
       "unità": "supporti di aggancio",
       "source_key": "fascicolo 75",
       "source_page": 13,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
       "qualifier": ""
     },
     {
@@ -1949,6 +3113,12 @@
       "unità": "V",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1959,6 +3129,12 @@
       "unità": "mA",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "typical"
     },
     {
@@ -1969,6 +3145,12 @@
       "unità": "mm",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1979,6 +3161,12 @@
       "unità": "mm",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1989,6 +3177,12 @@
       "unità": "mm",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -1999,6 +3193,12 @@
       "unità": "V",
       "source_key": "GDM1602H",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2009,6 +3209,12 @@
       "unità": "mm",
       "source_key": "LMX9830",
       "source_page": 3,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2019,6 +3225,12 @@
       "unità": "V",
       "source_key": "LMX9830",
       "source_page": 6,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "min"
     },
     {
@@ -2029,6 +3241,12 @@
       "unità": "kbps",
       "source_key": "LMX9830",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2039,6 +3257,12 @@
       "unità": "dBm",
       "source_key": "LMX9830",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2049,6 +3273,12 @@
       "unità": "degC",
       "source_key": "LMX9830",
       "source_page": 23,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2059,6 +3289,12 @@
       "unità": "kbps",
       "source_key": "LMX9830",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2069,6 +3305,12 @@
       "unità": "V",
       "source_key": "MC68HC908AP64",
       "source_page": 299,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "min"
     },
     {
@@ -2079,6 +3321,12 @@
       "unità": "V",
       "source_key": "MC68HC908AP64",
       "source_page": 25,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2089,6 +3337,12 @@
       "unità": "nF",
       "source_key": "MC68HC908AP64",
       "source_page": 27,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2099,6 +3353,12 @@
       "unità": "MHz",
       "source_key": "MC9328MXL",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2109,6 +3369,12 @@
       "unità": "V",
       "source_key": "MC9328MXL",
       "source_page": 3,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2119,6 +3385,12 @@
       "unità": "V",
       "source_key": "MC9328MXL",
       "source_page": 3,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2129,6 +3401,12 @@
       "unità": "MAPBGA",
       "source_key": "MC9328MXL",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2139,6 +3417,12 @@
       "unità": "V",
       "source_key": "MC9S08GB60",
       "source_page": 261,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2149,6 +3433,12 @@
       "unità": "degC",
       "source_key": "MC9S08GB60",
       "source_page": 260,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2159,6 +3449,12 @@
       "unità": "MHz",
       "source_key": "MC9S08GB60",
       "source_page": 272,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2169,6 +3465,12 @@
       "unità": "inch",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2179,6 +3481,12 @@
       "unità": "pixels",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2189,6 +3497,12 @@
       "unità": "V",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2199,6 +3513,12 @@
       "unità": "V",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2209,6 +3529,12 @@
       "unità": "MHz",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2219,6 +3545,12 @@
       "unità": "fps",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2229,6 +3561,12 @@
       "unità": "mA",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2239,6 +3577,12 @@
       "unità": "uW",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2249,6 +3593,12 @@
       "unità": "degC",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2259,6 +3609,12 @@
       "unità": "mm",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2269,6 +3625,12 @@
       "unità": "um",
       "source_key": "PO2030N",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2279,6 +3641,12 @@
       "unità": "V",
       "source_key": "RSC4128",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2289,6 +3657,12 @@
       "unità": "mA",
       "source_key": "RSC4128",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "typical"
     },
     {
@@ -2299,6 +3673,12 @@
       "unità": "uA",
       "source_key": "RSC4128",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2309,6 +3689,12 @@
       "unità": "MHz",
       "source_key": "RSC4128",
       "source_page": 38,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2319,6 +3705,12 @@
       "unità": "MHz",
       "source_key": "RSC4128",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2329,6 +3721,12 @@
       "unità": "nm",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2339,6 +3737,12 @@
       "unità": "V",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2349,6 +3753,12 @@
       "unità": "mA",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2359,6 +3769,12 @@
       "unità": "mA",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2369,6 +3785,12 @@
       "unità": "A",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2379,6 +3801,12 @@
       "unità": "mW",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2389,6 +3817,12 @@
       "unità": "degC",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2399,6 +3833,12 @@
       "unità": "degC",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2409,6 +3849,12 @@
       "unità": "degC",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2419,6 +3865,12 @@
       "unità": "K/W",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2429,6 +3881,12 @@
       "unità": "mW/sr",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "typical"
     },
     {
@@ -2439,6 +3897,12 @@
       "unità": "deg",
       "source_key": "TSAL6400",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2449,6 +3913,12 @@
       "unità": "nm",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2459,6 +3929,12 @@
       "unità": "V",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2469,6 +3945,12 @@
       "unità": "mA",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2479,6 +3961,12 @@
       "unità": "mA",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2489,6 +3977,12 @@
       "unità": "A",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2499,6 +3993,12 @@
       "unità": "mW",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2509,6 +4009,12 @@
       "unità": "degC",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2519,6 +4025,12 @@
       "unità": "degC",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2529,6 +4041,12 @@
       "unità": "degC",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "max"
     },
     {
@@ -2539,6 +4057,12 @@
       "unità": "K/W",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2549,6 +4073,12 @@
       "unità": "mW/sr",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "typical"
     },
     {
@@ -2559,6 +4089,12 @@
       "unità": "deg",
       "source_key": "TSAL7600",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2569,6 +4105,12 @@
       "unità": "V",
       "source_key": "TSOP32238",
       "source_page": 1,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2579,6 +4121,12 @@
       "unità": "mA",
       "source_key": "TSOP32238",
       "source_page": 3,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": "typical"
     },
     {
@@ -2589,6 +4137,12 @@
       "unità": "mm",
       "source_key": "TSOP32238",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2599,6 +4153,12 @@
       "unità": "kHz",
       "source_key": "TSOP32238",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     },
     {
@@ -2609,6 +4169,12 @@
       "unità": "degC",
       "source_key": "TSOP32238",
       "source_page": 2,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": null,
       "qualifier": ""
     }
   ]

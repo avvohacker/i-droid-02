@@ -43,7 +43,8 @@
       "page": 15,
       "context": "chiusura scatola motore collo",
       "source_key": "fascicolo 9",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "7",
@@ -51,7 +52,8 @@
       "page": 16,
       "context": "sistema nervoso distribuito",
       "source_key": "fascicolo 9",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -59,7 +61,8 @@
       "page": 14,
       "context": "utilizzate in futuro",
       "source_key": "fascicolo 9",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Completes neck motor box and motor installation; overview of seven main boards and distributed nervous system.",

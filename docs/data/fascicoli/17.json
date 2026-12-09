@@ -70,7 +70,8 @@
       "page": 13,
       "context": "vocabolario Voice (circa)",
       "source_key": "fascicolo 17",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "50",
@@ -78,7 +79,8 @@
       "page": 13,
       "context": "Voice, comandi combinabili (più di)",
       "source_key": "fascicolo 17",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "8",
@@ -86,7 +88,12 @@
       "page": 13,
       "context": "Motherboard microcontroller",
       "source_key": "fascicolo 17",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "8",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1",
@@ -94,7 +101,12 @@
       "page": 13,
       "context": "Motherboard microcontroller",
       "source_key": "fascicolo 17",
-      "source_page": 13
+      "source_page": 13,
+      "datasheet_key": "MC68HC908AP64",
+      "datasheet_page": 19,
+      "datasheet_value": "1",
+      "datasheet_unit": "KB",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "2",
@@ -102,7 +114,8 @@
       "page": 16,
       "context": "fissaggio della base temporanea al supporto",
       "source_key": "fascicolo 17",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the torso support, left arm motor box first half, encoder seat cover and gears; closes the Sound Follower phase; previews the Motherboard and Voice phase (display, three-button keypad, arm motors); states a vocabulary of about 40 terms and more than 50 commands.",

@@ -71,7 +71,8 @@
       "page": 13,
       "context": "fissaggio della scatola del motore del collo (due ora, una più tardi)",
       "source_key": "fascicolo 27",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "1",
@@ -79,7 +80,8 @@
       "page": 16,
       "context": "fissaggio di ciascuna scatola dei motori delle braccia",
       "source_key": "fascicolo 27",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the torso microphone for the Voice module with its support, two optical encoder circuits (right/left) with 5/3/2-wire cables, and installs the neck motor box and both arm motor boxes into the torso; explains encoder disk alignment (R mark on right, L on left) and final fixation with 3x8 mm flanged screws.",

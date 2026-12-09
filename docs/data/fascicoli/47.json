@@ -68,7 +68,8 @@
       "page": 14,
       "context": "processore a 32 bit",
       "source_key": "fascicolo 47",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "150",
@@ -76,7 +77,12 @@
       "page": 14,
       "context": "frequenza del processore",
       "source_key": "fascicolo 47",
-      "source_page": 14
+      "source_page": 14,
+      "datasheet_key": "MC9328MXL",
+      "datasheet_page": 3,
+      "datasheet_value": "150",
+      "datasheet_unit": "MHz",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "16",
@@ -84,7 +90,8 @@
       "page": 14,
       "context": "capacità RAM",
       "source_key": "fascicolo 47",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "133",
@@ -92,7 +99,8 @@
       "page": 15,
       "context": "massima frequenza RAM",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped"
     },
     {
       "value": "16",
@@ -100,7 +108,8 @@
       "page": 15,
       "context": "capacità Flash",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "20",
@@ -108,7 +117,8 @@
       "page": 15,
       "context": "ritenzione dati Flash",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "100",
@@ -116,7 +126,8 @@
       "page": 15,
       "context": "tempo di accesso Flash",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "240",
@@ -124,7 +135,8 @@
       "page": 15,
       "context": "tempo di scrittura Flash per 16 bit",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "12",
@@ -132,7 +144,8 @@
       "page": 15,
       "context": "velocità transceiver USB",
       "source_key": "fascicolo 47",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     },
     {
       "value": "3",
@@ -140,7 +153,8 @@
       "page": 16,
       "context": "componenti allegati",
       "source_key": "fascicolo 47",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -148,7 +162,8 @@
       "page": 16,
       "context": "componenti allegati",
       "source_key": "fascicolo 47",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Details the Brain & Vision board (32-bit 150 MHz CPU, 16 MB RAM/Flash, USB transceiver) and adds the left front wheel motor with screws and shaft support.",

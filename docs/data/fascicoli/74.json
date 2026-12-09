@@ -43,7 +43,8 @@
       "page": 14,
       "context": "dati del connettore",
       "source_key": "fascicolo 74",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     }
   ],
   "summary": "Assembles the white LED torch hand tool and reuses the tray connector standard.",

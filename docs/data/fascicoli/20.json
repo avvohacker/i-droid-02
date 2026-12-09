@@ -63,7 +63,8 @@
       "page": 15,
       "context": "diametro del cacciavite per pulire i fori dei supporti degli assi piccoli",
       "source_key": "fascicolo 20",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds workshop tips: cleaning shaft supports with a 2 mm screwdriver, lubricating gears while avoiding belts, and ESD protection for electronics; introduces the right arm motor box components (mirror of the left) with five gear elements, the first box half and the encoder cover.",

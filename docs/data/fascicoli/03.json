@@ -86,7 +86,8 @@
       "page": 15,
       "context": "chiusura scatola motore",
       "source_key": "fascicolo 3",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     },
     {
       "value": "1",
@@ -94,7 +95,8 @@
       "page": 15,
       "context": "fissaggio circuito encoder",
       "source_key": "fascicolo 3",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the head tilt motor gearbox, three shafts, transmission belt, optical encoder principle; no part numbers.",

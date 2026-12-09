@@ -72,7 +72,8 @@
       "page": 13,
       "context": "allegate al fascicolo",
       "source_key": "fascicolo 22",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -80,7 +81,8 @@
       "page": 13,
       "context": "allegate al fascicolo",
       "source_key": "fascicolo 22",
-      "source_page": 13
+      "source_page": 13,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "5",
@@ -88,7 +90,8 @@
       "page": 16,
       "context": "fissaggio delle due metà della scatola",
       "source_key": "fascicolo 22",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "3",
@@ -96,7 +99,8 @@
       "page": 16,
       "context": "fissaggio del coperchio della sede del disco dell'encoder",
       "source_key": "fascicolo 22",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Completes and closes the right arm motor box: adds the second half, the arm movement shaft with worm gear and pulley, the arm movement shaft with large gear, lubricant grease, five 2,6x8 mm and three 2,6x6 mm screws, the R-marked encoder disk and the transmission belt; lubrication notes and R/L alignment mark.",

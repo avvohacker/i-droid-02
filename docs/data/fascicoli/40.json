@@ -68,7 +68,12 @@
       "page": 16,
       "context": "intervallo di frequenze radio usato dal Bluetooth [sic]",
       "source_key": "fascicolo 40",
-      "source_page": 16
+      "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "2.4",
+      "datasheet_unit": "GHz ISM band",
+      "datasheet_verdict": "conflict"
     },
     {
       "value": "79",
@@ -76,7 +81,12 @@
       "page": 16,
       "context": "canali da 1 MHz nel Bluetooth",
       "source_key": "fascicolo 40",
-      "source_page": 16
+      "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 11,
+      "datasheet_value": "79",
+      "datasheet_unit": "channels",
+      "datasheet_verdict": "matches"
     },
     {
       "value": "1-100",
@@ -84,7 +94,12 @@
       "page": 16,
       "context": "distanza coperta dal segnale Bluetooth",
       "source_key": "fascicolo 40",
-      "source_page": 16
+      "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "Class 2",
+      "datasheet_unit": "class 2 operation (no range in metres stated)",
+      "datasheet_verdict": "different-quantity"
     },
     {
       "value": "1-3",
@@ -92,7 +107,12 @@
       "page": 16,
       "context": "velocità di trasmissione dati Bluetooth",
       "source_key": "fascicolo 40",
-      "source_page": 16
+      "source_page": 16,
+      "datasheet_key": "LMX9830",
+      "datasheet_page": 1,
+      "datasheet_value": "704",
+      "datasheet_unit": "kbps RFComm max.",
+      "datasheet_verdict": "conflict"
     }
   ],
   "summary": "Adds the passive rear wheel parts (two side covers, upper/lower structure, metal axle, cylindrical support, wheel, screw with washers, grease) and introduces Bluetooth (2.400-2.485 MHz, 79 channels, 1-100 m, 1-3 Mbps) and the Bluetooth SIG history.",

@@ -114,7 +114,8 @@
       "page": 10,
       "context": "componenti allegati",
       "source_key": "fascicolo 73",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -122,7 +123,8 @@
       "page": 10,
       "context": "componenti allegati",
       "source_key": "fascicolo 73",
-      "source_page": 10
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "1",
@@ -130,7 +132,8 @@
       "page": 11,
       "context": "fissaggio supporto spalla sinistra",
       "source_key": "fascicolo 73",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -138,7 +141,8 @@
       "page": 11,
       "context": "fissaggio supporto spalla sinistra",
       "source_key": "fascicolo 73",
-      "source_page": 11
+      "source_page": 11,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "4",
@@ -146,7 +150,8 @@
       "page": 12,
       "context": "fissaggio braccio sinistro",
       "source_key": "fascicolo 73",
-      "source_page": 12
+      "source_page": 12,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     },
     {
       "value": "2",
@@ -154,7 +159,8 @@
       "page": 16,
       "context": "fissaggio avambraccio destro",
       "source_key": "fascicolo 73",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Builds left and right forearms with elbow joints, button system, mini port and threaded shaft.",

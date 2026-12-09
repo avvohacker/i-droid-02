@@ -38,7 +38,8 @@
       "page": 16,
       "context": "componenti allegati alla parte destra del bacino",
       "source_key": "fascicolo 35",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Checks the alignment of the arm motor box drive shafts (protuberance rear on the left, front on the right) and adds the right half of the basin, which also supports the right drive wheel and contains the transmission gears and optical encoder, plus 7 screws 3x10 mm.",

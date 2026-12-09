@@ -38,7 +38,8 @@
       "page": 14,
       "context": "fissaggio del coperchio alla parte destra del bacino",
       "source_key": "fascicolo 39",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Closes the right basin transmission with a plastic cover over the pulleys and belt, fixed with 3 screws 3x10 mm; also describes the basin up/down movement and its effect on ultrasonic sensor operation.",

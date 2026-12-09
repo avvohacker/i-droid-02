@@ -43,7 +43,8 @@
       "page": 15,
       "context": "durata massima di registrazione di un messaggio vocale",
       "source_key": "fascicolo 43",
-      "source_page": 15
+      "source_page": 15,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Documents the PC control software functions and starts the pelvis piston system (cylinder, piston, spring) for the sit/stand movement.",

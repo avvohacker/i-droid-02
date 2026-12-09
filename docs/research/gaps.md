@@ -57,10 +57,16 @@ Companion page: [numeric-audit.md](numeric-audit.html).
   is recorded here because a single headline range does not cover it.
 - Measure source pages: all 261 measures carry `source_key` and
   `source_page` in their JSON cards and in `docs/measures.json`
-  (see `tools/verify_measure_pages.py`). The 194 fascicolo measures are
-  reported as `no-page`: their fascicolo PDFs are not in this repository, so
-  no page can be verified here. Do not fill these pages by guesswork; they
-  stay `no-page` until the fascicolo files are added.
+  (see `tools/verify_measure_pages.py`). For 22 of the 194 fascicolo
+  measures the same quantity is also stated in a datasheet already in this
+  repository (`sources/*.pdf`); the datasheet key, page, value and verdict
+  are recorded on the measure itself. 20 of them agree (`ok-datasheet`) and
+  2 disagree (`conflict`, both sources kept, neither chosen). The remaining
+  172 measures stay `no-page`, each with a `no_page_reason` on its JSON card:
+  either the fascicolo PDF is not shipped and no datasheet in the repository
+  covers the quantity, or the quantity belongs to a component for which this
+  repository holds no datasheet (motors, encoders, microphones, speaker,
+  ultrasonic pair, keypad). Do not fill these pages by guesswork.
 - Cited NXP datasheet URLs (MC68HC908AP64, MC9S08GB60, MC9328MXL) return
   HTTP 404; values were re-verified against public mirrors and confirmed. The
   cited URLs should be updated to working mirrors in a separate link-health

@@ -43,7 +43,8 @@
       "page": 14,
       "context": "componenti allegati",
       "source_key": "fascicolo 58",
-      "source_page": 14
+      "source_page": 14,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds the rear torso part and cable support; trial assembly of the torso halves.",

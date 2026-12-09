@@ -57,7 +57,8 @@
       "page": 16,
       "context": "fissaggio supporti motore alla testa",
       "source_key": "fascicolo 5",
-      "source_page": 16
+      "source_page": 16,
+      "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped"
     }
   ],
   "summary": "Adds third microphone, right eye LED circuit, motor supports and motor box installation; head front nearly complete.",
