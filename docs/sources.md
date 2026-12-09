@@ -10,7 +10,7 @@ Measures on this page: 19 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-All URLs below were retrieved and read by us on **2026-12-06** unless a different date is stated. Summaries are ours; protected text is not reproduced. Third-party material keeps its own licence.
+All URLs below were retrieved and read by us on **2026-12-06** unless a different date is stated. Summaries are ours; protected text is not reproduced. Third-party material keeps its own licence. Measures that have no register entry are listed in [unsourced measures](decisions/unsourced-measures.html).
 
 ## A. Designer and manufacturer (RoboTech srl)
 
