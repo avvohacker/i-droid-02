@@ -5,20 +5,26 @@
     {
       "value": "5",
       "unit": "V",
-      "page": 297,
-      "context": "I/O supply voltage (nominal)"
+      "page": 299,
+      "context": "I/O supply voltage (nominal)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
     },
     {
       "value": "2.5",
       "unit": "V",
-      "page": 27,
-      "context": "on-chip regulator output (VREG)"
+      "page": 25,
+      "context": "on-chip regulator output (VREG)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 25
     },
     {
       "value": "100",
       "unit": "nF",
       "page": 27,
-      "context": "regulator bypass capacitor"
+      "context": "regulator bypass capacitor",
+      "source_key": "MC68HC908AP64",
+      "source_page": 27
     }
   ]
 }

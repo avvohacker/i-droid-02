@@ -51,31 +51,41 @@
       "value": "4",
       "unit": "viti 2,6x8 mm",
       "page": 14,
-      "context": "fissaggio della scatola del marsupio"
+      "context": "fissaggio della scatola del marsupio",
+      "source_key": "fascicolo 12",
+      "source_page": 14
     },
     {
       "value": "2",
       "unit": "viti 3x8 mm",
       "page": 14,
-      "context": "fissaggio del supporto rettangolare alla scatola"
+      "context": "fissaggio del supporto rettangolare alla scatola",
+      "source_key": "fascicolo 12",
+      "source_page": 14
     },
     {
       "value": "4",
       "unit": "fori",
       "page": 14,
-      "context": "viti che fissano le due metà della scatola"
+      "context": "viti che fissano le due metà della scatola",
+      "source_key": "fascicolo 12",
+      "source_page": 14
     },
     {
       "value": "8",
       "unit": "batterie AA",
       "page": 14,
-      "context": "vano definitivo delle batterie (ricaricabili o usa-e-getta)"
+      "context": "vano definitivo delle batterie (ricaricabili o usa-e-getta)",
+      "source_key": "fascicolo 12",
+      "source_page": 14
     },
     {
       "value": "3",
       "unit": "batterie AA",
       "page": 15,
-      "context": "vano provvisorio nella testa (da rimuovere)"
+      "context": "vano provvisorio nella testa (da rimuovere)",
+      "source_key": "fascicolo 12",
+      "source_page": 15
     }
   ],
   "summary": "Adds the pouch lower half, rectangular support, four 2,6x8 mm and two 3x8 mm screws; states eight AA cells (three in the temporary head box), four screw holes and the U-shaped support from fascicolo 10; explains battery capacity in Ah and diodes.",

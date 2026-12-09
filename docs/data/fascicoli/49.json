@@ -6,23 +6,76 @@
   "pages_printed": "09-16",
   "page_count": 8,
   "sections": [
-    { "page": 9, "title": "COMPOSIZIONE DELLA BASE" },
-    { "page": 10, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 11, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 12, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 13, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 14, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 15, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" },
-    { "page": 16, "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO" }
+    {
+      "page": 9,
+      "title": "COMPOSIZIONE DELLA BASE"
+    },
+    {
+      "page": 10,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 11,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 12,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 13,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 14,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 15,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    },
+    {
+      "page": 16,
+      "title": "COMPOSIZIONE DELLA BASE - MONTAGGIO"
+    }
   ],
   "components": [
-    { "name": "Coperchio in plastica per le pulegge", "code": null, "page": 9 },
-    { "name": "3 viti da 3x10 mm", "code": null, "page": 9 }
+    {
+      "name": "Coperchio in plastica per le pulegge",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "3 viti da 3x10 mm",
+      "code": null,
+      "page": 9
+    }
   ],
   "measurements": [
-    { "value": "3", "unit": "viti da 3x10 mm", "page": 9, "context": "componenti allegati" },
-    { "value": "7", "unit": "viti da 3x10 mm", "page": 16, "context": "composizione del bacino" },
-    { "value": "4", "unit": "viti da 3,8x8 mm", "page": 16, "context": "fissaggio del supporto posteriore" }
+    {
+      "value": "3",
+      "unit": "viti da 3x10 mm",
+      "page": 9,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 49",
+      "source_page": 9
+    },
+    {
+      "value": "7",
+      "unit": "viti da 3x10 mm",
+      "page": 16,
+      "context": "composizione del bacino",
+      "source_key": "fascicolo 49",
+      "source_page": 16
+    },
+    {
+      "value": "4",
+      "unit": "viti da 3,8x8 mm",
+      "page": 16,
+      "context": "fissaggio del supporto posteriore",
+      "source_key": "fascicolo 49",
+      "source_page": 16
+    }
   ],
   "summary": "Composes the robot base (pelvis, rear wheel support, pouch) using the piston system, rear wheel and cable board; 3x10 and 3.8x8 mm screws.",
   "bytes": 6719991,

@@ -6,73 +6,97 @@
       "value": "940",
       "unit": "nm",
       "page": 1,
-      "context": "peak wavelength"
+      "context": "peak wavelength",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "5",
       "unit": "V",
       "page": 1,
-      "context": "reverse voltage (max)"
+      "context": "reverse voltage (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "100",
       "unit": "mA",
       "page": 1,
-      "context": "forward current (max)"
+      "context": "forward current (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "200",
       "unit": "mA",
       "page": 1,
-      "context": "peak forward current (max)"
+      "context": "peak forward current (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "1.5",
       "unit": "A",
       "page": 1,
-      "context": "surge forward current (max)"
+      "context": "surge forward current (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "160",
       "unit": "mW",
       "page": 1,
-      "context": "power dissipation (max)"
+      "context": "power dissipation (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "-40 to 85",
       "unit": "degC",
       "page": 1,
-      "context": "operating temperature range"
+      "context": "operating temperature range",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "-40 to 100",
       "unit": "degC",
       "page": 1,
-      "context": "storage temperature range"
+      "context": "storage temperature range",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "260",
       "unit": "degC",
       "page": 1,
-      "context": "soldering temperature (max)"
+      "context": "soldering temperature (max)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "230",
       "unit": "K/W",
       "page": 1,
-      "context": "thermal resistance junction/ambient"
+      "context": "thermal resistance junction/ambient",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "50",
       "unit": "mW/sr",
       "page": 1,
-      "context": "radiant intensity (typical)"
+      "context": "radiant intensity (typical)",
+      "source_key": "TSAL6400",
+      "source_page": 1
     },
     {
       "value": "25",
       "unit": "deg",
       "page": 1,
-      "context": "angle of half intensity"
+      "context": "angle of half intensity",
+      "source_key": "TSAL6400",
+      "source_page": 1
     }
   ]
 }

@@ -6,21 +6,64 @@
   "pages_printed": "13-16",
   "page_count": 4,
   "sections": [
-    { "page": 13, "title": "LOCOMOZIONE-BRAIN & VISION, 8 - GLI ELEMENTI DI COLLEGAMENTO" },
-    { "page": 14, "title": "GUIDA AL CD-ROM - IL SECONDO CD-ROM" },
-    { "page": 15, "title": "IL SECONDO CD-ROM DI I-DROID01" },
-    { "page": 16, "title": "IL SECONDO CD-ROM DI I-DROID01" }
+    {
+      "page": 13,
+      "title": "LOCOMOZIONE-BRAIN & VISION, 8 - GLI ELEMENTI DI COLLEGAMENTO"
+    },
+    {
+      "page": 14,
+      "title": "GUIDA AL CD-ROM - IL SECONDO CD-ROM"
+    },
+    {
+      "page": 15,
+      "title": "IL SECONDO CD-ROM DI I-DROID01"
+    },
+    {
+      "page": 16,
+      "title": "IL SECONDO CD-ROM DI I-DROID01"
+    }
   ],
   "components": [
-    { "name": "Scheda di connessione PC-B&V (RS232 e USB)", "code": null, "page": 13 },
-    { "name": "Cavo a tre fili di connessione USB", "code": null, "page": 13 },
-    { "name": "Cavo a sei fili di connessione RS232", "code": null, "page": 13 },
-    { "name": "2 viti da 2,6x8 mm", "code": null, "page": 13 },
-    { "name": "Cavo RS232 per PC", "code": null, "page": 13 },
-    { "name": "Cavo USB per PC", "code": null, "page": 13 }
+    {
+      "name": "Scheda di connessione PC-B&V (RS232 e USB)",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo a tre fili di connessione USB",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo a sei fili di connessione RS232",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "2 viti da 2,6x8 mm",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo RS232 per PC",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo USB per PC",
+      "code": null,
+      "page": 13
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 13, "context": "componenti allegati" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 13,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 50",
+      "source_page": 13
+    }
   ],
   "summary": "Adds PC-B&V connection board with RS232/USB ports, cables and screws; introduces the second CD-ROM (Visual C-like Editor, OS, advanced control software).",
   "bytes": 3398928,

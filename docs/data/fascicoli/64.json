@@ -6,15 +6,35 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "IL SENSORE DI TEMPERATURA" },
-    { "page": 15, "title": "MONTAGGIO IL SENSORE (CONTINUA)" },
-    { "page": 16, "title": "MONTAGGIO IL SENSORE (CONTINUA)" }
+    {
+      "page": 14,
+      "title": "IL SENSORE DI TEMPERATURA"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL SENSORE (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL SENSORE (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Sensore di temperatura", "code": null, "page": 14 }
+    {
+      "name": "Sensore di temperatura",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 14, "context": "fissaggio del sensore di temperatura" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 14,
+      "context": "fissaggio del sensore di temperatura",
+      "source_key": "fascicolo 64",
+      "source_page": 14
+    }
   ],
   "summary": "Starts the breadboard/sensor phase with a temperature sensor mounted in the backpack.",
   "bytes": 760607,

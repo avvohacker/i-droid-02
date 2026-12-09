@@ -70,25 +70,33 @@
       "value": "5",
       "unit": "viti 2,6x8 mm",
       "page": 13,
-      "context": "allegate al fascicolo"
+      "context": "allegate al fascicolo",
+      "source_key": "fascicolo 22",
+      "source_page": 13
     },
     {
       "value": "3",
       "unit": "viti 2,6x6 mm",
       "page": 13,
-      "context": "allegate al fascicolo"
+      "context": "allegate al fascicolo",
+      "source_key": "fascicolo 22",
+      "source_page": 13
     },
     {
       "value": "5",
       "unit": "viti 2,6x8 mm",
       "page": 16,
-      "context": "fissaggio delle due metà della scatola"
+      "context": "fissaggio delle due metà della scatola",
+      "source_key": "fascicolo 22",
+      "source_page": 16
     },
     {
       "value": "3",
       "unit": "viti 2,6x6 mm",
       "page": 16,
-      "context": "fissaggio del coperchio della sede del disco dell'encoder"
+      "context": "fissaggio del coperchio della sede del disco dell'encoder",
+      "source_key": "fascicolo 22",
+      "source_page": 16
     }
   ],
   "summary": "Completes and closes the right arm motor box: adds the second half, the arm movement shaft with worm gear and pulley, the arm movement shaft with large gear, lubricant grease, five 2,6x8 mm and three 2,6x6 mm screws, the R-marked encoder disk and the transmission belt; lubrication notes and R/L alignment mark.",

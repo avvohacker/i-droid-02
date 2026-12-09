@@ -41,7 +41,9 @@
       "value": "1",
       "unit": "LED con cavo di collegamento (connettore analogo USB)",
       "page": 14,
-      "context": "dati del connettore"
+      "context": "dati del connettore",
+      "source_key": "fascicolo 74",
+      "source_page": 14
     }
   ],
   "summary": "Assembles the white LED torch hand tool and reuses the tray connector standard.",

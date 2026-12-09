@@ -6,14 +6,33 @@
   "pages_printed": "12-16",
   "page_count": 5,
   "sections": [
-    { "page": 12, "title": "LE SFERE PER LA RUOTA POSTERIORE" },
-    { "page": 13, "title": "MONTAGGIO LE SFERETTE" },
-    { "page": 14, "title": "MONTAGGIO LA STRUTTURA DELLA RUOTA" },
-    { "page": 15, "title": "COMPLETAMENTO DELLA RUOTA" },
-    { "page": 16, "title": "PROVA E POSIZIONAMENTO DELLA RUOTA" }
+    {
+      "page": 12,
+      "title": "LE SFERE PER LA RUOTA POSTERIORE"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO LE SFERETTE"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO LA STRUTTURA DELLA RUOTA"
+    },
+    {
+      "page": 15,
+      "title": "COMPLETAMENTO DELLA RUOTA"
+    },
+    {
+      "page": 16,
+      "title": "PROVA E POSIZIONAMENTO DELLA RUOTA"
+    }
   ],
   "components": [
-    { "name": "34 sfere metalliche (32 utilizzate + 2 di ricambio)", "code": null, "page": 12 }
+    {
+      "name": "34 sfere metalliche (32 utilizzate + 2 di ricambio)",
+      "code": null,
+      "page": 12
+    }
   ],
   "measurements": [],
   "summary": "Adds 34 metal spheres (32 used, 2 spares) that form the ball bearing of the passive rear wheel; completes and tests the rear wheel assembly.",

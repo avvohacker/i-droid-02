@@ -6,20 +6,56 @@
   "pages_printed": "10-16",
   "page_count": 7,
   "sections": [
-    { "page": 10, "title": "LA TELECAMERA CMOS DI I-D01" },
-    { "page": 11, "title": "LA TELECAMERA CMOS DI I-D01" },
-    { "page": 12, "title": "APERTURA DELLA TESTA" },
-    { "page": 13, "title": "INSTALLAZIONE" },
-    { "page": 14, "title": "INSTALLAZIONE (CONTINUA)" },
-    { "page": 15, "title": "INSTALLAZIONE (CONTINUA)" },
-    { "page": 16, "title": "INSTALLAZIONE (CONTINUA)" }
+    {
+      "page": 10,
+      "title": "LA TELECAMERA CMOS DI I-D01"
+    },
+    {
+      "page": 11,
+      "title": "LA TELECAMERA CMOS DI I-D01"
+    },
+    {
+      "page": 12,
+      "title": "APERTURA DELLA TESTA"
+    },
+    {
+      "page": 13,
+      "title": "INSTALLAZIONE"
+    },
+    {
+      "page": 14,
+      "title": "INSTALLAZIONE (CONTINUA)"
+    },
+    {
+      "page": 15,
+      "title": "INSTALLAZIONE (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "INSTALLAZIONE (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "CMOS camera", "code": null, "page": 10 },
-    { "name": "2 viti da 2,6x10 mm", "code": null, "page": 13 }
+    {
+      "name": "CMOS camera",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "2 viti da 2,6x10 mm",
+      "code": null,
+      "page": 13
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x10 mm", "page": 13, "context": "fissaggio del supporto della telecamera" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x10 mm",
+      "page": 13,
+      "context": "fissaggio del supporto della telecamera",
+      "source_key": "fascicolo 53",
+      "source_page": 13
+    }
   ],
   "summary": "Installs the CMOS camera in the head and connects it to the Brain & Vision board via the cables from fascicolo 51.",
   "bytes": 1691934,

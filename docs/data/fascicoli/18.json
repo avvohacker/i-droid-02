@@ -56,7 +56,9 @@
       "value": "5",
       "unit": "elementi con ruote dentate",
       "page": 14,
-      "context": "da recuperare dal fascicolo 17"
+      "context": "da recuperare dal fascicolo 17",
+      "source_key": "fascicolo 18",
+      "source_page": 14
     }
   ],
   "summary": "Adds the left arm motor; describes installing five gear elements (large/medium, large/small, medium/small wheels, spring axle with two gears, small-gear axle) into the left motor box; warns to store the open box carefully.",

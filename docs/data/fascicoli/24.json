@@ -58,19 +58,25 @@
       "value": "3",
       "unit": "pulsanti",
       "page": 11,
-      "context": "tastierino a tre pulsanti"
+      "context": "tastierino a tre pulsanti",
+      "source_key": "fascicolo 24",
+      "source_page": 11
     },
     {
       "value": "6",
       "unit": "fili",
       "page": 11,
-      "context": "cavo di collegamento Motherboard-Bluetooth (da collegare sul retro della Motherboard prima del montaggio)"
+      "context": "cavo di collegamento Motherboard-Bluetooth (da collegare sul retro della Motherboard prima del montaggio)",
+      "source_key": "fascicolo 24",
+      "source_page": 11
     },
     {
       "value": "2",
       "unit": "viti 2,6x8 mm",
       "page": 11,
-      "context": "fissaggio del circuito della tastiera al torso"
+      "context": "fissaggio del circuito della tastiera al torso",
+      "source_key": "fascicolo 24",
+      "source_page": 11
     }
   ],
   "summary": "Adds the three-button keyboard circuit with three plastic buttons, a six-wire cable for the Motherboard-Bluetooth connection (to be wired on the back of the Motherboard before installation) and two 2,6x8 mm screws; explains transistor technology (BJT, MOSFET) and molecular transistors.",

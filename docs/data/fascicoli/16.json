@@ -58,25 +58,33 @@
       "value": "2",
       "unit": "viti 2,6x8 mm",
       "page": 11,
-      "context": "fissaggio del supporto rettangolare"
+      "context": "fissaggio del supporto rettangolare",
+      "source_key": "fascicolo 16",
+      "source_page": 11
     },
     {
       "value": "4",
       "unit": "viti 3x8 mm flangiate",
       "page": 11,
-      "context": "fissaggio della scatola del motore al torso"
+      "context": "fissaggio della scatola del motore al torso",
+      "source_key": "fascicolo 16",
+      "source_page": 11
     },
     {
       "value": "8",
       "unit": "batterie AA",
       "page": 16,
-      "context": "test del Sound Follower"
+      "context": "test del Sound Follower",
+      "source_key": "fascicolo 16",
+      "source_page": 16
     },
     {
       "value": "6",
       "unit": "direzioni",
       "page": 16,
-      "context": "provenienza del suono (avanti, centro-destra, destra, dietro, sinistra, centro-sinistra)"
+      "context": "provenienza del suono (avanti, centro-destra, destra, dietro, sinistra, centro-sinistra)",
+      "source_key": "fascicolo 16",
+      "source_page": 16
     }
   ],
   "summary": "Adds the torso front half, rectangular support, two 2,6x8 mm and four 3x8 mm flanged screws; describes mounting the neck motor box and head to the torso, cable lengths, and the Sound Follower test procedure with six sound directions and LED error codes.",

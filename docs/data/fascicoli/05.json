@@ -55,7 +55,9 @@
       "value": "4",
       "unit": "viti 2,6x8 mm",
       "page": 16,
-      "context": "fissaggio supporti motore alla testa"
+      "context": "fissaggio supporti motore alla testa",
+      "source_key": "fascicolo 5",
+      "source_page": 16
     }
   ],
   "summary": "Adds third microphone, right eye LED circuit, motor supports and motor box installation; head front nearly complete.",

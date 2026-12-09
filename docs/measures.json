@@ -1,0 +1,2615 @@
+{
+  "version": 1,
+  "measures": [
+    {
+      "id": "F01-001",
+      "sigla": "fascicolo 1",
+      "grandezza": "altezza del robot I-D01",
+      "valore": "40",
+      "unità": "cm",
+      "source_key": "fascicolo 1",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F01-002",
+      "sigla": "fascicolo 1",
+      "grandezza": "tavolo di lavoro",
+      "valore": "1 x 0,5",
+      "unità": "m",
+      "source_key": "fascicolo 1",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F01-003",
+      "sigla": "fascicolo 1",
+      "grandezza": "altezza della base di compensato/cartone",
+      "valore": "50",
+      "unità": "cm",
+      "source_key": "fascicolo 1",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F01-004",
+      "sigla": "fascicolo 1",
+      "grandezza": "larghezza della base di compensato/cartone",
+      "valore": "70",
+      "unità": "cm",
+      "source_key": "fascicolo 1",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F01-005",
+      "sigla": "fascicolo 1",
+      "grandezza": "fissaggio maschera degli 'occhi'",
+      "valore": "5",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 1",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F01-006",
+      "sigla": "fascicolo 1",
+      "grandezza": "fissaggio riflettore LED nell'orecchio",
+      "valore": "2",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 1",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F02-001",
+      "sigla": "fascicolo 2",
+      "grandezza": "allegato al fascicolo",
+      "valore": "6",
+      "unità": "viti totali (2 da 2,6x6 mm)",
+      "source_key": "fascicolo 2",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F02-002",
+      "sigla": "fascicolo 2",
+      "grandezza": "fissaggio supporto microfono",
+      "valore": "2",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 2",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F02-003",
+      "sigla": "fascicolo 2",
+      "grandezza": "Sound Follower nella testa",
+      "valore": "3",
+      "unità": "microfoni",
+      "source_key": "fascicolo 2",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F03-001",
+      "sigla": "fascicolo 3",
+      "grandezza": "chiusura scatola motore",
+      "valore": "4",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 3",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F03-002",
+      "sigla": "fascicolo 3",
+      "grandezza": "fissaggio circuito encoder",
+      "valore": "1",
+      "unità": "vite 2x6 mm",
+      "source_key": "fascicolo 3",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F04-001",
+      "sigla": "fascicolo 4",
+      "grandezza": "fissaggio riflettore LED orecchio destro",
+      "valore": "2",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 4",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F05-001",
+      "sigla": "fascicolo 5",
+      "grandezza": "fissaggio supporti motore alla testa",
+      "valore": "4",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 5",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F06-001",
+      "sigla": "fascicolo 6",
+      "grandezza": "fissaggio scheda alla testa",
+      "valore": "2",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 6",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F06-002",
+      "sigla": "fascicolo 6",
+      "grandezza": "fissaggio due metà della testa",
+      "valore": "4",
+      "unità": "viti 3x8 mm",
+      "source_key": "fascicolo 6",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F06-003",
+      "sigla": "fascicolo 6",
+      "grandezza": "fissaggio testa al piedistallo",
+      "valore": "2",
+      "unità": "viti 3x8 mm flangiate",
+      "source_key": "fascicolo 6",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F06-004",
+      "sigla": "fascicolo 6",
+      "grandezza": "collaudo testa",
+      "valore": "3",
+      "unità": "batterie 1,5 V tipo AA",
+      "source_key": "fascicolo 6",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F06-005",
+      "sigla": "fascicolo 6",
+      "grandezza": "attesa taratura sensore",
+      "valore": "10-15",
+      "unità": "secondi",
+      "source_key": "fascicolo 6",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F09-001",
+      "sigla": "fascicolo 9",
+      "grandezza": "chiusura scatola motore collo",
+      "valore": "4",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 9",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F09-002",
+      "sigla": "fascicolo 9",
+      "grandezza": "sistema nervoso distribuito",
+      "valore": "7",
+      "unità": "schede elettroniche principali",
+      "source_key": "fascicolo 9",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F09-003",
+      "sigla": "fascicolo 9",
+      "grandezza": "utilizzate in futuro",
+      "valore": "2",
+      "unità": "viti (messe da parte)",
+      "source_key": "fascicolo 9",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F10-001",
+      "sigla": "fascicolo 10",
+      "grandezza": "fissaggio disco/ruota alla base collo",
+      "valore": "2",
+      "unità": "viti 3x8 mm",
+      "source_key": "fascicolo 10",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F10-002",
+      "sigla": "fascicolo 10",
+      "grandezza": "fissaggio circuito encoder al supporto",
+      "valore": "1",
+      "unità": "vite 2x6 mm",
+      "source_key": "fascicolo 10",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F10-003",
+      "sigla": "fascicolo 10",
+      "grandezza": "utilizzate in futuro",
+      "valore": "2",
+      "unità": "viti 3x8 mm (messe da parte)",
+      "source_key": "fascicolo 10",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F11-001",
+      "sigla": "fascicolo 11",
+      "grandezza": "alloggiamento dei due emettitori e dei tre ricevitori dei sensori a ultrasuoni",
+      "valore": "5",
+      "unità": "fori",
+      "source_key": "fascicolo 11",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F11-002",
+      "sigla": "fascicolo 11",
+      "grandezza": "sensori a ultrasuoni frontali",
+      "valore": "2",
+      "unità": "emettitori",
+      "source_key": "fascicolo 11",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F11-003",
+      "sigla": "fascicolo 11",
+      "grandezza": "sensori a ultrasuoni frontali",
+      "valore": "3",
+      "unità": "ricevitori",
+      "source_key": "fascicolo 11",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F11-004",
+      "sigla": "fascicolo 11",
+      "grandezza": "vano definitivo delle batterie nel marsupio",
+      "valore": "8",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 11",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F12-001",
+      "sigla": "fascicolo 12",
+      "grandezza": "fissaggio della scatola del marsupio",
+      "valore": "4",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 12",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F12-002",
+      "sigla": "fascicolo 12",
+      "grandezza": "fissaggio del supporto rettangolare alla scatola",
+      "valore": "2",
+      "unità": "viti 3x8 mm",
+      "source_key": "fascicolo 12",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F12-003",
+      "sigla": "fascicolo 12",
+      "grandezza": "viti che fissano le due metà della scatola",
+      "valore": "4",
+      "unità": "fori",
+      "source_key": "fascicolo 12",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F12-004",
+      "sigla": "fascicolo 12",
+      "grandezza": "vano definitivo delle batterie (ricaricabili o usa-e-getta)",
+      "valore": "8",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 12",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F12-005",
+      "sigla": "fascicolo 12",
+      "grandezza": "vano provvisorio nella testa (da rimuovere)",
+      "valore": "3",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 12",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F13-001",
+      "sigla": "fascicolo 13",
+      "grandezza": "totale allegato al fascicolo",
+      "valore": "12",
+      "unità": "viti",
+      "source_key": "fascicolo 13",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F13-002",
+      "sigla": "fascicolo 13",
+      "grandezza": "fissaggio circuito di alimentazione e connettori caricabatteria",
+      "valore": "6",
+      "unità": "viti 2,3x6 mm",
+      "source_key": "fascicolo 13",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F13-003",
+      "sigla": "fascicolo 13",
+      "grandezza": "fissaggio connettore di comunicazione con la breadboard",
+      "valore": "2",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 13",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F13-004",
+      "sigla": "fascicolo 13",
+      "grandezza": "fissaggio supporti con piastre per il vano delle batterie",
+      "valore": "4",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 13",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-001",
+      "sigla": "fascicolo 14",
+      "grandezza": "Head Controller microcontroller",
+      "valore": "8",
+      "unità": "KB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-002",
+      "sigla": "fascicolo 14",
+      "grandezza": "Head Controller microcontroller",
+      "valore": "1",
+      "unità": "KB RAM",
+      "source_key": "fascicolo 14",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-003",
+      "sigla": "fascicolo 14",
+      "grandezza": "Motherboard microcontroller",
+      "valore": "8",
+      "unità": "KB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-004",
+      "sigla": "fascicolo 14",
+      "grandezza": "Motherboard microcontroller",
+      "valore": "1",
+      "unità": "KB RAM",
+      "source_key": "fascicolo 14",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-005",
+      "sigla": "fascicolo 14",
+      "grandezza": "Voice external Flash memory",
+      "valore": "1",
+      "unità": "MB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-006",
+      "sigla": "fascicolo 14",
+      "grandezza": "Brain & Vision Freescale DragonBall i.MXL",
+      "valore": "150",
+      "unità": "MHz",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-007",
+      "sigla": "fascicolo 14",
+      "grandezza": "Brain & Vision",
+      "valore": "16",
+      "unità": "MB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-008",
+      "sigla": "fascicolo 14",
+      "grandezza": "Brain & Vision",
+      "valore": "16",
+      "unità": "MB RAM",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-009",
+      "sigla": "fascicolo 14",
+      "grandezza": "Base Controller microcontroller",
+      "valore": "16",
+      "unità": "KB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-010",
+      "sigla": "fascicolo 14",
+      "grandezza": "Base Controller microcontroller",
+      "valore": "1",
+      "unità": "KB RAM",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-011",
+      "sigla": "fascicolo 14",
+      "grandezza": "Arms Controller microcontroller",
+      "valore": "8",
+      "unità": "KB Flash",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-012",
+      "sigla": "fascicolo 14",
+      "grandezza": "Arms Controller microcontroller",
+      "valore": "1",
+      "unità": "KB RAM",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-013",
+      "sigla": "fascicolo 14",
+      "grandezza": "Bluetooth classe 2 in campo aperto (circa)",
+      "valore": "30",
+      "unità": "metri",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-014",
+      "sigla": "fascicolo 14",
+      "grandezza": "Base Controller (2 trasmettitori, 3 ricevitori)",
+      "valore": "5",
+      "unità": "sensori a ultrasuoni",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-015",
+      "sigla": "fascicolo 14",
+      "grandezza": "sensori a ultrasuoni",
+      "valore": "2",
+      "unità": "trasmettitori",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-016",
+      "sigla": "fascicolo 14",
+      "grandezza": "sensori a ultrasuoni",
+      "valore": "3",
+      "unità": "ricevitori",
+      "source_key": "fascicolo 14",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-017",
+      "sigla": "fascicolo 14",
+      "grandezza": "vano definitivo delle batterie",
+      "valore": "8",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 14",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F14-018",
+      "sigla": "fascicolo 14",
+      "grandezza": "vano provvisorio nella testa",
+      "valore": "3",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 14",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F16-001",
+      "sigla": "fascicolo 16",
+      "grandezza": "fissaggio del supporto rettangolare",
+      "valore": "2",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 16",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F16-002",
+      "sigla": "fascicolo 16",
+      "grandezza": "fissaggio della scatola del motore al torso",
+      "valore": "4",
+      "unità": "viti 3x8 mm flangiate",
+      "source_key": "fascicolo 16",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F16-003",
+      "sigla": "fascicolo 16",
+      "grandezza": "test del Sound Follower",
+      "valore": "8",
+      "unità": "batterie AA",
+      "source_key": "fascicolo 16",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F16-004",
+      "sigla": "fascicolo 16",
+      "grandezza": "provenienza del suono (avanti, centro-destra, destra, dietro, sinistra, centro-sinistra)",
+      "valore": "6",
+      "unità": "direzioni",
+      "source_key": "fascicolo 16",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F17-001",
+      "sigla": "fascicolo 17",
+      "grandezza": "vocabolario Voice (circa)",
+      "valore": "40",
+      "unità": "termini",
+      "source_key": "fascicolo 17",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F17-002",
+      "sigla": "fascicolo 17",
+      "grandezza": "Voice, comandi combinabili (più di)",
+      "valore": "50",
+      "unità": "comandi",
+      "source_key": "fascicolo 17",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F17-003",
+      "sigla": "fascicolo 17",
+      "grandezza": "Motherboard microcontroller",
+      "valore": "8",
+      "unità": "KB Flash",
+      "source_key": "fascicolo 17",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F17-004",
+      "sigla": "fascicolo 17",
+      "grandezza": "Motherboard microcontroller",
+      "valore": "1",
+      "unità": "KB RAM",
+      "source_key": "fascicolo 17",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F17-005",
+      "sigla": "fascicolo 17",
+      "grandezza": "fissaggio della base temporanea al supporto",
+      "valore": "2",
+      "unità": "viti 3x8 mm flangiate",
+      "source_key": "fascicolo 17",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F18-001",
+      "sigla": "fascicolo 18",
+      "grandezza": "da recuperare dal fascicolo 17",
+      "valore": "5",
+      "unità": "elementi con ruote dentate",
+      "source_key": "fascicolo 18",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F19-001",
+      "sigla": "fascicolo 19",
+      "grandezza": "allegate al fascicolo",
+      "valore": "3",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 19",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F19-002",
+      "sigla": "fascicolo 19",
+      "grandezza": "allegate al fascicolo",
+      "valore": "5",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 19",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F19-003",
+      "sigla": "fascicolo 19",
+      "grandezza": "fissaggio delle due metà della scatola",
+      "valore": "5",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 19",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F19-004",
+      "sigla": "fascicolo 19",
+      "grandezza": "fissaggio del coperchio della sede del disco dell'encoder",
+      "valore": "3",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 19",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F20-001",
+      "sigla": "fascicolo 20",
+      "grandezza": "diametro del cacciavite per pulire i fori dei supporti degli assi piccoli",
+      "valore": "2",
+      "unità": "mm",
+      "source_key": "fascicolo 20",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F22-001",
+      "sigla": "fascicolo 22",
+      "grandezza": "allegate al fascicolo",
+      "valore": "5",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 22",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F22-002",
+      "sigla": "fascicolo 22",
+      "grandezza": "allegate al fascicolo",
+      "valore": "3",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 22",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F22-003",
+      "sigla": "fascicolo 22",
+      "grandezza": "fissaggio delle due metà della scatola",
+      "valore": "5",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 22",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F22-004",
+      "sigla": "fascicolo 22",
+      "grandezza": "fissaggio del coperchio della sede del disco dell'encoder",
+      "valore": "3",
+      "unità": "viti 2,6x6 mm",
+      "source_key": "fascicolo 22",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-001",
+      "sigla": "fascicolo 23",
+      "grandezza": "fissaggio del supporto del display al torso",
+      "valore": "2",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 23",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-002",
+      "sigla": "fascicolo 23",
+      "grandezza": "gruppo da tre batterie AA 'usa e getta'",
+      "valore": "4,5",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-003",
+      "sigla": "fascicolo 23",
+      "grandezza": "gruppo da cinque batterie AA 'usa e getta'",
+      "valore": "7,5",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-004",
+      "sigla": "fascicolo 23",
+      "grandezza": "gruppo da tre batterie ricaricabili (circa)",
+      "valore": "3,6",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-005",
+      "sigla": "fascicolo 23",
+      "grandezza": "gruppo da cinque batterie ricaricabili (circa)",
+      "valore": "6",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-006",
+      "sigla": "fascicolo 23",
+      "grandezza": "pin centrale del connettore a tre pin del marsupio",
+      "valore": "4,5",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F23-007",
+      "sigla": "fascicolo 23",
+      "grandezza": "pin di destra del connettore a tre pin del marsupio",
+      "valore": "7,5",
+      "unità": "volt",
+      "source_key": "fascicolo 23",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F24-001",
+      "sigla": "fascicolo 24",
+      "grandezza": "tastierino a tre pulsanti",
+      "valore": "3",
+      "unità": "pulsanti",
+      "source_key": "fascicolo 24",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F24-002",
+      "sigla": "fascicolo 24",
+      "grandezza": "cavo di collegamento Motherboard-Bluetooth (da collegare sul retro della Motherboard prima del montaggio)",
+      "valore": "6",
+      "unità": "fili",
+      "source_key": "fascicolo 24",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F24-003",
+      "sigla": "fascicolo 24",
+      "grandezza": "fissaggio del circuito della tastiera al torso",
+      "valore": "2",
+      "unità": "viti 2,6x8 mm",
+      "source_key": "fascicolo 24",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F25-001",
+      "sigla": "fascicolo 25",
+      "grandezza": "impedenza dello speaker",
+      "valore": "8",
+      "unità": "ohm",
+      "source_key": "fascicolo 25",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F25-002",
+      "sigla": "fascicolo 25",
+      "grandezza": "potenza in uscita dello speaker (circa)",
+      "valore": "0,25",
+      "unità": "watt",
+      "source_key": "fascicolo 25",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F25-003",
+      "sigla": "fascicolo 25",
+      "grandezza": "fissaggio del supporto dello speaker",
+      "valore": "2",
+      "unità": "viti 2x6 mm",
+      "source_key": "fascicolo 25",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F25-004",
+      "sigla": "fascicolo 25",
+      "grandezza": "allegate al fascicolo",
+      "valore": "10",
+      "unità": "viti 2x6 mm",
+      "source_key": "fascicolo 25",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F25-005",
+      "sigla": "fascicolo 25",
+      "grandezza": "allegate al fascicolo",
+      "valore": "2",
+      "unità": "viti 3x8 mm",
+      "source_key": "fascicolo 25",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F26-001",
+      "sigla": "fascicolo 26",
+      "grandezza": "cavo di collegamento marsupio-Base e marsupio-Arms",
+      "valore": "20",
+      "unità": "fili",
+      "source_key": "fascicolo 26",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F26-002",
+      "sigla": "fascicolo 26",
+      "grandezza": "cavo di collegamento Motherboard-Voice",
+      "valore": "6",
+      "unità": "fili",
+      "source_key": "fascicolo 26",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F26-003",
+      "sigla": "fascicolo 26",
+      "grandezza": "cavo di alimentazione della Motherboard",
+      "valore": "3",
+      "unità": "fili",
+      "source_key": "fascicolo 26",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F27-001",
+      "sigla": "fascicolo 27",
+      "grandezza": "fissaggio della scatola del motore del collo (due ora, una più tardi)",
+      "valore": "3",
+      "unità": "viti 3x8 mm flangiate",
+      "source_key": "fascicolo 27",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F27-002",
+      "sigla": "fascicolo 27",
+      "grandezza": "fissaggio di ciascuna scatola dei motori delle braccia",
+      "valore": "1",
+      "unità": "vite 3x8 mm flangiata",
+      "source_key": "fascicolo 27",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F31-001",
+      "sigla": "fascicolo 31",
+      "grandezza": "componenti allegati alla scatola del bacino",
+      "valore": "8",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 31",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F32-001",
+      "sigla": "fascicolo 32",
+      "grandezza": "fissaggio del coperchio della puleggia",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 32",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F32-002",
+      "sigla": "fascicolo 32",
+      "grandezza": "chiusura della scatola del bacino",
+      "valore": "4",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 32",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F32-003",
+      "sigla": "fascicolo 32",
+      "grandezza": "fissaggio del supporto per i cavi",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 32",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F33-001",
+      "sigla": "fascicolo 33",
+      "grandezza": "distanza ideale per parlare a I-Droid01",
+      "valore": "60",
+      "unità": "cm",
+      "source_key": "fascicolo 33",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F34-001",
+      "sigla": "fascicolo 34",
+      "grandezza": "fissaggio delle scatole dei motori delle braccia",
+      "valore": "4",
+      "unità": "viti da 3x8 mm di tipo flangiato",
+      "source_key": "fascicolo 34",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F34-002",
+      "sigla": "fascicolo 34",
+      "grandezza": "fissaggio del supporto del microfono",
+      "valore": "1",
+      "unità": "vite da 2,6x6 mm",
+      "source_key": "fascicolo 34",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F34-003",
+      "sigla": "fascicolo 34",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3,8x8 mm",
+      "source_key": "fascicolo 34",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F35-001",
+      "sigla": "fascicolo 35",
+      "grandezza": "componenti allegati alla parte destra del bacino",
+      "valore": "7",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 35",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F36-001",
+      "sigla": "fascicolo 36",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 36",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F36-002",
+      "sigla": "fascicolo 36",
+      "grandezza": "due coppie di LED bianchi, una per ruota",
+      "valore": "4",
+      "unità": "LED di posizione (due coppie)",
+      "source_key": "fascicolo 36",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F37-001",
+      "sigla": "fascicolo 37",
+      "grandezza": "fissaggio del supporto per i cavi",
+      "valore": "1",
+      "unità": "vite da 2,6x8 mm",
+      "source_key": "fascicolo 37",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F38-001",
+      "sigla": "fascicolo 38",
+      "grandezza": "fissaggio del supporto cilindrico all'elemento di connessione",
+      "valore": "3",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 38",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F38-002",
+      "sigla": "fascicolo 38",
+      "grandezza": "fissaggio del motore alla parte destra del bacino",
+      "valore": "2",
+      "unità": "viti da 2,6x4 mm",
+      "source_key": "fascicolo 38",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F39-001",
+      "sigla": "fascicolo 39",
+      "grandezza": "fissaggio del coperchio alla parte destra del bacino",
+      "valore": "3",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 39",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F40-001",
+      "sigla": "fascicolo 40",
+      "grandezza": "intervallo di frequenze radio usato dal Bluetooth [sic]",
+      "valore": "2.400-2.485",
+      "unità": "MHz",
+      "source_key": "fascicolo 40",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F40-002",
+      "sigla": "fascicolo 40",
+      "grandezza": "canali da 1 MHz nel Bluetooth",
+      "valore": "79",
+      "unità": "canali",
+      "source_key": "fascicolo 40",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F40-003",
+      "sigla": "fascicolo 40",
+      "grandezza": "distanza coperta dal segnale Bluetooth",
+      "valore": "1-100",
+      "unità": "m",
+      "source_key": "fascicolo 40",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F40-004",
+      "sigla": "fascicolo 40",
+      "grandezza": "velocità di trasmissione dati Bluetooth",
+      "valore": "1-3",
+      "unità": "Mbps",
+      "source_key": "fascicolo 40",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F43-001",
+      "sigla": "fascicolo 43",
+      "grandezza": "durata massima di registrazione di un messaggio vocale",
+      "valore": "16",
+      "unità": "secondi",
+      "source_key": "fascicolo 43",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F44-001",
+      "sigla": "fascicolo 44",
+      "grandezza": "durata massima di registrazione di un messaggio vocale",
+      "valore": "16",
+      "unità": "secondi",
+      "source_key": "fascicolo 44",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F45-001",
+      "sigla": "fascicolo 45",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 45",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-001",
+      "sigla": "fascicolo 46",
+      "grandezza": "risoluzione del sensore CMOS",
+      "valore": "640x480",
+      "unità": "pixel",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-002",
+      "sigla": "fascicolo 46",
+      "grandezza": "totale pixel recettivi",
+      "valore": "307200",
+      "unità": "pixel",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-003",
+      "sigla": "fascicolo 46",
+      "grandezza": "lato del pixel",
+      "valore": "5.2",
+      "unità": "micrometri",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-004",
+      "sigla": "fascicolo 46",
+      "grandezza": "ricambio massimo",
+      "valore": "30",
+      "unità": "fotogrammi/s",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-005",
+      "sigla": "fascicolo 46",
+      "grandezza": "frequenza massima di elaborazione",
+      "valore": "27",
+      "unità": "MHz",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-006",
+      "sigla": "fascicolo 46",
+      "grandezza": "refresh massimo usato da I-D01",
+      "valore": "26.7",
+      "unità": "fotogrammi/s",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-007",
+      "sigla": "fascicolo 46",
+      "grandezza": "elaborazione usata da I-D01",
+      "valore": "24",
+      "unità": "MHz",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-008",
+      "sigla": "fascicolo 46",
+      "grandezza": "convertitore analogico-digitale",
+      "valore": "9",
+      "unità": "bit",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-009",
+      "sigla": "fascicolo 46",
+      "grandezza": "formato dell'immagine in uscita",
+      "valore": "5:6:5",
+      "unità": "RGB",
+      "source_key": "fascicolo 46",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F46-010",
+      "sigla": "fascicolo 46",
+      "grandezza": "componenti allegati",
+      "valore": "1",
+      "unità": "vite da 2,6x8 mm",
+      "source_key": "fascicolo 46",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-001",
+      "sigla": "fascicolo 47",
+      "grandezza": "processore a 32 bit",
+      "valore": "32",
+      "unità": "bit",
+      "source_key": "fascicolo 47",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-002",
+      "sigla": "fascicolo 47",
+      "grandezza": "frequenza del processore",
+      "valore": "150",
+      "unità": "MHz",
+      "source_key": "fascicolo 47",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-003",
+      "sigla": "fascicolo 47",
+      "grandezza": "capacità RAM",
+      "valore": "16",
+      "unità": "MB",
+      "source_key": "fascicolo 47",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-004",
+      "sigla": "fascicolo 47",
+      "grandezza": "massima frequenza RAM",
+      "valore": "133",
+      "unità": "MHz",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-005",
+      "sigla": "fascicolo 47",
+      "grandezza": "capacità Flash",
+      "valore": "16",
+      "unità": "MB",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-006",
+      "sigla": "fascicolo 47",
+      "grandezza": "ritenzione dati Flash",
+      "valore": "20",
+      "unità": "anni",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-007",
+      "sigla": "fascicolo 47",
+      "grandezza": "tempo di accesso Flash",
+      "valore": "100",
+      "unità": "ns",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-008",
+      "sigla": "fascicolo 47",
+      "grandezza": "tempo di scrittura Flash per 16 bit",
+      "valore": "240",
+      "unità": "microsecondi",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-009",
+      "sigla": "fascicolo 47",
+      "grandezza": "velocità transceiver USB",
+      "valore": "12",
+      "unità": "Mb/s",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-010",
+      "sigla": "fascicolo 47",
+      "grandezza": "componenti allegati",
+      "valore": "3",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 47",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F47-011",
+      "sigla": "fascicolo 47",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,6x4 mm",
+      "source_key": "fascicolo 47",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F48-001",
+      "sigla": "fascicolo 48",
+      "grandezza": "fissaggio del motore",
+      "valore": "2",
+      "unità": "viti da 2,6x4 mm",
+      "source_key": "fascicolo 48",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F48-002",
+      "sigla": "fascicolo 48",
+      "grandezza": "fissaggio del supporto per i cavi",
+      "valore": "1",
+      "unità": "vite da 2,6x8 mm",
+      "source_key": "fascicolo 48",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F48-003",
+      "sigla": "fascicolo 48",
+      "grandezza": "fissaggio dell'elemento di connessione",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 48",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F49-001",
+      "sigla": "fascicolo 49",
+      "grandezza": "componenti allegati",
+      "valore": "3",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 49",
+      "source_page": 9,
+      "qualifier": ""
+    },
+    {
+      "id": "F49-002",
+      "sigla": "fascicolo 49",
+      "grandezza": "composizione del bacino",
+      "valore": "7",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 49",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F49-003",
+      "sigla": "fascicolo 49",
+      "grandezza": "fissaggio del supporto posteriore",
+      "valore": "4",
+      "unità": "viti da 3,8x8 mm",
+      "source_key": "fascicolo 49",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F50-001",
+      "sigla": "fascicolo 50",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 50",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F51-001",
+      "sigla": "fascicolo 51",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,6x10 mm",
+      "source_key": "fascicolo 51",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F52-001",
+      "sigla": "fascicolo 52",
+      "grandezza": "fissaggio della scheda del B&V",
+      "valore": "2",
+      "unità": "viti da 2x6 mm",
+      "source_key": "fascicolo 52",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F53-001",
+      "sigla": "fascicolo 53",
+      "grandezza": "fissaggio del supporto della telecamera",
+      "valore": "2",
+      "unità": "viti da 2,6x10 mm",
+      "source_key": "fascicolo 53",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F55-001",
+      "sigla": "fascicolo 55",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 55",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F56-001",
+      "sigla": "fascicolo 56",
+      "grandezza": "fissaggio della ruota sinistra",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 56",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F57-001",
+      "sigla": "fascicolo 57",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 57",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F58-001",
+      "sigla": "fascicolo 58",
+      "grandezza": "componenti allegati",
+      "valore": "6",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 58",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F59-001",
+      "sigla": "fascicolo 59",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x8 mm",
+      "source_key": "fascicolo 59",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F59-002",
+      "sigla": "fascicolo 59",
+      "grandezza": "componenti allegati (tipo flangiato)",
+      "valore": "6",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 59",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F59-003",
+      "sigla": "fascicolo 59",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 2,3x6 mm",
+      "source_key": "fascicolo 59",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F64-001",
+      "sigla": "fascicolo 64",
+      "grandezza": "fissaggio del sensore di temperatura",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 64",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F66-001",
+      "sigla": "fascicolo 66",
+      "grandezza": "fissaggio della scheda Base",
+      "valore": "2",
+      "unità": "viti da 2x6 mm",
+      "source_key": "fascicolo 66",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F66-002",
+      "sigla": "fascicolo 66",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "resistori da 10 kΩ",
+      "source_key": "fascicolo 66",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F66-003",
+      "sigla": "fascicolo 66",
+      "grandezza": "fissaggio del torso",
+      "valore": "6",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 66",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F68-001",
+      "sigla": "fascicolo 68",
+      "grandezza": "fissaggio della scheda Arms",
+      "valore": "2",
+      "unità": "viti da 2,3x6 mm",
+      "source_key": "fascicolo 68",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-001",
+      "sigla": "fascicolo 69",
+      "grandezza": "componenti allegati",
+      "valore": "7",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 69",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-002",
+      "sigla": "fascicolo 69",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 69",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-003",
+      "sigla": "fascicolo 69",
+      "grandezza": "fissaggio della scheda d'interfaccia",
+      "valore": "2",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 69",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-004",
+      "sigla": "fascicolo 69",
+      "grandezza": "socket 1 (batterie ricaricabili)",
+      "valore": "6",
+      "unità": "V",
+      "source_key": "fascicolo 69",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-005",
+      "sigla": "fascicolo 69",
+      "grandezza": "socket 1 (batterie alcaline)",
+      "valore": "7,5",
+      "unità": "V",
+      "source_key": "fascicolo 69",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-006",
+      "sigla": "fascicolo 69",
+      "grandezza": "socket 4 (alimentazione elettronica)",
+      "valore": "3",
+      "unità": "V",
+      "source_key": "fascicolo 69",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F69-007",
+      "sigla": "fascicolo 69",
+      "grandezza": "riferimento di voltaggio",
+      "valore": "0",
+      "unità": "V",
+      "source_key": "fascicolo 69",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-001",
+      "sigla": "fascicolo 70",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 70",
+      "source_page": 8,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-002",
+      "sigla": "fascicolo 70",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 70",
+      "source_page": 8,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-003",
+      "sigla": "fascicolo 70",
+      "grandezza": "fissaggio del supporto per il pulsante",
+      "valore": "2",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 70",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-004",
+      "sigla": "fascicolo 70",
+      "grandezza": "fissaggio della mini porta",
+      "valore": "2",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 70",
+      "source_page": 12,
+      "qualifier": "min"
+    },
+    {
+      "id": "F70-005",
+      "sigla": "fascicolo 70",
+      "grandezza": "rete neurale SOM",
+      "valore": "20",
+      "unità": "neuroni per lato (reticolo 20x20)",
+      "source_key": "fascicolo 70",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-006",
+      "sigla": "fascicolo 70",
+      "grandezza": "modello emotivo",
+      "valore": "28",
+      "unità": "stimoli emotivi",
+      "source_key": "fascicolo 70",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F70-007",
+      "sigla": "fascicolo 70",
+      "grandezza": "modello emotivo",
+      "valore": "8",
+      "unità": "stati emotivi",
+      "source_key": "fascicolo 70",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F71-001",
+      "sigla": "fascicolo 71",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 71",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F71-002",
+      "sigla": "fascicolo 71",
+      "grandezza": "fissaggio del vassoio",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 71",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-001",
+      "sigla": "fascicolo 72",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 72",
+      "source_page": 9,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-002",
+      "sigla": "fascicolo 72",
+      "grandezza": "componenti allegati",
+      "valore": "7",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 72",
+      "source_page": 9,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-003",
+      "sigla": "fascicolo 72",
+      "grandezza": "rimozione sensore di temperatura",
+      "valore": "2",
+      "unità": "viti (sensore di temperatura)",
+      "source_key": "fascicolo 72",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-004",
+      "sigla": "fascicolo 72",
+      "grandezza": "rimozione scheda Arms",
+      "valore": "2",
+      "unità": "viti (scheda Arms)",
+      "source_key": "fascicolo 72",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-005",
+      "sigla": "fascicolo 72",
+      "grandezza": "apertura del torso",
+      "valore": "6",
+      "unità": "viti (due parti del torso)",
+      "source_key": "fascicolo 72",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-006",
+      "sigla": "fascicolo 72",
+      "grandezza": "rimozione scheda B&V",
+      "valore": "2",
+      "unità": "viti (scheda B&V)",
+      "source_key": "fascicolo 72",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-007",
+      "sigla": "fascicolo 72",
+      "grandezza": "rimozione supporto schede",
+      "valore": "2",
+      "unità": "viti (supporto schede)",
+      "source_key": "fascicolo 72",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-008",
+      "sigla": "fascicolo 72",
+      "grandezza": "fissaggio scheda porte PC",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 72",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-009",
+      "sigla": "fascicolo 72",
+      "grandezza": "fissaggio scheda Bluetooth",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm flangiate",
+      "source_key": "fascicolo 72",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F72-010",
+      "sigla": "fascicolo 72",
+      "grandezza": "fissaggio scheda Voice",
+      "valore": "2",
+      "unità": "viti da 2,6x8 mm flangiate",
+      "source_key": "fascicolo 72",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-001",
+      "sigla": "fascicolo 73",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-002",
+      "sigla": "fascicolo 73",
+      "grandezza": "componenti allegati",
+      "valore": "2",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 10,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-003",
+      "sigla": "fascicolo 73",
+      "grandezza": "fissaggio supporto spalla sinistra",
+      "valore": "1",
+      "unità": "vite da 2,6x6 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-004",
+      "sigla": "fascicolo 73",
+      "grandezza": "fissaggio supporto spalla sinistra",
+      "valore": "4",
+      "unità": "viti da 2,6x6 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 11,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-005",
+      "sigla": "fascicolo 73",
+      "grandezza": "fissaggio braccio sinistro",
+      "valore": "4",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 12,
+      "qualifier": ""
+    },
+    {
+      "id": "F73-006",
+      "sigla": "fascicolo 73",
+      "grandezza": "fissaggio avambraccio destro",
+      "valore": "2",
+      "unità": "viti da 3x10 mm",
+      "source_key": "fascicolo 73",
+      "source_page": 16,
+      "qualifier": ""
+    },
+    {
+      "id": "F74-001",
+      "sigla": "fascicolo 74",
+      "grandezza": "dati del connettore",
+      "valore": "1",
+      "unità": "LED con cavo di collegamento (connettore analogo USB)",
+      "source_key": "fascicolo 74",
+      "source_page": 14,
+      "qualifier": ""
+    },
+    {
+      "id": "F75-001",
+      "sigla": "fascicolo 75",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "viti da 2,6x8 mm",
+      "source_key": "fascicolo 75",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "F75-002",
+      "sigla": "fascicolo 75",
+      "grandezza": "componenti allegati",
+      "valore": "4",
+      "unità": "supporti di aggancio",
+      "source_key": "fascicolo 75",
+      "source_page": 13,
+      "qualifier": ""
+    },
+    {
+      "id": "GDM1602H-001",
+      "sigla": "GDM1602H",
+      "grandezza": "supply voltage (5 V version)",
+      "valore": "4.7-5.5",
+      "unità": "V",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "GDM1602H-002",
+      "sigla": "GDM1602H",
+      "grandezza": "supply current (typical)",
+      "valore": "1.5-4",
+      "unità": "mA",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": "typical"
+    },
+    {
+      "id": "GDM1602H-003",
+      "sigla": "GDM1602H",
+      "grandezza": "module dimensions",
+      "valore": "65.5 x 36.7",
+      "unità": "mm",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "GDM1602H-004",
+      "sigla": "GDM1602H",
+      "grandezza": "viewing area",
+      "valore": "54.0 x 14.4",
+      "unità": "mm",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "GDM1602H-005",
+      "sigla": "GDM1602H",
+      "grandezza": "character size",
+      "valore": "2.55 x 4.99",
+      "unità": "mm",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "GDM1602H-006",
+      "sigla": "GDM1602H",
+      "grandezza": "supply voltage (3.3 V version)",
+      "valore": "2.7-5.3",
+      "unità": "V",
+      "source_key": "GDM1602H",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "LMX9830-001",
+      "sigla": "LMX9830",
+      "grandezza": "module dimensions (L x W x H)",
+      "valore": "6.1 x 9.1 x 1.2",
+      "unità": "mm",
+      "source_key": "LMX9830",
+      "source_page": 3,
+      "qualifier": ""
+    },
+    {
+      "id": "LMX9830-002",
+      "sigla": "LMX9830",
+      "grandezza": "radio supply voltage (nominal)",
+      "valore": "3.3",
+      "unità": "V",
+      "source_key": "LMX9830",
+      "source_page": 6,
+      "qualifier": "min"
+    },
+    {
+      "id": "LMX9830-003",
+      "sigla": "LMX9830",
+      "grandezza": "UART baud rate range",
+      "valore": "2.4-921.6",
+      "unità": "kbps",
+      "source_key": "LMX9830",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "LMX9830-004",
+      "sigla": "LMX9830",
+      "grandezza": "input sensitivity (better than)",
+      "valore": "-80",
+      "unità": "dBm",
+      "source_key": "LMX9830",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "LMX9830-005",
+      "sigla": "LMX9830",
+      "grandezza": "operating temperature range",
+      "valore": "-40 to 85",
+      "unità": "degC",
+      "source_key": "LMX9830",
+      "source_page": 23,
+      "qualifier": ""
+    },
+    {
+      "id": "LMX9830-006",
+      "sigla": "LMX9830",
+      "grandezza": "theoretical maximum data rate over RFComm",
+      "valore": "704",
+      "unità": "kbps",
+      "source_key": "LMX9830",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "MC68HC908AP64-001",
+      "sigla": "MC68HC908AP64",
+      "grandezza": "I/O supply voltage (nominal)",
+      "valore": "5",
+      "unità": "V",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299,
+      "qualifier": "min"
+    },
+    {
+      "id": "MC68HC908AP64-002",
+      "sigla": "MC68HC908AP64",
+      "grandezza": "on-chip regulator output (VREG)",
+      "valore": "2.5",
+      "unità": "V",
+      "source_key": "MC68HC908AP64",
+      "source_page": 25,
+      "qualifier": ""
+    },
+    {
+      "id": "MC68HC908AP64-003",
+      "sigla": "MC68HC908AP64",
+      "grandezza": "regulator bypass capacitor",
+      "valore": "100",
+      "unità": "nF",
+      "source_key": "MC68HC908AP64",
+      "source_page": 27,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9328MXL-001",
+      "sigla": "MC9328MXL",
+      "grandezza": "ARM920T core clock (max)",
+      "valore": "200",
+      "unità": "MHz",
+      "source_key": "MC9328MXL",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "MC9328MXL-002",
+      "sigla": "MC9328MXL",
+      "grandezza": "core supply voltage",
+      "valore": "1.7-1.9",
+      "unità": "V",
+      "source_key": "MC9328MXL",
+      "source_page": 3,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9328MXL-003",
+      "sigla": "MC9328MXL",
+      "grandezza": "I/O supply voltage",
+      "valore": "1.7-3.3",
+      "unità": "V",
+      "source_key": "MC9328MXL",
+      "source_page": 3,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9328MXL-004",
+      "sigla": "MC9328MXL",
+      "grandezza": "package",
+      "valore": "225/256",
+      "unità": "MAPBGA",
+      "source_key": "MC9328MXL",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9S08GB60-001",
+      "sigla": "MC9S08GB60",
+      "grandezza": "I/O supply voltage (VDD range)",
+      "valore": "1.8-3.6",
+      "unità": "V",
+      "source_key": "MC9S08GB60",
+      "source_page": 261,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9S08GB60-002",
+      "sigla": "MC9S08GB60",
+      "grandezza": "operating temperature range",
+      "valore": "-40 to 85",
+      "unità": "degC",
+      "source_key": "MC9S08GB60",
+      "source_page": 260,
+      "qualifier": ""
+    },
+    {
+      "id": "MC9S08GB60-003",
+      "sigla": "MC9S08GB60",
+      "grandezza": "HCS08 core clock (max)",
+      "valore": "40",
+      "unità": "MHz",
+      "source_key": "MC9S08GB60",
+      "source_page": 272,
+      "qualifier": "max"
+    },
+    {
+      "id": "PO2030N-001",
+      "sigla": "PO2030N",
+      "grandezza": "image sensor optical format",
+      "valore": "1/4.5",
+      "unità": "inch",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-002",
+      "sigla": "PO2030N",
+      "grandezza": "active pixel array",
+      "valore": "640 x 480",
+      "unità": "pixels",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-003",
+      "sigla": "PO2030N",
+      "grandezza": "core supply voltage",
+      "valore": "2.5",
+      "unità": "V",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-004",
+      "sigla": "PO2030N",
+      "grandezza": "I/O supply voltage (max 3.1 V)",
+      "valore": "2.5-2.8",
+      "unità": "V",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": "max"
+    },
+    {
+      "id": "PO2030N-005",
+      "sigla": "PO2030N",
+      "grandezza": "master clock (max)",
+      "valore": "27",
+      "unità": "MHz",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": "max"
+    },
+    {
+      "id": "PO2030N-006",
+      "sigla": "PO2030N",
+      "grandezza": "frame rate (max)",
+      "valore": "30",
+      "unità": "fps",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": "max"
+    },
+    {
+      "id": "PO2030N-007",
+      "sigla": "PO2030N",
+      "grandezza": "power consumption (active)",
+      "valore": "32",
+      "unità": "mA",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-008",
+      "sigla": "PO2030N",
+      "grandezza": "power consumption (standby)",
+      "valore": "30",
+      "unità": "uW",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-009",
+      "sigla": "PO2030N",
+      "grandezza": "operating temperature range",
+      "valore": "-30 to 40",
+      "unità": "degC",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-010",
+      "sigla": "PO2030N",
+      "grandezza": "image area",
+      "valore": "3.37 x 2.54",
+      "unità": "mm",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "PO2030N-011",
+      "sigla": "PO2030N",
+      "grandezza": "pixel size",
+      "valore": "5.2",
+      "unità": "um",
+      "source_key": "PO2030N",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "RSC4128-001",
+      "sigla": "RSC4128",
+      "grandezza": "VDD supply range",
+      "valore": "2.4-3.6",
+      "unità": "V",
+      "source_key": "RSC4128",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "RSC4128-002",
+      "sigla": "RSC4128",
+      "grandezza": "typical current at 3 V",
+      "valore": "12",
+      "unità": "mA",
+      "source_key": "RSC4128",
+      "source_page": 1,
+      "qualifier": "typical"
+    },
+    {
+      "id": "RSC4128-003",
+      "sigla": "RSC4128",
+      "grandezza": "sleep current (max)",
+      "valore": "20",
+      "unità": "uA",
+      "source_key": "RSC4128",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "RSC4128-004",
+      "sigla": "RSC4128",
+      "grandezza": "system clock (from 3.58 MHz crystal)",
+      "valore": "14.32",
+      "unità": "MHz",
+      "source_key": "RSC4128",
+      "source_page": 38,
+      "qualifier": ""
+    },
+    {
+      "id": "RSC4128-005",
+      "sigla": "RSC4128",
+      "grandezza": "crystal frequency",
+      "valore": "3.58",
+      "unità": "MHz",
+      "source_key": "RSC4128",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL6400-001",
+      "sigla": "TSAL6400",
+      "grandezza": "peak wavelength",
+      "valore": "940",
+      "unità": "nm",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL6400-002",
+      "sigla": "TSAL6400",
+      "grandezza": "reverse voltage (max)",
+      "valore": "5",
+      "unità": "V",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-003",
+      "sigla": "TSAL6400",
+      "grandezza": "forward current (max)",
+      "valore": "100",
+      "unità": "mA",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-004",
+      "sigla": "TSAL6400",
+      "grandezza": "peak forward current (max)",
+      "valore": "200",
+      "unità": "mA",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-005",
+      "sigla": "TSAL6400",
+      "grandezza": "surge forward current (max)",
+      "valore": "1.5",
+      "unità": "A",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-006",
+      "sigla": "TSAL6400",
+      "grandezza": "power dissipation (max)",
+      "valore": "160",
+      "unità": "mW",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-007",
+      "sigla": "TSAL6400",
+      "grandezza": "operating temperature range",
+      "valore": "-40 to 85",
+      "unità": "degC",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL6400-008",
+      "sigla": "TSAL6400",
+      "grandezza": "storage temperature range",
+      "valore": "-40 to 100",
+      "unità": "degC",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL6400-009",
+      "sigla": "TSAL6400",
+      "grandezza": "soldering temperature (max)",
+      "valore": "260",
+      "unità": "degC",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL6400-010",
+      "sigla": "TSAL6400",
+      "grandezza": "thermal resistance junction/ambient",
+      "valore": "230",
+      "unità": "K/W",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL6400-011",
+      "sigla": "TSAL6400",
+      "grandezza": "radiant intensity (typical)",
+      "valore": "50",
+      "unità": "mW/sr",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": "typical"
+    },
+    {
+      "id": "TSAL6400-012",
+      "sigla": "TSAL6400",
+      "grandezza": "angle of half intensity",
+      "valore": "25",
+      "unità": "deg",
+      "source_key": "TSAL6400",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL7600-001",
+      "sigla": "TSAL7600",
+      "grandezza": "peak wavelength",
+      "valore": "940",
+      "unità": "nm",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL7600-002",
+      "sigla": "TSAL7600",
+      "grandezza": "reverse voltage (max)",
+      "valore": "5",
+      "unità": "V",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-003",
+      "sigla": "TSAL7600",
+      "grandezza": "forward current (max)",
+      "valore": "100",
+      "unità": "mA",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-004",
+      "sigla": "TSAL7600",
+      "grandezza": "peak forward current (max)",
+      "valore": "200",
+      "unità": "mA",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-005",
+      "sigla": "TSAL7600",
+      "grandezza": "surge forward current (max)",
+      "valore": "1.5",
+      "unità": "A",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-006",
+      "sigla": "TSAL7600",
+      "grandezza": "power dissipation (max)",
+      "valore": "160",
+      "unità": "mW",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-007",
+      "sigla": "TSAL7600",
+      "grandezza": "operating temperature range",
+      "valore": "-40 to 85",
+      "unità": "degC",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL7600-008",
+      "sigla": "TSAL7600",
+      "grandezza": "storage temperature range",
+      "valore": "-40 to 100",
+      "unità": "degC",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL7600-009",
+      "sigla": "TSAL7600",
+      "grandezza": "soldering temperature (max)",
+      "valore": "260",
+      "unità": "degC",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "max"
+    },
+    {
+      "id": "TSAL7600-010",
+      "sigla": "TSAL7600",
+      "grandezza": "thermal resistance junction/ambient",
+      "valore": "230",
+      "unità": "K/W",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSAL7600-011",
+      "sigla": "TSAL7600",
+      "grandezza": "radiant intensity (typical)",
+      "valore": "25",
+      "unità": "mW/sr",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": "typical"
+    },
+    {
+      "id": "TSAL7600-012",
+      "sigla": "TSAL7600",
+      "grandezza": "angle of half intensity",
+      "valore": "30",
+      "unità": "deg",
+      "source_key": "TSAL7600",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSOP32238-001",
+      "sigla": "TSOP32238",
+      "grandezza": "supply voltage range",
+      "valore": "2.0-5.5",
+      "unità": "V",
+      "source_key": "TSOP32238",
+      "source_page": 1,
+      "qualifier": ""
+    },
+    {
+      "id": "TSOP32238-002",
+      "sigla": "TSOP32238",
+      "grandezza": "supply current (typical)",
+      "valore": "0.35",
+      "unità": "mA",
+      "source_key": "TSOP32238",
+      "source_page": 3,
+      "qualifier": "typical"
+    },
+    {
+      "id": "TSOP32238-003",
+      "sigla": "TSOP32238",
+      "grandezza": "package dimensions (W x H x D)",
+      "valore": "6.0 x 6.95 x 5.6",
+      "unità": "mm",
+      "source_key": "TSOP32238",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "TSOP32238-004",
+      "sigla": "TSOP32238",
+      "grandezza": "carrier frequency",
+      "valore": "38",
+      "unità": "kHz",
+      "source_key": "TSOP32238",
+      "source_page": 2,
+      "qualifier": ""
+    },
+    {
+      "id": "TSOP32238-005",
+      "sigla": "TSOP32238",
+      "grandezza": "operating temperature range",
+      "valore": "-25 to 85",
+      "unità": "degC",
+      "source_key": "TSOP32238",
+      "source_page": 2,
+      "qualifier": ""
+    }
+  ]
+}

@@ -6,37 +6,49 @@
       "value": "4.7-5.5",
       "unit": "V",
       "page": 1,
-      "context": "supply voltage (5 V version)"
+      "context": "supply voltage (5 V version)",
+      "source_key": "GDM1602H",
+      "source_page": 1
     },
     {
       "value": "1.5-4",
       "unit": "mA",
       "page": 1,
-      "context": "supply current (typical)"
+      "context": "supply current (typical)",
+      "source_key": "GDM1602H",
+      "source_page": 1
     },
     {
       "value": "65.5 x 36.7",
       "unit": "mm",
       "page": 1,
-      "context": "module dimensions"
+      "context": "module dimensions",
+      "source_key": "GDM1602H",
+      "source_page": 1
     },
     {
       "value": "54.0 x 14.4",
       "unit": "mm",
       "page": 1,
-      "context": "viewing area"
+      "context": "viewing area",
+      "source_key": "GDM1602H",
+      "source_page": 1
     },
     {
       "value": "2.55 x 4.99",
       "unit": "mm",
       "page": 1,
-      "context": "character size"
+      "context": "character size",
+      "source_key": "GDM1602H",
+      "source_page": 1
     },
     {
       "value": "2.7-5.3",
       "unit": "V",
       "page": 1,
-      "context": "supply voltage (3.3 V version)"
+      "context": "supply voltage (3.3 V version)",
+      "source_key": "GDM1602H",
+      "source_page": 1
     }
   ]
 }

@@ -6,12 +6,25 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "LA BREADBOARD" },
-    { "page": 15, "title": "MONTAGGIO LA BREADBOARD" },
-    { "page": 16, "title": "MONTAGGIO LA BREADBOARD (CONTINUA)" }
+    {
+      "page": 14,
+      "title": "LA BREADBOARD"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO LA BREADBOARD"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO LA BREADBOARD (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Breadboard per l'espansione della dotazione di I-Droid01", "code": null, "page": 14 }
+    {
+      "name": "Breadboard per l'espansione della dotazione di I-Droid01",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [],
   "summary": "Mounts the expansion breadboard on the backpack cover and explains breadboard basics.",

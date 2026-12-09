@@ -6,25 +6,33 @@
       "value": "200",
       "unit": "MHz",
       "page": 1,
-      "context": "ARM920T core clock (max)"
+      "context": "ARM920T core clock (max)",
+      "source_key": "MC9328MXL",
+      "source_page": 1
     },
     {
-      "value": "1.7-1.98",
+      "value": "1.7-1.9",
       "unit": "V",
-      "page": 1,
-      "context": "core supply voltage"
+      "page": 3,
+      "context": "core supply voltage",
+      "source_key": "MC9328MXL",
+      "source_page": 3
     },
     {
       "value": "1.7-3.3",
       "unit": "V",
-      "page": 1,
-      "context": "I/O supply voltage"
+      "page": 3,
+      "context": "I/O supply voltage",
+      "source_key": "MC9328MXL",
+      "source_page": 3
     },
     {
       "value": "225/256",
       "unit": "MAPBGA",
       "page": 1,
-      "context": "package"
+      "context": "package",
+      "source_key": "MC9328MXL",
+      "source_page": 1
     }
   ]
 }

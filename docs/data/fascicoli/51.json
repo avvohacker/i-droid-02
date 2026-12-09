@@ -6,21 +6,64 @@
   "pages_printed": "13-16",
   "page_count": 4,
   "sections": [
-    { "page": 13, "title": "I CAVI PER LA CMOS CAMERA" },
-    { "page": 14, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" },
-    { "page": 15, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" },
-    { "page": 16, "title": "L'AMBIENTE VISUAL C-LIKE EDITOR" }
+    {
+      "page": 13,
+      "title": "I CAVI PER LA CMOS CAMERA"
+    },
+    {
+      "page": 14,
+      "title": "L'AMBIENTE VISUAL C-LIKE EDITOR"
+    },
+    {
+      "page": 15,
+      "title": "L'AMBIENTE VISUAL C-LIKE EDITOR"
+    },
+    {
+      "page": 16,
+      "title": "L'AMBIENTE VISUAL C-LIKE EDITOR"
+    }
   ],
   "components": [
-    { "name": "2 viti da 2,6x10 mm", "code": null, "page": 13 },
-    { "name": "Cavo a dieci fili blu", "code": null, "page": 13 },
-    { "name": "Supporto per la telecamera", "code": null, "page": 13 },
-    { "name": "Cilindro cavo per la telecamera", "code": null, "page": 13 },
-    { "name": "Scheda elettronica per la telecamera", "code": null, "page": 13 },
-    { "name": "Cavo a otto fili blu", "code": null, "page": 13 }
+    {
+      "name": "2 viti da 2,6x10 mm",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo a dieci fili blu",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Supporto per la telecamera",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cilindro cavo per la telecamera",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Scheda elettronica per la telecamera",
+      "code": null,
+      "page": 13
+    },
+    {
+      "name": "Cavo a otto fili blu",
+      "code": null,
+      "page": 13
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x10 mm", "page": 13, "context": "componenti allegati" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x10 mm",
+      "page": 13,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 51",
+      "source_page": 13
+    }
   ],
   "summary": "Adds CMOS camera cables, support, hollow cylinder and interface board; documents the Visual C-like Editor programming environment.",
   "bytes": 804390,

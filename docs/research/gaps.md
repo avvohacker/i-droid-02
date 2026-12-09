@@ -37,11 +37,30 @@ Companion page: [numeric-audit.md](numeric-audit.html).
 ## Verified with caveats
 
 - RSC-4128 chip-level operating current: the VR Stamp module datasheet states
-  26 mA at 3 V for the complete module; the cited 49-page RSC-4128 datasheet
-  could not be retrieved (only its landing page responds), so the chip-only
-  figure (about 10 mA at 14.32 MHz, 3 V, per the 2002 Electronic Design
-  article) is not confirmed against the cited source. The 26 mA module figure
-  is retained.
+  26 mA at 3 V for the complete module. The cited 49-page RSC-4128 datasheet
+  is now saved in the repository (`sources/rsc4128.pdf`); page 1 states
+  12 mA (typical) operating current at 3 V and page 38 states 10 mA active
+  current at VDD = 3 V with high-impedance outputs. The 26 mA figure is a
+  complete-module value, not a chip value, so the hardware pages now cite
+  the chip figure (12 mA typical at 3 V). The module figure is retained here
+  as a module-level value only.
+- RSC-4128 supply range: earlier research quoted VDD 2.7-3.6 V from the
+  VR Stamp module sheet. The saved chip datasheet states 2.4-3.6 V operation
+  (page 1; page 38 operating conditions VDD = 2.4 V - 3.6 V), so the hardware
+  pages now cite 2.4-3.6 V. System clock is 14.32 MHz (page 38) from a
+  3.58 MHz crystal (page 1), not 14 MHz from 3.57 MHz.
+- MC9328MXL core voltage: earlier research quoted 1.7-1.98 V from a public
+  copy. The saved Rev. 8 datasheet (`sources/mc9328mxl.pdf`, page 3) states
+  "Operating Voltage Range: 1.7 V to 1.9 V core, 1.7 V to 3.3 V I/O"; page 11
+  gives QVDD 1.70-1.90 V at 150 MHz and 1.80-2.00 V at 200 MHz. The hardware
+  pages now cite the page-3 headline range 1.7-1.9 V; the 200 MHz table row
+  is recorded here because a single headline range does not cover it.
+- Measure source pages: all 261 measures carry `source_key` and
+  `source_page` in their JSON cards and in `docs/measures.json`
+  (see `tools/verify_measure_pages.py`). The 194 fascicolo measures are
+  reported as `no-page`: their fascicolo PDFs are not in this repository, so
+  no page can be verified here. Do not fill these pages by guesswork; they
+  stay `no-page` until the fascicolo files are added.
 - Cited NXP datasheet URLs (MC68HC908AP64, MC9S08GB60, MC9328MXL) return
   HTTP 404; values were re-verified against public mirrors and confirmed. The
   cited URLs should be updated to working mirrors in a separate link-health

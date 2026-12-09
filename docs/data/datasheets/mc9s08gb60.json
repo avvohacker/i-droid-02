@@ -5,20 +5,26 @@
     {
       "value": "1.8-3.6",
       "unit": "V",
-      "page": 1,
-      "context": "I/O supply voltage (VDD range)"
+      "page": 261,
+      "context": "I/O supply voltage (VDD range)",
+      "source_key": "MC9S08GB60",
+      "source_page": 261
     },
     {
       "value": "-40 to 85",
       "unit": "degC",
-      "page": 1,
-      "context": "operating temperature range"
+      "page": 260,
+      "context": "operating temperature range",
+      "source_key": "MC9S08GB60",
+      "source_page": 260
     },
     {
       "value": "40",
       "unit": "MHz",
-      "page": 1,
-      "context": "HCS08 core clock (max)"
+      "page": 272,
+      "context": "HCS08 core clock (max)",
+      "source_key": "MC9S08GB60",
+      "source_page": 272
     }
   ]
 }

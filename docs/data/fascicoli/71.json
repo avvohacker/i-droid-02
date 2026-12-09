@@ -64,13 +64,17 @@
       "value": "4",
       "unit": "viti da 3x10 mm",
       "page": 12,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 71",
+      "source_page": 12
     },
     {
       "value": "4",
       "unit": "viti da 3x10 mm",
       "page": 14,
-      "context": "fissaggio del vassoio"
+      "context": "fissaggio del vassoio",
+      "source_key": "fascicolo 71",
+      "source_page": 14
     }
   ],
   "summary": "Assembles the first hand tool (tray) and introduces C-like/Java programming with voice-command examples.",

@@ -6,12 +6,25 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "LA SCHEDA DEL MODULO BASE" },
-    { "page": 15, "title": "LA SCHEDA DEL MODULO BASE" },
-    { "page": 16, "title": "LA SCHEDA DEL MODULO BASE" }
+    {
+      "page": 14,
+      "title": "LA SCHEDA DEL MODULO BASE"
+    },
+    {
+      "page": 15,
+      "title": "LA SCHEDA DEL MODULO BASE"
+    },
+    {
+      "page": 16,
+      "title": "LA SCHEDA DEL MODULO BASE"
+    }
   ],
   "components": [
-    { "name": "Scheda elettronica del modulo Base", "code": null, "page": 14 }
+    {
+      "name": "Scheda elettronica del modulo Base",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [],
   "summary": "Adds the Base module board and cables its wheel, LED and motor connections.",

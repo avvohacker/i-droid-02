@@ -6,17 +6,45 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "CONTROLLO VIA PC" },
-    { "page": 15, "title": "CONTROLLO VIA PC - AZIONI" },
-    { "page": 16, "title": "IL SISTEMA A PISTONE DEL BACINO" }
+    {
+      "page": 14,
+      "title": "CONTROLLO VIA PC"
+    },
+    {
+      "page": 15,
+      "title": "CONTROLLO VIA PC - AZIONI"
+    },
+    {
+      "page": 16,
+      "title": "IL SISTEMA A PISTONE DEL BACINO"
+    }
   ],
   "components": [
-    { "name": "Cilindro per il movimento del bacino", "code": null, "page": 16 },
-    { "name": "Pistone per il movimento del bacino", "code": null, "page": 16 },
-    { "name": "Molla", "code": null, "page": 16 }
+    {
+      "name": "Cilindro per il movimento del bacino",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Pistone per il movimento del bacino",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Molla",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [
-    { "value": "16", "unit": "secondi", "page": 15, "context": "durata massima di registrazione di un messaggio vocale" }
+    {
+      "value": "16",
+      "unit": "secondi",
+      "page": 15,
+      "context": "durata massima di registrazione di un messaggio vocale",
+      "source_key": "fascicolo 43",
+      "source_page": 15
+    }
   ],
   "summary": "Documents the PC control software functions and starts the pelvis piston system (cylinder, piston, spring) for the sit/stand movement.",
   "bytes": 2148933,

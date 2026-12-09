@@ -6,16 +6,40 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "I COMPONENTI PER LA RUOTA DESTRA" },
-    { "page": 15, "title": "I COMPONENTI PER LA RUOTA DESTRA" },
-    { "page": 16, "title": "MONTAGGIO" }
+    {
+      "page": 14,
+      "title": "I COMPONENTI PER LA RUOTA DESTRA"
+    },
+    {
+      "page": 15,
+      "title": "I COMPONENTI PER LA RUOTA DESTRA"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO"
+    }
   ],
   "components": [
-    { "name": "Elemento esterno della ruota destra", "code": null, "page": 14 },
-    { "name": "Elemento interno della ruota destra", "code": null, "page": 14 }
+    {
+      "name": "Elemento esterno della ruota destra",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Elemento interno della ruota destra",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [
-    { "value": "4", "unit": "viti da 3x10 mm", "page": 16, "context": "fissaggio della ruota sinistra" }
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 16,
+      "context": "fissaggio della ruota sinistra",
+      "source_key": "fascicolo 56",
+      "source_page": 16
+    }
   ],
   "summary": "Adds right front wheel structure elements; assembles the left front wheel.",
   "bytes": 827254,

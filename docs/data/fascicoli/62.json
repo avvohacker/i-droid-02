@@ -6,12 +6,25 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "IL RICEVITORE A ULTRASUONI" },
-    { "page": 15, "title": "MONTAGGIO IL RICEVITORE (CONTINUA)" },
-    { "page": 16, "title": "IL SISTEMA A ULTRASUONI" }
+    {
+      "page": 14,
+      "title": "IL RICEVITORE A ULTRASUONI"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL RICEVITORE (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "IL SISTEMA A ULTRASUONI"
+    }
   ],
   "components": [
-    { "name": "Ricevitore a ultrasuoni", "code": null, "page": 14 }
+    {
+      "name": "Ricevitore a ultrasuoni",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [],
   "summary": "Adds the second ultrasonic receiver (front-left) to the marsupio sensor system.",

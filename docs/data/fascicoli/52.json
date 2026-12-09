@@ -6,19 +6,52 @@
   "pages_printed": "11-16",
   "page_count": 6,
   "sections": [
-    { "page": 11, "title": "LA SCHEDA DEL BRAIN & VISION" },
-    { "page": 12, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA" },
-    { "page": 13, "title": "LA SCHEDA DEL BRAIN & VISION" },
-    { "page": 14, "title": "MONTAGGIO SU I-D01" },
-    { "page": 15, "title": "MONTAGGIO INSTALLAZIONE DELL'OS" },
-    { "page": 16, "title": "MONTAGGIO INSTALLAZIONE DELL'OS (CONTINUA)" }
+    {
+      "page": 11,
+      "title": "LA SCHEDA DEL BRAIN & VISION"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA"
+    },
+    {
+      "page": 13,
+      "title": "LA SCHEDA DEL BRAIN & VISION"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO SU I-D01"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO INSTALLAZIONE DELL'OS"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO INSTALLAZIONE DELL'OS (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Scheda elettronica del modulo Brain & Vision", "code": null, "page": 11 },
-    { "name": "2 viti da 2x6 mm", "code": null, "page": 14 }
+    {
+      "name": "Scheda elettronica del modulo Brain & Vision",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "2 viti da 2x6 mm",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2x6 mm", "page": 14, "context": "fissaggio della scheda del B&V" }
+    {
+      "value": "2",
+      "unit": "viti da 2x6 mm",
+      "page": 14,
+      "context": "fissaggio della scheda del B&V",
+      "source_key": "fascicolo 52",
+      "source_page": 14
+    }
   ],
   "summary": "Installs the Brain & Vision board on the Motherboard and flashes its operating system via serial/USB cables.",
   "bytes": 1623963,

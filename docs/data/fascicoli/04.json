@@ -69,7 +69,9 @@
       "value": "2",
       "unit": "viti 2,6x6 mm",
       "page": 15,
-      "context": "fissaggio riflettore LED orecchio destro"
+      "context": "fissaggio riflettore LED orecchio destro",
+      "source_key": "fascicolo 4",
+      "source_page": 15
     }
   ],
   "summary": "Adds second microphone on the eye circuit, first eye assembly, second ear and battery compartment cover; includes a tool list.",

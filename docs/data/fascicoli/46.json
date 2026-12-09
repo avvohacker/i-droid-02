@@ -6,34 +6,157 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "L'OCCHIO DIGITALE DI I-DROID01" },
-    { "page": 15, "title": "L'OCCHIO DIGITALE DI I-DROID01 - PELLICOLE DIGITALI" },
-    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 4 - TRASMISSIONE DELLA RUOTA" }
+    {
+      "page": 14,
+      "title": "L'OCCHIO DIGITALE DI I-DROID01"
+    },
+    {
+      "page": 15,
+      "title": "L'OCCHIO DIGITALE DI I-DROID01 - PELLICOLE DIGITALI"
+    },
+    {
+      "page": 16,
+      "title": "LOCOMOZIONE-BRAIN & VISION, 4 - TRASMISSIONE DELLA RUOTA"
+    }
   ],
   "components": [
-    { "name": "Obiettivo della CMOS camera", "code": null, "page": 14 },
-    { "name": "Sensore CMOS", "code": null, "page": 14 },
-    { "name": "Circuito della telecamera", "code": null, "page": 14 },
-    { "name": "Ruota dentata a denti grossi", "code": null, "page": 16 },
-    { "name": "Supporto per cavi", "code": null, "page": 16 },
-    { "name": "Albero di movimento con ruota dentata", "code": null, "page": 16 },
-    { "name": "Puleggia", "code": null, "page": 16 },
-    { "name": "Ruota dentata a denti piccoli", "code": null, "page": 16 },
-    { "name": "Cinghia di trasmissione", "code": null, "page": 16 },
-    { "name": "Disco per l'encoder", "code": null, "page": 16 },
-    { "name": "Vite da 2,6x8 mm", "code": null, "page": 16 }
+    {
+      "name": "Obiettivo della CMOS camera",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Sensore CMOS",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Circuito della telecamera",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota dentata a denti grossi",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Supporto per cavi",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Albero di movimento con ruota dentata",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Puleggia",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Ruota dentata a denti piccoli",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Cinghia di trasmissione",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Disco per l'encoder",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Vite da 2,6x8 mm",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [
-    { "value": "640x480", "unit": "pixel", "page": 14, "context": "risoluzione del sensore CMOS" },
-    { "value": "307200", "unit": "pixel", "page": 14, "context": "totale pixel recettivi" },
-    { "value": "5.2", "unit": "micrometri", "page": 14, "context": "lato del pixel" },
-    { "value": "30", "unit": "fotogrammi/s", "page": 14, "context": "ricambio massimo" },
-    { "value": "27", "unit": "MHz", "page": 14, "context": "frequenza massima di elaborazione" },
-    { "value": "26.7", "unit": "fotogrammi/s", "page": 14, "context": "refresh massimo usato da I-D01" },
-    { "value": "24", "unit": "MHz", "page": 14, "context": "elaborazione usata da I-D01" },
-    { "value": "9", "unit": "bit", "page": 14, "context": "convertitore analogico-digitale" },
-    { "value": "5:6:5", "unit": "RGB", "page": 14, "context": "formato dell'immagine in uscita" },
-    { "value": "1", "unit": "vite da 2,6x8 mm", "page": 16, "context": "componenti allegati" }
+    {
+      "value": "640x480",
+      "unit": "pixel",
+      "page": 14,
+      "context": "risoluzione del sensore CMOS",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "307200",
+      "unit": "pixel",
+      "page": 14,
+      "context": "totale pixel recettivi",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "5.2",
+      "unit": "micrometri",
+      "page": 14,
+      "context": "lato del pixel",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "30",
+      "unit": "fotogrammi/s",
+      "page": 14,
+      "context": "ricambio massimo",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "27",
+      "unit": "MHz",
+      "page": 14,
+      "context": "frequenza massima di elaborazione",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "26.7",
+      "unit": "fotogrammi/s",
+      "page": 14,
+      "context": "refresh massimo usato da I-D01",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "24",
+      "unit": "MHz",
+      "page": 14,
+      "context": "elaborazione usata da I-D01",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "9",
+      "unit": "bit",
+      "page": 14,
+      "context": "convertitore analogico-digitale",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "5:6:5",
+      "unit": "RGB",
+      "page": 14,
+      "context": "formato dell'immagine in uscita",
+      "source_key": "fascicolo 46",
+      "source_page": 14
+    },
+    {
+      "value": "1",
+      "unit": "vite da 2,6x8 mm",
+      "page": 16,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 46",
+      "source_page": 16
+    }
   ],
   "summary": "Describes the CMOS camera (640x480, 5.2 um pixel, 30 fps, 9-bit, RGB 5:6:5) and adds the left front wheel transmission parts.",
   "bytes": 3259313,

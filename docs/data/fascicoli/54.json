@@ -6,16 +6,42 @@
   "pages_printed": "11-16",
   "page_count": 6,
   "sections": [
-    { "page": 11, "title": "TEST DEL MODULO BRAIN & VISION" },
-    { "page": 12, "title": "LA PROCEDURA DI INIZIALIZZAZIONE" },
-    { "page": 13, "title": "TEST DEL MODULO BRAIN & VISION" },
-    { "page": 14, "title": "TEST DEL MODULO BRAIN & VISION" },
-    { "page": 15, "title": "TEST DEL MODULO BRAIN & VISION" },
-    { "page": 16, "title": "LOCOMOZIONE-NAVIGAZIONE, 1" }
+    {
+      "page": 11,
+      "title": "TEST DEL MODULO BRAIN & VISION"
+    },
+    {
+      "page": 12,
+      "title": "LA PROCEDURA DI INIZIALIZZAZIONE"
+    },
+    {
+      "page": 13,
+      "title": "TEST DEL MODULO BRAIN & VISION"
+    },
+    {
+      "page": 14,
+      "title": "TEST DEL MODULO BRAIN & VISION"
+    },
+    {
+      "page": 15,
+      "title": "TEST DEL MODULO BRAIN & VISION"
+    },
+    {
+      "page": 16,
+      "title": "LOCOMOZIONE-NAVIGAZIONE, 1"
+    }
   ],
   "components": [
-    { "name": "Elemento esterno della ruota sinistra", "code": null, "page": 16 },
-    { "name": "Elemento interno della ruota sinistra", "code": null, "page": 16 }
+    {
+      "name": "Elemento esterno della ruota sinistra",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Elemento interno della ruota sinistra",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [],
   "summary": "Tests the Brain & Vision module (initialization, display menu, voice Word Sets); starts left front wheel structure.",

@@ -43,7 +43,9 @@
       "value": "60",
       "unit": "cm",
       "page": 14,
-      "context": "distanza ideale per parlare a I-Droid01"
+      "context": "distanza ideale per parlare a I-Droid01",
+      "source_key": "fascicolo 33",
+      "source_page": 14
     }
   ],
   "summary": "Adds the Voice module board (speech recognition, voice response, audio memory) connected to the Motherboard, torso microphone and speaker, and documents voice command sets, LED ear states and biometric password; concludes the Motherboard-Voice phase.",

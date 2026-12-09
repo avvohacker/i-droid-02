@@ -6,16 +6,42 @@
   "pages_printed": "11-16",
   "page_count": 6,
   "sections": [
-    { "page": 11, "title": "LA SCHEDA DEL MODULO BLUETOOTH" },
-    { "page": 12, "title": "MONTAGGIO LA SCHEDA ELETTRONICA" },
-    { "page": 13, "title": "LA SCHEDA DEL MODULO BLUETOOTH (CONTINUA)" },
-    { "page": 14, "title": "COLLAUDO DEL MODULO BLUETOOTH" },
-    { "page": 15, "title": "TEST DEL SISTEMA BLUETOOTH" },
-    { "page": 16, "title": "TEST DEL SISTEMA BLUETOOTH (COLLAUDO)" }
+    {
+      "page": 11,
+      "title": "LA SCHEDA DEL MODULO BLUETOOTH"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO LA SCHEDA ELETTRONICA"
+    },
+    {
+      "page": 13,
+      "title": "LA SCHEDA DEL MODULO BLUETOOTH (CONTINUA)"
+    },
+    {
+      "page": 14,
+      "title": "COLLAUDO DEL MODULO BLUETOOTH"
+    },
+    {
+      "page": 15,
+      "title": "TEST DEL SISTEMA BLUETOOTH"
+    },
+    {
+      "page": 16,
+      "title": "TEST DEL SISTEMA BLUETOOTH (COLLAUDO)"
+    }
   ],
   "components": [
-    { "name": "Scheda per il modulo Bluetooth", "code": null, "page": 11 },
-    { "name": "Cavo a sei fili blu", "code": null, "page": 12 }
+    {
+      "name": "Scheda per il modulo Bluetooth",
+      "code": null,
+      "page": 11
+    },
+    {
+      "name": "Cavo a sei fili blu",
+      "code": null,
+      "page": 12
+    }
   ],
   "measurements": [],
   "summary": "Adds the Bluetooth module board (six-wire blue cable to the Motherboard); tests the Bluetooth link with a PC or compatible phone (pairing code 0000).",

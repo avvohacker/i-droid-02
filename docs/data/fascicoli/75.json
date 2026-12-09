@@ -50,13 +50,17 @@
       "value": "4",
       "unit": "viti da 2,6x8 mm",
       "page": 13,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 75",
+      "source_page": 13
     },
     {
       "value": "4",
       "unit": "supporti di aggancio",
       "page": 13,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 75",
+      "source_page": 13
     }
   ],
   "summary": "Closes the backpack with rear cover and communication port hatch.",

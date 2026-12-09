@@ -60,19 +60,25 @@
       "value": "2",
       "unit": "viti 3x8 mm",
       "page": 15,
-      "context": "fissaggio disco/ruota alla base collo"
+      "context": "fissaggio disco/ruota alla base collo",
+      "source_key": "fascicolo 10",
+      "source_page": 15
     },
     {
       "value": "1",
       "unit": "vite 2x6 mm",
       "page": 16,
-      "context": "fissaggio circuito encoder al supporto"
+      "context": "fissaggio circuito encoder al supporto",
+      "source_key": "fascicolo 10",
+      "source_page": 16
     },
     {
       "value": "2",
       "unit": "viti 3x8 mm (messe da parte)",
       "page": 13,
-      "context": "utilizzate in futuro"
+      "context": "utilizzate in futuro",
+      "source_key": "fascicolo 10",
+      "source_page": 13
     }
   ],
   "summary": "Adds neck motor encoder assembly (disk, gear, circuit); lists unused parts.",

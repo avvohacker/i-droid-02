@@ -92,25 +92,33 @@
       "value": "12",
       "unit": "viti",
       "page": 10,
-      "context": "totale allegato al fascicolo"
+      "context": "totale allegato al fascicolo",
+      "source_key": "fascicolo 13",
+      "source_page": 10
     },
     {
       "value": "6",
       "unit": "viti 2,3x6 mm",
       "page": 10,
-      "context": "fissaggio circuito di alimentazione e connettori caricabatteria"
+      "context": "fissaggio circuito di alimentazione e connettori caricabatteria",
+      "source_key": "fascicolo 13",
+      "source_page": 10
     },
     {
       "value": "2",
       "unit": "viti 2,6x6 mm",
       "page": 10,
-      "context": "fissaggio connettore di comunicazione con la breadboard"
+      "context": "fissaggio connettore di comunicazione con la breadboard",
+      "source_key": "fascicolo 13",
+      "source_page": 10
     },
     {
       "value": "4",
       "unit": "viti 2,6x8 mm",
       "page": 10,
-      "context": "fissaggio supporti con piastre per il vano delle batterie"
+      "context": "fissaggio supporti con piastre per il vano delle batterie",
+      "source_key": "fascicolo 13",
+      "source_page": 10
     }
   ],
   "summary": "Adds pouch internals: battery-compartment support plates, two charger connectors, pouch-to-body communication circuit, power circuit with connector, general switch, breadboard bus connector, and 12 screws (6 of 2,3x6, 2 of 2,6x6, 4 of 2,6x8 mm); describes charger connectors and switch location.",

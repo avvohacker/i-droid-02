@@ -112,37 +112,49 @@
       "value": "4",
       "unit": "viti da 2,6x6 mm",
       "page": 10,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 73",
+      "source_page": 10
     },
     {
       "value": "2",
       "unit": "viti da 3x10 mm",
       "page": 10,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 73",
+      "source_page": 10
     },
     {
       "value": "1",
       "unit": "vite da 2,6x6 mm",
       "page": 11,
-      "context": "fissaggio supporto spalla sinistra"
+      "context": "fissaggio supporto spalla sinistra",
+      "source_key": "fascicolo 73",
+      "source_page": 11
     },
     {
       "value": "4",
       "unit": "viti da 2,6x6 mm",
       "page": 11,
-      "context": "fissaggio supporto spalla sinistra"
+      "context": "fissaggio supporto spalla sinistra",
+      "source_key": "fascicolo 73",
+      "source_page": 11
     },
     {
       "value": "4",
       "unit": "viti da 3x10 mm",
       "page": 12,
-      "context": "fissaggio braccio sinistro"
+      "context": "fissaggio braccio sinistro",
+      "source_key": "fascicolo 73",
+      "source_page": 12
     },
     {
       "value": "2",
       "unit": "viti da 3x10 mm",
       "page": 16,
-      "context": "fissaggio avambraccio destro"
+      "context": "fissaggio avambraccio destro",
+      "source_key": "fascicolo 73",
+      "source_page": 16
     }
   ],
   "summary": "Builds left and right forearms with elbow joints, button system, mini port and threaded shaft.",

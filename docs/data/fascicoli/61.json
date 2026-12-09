@@ -6,13 +6,29 @@
   "pages_printed": "14-16",
   "page_count": 4,
   "sections": [
-    { "page": 13, "title": "I PRIMI SENSORI A ULTRASUONI" },
-    { "page": 14, "title": "MONTAGGIO I SENSORI" },
-    { "page": 15, "title": "MONTAGGIO I SENSORI (CONTINUA)" },
-    { "page": 16, "title": "MONTAGGIO I SENSORI (CONTINUA)" }
+    {
+      "page": 13,
+      "title": "I PRIMI SENSORI A ULTRASUONI"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO I SENSORI"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO I SENSORI (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO I SENSORI (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Scheda con due emettitori e un ricevitore a ultrasuoni", "code": null, "page": 13 }
+    {
+      "name": "Scheda con due emettitori e un ricevitore a ultrasuoni",
+      "code": null,
+      "page": 13
+    }
   ],
   "measurements": [],
   "summary": "Starts the ultrasonic obstacle-detection system in the marsupio: board with two transmitters and one receiver.",

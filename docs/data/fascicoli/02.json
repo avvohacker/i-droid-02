@@ -55,19 +55,25 @@
       "value": "6",
       "unit": "viti totali (2 da 2,6x6 mm)",
       "page": 13,
-      "context": "allegato al fascicolo"
+      "context": "allegato al fascicolo",
+      "source_key": "fascicolo 2",
+      "source_page": 13
     },
     {
       "value": "2",
       "unit": "viti 2,6x6 mm",
       "page": 15,
-      "context": "fissaggio supporto microfono"
+      "context": "fissaggio supporto microfono",
+      "source_key": "fascicolo 2",
+      "source_page": 15
     },
     {
       "value": "3",
       "unit": "microfoni",
       "page": 16,
-      "context": "Sound Follower nella testa"
+      "context": "Sound Follower nella testa",
+      "source_key": "fascicolo 2",
+      "source_page": 16
     }
   ],
   "summary": "Adds first microphone mounting, temporary battery box, and the head component layout; Sound Follower uses three microphones.",

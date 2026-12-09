@@ -6,17 +6,45 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "PARTE POSTERIORE DEL TORSO" },
-    { "page": 15, "title": "PARTE POSTERIORE DEL TORSO" },
-    { "page": 16, "title": "MONTAGGIO IL TORSO (CONTINUA)" }
+    {
+      "page": 14,
+      "title": "PARTE POSTERIORE DEL TORSO"
+    },
+    {
+      "page": 15,
+      "title": "PARTE POSTERIORE DEL TORSO"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL TORSO (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Parte posteriore del torso", "code": null, "page": 14 },
-    { "name": "Supporto per cavi", "code": null, "page": 14 },
-    { "name": "6 viti da 3x10 mm", "code": null, "page": 14 }
+    {
+      "name": "Parte posteriore del torso",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Supporto per cavi",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "6 viti da 3x10 mm",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [
-    { "value": "6", "unit": "viti da 3x10 mm", "page": 14, "context": "componenti allegati" }
+    {
+      "value": "6",
+      "unit": "viti da 3x10 mm",
+      "page": 14,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 58",
+      "source_page": 14
+    }
   ],
   "summary": "Adds the rear torso part and cable support; trial assembly of the torso halves.",
   "bytes": 553316,

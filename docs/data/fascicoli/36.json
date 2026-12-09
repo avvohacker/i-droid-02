@@ -51,13 +51,17 @@
       "value": "2",
       "unit": "viti da 2,6x8 mm",
       "page": 14,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 36",
+      "source_page": 14
     },
     {
       "value": "4",
       "unit": "LED di posizione (due coppie)",
       "page": 14,
-      "context": "due coppie di LED bianchi, una per ruota"
+      "context": "due coppie di LED bianchi, una per ruota",
+      "source_key": "fascicolo 36",
+      "source_page": 14
     }
   ],
   "summary": "Adds the right wheel connection element, optical encoder circuit, a pair of white position LEDs and 2 screws 2.6x8 mm, installing the LEDs in the right basin; also explains the three-wheel locomotion layout (two driven front wheels plus passive rear wheel).",

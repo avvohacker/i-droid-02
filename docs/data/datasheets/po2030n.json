@@ -6,67 +6,89 @@
       "value": "1/4.5",
       "unit": "inch",
       "page": 2,
-      "context": "image sensor optical format"
+      "context": "image sensor optical format",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "640 x 480",
       "unit": "pixels",
       "page": 2,
-      "context": "active pixel array"
+      "context": "active pixel array",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "2.5",
       "unit": "V",
       "page": 2,
-      "context": "core supply voltage"
+      "context": "core supply voltage",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "2.5-2.8",
       "unit": "V",
       "page": 2,
-      "context": "I/O supply voltage (max 3.1 V)"
+      "context": "I/O supply voltage (max 3.1 V)",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "27",
       "unit": "MHz",
       "page": 2,
-      "context": "master clock (max)"
+      "context": "master clock (max)",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "30",
       "unit": "fps",
       "page": 2,
-      "context": "frame rate (max)"
+      "context": "frame rate (max)",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "32",
       "unit": "mA",
       "page": 2,
-      "context": "power consumption (active)"
+      "context": "power consumption (active)",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "30",
       "unit": "uW",
       "page": 2,
-      "context": "power consumption (standby)"
+      "context": "power consumption (standby)",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "-30 to 40",
       "unit": "degC",
       "page": 2,
-      "context": "operating temperature range"
+      "context": "operating temperature range",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "3.37 x 2.54",
       "unit": "mm",
       "page": 2,
-      "context": "image area"
+      "context": "image area",
+      "source_key": "PO2030N",
+      "source_page": 2
     },
     {
       "value": "5.2",
       "unit": "um",
       "page": 2,
-      "context": "pixel size"
+      "context": "pixel size",
+      "source_key": "PO2030N",
+      "source_page": 2
     }
   ]
 }

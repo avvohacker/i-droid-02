@@ -96,61 +96,81 @@
       "value": "4",
       "unit": "viti da 3x10 mm",
       "page": 9,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 72",
+      "source_page": 9
     },
     {
       "value": "7",
       "unit": "viti da 2,6x6 mm",
       "page": 9,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 72",
+      "source_page": 9
     },
     {
       "value": "2",
       "unit": "viti (sensore di temperatura)",
       "page": 10,
-      "context": "rimozione sensore di temperatura"
+      "context": "rimozione sensore di temperatura",
+      "source_key": "fascicolo 72",
+      "source_page": 10
     },
     {
       "value": "2",
       "unit": "viti (scheda Arms)",
       "page": 10,
-      "context": "rimozione scheda Arms"
+      "context": "rimozione scheda Arms",
+      "source_key": "fascicolo 72",
+      "source_page": 10
     },
     {
       "value": "6",
       "unit": "viti (due parti del torso)",
       "page": 11,
-      "context": "apertura del torso"
+      "context": "apertura del torso",
+      "source_key": "fascicolo 72",
+      "source_page": 11
     },
     {
       "value": "2",
       "unit": "viti (scheda B&V)",
       "page": 12,
-      "context": "rimozione scheda B&V"
+      "context": "rimozione scheda B&V",
+      "source_key": "fascicolo 72",
+      "source_page": 12
     },
     {
       "value": "2",
       "unit": "viti (supporto schede)",
       "page": 12,
-      "context": "rimozione supporto schede"
+      "context": "rimozione supporto schede",
+      "source_key": "fascicolo 72",
+      "source_page": 12
     },
     {
       "value": "2",
       "unit": "viti da 2,6x8 mm",
       "page": 16,
-      "context": "fissaggio scheda porte PC"
+      "context": "fissaggio scheda porte PC",
+      "source_key": "fascicolo 72",
+      "source_page": 16
     },
     {
       "value": "2",
       "unit": "viti da 2,6x8 mm flangiate",
       "page": 16,
-      "context": "fissaggio scheda Bluetooth"
+      "context": "fissaggio scheda Bluetooth",
+      "source_key": "fascicolo 72",
+      "source_page": 16
     },
     {
       "value": "2",
       "unit": "viti da 2,6x8 mm flangiate",
       "page": 16,
-      "context": "fissaggio scheda Voice"
+      "context": "fissaggio scheda Voice",
+      "source_key": "fascicolo 72",
+      "source_page": 16
     }
   ],
   "summary": "Builds the right arm, routes shoulder cables through the torso, and reinstalls the Arms board and other backpack boards.",

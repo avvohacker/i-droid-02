@@ -6,12 +6,25 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "COMPLETAMENTO DEL SISTEMA US" },
-    { "page": 15, "title": "MONTAGGIO IL SISTEMA US (CONTINUA)" },
-    { "page": 16, "title": "MONTAGGIO CHIUSURA DEL MARSUPIO" }
+    {
+      "page": 14,
+      "title": "COMPLETAMENTO DEL SISTEMA US"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO IL SISTEMA US (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO CHIUSURA DEL MARSUPIO"
+    }
   ],
   "components": [
-    { "name": "Ricevitore a ultrasuoni", "code": null, "page": 14 }
+    {
+      "name": "Ricevitore a ultrasuoni",
+      "code": null,
+      "page": 14
+    }
   ],
   "measurements": [],
   "summary": "Completes the ultrasonic obstacle-detection system (three receivers, two transmitters) and closes the marsupio.",

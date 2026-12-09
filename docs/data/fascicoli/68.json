@@ -6,19 +6,51 @@
   "pages_printed": "10-16",
   "page_count": 7,
   "sections": [
-    { "page": 10, "title": "LA SCHEDA DEL MODULO ARMS" },
-    { "page": 11, "title": "MONTAGGIO LO ZAINO" },
-    { "page": 12, "title": "MONTAGGIO LO ZAINO (CONTINUA)" },
-    { "page": 13, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA" },
-    { "page": 14, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" },
-    { "page": 15, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" },
-    { "page": 16, "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)" }
+    {
+      "page": 10,
+      "title": "LA SCHEDA DEL MODULO ARMS"
+    },
+    {
+      "page": 11,
+      "title": "MONTAGGIO LO ZAINO"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO LO ZAINO (CONTINUA)"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO CABLAGGIO DELLA SCHEDA (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Scheda elettronica del modulo Arms", "code": null, "page": 10 }
+    {
+      "name": "Scheda elettronica del modulo Arms",
+      "code": null,
+      "page": 10
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,3x6 mm", "page": 13, "context": "fissaggio della scheda Arms" }
+    {
+      "value": "2",
+      "unit": "viti da 2,3x6 mm",
+      "page": 13,
+      "context": "fissaggio della scheda Arms",
+      "source_key": "fascicolo 68",
+      "source_page": 13
+    }
   ],
   "summary": "Adds the Arms module board and cables it to the motors, encoders, power and Base board.",
   "bytes": 1323121,

@@ -6,19 +6,52 @@
   "pages_printed": "11-16",
   "page_count": 6,
   "sections": [
-    { "page": 11, "title": "PAROLE E IMMAGINI CON IL B&V" },
-    { "page": 12, "title": "PAROLE E IMMAGINI CON IL B&V" },
-    { "page": 13, "title": "PAROLE E IMMAGINI CON IL B&V" },
-    { "page": 14, "title": "PAROLE E IMMAGINI CON IL B&V" },
-    { "page": 15, "title": "PAROLE E IMMAGINI CON IL B&V" },
-    { "page": 16, "title": "LOCOMOZIONE-NAVIGAZIONE, 2" }
+    {
+      "page": 11,
+      "title": "PAROLE E IMMAGINI CON IL B&V"
+    },
+    {
+      "page": 12,
+      "title": "PAROLE E IMMAGINI CON IL B&V"
+    },
+    {
+      "page": 13,
+      "title": "PAROLE E IMMAGINI CON IL B&V"
+    },
+    {
+      "page": 14,
+      "title": "PAROLE E IMMAGINI CON IL B&V"
+    },
+    {
+      "page": 15,
+      "title": "PAROLE E IMMAGINI CON IL B&V"
+    },
+    {
+      "page": 16,
+      "title": "LOCOMOZIONE-NAVIGAZIONE, 2"
+    }
   ],
   "components": [
-    { "name": "Pneumatico per la ruota sinistra", "code": null, "page": 16 },
-    { "name": "4 viti da 3x10 mm", "code": null, "page": 16 }
+    {
+      "name": "Pneumatico per la ruota sinistra",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "4 viti da 3x10 mm",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [
-    { "value": "4", "unit": "viti da 3x10 mm", "page": 16, "context": "componenti allegati" }
+    {
+      "value": "4",
+      "unit": "viti da 3x10 mm",
+      "page": 16,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 55",
+      "source_page": 16
+    }
   ],
   "summary": "Documents voice Word Sets and PC/phone control software; adds left front wheel tire.",
   "bytes": 890281,

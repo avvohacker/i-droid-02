@@ -69,13 +69,17 @@
       "value": "3",
       "unit": "viti 3x8 mm flangiate",
       "page": 13,
-      "context": "fissaggio della scatola del motore del collo (due ora, una più tardi)"
+      "context": "fissaggio della scatola del motore del collo (due ora, una più tardi)",
+      "source_key": "fascicolo 27",
+      "source_page": 13
     },
     {
       "value": "1",
       "unit": "vite 3x8 mm flangiata",
       "page": 16,
-      "context": "fissaggio di ciascuna scatola dei motori delle braccia"
+      "context": "fissaggio di ciascuna scatola dei motori delle braccia",
+      "source_key": "fascicolo 27",
+      "source_page": 16
     }
   ],
   "summary": "Adds the torso microphone for the Voice module with its support, two optical encoder circuits (right/left) with 5/3/2-wire cables, and installs the neck motor box and both arm motor boxes into the torso; explains encoder disk alignment (R mark on right, L on left) and final fixation with 3x8 mm flanged screws.",

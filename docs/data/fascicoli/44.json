@@ -6,15 +6,35 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "CONTROLLARE I-D01 VIA TELEFONO" },
-    { "page": 15, "title": "CONTROLLARE I-D01 VIA TELEFONO - AZIONI" },
-    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 2 - PARTE SINISTRA DEL SUPPORTO" }
+    {
+      "page": 14,
+      "title": "CONTROLLARE I-D01 VIA TELEFONO"
+    },
+    {
+      "page": 15,
+      "title": "CONTROLLARE I-D01 VIA TELEFONO - AZIONI"
+    },
+    {
+      "page": 16,
+      "title": "LOCOMOZIONE-BRAIN & VISION, 2 - PARTE SINISTRA DEL SUPPORTO"
+    }
   ],
   "components": [
-    { "name": "Parte sinistra del supporto posteriore", "code": null, "page": 16 }
+    {
+      "name": "Parte sinistra del supporto posteriore",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [
-    { "value": "16", "unit": "secondi", "page": 15, "context": "durata massima di registrazione di un messaggio vocale" }
+    {
+      "value": "16",
+      "unit": "secondi",
+      "page": 15,
+      "context": "durata massima di registrazione di un messaggio vocale",
+      "source_key": "fascicolo 44",
+      "source_page": 15
+    }
   ],
   "summary": "Documents the mobile phone control software functions and adds the left half of the rear wheel support.",
   "bytes": 2196426,

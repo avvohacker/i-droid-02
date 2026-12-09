@@ -84,13 +84,17 @@
       "value": "4",
       "unit": "viti 2,6x6 mm",
       "page": 15,
-      "context": "chiusura scatola motore"
+      "context": "chiusura scatola motore",
+      "source_key": "fascicolo 3",
+      "source_page": 15
     },
     {
       "value": "1",
       "unit": "vite 2x6 mm",
       "page": 15,
-      "context": "fissaggio circuito encoder"
+      "context": "fissaggio circuito encoder",
+      "source_key": "fascicolo 3",
+      "source_page": 15
     }
   ],
   "summary": "Adds the head tilt motor gearbox, three shafts, transmission belt, optical encoder principle; no part numbers.",

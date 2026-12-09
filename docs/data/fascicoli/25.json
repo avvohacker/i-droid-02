@@ -63,31 +63,41 @@
       "value": "8",
       "unit": "ohm",
       "page": 11,
-      "context": "impedenza dello speaker"
+      "context": "impedenza dello speaker",
+      "source_key": "fascicolo 25",
+      "source_page": 11
     },
     {
       "value": "0,25",
       "unit": "watt",
       "page": 11,
-      "context": "potenza in uscita dello speaker (circa)"
+      "context": "potenza in uscita dello speaker (circa)",
+      "source_key": "fascicolo 25",
+      "source_page": 11
     },
     {
       "value": "2",
       "unit": "viti 2x6 mm",
       "page": 11,
-      "context": "fissaggio del supporto dello speaker"
+      "context": "fissaggio del supporto dello speaker",
+      "source_key": "fascicolo 25",
+      "source_page": 11
     },
     {
       "value": "10",
       "unit": "viti 2x6 mm",
       "page": 11,
-      "context": "allegate al fascicolo"
+      "context": "allegate al fascicolo",
+      "source_key": "fascicolo 25",
+      "source_page": 11
     },
     {
       "value": "2",
       "unit": "viti 3x8 mm",
       "page": 11,
-      "context": "allegate al fascicolo"
+      "context": "allegate al fascicolo",
+      "source_key": "fascicolo 25",
+      "source_page": 11
     }
   ],
   "summary": "Adds the speaker (8 ohm, ~0,25 W) with H-slot support and two 2x6 mm screws, plus a support for the Motherboard/Base/Brain & Vision module and spare screws (10 of 2x6 mm, 2 of 3x8 mm); lists set-aside hardware; explains analog vs digital signals in I-Droid01.",

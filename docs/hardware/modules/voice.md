@@ -22,7 +22,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
-- Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB Flash Simultaneous R/W". The device is described in the third-party archive listing only as a speech-recognition processor; the peripheral and electrical details below are recorded from an unverified third-party copy of the 49-page datasheet and are not confirmed by an available source. Datasheet: landing page only — full datasheet not available (third-party archive listing, 49 pages: link retired, source not reachable at 2026-12-08). Manufacturer page not found. Restoration data: VDD 2.7-3.6 V, 26 mA typical at 3 V, sleep under 20 uA, 14 MHz system clock from a 3.57 MHz crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
+- Sensory RSC-4128 speech-recognition processor. Function: 8-bit mixed-signal speech processor used for speaker-independent recognition, synthesis, recording and playback; the slides state "Voice: Sensory RSC-4128, 1 MB Flash Simultaneous R/W". The device is described in the third-party archive listing only as a speech-recognition processor; the peripheral and electrical details below are recorded from an unverified third-party copy of the 49-page datasheet and are not confirmed by an available source. Datasheet: landing page only — full datasheet not available (third-party archive listing, 49 pages: link retired, source not reachable at 2026-12-08). Manufacturer page not found. Restoration data: VDD 2.4-3.6 V, 12 mA typical at 3 V, sleep under 20 uA, 14.32 MHz system clock from a 3.58 MHz crystal. Status: obsolete (device from the 2005 era). Functional substitute criterion: embedded speech-recognition MCU or a host MCU with an audio codec, microphone preamp and enough flash for the vocabulary; verify firmware availability and timing.
 
 ## Imported values (fascicolo sources)
 
@@ -35,7 +35,7 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 ## Imported values (datasheet sources)
 
-- RSC-4128 (scheda RSC4128, p. 1): VDD 2.7-3.6 V; typical current 26 mA at 3 V; sleep under 20 uA; system clock 14 MHz from 3.57 MHz crystal.
+- RSC-4128 (scheda RSC4128, p. 1): VDD 2.4-3.6 V; typical current 12 mA at 3 V; sleep under 20 uA; system clock 14.32 MHz from 3.58 MHz crystal.
 
 ## Mounting location
 

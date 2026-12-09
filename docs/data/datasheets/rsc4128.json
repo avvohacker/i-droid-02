@@ -3,34 +3,44 @@
   "source": "rsc4128.json",
   "measurements": [
     {
-      "value": "2.7-3.6",
+      "value": "2.4-3.6",
       "unit": "V",
       "page": 1,
-      "context": "VDD supply range"
+      "context": "VDD supply range",
+      "source_key": "RSC4128",
+      "source_page": 1
     },
     {
-      "value": "26",
+      "value": "12",
       "unit": "mA",
       "page": 1,
-      "context": "typical current at 3 V"
+      "context": "typical current at 3 V",
+      "source_key": "RSC4128",
+      "source_page": 1
     },
     {
       "value": "20",
       "unit": "uA",
       "page": 1,
-      "context": "sleep current (max)"
+      "context": "sleep current (max)",
+      "source_key": "RSC4128",
+      "source_page": 1
     },
     {
-      "value": "14",
+      "value": "14.32",
       "unit": "MHz",
-      "page": 1,
-      "context": "system clock (from 3.57 MHz crystal)"
+      "page": 38,
+      "context": "system clock (from 3.58 MHz crystal)",
+      "source_key": "RSC4128",
+      "source_page": 38
     },
     {
-      "value": "3.57",
+      "value": "3.58",
       "unit": "MHz",
       "page": 1,
-      "context": "crystal frequency"
+      "context": "crystal frequency",
+      "source_key": "RSC4128",
+      "source_page": 1
     }
   ]
 }

@@ -79,37 +79,49 @@
       "value": "40",
       "unit": "cm",
       "page": 12,
-      "context": "altezza del robot I-D01"
+      "context": "altezza del robot I-D01",
+      "source_key": "fascicolo 1",
+      "source_page": 12
     },
     {
       "value": "1 x 0,5",
       "unit": "m",
       "page": 12,
-      "context": "tavolo di lavoro"
+      "context": "tavolo di lavoro",
+      "source_key": "fascicolo 1",
+      "source_page": 12
     },
     {
       "value": "50",
       "unit": "cm",
       "page": 12,
-      "context": "altezza della base di compensato/cartone"
+      "context": "altezza della base di compensato/cartone",
+      "source_key": "fascicolo 1",
+      "source_page": 12
     },
     {
       "value": "70",
       "unit": "cm",
       "page": 12,
-      "context": "larghezza della base di compensato/cartone"
+      "context": "larghezza della base di compensato/cartone",
+      "source_key": "fascicolo 1",
+      "source_page": 12
     },
     {
       "value": "5",
       "unit": "viti 2,6x6 mm",
       "page": 14,
-      "context": "fissaggio maschera degli 'occhi'"
+      "context": "fissaggio maschera degli 'occhi'",
+      "source_key": "fascicolo 1",
+      "source_page": 14
     },
     {
       "value": "2",
       "unit": "viti 2,6x6 mm",
       "page": 16,
-      "context": "fissaggio riflettore LED nell'orecchio"
+      "context": "fissaggio riflettore LED nell'orecchio",
+      "source_key": "fascicolo 1",
+      "source_page": 16
     }
   ],
   "summary": "Adds work-area dimensions, an LED explanation, the eye-mask assembly, the first ear LED and the CMOS camera protection; no new electronic part numbers.",

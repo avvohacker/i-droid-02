@@ -68,31 +68,41 @@
       "value": "40",
       "unit": "termini",
       "page": 13,
-      "context": "vocabolario Voice (circa)"
+      "context": "vocabolario Voice (circa)",
+      "source_key": "fascicolo 17",
+      "source_page": 13
     },
     {
       "value": "50",
       "unit": "comandi",
       "page": 13,
-      "context": "Voice, comandi combinabili (più di)"
+      "context": "Voice, comandi combinabili (più di)",
+      "source_key": "fascicolo 17",
+      "source_page": 13
     },
     {
       "value": "8",
       "unit": "KB Flash",
       "page": 13,
-      "context": "Motherboard microcontroller"
+      "context": "Motherboard microcontroller",
+      "source_key": "fascicolo 17",
+      "source_page": 13
     },
     {
       "value": "1",
       "unit": "KB RAM",
       "page": 13,
-      "context": "Motherboard microcontroller"
+      "context": "Motherboard microcontroller",
+      "source_key": "fascicolo 17",
+      "source_page": 13
     },
     {
       "value": "2",
       "unit": "viti 3x8 mm flangiate",
       "page": 16,
-      "context": "fissaggio della base temporanea al supporto"
+      "context": "fissaggio della base temporanea al supporto",
+      "source_key": "fascicolo 17",
+      "source_page": 16
     }
   ],
   "summary": "Adds the torso support, left arm motor box first half, encoder seat cover and gears; closes the Sound Follower phase; previews the Motherboard and Voice phase (display, three-button keypad, arm motors); states a vocabulary of about 40 terms and more than 50 commands.",

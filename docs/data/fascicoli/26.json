@@ -41,19 +41,25 @@
       "value": "20",
       "unit": "fili",
       "page": 14,
-      "context": "cavo di collegamento marsupio-Base e marsupio-Arms"
+      "context": "cavo di collegamento marsupio-Base e marsupio-Arms",
+      "source_key": "fascicolo 26",
+      "source_page": 14
     },
     {
       "value": "6",
       "unit": "fili",
       "page": 14,
-      "context": "cavo di collegamento Motherboard-Voice"
+      "context": "cavo di collegamento Motherboard-Voice",
+      "source_key": "fascicolo 26",
+      "source_page": 14
     },
     {
       "value": "3",
       "unit": "fili",
       "page": 14,
-      "context": "cavo di alimentazione della Motherboard"
+      "context": "cavo di alimentazione della Motherboard",
+      "source_key": "fascicolo 26",
+      "source_page": 14
     }
   ],
   "summary": "Adds three internal communication cables: a 20-wire cable (marsupio-Base and marsupio-Arms), a 6-wire cable (Motherboard-Voice, set aside for now) and a 3-wire power cable for the Motherboard; describes routing two cables through a torso slot and the torso's role as mechanical/electronic hub.",

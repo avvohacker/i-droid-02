@@ -41,19 +41,25 @@
       "value": "4",
       "unit": "viti 2,6x8 mm",
       "page": 15,
-      "context": "chiusura scatola motore collo"
+      "context": "chiusura scatola motore collo",
+      "source_key": "fascicolo 9",
+      "source_page": 15
     },
     {
       "value": "7",
       "unit": "schede elettroniche principali",
       "page": 16,
-      "context": "sistema nervoso distribuito"
+      "context": "sistema nervoso distribuito",
+      "source_key": "fascicolo 9",
+      "source_page": 16
     },
     {
       "value": "2",
       "unit": "viti (messe da parte)",
       "page": 14,
-      "context": "utilizzate in futuro"
+      "context": "utilizzate in futuro",
+      "source_key": "fascicolo 9",
+      "source_page": 14
     }
   ],
   "summary": "Completes neck motor box and motor installation; overview of seven main boards and distributed nervous system.",

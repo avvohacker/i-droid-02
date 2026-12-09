@@ -46,19 +46,25 @@
       "value": "4",
       "unit": "viti da 3x8 mm di tipo flangiato",
       "page": 14,
-      "context": "fissaggio delle scatole dei motori delle braccia"
+      "context": "fissaggio delle scatole dei motori delle braccia",
+      "source_key": "fascicolo 34",
+      "source_page": 14
     },
     {
       "value": "1",
       "unit": "vite da 2,6x6 mm",
       "page": 14,
-      "context": "fissaggio del supporto del microfono"
+      "context": "fissaggio del supporto del microfono",
+      "source_key": "fascicolo 34",
+      "source_page": 14
     },
     {
       "value": "4",
       "unit": "viti da 3,8x8 mm",
       "page": 14,
-      "context": "componenti allegati"
+      "context": "componenti allegati",
+      "source_key": "fascicolo 34",
+      "source_page": 14
     }
   ],
   "summary": "Starts the Locomotion-Bluetooth phase by securing the arm motor boxes with 4 flanged screws 3x8 mm and the microphone support with a 2.6x6 mm screw, and adds the right half of the rear wheel support.",

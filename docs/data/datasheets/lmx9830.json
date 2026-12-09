@@ -6,37 +6,49 @@
       "value": "6.1 x 9.1 x 1.2",
       "unit": "mm",
       "page": 3,
-      "context": "module dimensions (L x W x H)"
+      "context": "module dimensions (L x W x H)",
+      "source_key": "LMX9830",
+      "source_page": 3
     },
     {
       "value": "3.3",
       "unit": "V",
       "page": 6,
-      "context": "radio supply voltage (nominal)"
+      "context": "radio supply voltage (nominal)",
+      "source_key": "LMX9830",
+      "source_page": 6
     },
     {
       "value": "2.4-921.6",
       "unit": "kbps",
       "page": 1,
-      "context": "UART baud rate range"
+      "context": "UART baud rate range",
+      "source_key": "LMX9830",
+      "source_page": 1
     },
     {
       "value": "-80",
       "unit": "dBm",
       "page": 1,
-      "context": "input sensitivity (better than)"
+      "context": "input sensitivity (better than)",
+      "source_key": "LMX9830",
+      "source_page": 1
     },
     {
       "value": "-40 to 85",
       "unit": "degC",
       "page": 23,
-      "context": "operating temperature range"
+      "context": "operating temperature range",
+      "source_key": "LMX9830",
+      "source_page": 23
     },
     {
       "value": "704",
       "unit": "kbps",
       "page": 1,
-      "context": "theoretical maximum data rate over RFComm"
+      "context": "theoretical maximum data rate over RFComm",
+      "source_key": "LMX9830",
+      "source_page": 1
     }
   ]
 }

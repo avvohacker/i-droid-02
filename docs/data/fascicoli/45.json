@@ -6,19 +6,55 @@
   "pages_printed": "14-16",
   "page_count": 3,
   "sections": [
-    { "page": 14, "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA" },
-    { "page": 15, "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA" },
-    { "page": 16, "title": "LOCOMOZIONE-BRAIN & VISION, 3 - ENCODER DELLA RUOTA SINISTRA" }
+    {
+      "page": 14,
+      "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA"
+    },
+    {
+      "page": 15,
+      "title": "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA"
+    },
+    {
+      "page": 16,
+      "title": "LOCOMOZIONE-BRAIN & VISION, 3 - ENCODER DELLA RUOTA SINISTRA"
+    }
   ],
   "components": [
-    { "name": "2 viti da 2,6x8 mm", "code": null, "page": 16 },
-    { "name": "Elemento di connessione della ruota sinistra", "code": null, "page": 16 },
-    { "name": "Circuito per l'encoder ottico", "code": null, "page": 16 },
-    { "name": "LED di posizione", "code": null, "page": 16 },
-    { "name": "Bustina di grasso lubrificante", "code": null, "page": 16 }
+    {
+      "name": "2 viti da 2,6x8 mm",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Elemento di connessione della ruota sinistra",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Circuito per l'encoder ottico",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "LED di posizione",
+      "code": null,
+      "page": 16
+    },
+    {
+      "name": "Bustina di grasso lubrificante",
+      "code": null,
+      "page": 16
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 16, "context": "componenti allegati" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 16,
+      "context": "componenti allegati",
+      "source_key": "fascicolo 45",
+      "source_page": 16
+    }
   ],
   "summary": "Describes the Brain & Vision module and the CMOS camera; adds the left-wheel encoder circuit, position LEDs, connection element, screws and grease.",
   "bytes": 2650463,

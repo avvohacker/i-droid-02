@@ -61,25 +61,33 @@
       "value": "5",
       "unit": "fori",
       "page": 14,
-      "context": "alloggiamento dei due emettitori e dei tre ricevitori dei sensori a ultrasuoni"
+      "context": "alloggiamento dei due emettitori e dei tre ricevitori dei sensori a ultrasuoni",
+      "source_key": "fascicolo 11",
+      "source_page": 14
     },
     {
       "value": "2",
       "unit": "emettitori",
       "page": 14,
-      "context": "sensori a ultrasuoni frontali"
+      "context": "sensori a ultrasuoni frontali",
+      "source_key": "fascicolo 11",
+      "source_page": 14
     },
     {
       "value": "3",
       "unit": "ricevitori",
       "page": 14,
-      "context": "sensori a ultrasuoni frontali"
+      "context": "sensori a ultrasuoni frontali",
+      "source_key": "fascicolo 11",
+      "source_page": 14
     },
     {
       "value": "8",
       "unit": "batterie AA",
       "page": 15,
-      "context": "vano definitivo delle batterie nel marsupio"
+      "context": "vano definitivo delle batterie nel marsupio",
+      "source_key": "fascicolo 11",
+      "source_page": 15
     }
   ],
   "summary": "Adds the pouch (marsupio) upper half, the 2,6x8 mm screw and the battery-cover; describes the five ultrasonic sensor holes (2 emitters, 3 receivers), the eight-AA battery compartment, the charger and head-power connectors, the breadboard location and the general switch; no new part numbers.",

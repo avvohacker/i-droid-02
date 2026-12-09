@@ -58,6 +58,12 @@ jobs:
       - name: Check measures match Markdown tables
         run: python3 tools/verify_measures.py --check
 
+      - name: Check measure pages
+        run: python3 tools/verify_measure_pages.py --check
+
+      - name: Check measures.json is up to date
+        run: python3 tools/build_measures_json.py --check
+
       - name: Check assembly.md is up to date
         run: python3 tools/build_assembly.py --check
 

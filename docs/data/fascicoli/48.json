@@ -6,26 +6,92 @@
   "pages_printed": "10-16",
   "page_count": 7,
   "sections": [
-    { "page": 10, "title": "LOCOMOZIONE-BRAIN & VISION, 6 - LA PARTE SINISTRA DEL BACINO" },
-    { "page": 11, "title": "LA PARTE SINISTRA DEL BACINO" },
-    { "page": 12, "title": "MONTAGGIO I LED E L'ENCODER" },
-    { "page": 13, "title": "LA PARTE SINISTRA DEL BACINO - MONTAGGIO" },
-    { "page": 14, "title": "MONTAGGIO LA PULEGGIA E LE RUOTE" },
-    { "page": 15, "title": "L'ALBERO DI MOVIMENTO" },
-    { "page": 16, "title": "L'ALBERO DI MOVIMENTO (CONTINUA)" }
+    {
+      "page": 10,
+      "title": "LOCOMOZIONE-BRAIN & VISION, 6 - LA PARTE SINISTRA DEL BACINO"
+    },
+    {
+      "page": 11,
+      "title": "LA PARTE SINISTRA DEL BACINO"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO I LED E L'ENCODER"
+    },
+    {
+      "page": 13,
+      "title": "LA PARTE SINISTRA DEL BACINO - MONTAGGIO"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO LA PULEGGIA E LE RUOTE"
+    },
+    {
+      "page": 15,
+      "title": "L'ALBERO DI MOVIMENTO"
+    },
+    {
+      "page": 16,
+      "title": "L'ALBERO DI MOVIMENTO (CONTINUA)"
+    }
   ],
   "components": [
-    { "name": "Parte sinistra del bacino", "code": null, "page": 10 },
-    { "name": "Cavo di collegamento per il circuito dell'encoder", "code": null, "page": 10 },
-    { "name": "Scheda per cavi di collegamento", "code": null, "page": 10 },
-    { "name": "3 viti da 3x10 mm", "code": null, "page": 10 },
-    { "name": "Cavo di collegamento per il motore", "code": null, "page": 10 },
-    { "name": "Cavo di collegamento per i LED", "code": null, "page": 10 }
+    {
+      "name": "Parte sinistra del bacino",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Cavo di collegamento per il circuito dell'encoder",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Scheda per cavi di collegamento",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "3 viti da 3x10 mm",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Cavo di collegamento per il motore",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Cavo di collegamento per i LED",
+      "code": null,
+      "page": 10
+    }
   ],
   "measurements": [
-    { "value": "2", "unit": "viti da 2,6x4 mm", "page": 11, "context": "fissaggio del motore" },
-    { "value": "1", "unit": "vite da 2,6x8 mm", "page": 13, "context": "fissaggio del supporto per i cavi" },
-    { "value": "2", "unit": "viti da 2,6x8 mm", "page": 16, "context": "fissaggio dell'elemento di connessione" }
+    {
+      "value": "2",
+      "unit": "viti da 2,6x4 mm",
+      "page": 11,
+      "context": "fissaggio del motore",
+      "source_key": "fascicolo 48",
+      "source_page": 11
+    },
+    {
+      "value": "1",
+      "unit": "vite da 2,6x8 mm",
+      "page": 13,
+      "context": "fissaggio del supporto per i cavi",
+      "source_key": "fascicolo 48",
+      "source_page": 13
+    },
+    {
+      "value": "2",
+      "unit": "viti da 2,6x8 mm",
+      "page": 16,
+      "context": "fissaggio dell'elemento di connessione",
+      "source_key": "fascicolo 48",
+      "source_page": 16
+    }
   ],
   "summary": "Adds the left half of the pelvis with motor, LEDs, encoder, transmission pulleys and shaft; cable board and three 3x10 mm screws.",
   "bytes": 4901294,

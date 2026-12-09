@@ -101,7 +101,7 @@ Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pyp
     sha256 a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4,
     86 pages, captured 2026-12-08). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf. Notes:
-    ARM920T core up to 200 MHz, core voltage 1.7-1.98 V, I/O voltage 1.7-3.3 V,
+    ARM920T core up to 200 MHz, core voltage 1.7-1.9 V, I/O voltage 1.7-3.3 V,
     225/256 MAPBGA. Source level L2.
 
 30. Freescale/NXP, *MC9S08GB/GT Family Data Sheet* Rev. 2.3, saved as
