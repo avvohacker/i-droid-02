@@ -67,6 +67,12 @@ jobs:
       - name: Check source files are recorded
         run: python3 tools/record_source_files.py --check
 
+      - name: Check source files registry matches the files
+        run: python3 tools/verify_source_files.py --check
+
+      - name: Check source files verifier test
+        run: python3 -m unittest tools.test_source_files
+
       - name: Check assembly.md is up to date
         run: python3 tools/build_assembly.py --check
 
