@@ -20,7 +20,7 @@ OUTPUT = Path("docs/llms.txt")
 
 def last_updated():
     result = subprocess.run(
-        ["git", "log", "-1", "--format=%cs"],
+        ["git", "log", "-1", "--format=%cs", "--", "docs/llms.txt"],
         capture_output=True,
         text=True,
     )
