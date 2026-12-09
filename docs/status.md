@@ -13,7 +13,7 @@ Last updated: 2026-12-09.
 - Sections in the client-side search index: 620.
 - Internal relative links checked: 1155; broken: 0.
 - Orphan pages (not linked from any Markdown file): 1.
-- Structured fascicolo cards: 73 of 75 expected; 72 marked read.
+- Structured fascicolo cards: 75 of 75 expected; 72 marked read.
 - Measurements with a numeric value, unit and page: 194.
 - Measures with source (fonte): 350; without source (senza fonte): 34.
 - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).
