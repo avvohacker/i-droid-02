@@ -13,17 +13,11 @@ This page lists what is still missing to complete the hardware picture. It recor
 
 ## Missing fascicoli
 
-- Fascicolo 15: subject and attached parts unknown.
-  Searched: http://win.adrirobot.it/id_01/istruzioni/ (direct PDF probes for Fascicolo_15-pagine_*.pdf), http://win.adrirobot.it/id_01/fase_1..9/, https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01, web search for "i-Droid 01 fascicolo 15".
-  Found: PDF exists at http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf (HTTP 200, 10 pages, pages 05-16). Text not extractable with available tools; no measurements registered. JSON entry created in docs/data/fascicoli/15.json.
+- Fascicolo 15: subject and attached parts known (Sound Follower module assembly). Text extractable with pypdf: Italian assembly instructions, references fascicoli 6 and 10, component lists. No numeric measurements with units (cm, mm, m, kg, g, fori, viti) found. JSON entry created in docs/data/fascicoli/15.json. **Closed: fascicolo presente, testo letto, senza misure numeriche.**
 
-- Fascicolo 28: subject known (Motherboard installation), attached parts unknown.
-  Searched: http://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Display.pdf (mentions "montaggio fino a Motherboard (fascicolo 28)"), direct PDF probes for Fascicolo_28-pagine_*.pdf (all HTTP 404), web search for "i-Droid 01 fascicolo 28".
-  Found: the fascicolo exists and its subject is stated ("Motherboard installation"), but no scanned copy is hosted. Exists but not accessible.
+- Fascicolo 28: subject known (Motherboard installation), attached parts unknown. Searched: http://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Display.pdf (mentions "montaggio fino a Motherboard (fascicolo 28)"), direct PDF probes for Fascicolo_28-pagine_*.pdf (all HTTP 404), web search for "i-Droid 01 fascicolo 28". **Exists but not accessible: no scanned copy hosted.**
 
-- Fascicolo 29: subject and attached parts unknown.
-  Searched: direct PDF probes for Fascicolo_29-pagine_*.pdf, http://win.adrirobot.it/id_01/moduli/arms/scheda_arms.htm, http://win.adrirobot.it/id_01/principale/id_01.htm, web search for "i-Droid 01 fascicolo 29".
-  Found: no trace. (From presentation page table: "29 |R uota con numero 1, ruota con numero 2, ruota con numero 3, albero con due ruote dentate (con numero 4), albero con vite senza fine e puleggia, ruota con numero 5, ruota con numero 7 |08/03/2006 |", suggesting wheels topic. No scanned copy found.)
+- Fascicolo 29: subject and attached parts unknown. Searched: direct PDF probes for Fascicolo_29-pagine_*.pdf, http://win.adrirobot.it/id_01/moduli/arms/scheda_arms.htm, http://win.adrirobot.it/id_01/principale/id_01.htm, web search for "i-Droid 01 fascicolo 29". **No trace found.** From presentation page table: "29 |R uota con numero 1, ruota con numero 2, ruota con numero 3, albero con due ruote dentate (con numero 4), albero con vite senza fine e puleggia, ruota con numero 5, ruota con numero 7 |08/03/2006 |" — wheels topic suggested, but no scanned copy found. **Indizio solo: argomento probabile ruote, testo non disponibile.**
 
 ## Datasheets cited but not owned
 

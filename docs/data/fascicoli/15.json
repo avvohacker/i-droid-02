@@ -1,16 +1,16 @@
 {
   "version": 1,
   "fascicolo": 15,
-  "title": "Fascicolo 15 (pagine 05-16)",
+  "title": "Fascicolo 15 (pagine 01-12)",
   "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf",
   "pages_printed": "05-16",
-  "page_count": 10,
+  "page_count": 12,
   "sections": [],
   "components": [],
   "measurements": [],
-  "summary": "PDF exists at win.adrirobot.it (HTTP 200, 10 pages, pages 05-16). Text not extractable with available tools; no measurements registered.",
+  "summary": "PDF extracted with pypdf: Italian assembly instructions for Sound Follower module (9 pages), references fascicoli 6 and 10, component lists. 12 pages total. No numeric measurements with units (cm, mm, m, kg, g, fori, viti) found — contains assembly steps, component counts, and connector descriptions instead. Text layer present.",
   "bytes": 2436205,
-  "sha256": "placeholder-sha256-not-extracted",
+  "sha256": "3f7dda07aa655207f6cfc951fc090ad310e3c4eda475a55d7219ebfbdeeab1bc",
   "http_status": 200,
-  "text_layer": false
+  "text_layer": true
 }
