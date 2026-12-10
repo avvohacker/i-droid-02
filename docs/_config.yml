@@ -1,7 +1,12 @@
 title: i-Droid 02
 lang: en
-description: Restoration notes, experiments, and practical fixes for De Agostini's i-Droid 01 build-it-yourself robot.
+description: Academic edition and restoration corpus for De Agostini's I-Droid 01 build-it-yourself robot (2005).
 theme: minima
 header_pages:
+  - technical-sheet.md
+  - assembly-phases.md
+  - fascicoli-index.md
+  - reconstruction-and-sources.md
+  - site-revisions.md
   - search.md
   - cite.md

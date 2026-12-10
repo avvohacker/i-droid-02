@@ -3,31 +3,106 @@
 
 @import "minima";
 
-/* Contrast fixes for minima defaults (see tools/check_contrast.py). */
-a { color: #1a56a0; }
-a:visited { color: #174a8a; }
-blockquote, .post-meta, .footer-col-wrapper { color: #555555; }
-.site-title, .site-title:visited, .site-nav .menu-icon > svg { color: #424242; }
+/* Academic edition: serif text, sans tables, two colours only (ink and link blue). */
 
-/* Responsive tables and diagrams for small screens. */
+:root {
+  --ink: #212121;
+  --accent: #1a4f8a;
+  --accent-visited: #5e2b7a;
+  --paper: #fdfdfb;
+}
+
+body {
+  background-color: #fdfdfb;
+  color: #212121;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: #212121;
+  line-height: 1.25;
+}
+
+.site-title, .site-title:visited,
+.site-nav .page-link {
+  color: #212121;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.site-nav .page-link:hover { color: #1a4f8a; }
+
+a { color: #1a4f8a; }
+a:visited { color: #5e2b7a; }
+a:hover, a:focus { text-decoration-thickness: 0.08em; }
+
+.wrapper {
+  max-width: 46rem;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.site-title { font-size: 1.35rem; letter-spacing: 0.01em; }
+.post-title { font-size: 2.1rem; }
+
 table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #212121;
+  border-collapse: collapse;
 }
 
-img,
-svg {
-  max-width: 100%;
-  height: auto;
+table th {
+  background-color: #f0efec;
+  text-align: left;
+  font-weight: 700;
 }
 
-@media (max-width: 640px) {
-  .wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+table th, table td {
+  border-bottom: 1px solid #d8d5cf;
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
 }
 
-.search-filter, .field-card button { border-color: #595959; }
+caption {
+  caption-side: top;
+  text-align: left;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  padding-bottom: 0.4rem;
+}
+
+blockquote, .post-meta, .footer-col-wrapper { color: #3f3f3f; }
+
+.footnotes {
+  border-top: 1px solid #d8d5cf;
+  margin-top: 2.5rem;
+  padding-top: 0.8rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.footnotes ol { padding-left: 1.4rem; }
+.footnotes li { margin-bottom: 0.35rem; }
+.footnote-backref { font-family: Helvetica, Arial, sans-serif; text-decoration: none; }
+
+sup a.footnote-ref { text-decoration: none; font-family: Helvetica, Arial, sans-serif; font-size: 0.78em; }
+
+img, svg { max-width: 100%; height: auto; }
+
+/* Fascicoli filter controls (page-local, no animation). */
+.fascicoli-filter {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  margin: 1rem 0;
+}
+.fascicoli-filter input, .fascicoli-filter select { font: inherit; margin: 0 0.5rem 0 0.2rem; }
+.fascicoli-filter .count { color: #3f3f3f; }

@@ -3,29 +3,29 @@ layout: default
 title: i-Droid 02
 ---
 
-# i-Droid 02
+# i-Droid 01 — an academic edition
 
-i-Droid 02 documents De Agostini's i-Droid 01 build-it-yourself robot from verifiable sources. The site holds 72 of the 75 fascicoli read with page citations, component cards, measurements with units, a per-area coverage summary, and a list of sources still missing.
+*I-Droid 01 – Costruisci il tuo personal robot* (“Build your personal robot”) was a partwork published by De Agostini in Italy from August 2005: the reader bought one fascicolo (issue) at a time at a newsstand, and each issue carried the printed instructions and the components for the next part of the robot.[^home1] The plan published on Gandolfo's history page was 75 issues at 8.90 euros each, with editions in Poland, Japan and Spain and a second Italian edition in August 2006.[^home2] The robot was designed and built by RoboTech of Pisa, a company founded by two members of the Advanced Robotics Technology and Systems Laboratory (ARTS Lab) of the Scuola Superiore Sant'Anna, Pisa.[^home2]
 
-## What we have today
+The machine is a small humanoid (human-shaped) robot on wheels, built around seven electronic modules on a distributed architecture: a head controller with sound following, a motherboard, a voice module, a Bluetooth module, a Brain & Vision module, a base controller and an arms controller.[^home1] It was to see with a CMOS (complementary metal-oxide-semiconductor) camera, hear and locate sounds, speak, move in every direction, and send images to a computer or a mobile phone over Bluetooth.[^home2] Four CD-ROMs with the control and programming software, manuals and technical documentation were supplied during the run.[^home3]
 
-- 72 of 75 fascicoli read, with page citations and structured cards.
-- A bill of materials with 297 component rows plus 3 hand-tool rows.
-- Measurements with units and pages, plus a per-area summary.
-- A list of sources still missing (`research/sources-wanted.html`).
-- Known issues and fixes collected from other owners (level L4).
+## Why it matters today — in our own words
 
-## Planned
+*The next two sentences are this edition's argument, written here because the sources describe the robot but do not make this claim.* I-Droid 01 matters as a dated, documented case of a consumer robot built as a distributed system — seven boards, three different processor families, a voice chip, a Linux board and a Bluetooth link — sold to non-specialists one issue at a time. For a restorer today it is also a test of method: every number in this corpus must be traced to a fascicolo page or to a manufacturer datasheet, and where neither source covers a value, this site records the gap instead of filling it (see the numeric audit in [gaps](gaps.html)).
 
-- Hands-on inspection and electrical measurements on a real unit (not yet done).
+## The edition
 
-## Status
+- [Technical sheet](technical-sheet.html) — the seven modules, their processors, the operating system (sistema operativo, Embedded Linux 2.4), the neural network (rete neurale), voice recognition (riconoscimento vocale) and voice synthesis (sintesi vocale), each row with its source.
+- [Assembly phases](assembly-phases.html) — the nine building phases (fasi di montaggio) and their issue ranges.
+- [Fascicoli index](fascicoli-index.html) — the 75 numbered issues, filterable, with parts supplied and release dates.
+- [Reconstruction and sources](reconstruction-and-sources.html) — every claim on these pages with its source in a footnote, including the unresolved issue count.
+- [Site revision log](site-revisions.html) — dated revisions of this site.
 
-See [Status](status.html) for the current work log and what is verified vs. unverified.
+The full research corpus — module cards, measurements, bill of materials, bench documents and audits — remains linked below and through the site navigation. This home page is the entry to the edition; it is not a replacement for the corpus.
 
-## Sources collected
 
-See [Sources](sources.html) for the full bibliography with URLs and access dates.
+
+## Full corpus documentation
 
 ## Documentation
 
@@ -110,3 +110,10 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 ## Next steps
 
 See [Next steps](next-steps.html).
+
+
+[^home1]: Adriano Gandolfo, I-Droid 01 presentation page (first issues 20 August 2005, 75 planned plus 15 added, 4 CD-ROMs, seven modules), https://win.adrirobot.it/id_01/principale/id_01.htm (accessed 2026-12-10).
+
+[^home2]: Adriano Gandolfo, “Storia della robotica a fascicoli”, I-Droid 01 section (75 issues at 8.90 euros, Poland, Japan and Spain, RoboTech and ARTS Lab), https://win.adrirobot.it/storia_robot/storia_robotica_a_fascicoli.htm (accessed 2026-12-10).
+
+[^home3]: Solarbotics MiniRobot mirror of the De Agostini presentation (4 CD-ROMs with software, manuals and technical documentation), http://minirobot.solarbotics.net/deagostini.htm (accessed 2026-12-10).

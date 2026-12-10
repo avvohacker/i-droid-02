@@ -1,6 +1,11 @@
+---
+layout: default
+title: Measure provenance
+---
+
 # Measure provenance
 
-Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
+Linked from: [Fascicoli inventory](fascicoli-inventory.html)
 
 | Identificativo | Valore con unità | Fascicolo | Pagina | Stato | Datasheet esito | Indirizzo datasheet | Hash | Pagine |
 | F01-001 | 40 cm | F1 | p12 | measurement | no named component | not applicable | not applicable | not applicable |

@@ -1,3 +1,8 @@
+---
+layout: default
+title: Check report
+---
+
 # Check Report - i-Droid 02
 
 

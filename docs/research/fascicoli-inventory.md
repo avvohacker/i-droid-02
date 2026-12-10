@@ -1,3 +1,8 @@
+---
+layout: default
+title: Fascicoli inventory
+---
+
 | Fascicolo | Argomento | Pagine | Testo |
 |-----------|-----------|--------|-------|
 | 1 | ASSEMBLAGGIO DELLA TESTA, 1 | 5 | extractable |
