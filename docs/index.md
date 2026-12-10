@@ -3,7 +3,7 @@ layout: default
 title: i-Droid 02
 ---
 
-# i-Droid 01 — an academic edition
+# i-Droid 01 — an edition
 
 *I-Droid 01 – Costruisci il tuo personal robot* (“Build your personal robot”) was a partwork published by De Agostini in Italy from August 2005: the reader bought one fascicolo (issue) at a time at a newsstand, and each issue carried the printed instructions and the components for the next part of the robot.[^home1] The plan published on Gandolfo's history page was 75 issues at 8.90 euros each, with editions in Poland, Japan and Spain and a second Italian edition in August 2006.[^home2] The robot was designed and built by RoboTech of Pisa, a company founded by two members of the Advanced Robotics Technology and Systems Laboratory (ARTS Lab) of the Scuola Superiore Sant'Anna, Pisa.[^home2]
 

@@ -10,7 +10,7 @@ Measures on this page: 6 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork ("fascicoli") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, an academic spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].
+i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork ("fascicoli") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, a university spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].
 
 ## Form factor and capabilities
 

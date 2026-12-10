@@ -1,6 +1,6 @@
 title: i-Droid 02
 lang: en
-description: Academic edition and restoration corpus for De Agostini's I-Droid 01 build-it-yourself robot (2005).
+description: Restoration corpus for De Agostini's I-Droid 01 build-it-yourself robot (2005).
 theme: minima
 header_pages:
   - technical-sheet.md
