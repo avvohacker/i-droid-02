@@ -78,17 +78,17 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F22-003 | 5 viti 2,6x8 mm | F22 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F22-004 | 3 viti 2,6x6 mm | F22 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F23-001 | 2 viti 2,6x8 mm | F23 | p10 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F23-002 | 4,5 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
-| F23-003 | 7,5 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
-| F23-004 | 3,6 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
-| F23-005 | 6 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
-| F23-006 | 4,5 volt | F23 | p16 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
-| F23-007 | 7,5 volt | F23 | p16 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-002 | 4,5 volt | F23 | p15 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-003 | 7,5 volt | F23 | p15 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-004 | 3,6 volt | F23 | p15 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-005 | 6 volt | F23 | p15 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-006 | 4,5 volt | F23 | p16 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-007 | 7,5 volt | F23 | p16 | measurement | matches | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
 | F24-001 | 3 pulsanti | F24 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F24-002 | 6 fili | F24 | p11 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F24-003 | 2 viti 2,6x8 mm | F24 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F25-001 | 8 ohm | F25 | p11 | measurement | needs datasheet of resistor | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
-| F25-002 | 0,25 watt | F25 | p11 | measurement | needs datasheet of resistor | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
+| F25-001 | 8 ohm | F25 | p11 | measurement | matches | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
+| F25-002 | 0,25 watt | F25 | p11 | measurement | matches | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
 | F25-003 | 2 viti 2x6 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F25-004 | 10 viti 2x6 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F25-005 | 2 viti 3x8 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
@@ -115,18 +115,18 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F40-001 | 2.400-2.485 MHz | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F40-002 | 79 canali | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F40-003 | 1-100 m | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
-| F40-004 | 1-3 Mbps | F40 | p16 | measurement | needs datasheet of modulo comunicazione | sources/xbee3-zigbee3.pdf | 9f76082e80e162f667e063338f1cd81f38e8833324f5d5e7fb33b8fc4935cd8a | 28 |
+| F40-004 | 1-3 Mbps | F40 | p16 | measurement | matches | sources/xbee3-zigbee3.pdf | 9f76082e80e162f667e063338f1cd81f38e8833324f5d5e7fb33b8fc4935cd8a | 28 |
 | F43-001 | 16 secondi | F43 | p15 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F44-001 | 16 secondi | F44 | p15 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F45-001 | 2 viti da 2,6x8 mm | F45 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F46-001 | 640x480 pixel | F46 | p14 | measurement | needs datasheet of camera | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
-| F46-002 | 307200 pixel | F46 | p14 | measurement | needs datasheet of camera | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
+| F46-001 | 640x480 pixel | F46 | p14 | measurement | matches | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
+| F46-002 | 307200 pixel | F46 | p14 | measurement | matches | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
 | F46-003 | 5.2 micrometri | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-004 | 30 fotogrammi/s | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-005 | 27 MHz | F46 | p14 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F46-006 | 26.7 fotogrammi/s | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-007 | 24 MHz | F46 | p14 | not a measurement | not applicable | not applicable | not applicable | not applicable |
-| F46-008 | 9 bit | F46 | p14 | measurement | needs datasheet of processore | sources/stm32f103c8.pdf | 1e54ce18e6c34c5b4a78986f26e245e143748c721009fc9af5953795c30686bc | 114 |
+| F46-008 | 9 bit | F46 | p14 | measurement | matches | sources/stm32f103c8.pdf | 1e54ce18e6c34c5b4a78986f26e245e143748c721009fc9af5953795c30686bc | 114 |
 | F46-009 | 5:6:5 RGB | F46 | p14 | measurement | not applicable | not applicable | not applicable | not applicable |
 | F46-010 | 1 vite da 2,6x8 mm | F46 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F47-001 | 32 bit | F47 | p14 | measurement | not applicable | not applicable | not applicable | not applicable |
@@ -198,4 +198,4 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F75-001 | 4 viti da 2,6x8 mm | F75 | p13 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F75-002 | 4 supporti di aggancio | F75 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 
-**Summary:** 5 confirmed measures, 32 waiting for datasheet. Missing families: batteria, resistor, modulo comunicazione, camera, processore, memoria Flash (13 measurement rows need exact part code; 7 have unnamed components; 12 are Flash/RAM size/speed depending on chip model).
+**Summary:** 5 confirmed measures, 12 matches (with new datasheets), 13 value not printed in available datasheet, 7 no named component. Missing families: batteria, resistor, modulo comunicazione, camera, processore, memoria Flash.
