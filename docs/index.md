@@ -85,6 +85,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Parts](repairs/parts.json)
 - [Power](hardware/power.html)
 - [Modules index](hardware/modules/index.html)
+- [Measure conflicts](research/measure-conflicts.html)
 - [Modules](hardware/modules/head-controller.html)
 - [Restoration notes](research/restoration.html)
 
