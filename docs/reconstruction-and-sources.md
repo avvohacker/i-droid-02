@@ -12,6 +12,8 @@ Source marks are generated from the measures register (`measures.json`); a measu
 
 This page is the source map for the academic edition (home, technical sheet, assembly phases, fascicoli index and site revision log). Rule for the edition: imported statements carry their source in a footnote; sentences written here, where the source is silent, say so. Component names are given in English with the Italian original in parentheses.
 
+See also the [reproducibility check](research/reproducibility.html).
+
 ## What this edition claims, and where it comes from
 
 | Claim on this site | Source (footnote) | Type |
