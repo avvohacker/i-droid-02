@@ -45,6 +45,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Arms Controller](hardware/modules/arms-controller.html)
 - [Fascicoli index](research/fascicoli.html)
 - [Fascicoli inventory](research/fascicoli-inventory.html)
+- [Measure provenance](research/measure-provenance.html)
 - [Bill of materials](research/bom.html)
 - [Procurement](procurement.html)
 - [Sourcing checklist](sourcing-checklist.html)
