@@ -18,7 +18,7 @@ Counts grow only when a source is actually checked and recorded; absence from a 
 | Measurements compared by the control | 267 |
 | Citations total | 224 |
 | Citations verified | 224 |
-| Internal relative links checked | 1193 |
+| Internal relative links checked | 1194 |
 | External links checked | 139 |
 | External links alive | 133 |
 | External links in the allowlist | 5 |

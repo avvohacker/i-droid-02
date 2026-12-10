@@ -44,7 +44,7 @@ This corpus holds 72 of the 75 numbered fascicoli 1–75 (issues 15, 28 and 29 a
 
 ## Sources not verified for this edition
 
-- The PinoRobot page (digilander.libero.it/PinoRobot/main_i-droid01.htm) returned HTTP 410 (gone) when read on 2026-12-10, so nothing is imported from it here. The editorial facts it is cited for elsewhere (75 issues, price, CD-ROMs, editions) are carried above by the history page and the Solarbotics mirror instead.
+- The PinoRobot page (https://digilander.libero.it/PinoRobot/main_i-droid01.htm) returned HTTP 410 (gone) on every check, most recently 2026-12-10, so nothing is imported from it here. An Internet Archive copy exists, snapshot 20260602083642 (http://web.archive.org/web/20260602083642/https://digilander.libero.it/PinoRobot/main_i-droid01.htm), checked reachable (HTTP 200) on 2026-12-10; it is recorded here only, not used as a source for any claim on this site. The editorial facts it is cited for elsewhere (75 issues, price, CD-ROMs, editions) are carried above by the history page and the Solarbotics mirror instead.
 - Phase pages 3 and 4 of the Gandolfo site were not read line by line; the phases page marks those ranges as described, not quoted.
 - Release dates for issues 23, 24, 30 and 31 were not in the presentation-page tables as read; the fascicoli index marks them as not given rather than calculating them from the weekly rhythm.
 
@@ -57,3 +57,5 @@ This corpus holds 72 of the 75 numbered fascicoli 1–75 (issues 15, 28 and 29 a
 [^s4]: Solarbotics MiniRobot mirror, “I-Droid 01” (De Agostini presentation text), http://minirobot.solarbotics.net/deagostini.htm (accessed 2026-12-10).
 
 [^s5]: This corpus, fascicoli register (`docs/data/fascicoli.json`, 75 rows, issues 15, 28 and 29 not available) and assembly index, https://avvohacker.github.io/i-droid-02/ (accessed 2026-12-10).
+
+All 15 footnotes of the academic edition (home 3, technical sheet 2, assembly phases 4, fascicoli index 1, this page 5) were re-checked on 2026-12-10 against the saved sheets and the live URLs: every URL in them returned HTTP 200, and `python3 tools/check_footnotes.py --check` now guards the same property on every commit.
