@@ -1,5 +1,10 @@
 # Check Report - i-Droid 02
 
+
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This document records the status of all 34 checks in `check_all.sh` as of this session.
 
 ## Check Summary
@@ -13,7 +18,7 @@ This document records the status of all 34 checks in `check_all.sh` as of this s
 ### Passing Checks (28 of 34)
 
 1. **Check search index freshness** - PASS: index is current
-2. **Check source marks are up to date** - PASS: 350 fonte, 34 senza fonte
+2. **Check source marks are up to date** - PASS: 350 fonte, 34
 3. **Check source marks verifier test** - PASS: all 3 unittest tests pass
 4. **Check status.md is up to date** - PASS: status current
 5. **Check llms.txt is up to date** - PASS: file current

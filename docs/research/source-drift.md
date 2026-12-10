@@ -6,7 +6,7 @@ title: Source drift (research notes)
 # Source drift (research notes)
 
 
-Measures on this page: 22 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 23 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -18,7 +18,7 @@ No contradiction with `docs/hardware/` was found in fascicoli 01-10. The ten PDF
 
 ## Fascicoli 11-20
 
-No contradiction with `docs/hardware/` was found in fascicoli 11-20 (nine hosted PDFs; fascicolo 15 is not hosted). Fascicolo 14 re-states the seven module specifications (8-bit microcontrollers, 8/16 KB [fonte](../measures.json#F14-009) Flash, 1 KB [fonte](../measures.json#F14-002) RAM, 1 MB [fonte](../measures.json#F14-005) external Flash for Voice, 150 MHz [fonte](../measures.json#F14-006) / 16 MB [fonte](../measures.json#F14-007) Flash and RAM for Brain & Vision) and the eight-AA battery compartment, all consistent with `docs/hardware/`. Fascicolo 13 re-states the charger connectors and the general switch, consistent with `docs/hardware/power.md`. Structured cards are in `docs/data/fascicoli/11.json` to `docs/data/fascicoli/20.json` (no card for 15).
+No contradiction with `docs/hardware/` was found in fascicoli 11-20 (nine hosted PDFs; fascicolo 15 is not hosted). Fascicolo 14 re-states the seven module specifications (8-bit microcontrollers, 8/16 KB [fonte](../measures.json#F14-009) Flash, 1 KB [fonte](../measures.json#F14-002) RAM, 1 MB [fonte](../measures.json#F14-005) external Flash for Voice, 150 MHz [fonte](../measures.json#F14-006) / 16 MB [fonte](../measures.json#F14-007) Flash and 16 MB [fonte](../measures.json#F14-007) RAM for Brain & Vision) and the eight-AA battery compartment, all consistent with `docs/hardware/`. Fascicolo 13 re-states the charger connectors and the general switch, consistent with `docs/hardware/power.md`. Structured cards are in `docs/data/fascicoli/11.json` to `docs/data/fascicoli/20.json` (no card for 15).
 
 ## Fascicoli 21-30
 
