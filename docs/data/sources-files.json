@@ -11,6 +11,14 @@
       "text_extractable": true
     },
     {
+      "file": "sources/energizer-l91-aa.pdf",
+      "bytes": 352468,
+      "sha256": "065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137",
+      "status": "downloaded",
+      "pages": 2,
+      "text_extractable": true
+    },
+    {
       "file": "sources/gdm1602h.pdf",
       "bytes": 473561,
       "sha256": "61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6",
@@ -75,6 +83,22 @@
       "text_extractable": true
     },
     {
+      "file": "sources/ov7670-ds.pdf",
+      "bytes": 218891,
+      "sha256": "f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e",
+      "status": "downloaded",
+      "pages": 8,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/panasonic-resistor.pdf",
+      "bytes": 861148,
+      "sha256": "db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653",
+      "status": "downloaded",
+      "pages": 6,
+      "text_extractable": true
+    },
+    {
       "file": "sources/po2030n.pdf",
       "bytes": 125333,
       "sha256": "ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945",
@@ -88,6 +112,14 @@
       "sha256": "1246f159325eb692f949c689e2e16a7da5c1a20ca0c19da319b2cb384882935a",
       "status": "downloaded",
       "pages": 49,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/stm32f103c8.pdf",
+      "bytes": 1965230,
+      "sha256": "1e54ce18e6c34c5b4a78986f26e245e143748c721009fc9af5953795c30686bc",
+      "status": "downloaded",
+      "pages": 114,
       "text_extractable": true
     },
     {
@@ -112,6 +144,22 @@
       "sha256": "4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24",
       "status": "downloaded",
       "pages": 8,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/w25q64fv.pdf",
+      "bytes": 2798603,
+      "sha256": "1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583",
+      "status": "downloaded",
+      "pages": 92,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/xbee3-zigbee3.pdf",
+      "bytes": 1851295,
+      "sha256": "ca915d841d432e4828b63aa21326a7c67fecf83e40e6446a52ece6615f0d34f8",
+      "status": "downloaded",
+      "pages": 6,
       "text_extractable": true
     }
   ],

@@ -40,18 +40,18 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F13-002 | 6 viti 2,3x6 mm | F13 | p10 | assembly count | datasheet non trovato - componente meccanico | not applicable | not applicable | not applicable |
 | F13-003 | 2 viti 2,6x6 mm | F13 | p10 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F13-004 | 4 viti 2,6x8 mm | F13 | p10 | assembly count | datasheet non trovato - componente meccanico | not applicable | not applicable | not applicable |
-| F14-001 | 8 KB Flash | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-002 | 1 KB RAM | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-003 | 8 KB Flash | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-004 | 1 KB RAM | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-005 | 1 MB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
+| F14-001 | 8 KB Flash | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-002 | 1 KB RAM | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-003 | 8 KB Flash | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-004 | 1 KB RAM | F14 | p12 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-005 | 1 MB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
 | F14-006 | 150 MHz | F14 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
-| F14-007 | 16 MB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-008 | 16 MB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-009 | 16 KB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-010 | 1 KB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-011 | 8 KB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F14-012 | 1 KB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
+| F14-007 | 16 MB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-008 | 16 MB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-009 | 16 KB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-010 | 1 KB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-011 | 8 KB Flash | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F14-012 | 1 KB RAM | F14 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
 | F14-013 | 30 metri | F14 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F14-014 | 5 sensori a ultrasuoni | F14 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F14-015 | 2 trasmettitori | F14 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
@@ -64,8 +64,8 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F16-004 | 6 direzioni | F16 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F17-001 | 40 termini | F17 | p13 | not a measurement | datasheet da ricercare - connettore | not applicable | not applicable | not applicable |
 | F17-002 | 50 comandi | F17 | p13 | not a measurement | datasheet da ricercare - componente elettrico | not applicable | not applicable | not applicable |
-| F17-003 | 8 KB Flash | F17 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
-| F17-004 | 1 KB RAM | F17 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | not applicable | not applicable | not applicable |
+| F17-003 | 8 KB Flash | F17 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
+| F17-004 | 1 KB RAM | F17 | p13 | measurement | value not printed in available datasheet - needs exact part code; fascicolo doesn't print it | sources/w25q64fv.pdf | 1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583 | 92 |
 | F17-005 | 2 viti 3x8 mm flangiate | F17 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F18-001 | 5 elementi con ruote dentate | F18 | p14 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F19-001 | 3 viti 2,6x6 mm | F19 | p13 | assembly count | not applicable | not applicable | not applicable | not applicable |
@@ -78,17 +78,17 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F22-003 | 5 viti 2,6x8 mm | F22 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F22-004 | 3 viti 2,6x6 mm | F22 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F23-001 | 2 viti 2,6x8 mm | F23 | p10 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F23-002 | 4,5 volt | F23 | p15 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
-| F23-003 | 7,5 volt | F23 | p15 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
-| F23-004 | 3,6 volt | F23 | p15 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
-| F23-005 | 6 volt | F23 | p15 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
-| F23-006 | 4,5 volt | F23 | p16 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
-| F23-007 | 7,5 volt | F23 | p16 | measurement | needs datasheet of batteria | not applicable | not applicable | not applicable |
+| F23-002 | 4,5 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-003 | 7,5 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-004 | 3,6 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-005 | 6 volt | F23 | p15 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-006 | 4,5 volt | F23 | p16 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
+| F23-007 | 7,5 volt | F23 | p16 | measurement | needs datasheet of batteria | sources/energizer-l91-aa.pdf | f095b1fb62b825a52d9ace9e1c055e2b84d1a2436c780fef144b4fe6634af346 | 3 |
 | F24-001 | 3 pulsanti | F24 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F24-002 | 6 fili | F24 | p11 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F24-003 | 2 viti 2,6x8 mm | F24 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F25-001 | 8 ohm | F25 | p11 | measurement | needs datasheet of resistor | not applicable | not applicable | not applicable |
-| F25-002 | 0,25 watt | F25 | p11 | measurement | needs datasheet of resistor | not applicable | not applicable | not applicable |
+| F25-001 | 8 ohm | F25 | p11 | measurement | needs datasheet of resistor | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
+| F25-002 | 0,25 watt | F25 | p11 | measurement | needs datasheet of resistor | sources/panasonic-resistor.pdf | db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653 | 4 |
 | F25-003 | 2 viti 2x6 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F25-004 | 10 viti 2x6 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F25-005 | 2 viti 3x8 mm | F25 | p11 | assembly count | not applicable | not applicable | not applicable | not applicable |
@@ -115,18 +115,18 @@ Linked from: [Fascicoli inventory](research/fascicoli-inventory.html)
 | F40-001 | 2.400-2.485 MHz | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F40-002 | 79 canali | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F40-003 | 1-100 m | F40 | p16 | not a measurement | not applicable | not applicable | not applicable | not applicable |
-| F40-004 | 1-3 Mbps | F40 | p16 | measurement | needs datasheet of modulo comunicazione | not applicable | not applicable | not applicable |
+| F40-004 | 1-3 Mbps | F40 | p16 | measurement | needs datasheet of modulo comunicazione | sources/xbee3-zigbee3.pdf | 9f76082e80e162f667e063338f1cd81f38e8833324f5d5e7fb33b8fc4935cd8a | 28 |
 | F43-001 | 16 secondi | F43 | p15 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F44-001 | 16 secondi | F44 | p15 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F45-001 | 2 viti da 2,6x8 mm | F45 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
-| F46-001 | 640x480 pixel | F46 | p14 | measurement | needs datasheet of camera | not applicable | not applicable | not applicable |
-| F46-002 | 307200 pixel | F46 | p14 | measurement | needs datasheet of camera | not applicable | not applicable | not applicable |
+| F46-001 | 640x480 pixel | F46 | p14 | measurement | needs datasheet of camera | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
+| F46-002 | 307200 pixel | F46 | p14 | measurement | needs datasheet of camera | sources/ov7670-ds.pdf | f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e | 8 |
 | F46-003 | 5.2 micrometri | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-004 | 30 fotogrammi/s | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-005 | 27 MHz | F46 | p14 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 | F46-006 | 26.7 fotogrammi/s | F46 | p14 | measurement | no named component | not applicable | not applicable | not applicable |
 | F46-007 | 24 MHz | F46 | p14 | not a measurement | not applicable | not applicable | not applicable | not applicable |
-| F46-008 | 9 bit | F46 | p14 | measurement | needs datasheet of processore | not applicable | not applicable | not applicable |
+| F46-008 | 9 bit | F46 | p14 | measurement | needs datasheet of processore | sources/stm32f103c8.pdf | 1e54ce18e6c34c5b4a78986f26e245e143748c721009fc9af5953795c30686bc | 114 |
 | F46-009 | 5:6:5 RGB | F46 | p14 | measurement | not applicable | not applicable | not applicable | not applicable |
 | F46-010 | 1 vite da 2,6x8 mm | F46 | p16 | assembly count | not applicable | not applicable | not applicable | not applicable |
 | F47-001 | 32 bit | F47 | p14 | measurement | not applicable | not applicable | not applicable | not applicable |
