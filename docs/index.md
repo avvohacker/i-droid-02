@@ -44,6 +44,7 @@ See [Sources](sources.html) for the full bibliography with URLs and access dates
 - [Base Controller](hardware/modules/base-controller.html)
 - [Arms Controller](hardware/modules/arms-controller.html)
 - [Fascicoli index](research/fascicoli.html)
+- [Fascicoli inventory](research/fascicoli-inventory.html)
 - [Bill of materials](research/bom.html)
 - [Procurement](procurement.html)
 - [Sourcing checklist](sourcing-checklist.html)
