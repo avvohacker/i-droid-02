@@ -74,6 +74,44 @@ Files saved: sources/outside/{mc68hc908ap8, lm35, lmx9830, mc9328mxl, cmos-senso
 
 Of the 25 name-occurrences, 21 are sourced (all except the 3 nothing-found and 1 name-only). Of the 32 statements, 18 sourced, 6 name-only, 8 nothing found.
 
+## Second pass on the nothing-found items
+
+The eleven items first marked `nothing found` were tried again with different search words before keeping that verdict. Terms tried are listed so the next reader can see how hard each was tried.
+
+| Item | Terms tried | Second-pass verdict | Why |
+|---|---|---|---|
+| CUR10G1A-40 (ChinaSound receiver) | `CUR10G1A-40`, `CUR10G1A40`, `ChinaSound CUR10`, picture search of the part, `chinasound.com` product page | nothing found | no datasheet found; manufacturer site has no part page |
+| CUT10G1A-40 (ChinaSound transmitter) | `CUT10G1A-40`, `CUT10G1A40`, `ChinaSound CUT10`, picture search | nothing found | no datasheet found |
+| Sino-Pro SP2030x | `Sino-Pro SP2030`, `SP2030x`, `SP2030 camera`, picture search, `Pixel Plus` cross-check | nothing found | only the Pixel Plus PO2030N designation is sourced; the Sino-Pro one is not |
+| head-controller.md:43 (mounting position) | `i-Droid 01 head controller mounting`, `head controller position fascicolo` | nothing found | no external source for the physical mounting position |
+| index.md:30 (derived summary) | (derived claim, not a sourceable statement) | nothing found | derived, not evidence |
+| index.md:31 (derived: 10 of 13) | (derived) | nothing found | derived |
+| index.md:32 (derived: 2 not found) | (derived) | nothing found | derived |
+| index.md:33 (derived: 2 obsolete) | (derived) | nothing found | derived |
+| motherboard.md:39 (mounting position) | `i-Droid 01 motherboard mounting position` | nothing found | no external source |
+| voice.md:52 (mic/speaker connections) | `i-Droid 01 fascicolo 27 microfono`, `fascicolo 25 speaker`, fetched fascicolo 27 PDF | sourced | fascicolo 27 prints the microphone support and mounting; fascicolo 25 lists the speaker |
+| power.md:19 (fasc. 13 "Vano definitivo") | fetched fascicolo 13 PDF (Fascicolo_13-pagine_10-16.pdf) | nothing found | fascicolo 13 does not print "definitivo" or "otto batterie" |
+| power.md:52 (no power component) | (meta-statement about absence) | nothing found | no source expected |
+| power.md:53 (no public datasheet) | (meta-statement) | nothing found | no source expected |
+
+Net movement: 1 of the 13 (`voice.md:52`) moved from `nothing found` to `sourced`. The other 12 stay `nothing found`.
+
+## Of the 39 sourced items
+
+None of the 39 was redone this turn. By where the supporting page was opened:
+- 1 rests on a page fetched this turn (MC9S08GT16 datasheet, Farnell).
+- 16 rest on fascicolo scans opened in the previous turn (fascicoli 11, 14 and 23).
+- 22 rest on files already in the repository (`sources/` PDFs and mirrors) fetched in earlier turns.
+
+## 3. What the site would have to change (after second pass)
+
+| Outcome | Count | Meaning |
+|---|---|---|
+| Keep claim | 40 | sourced (39 + 1 moved) |
+| Mark as our own wording | 7 | name-only |
+| Must go | 10 | nothing found (11 - 1 moved) |
+| Total | 57 | |
+
 ## 4. Who publishes the scan site (win.adrirobot.it)
 
 The fifteen fascicolo pages saved under sources/scans/11, 14 and 23 all come from win.adrirobot.it (three distinct addresses, all on that host). Evidence read from the site itself (page "Pagina di presentazione - Robot I-droid 01", http://win.adrirobot.it/id_01/principale/id_01.htm):

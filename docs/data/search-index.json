@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 96 | | Sections in the search index | 688 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1273 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 96 | | Sections in the search index | 691 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1273 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -2884,6 +2884,30 @@
     "title": "3. Summary: what the site would have to change",
     "text": "| Group | Count | Keep claim | Mark as our own wording | Must go | |---|---|---|---|---| | Component names (25 occurrences) | 25 | 21 | 1 | 3 | | Statements (32) | 32 | 18 | 6 | 8 | | Total | 57 | 39 | 7 | 11 | Of the 25 name-occurrences, 21 are sourced (all except the 3 nothing-found and 1 name-only). Of the 32 statements, 18 sourced, 6 name-only, 8 nothing found.",
     "anchor": "3-summary-what-the-site-would-have-to-change",
+    "area": "ricerca",
+    "page_title": "Outside sources"
+  },
+  {
+    "page": "reports/outside-sources.html",
+    "title": "Second pass on the nothing-found items",
+    "text": "The eleven items first marked nothing found were tried again with different search words before keeping that verdict. Terms tried are listed so the next reader can see how hard each was tried. | Item | Terms tried | Second-pass verdict | Why | |---|---|---|---| | CUR10G1A-40 (ChinaSound receiver) | CUR10G1A-40, CUR10G1A40, ChinaSound CUR10, picture search of the part, chinasound.com product page | nothing found | no datasheet found; manufacturer site has no part page | | CUT10G1A-40 (ChinaSound transmitter) | CUT10G1A-40, CUT10G1A40, ChinaSound CUT10, picture search | nothing found | no datasheet found | | Sino-Pro SP2030x | Sino-Pro SP2030, SP2030x, SP2030 camera, picture search, Pixel Plus cross-check | nothing found | only the Pixel Plus PO2030N designation is sourced; the Sino-Pro one is not | | head-controller.md:43 (mounting position) | i-Droid 01 head controller mounting, head controller position fascicolo | nothing found | no external source for the physical mounting position | | index.md:30 (derived summary) | (derived claim, not a sourceable statement) | nothing found | derived, not evidence | | index.md:31 (derived: 10 of 13) | (derived) | nothing found | derived | | index.md:32 (derived: 2 not found) | (derived) | nothing found | derived | | index.md:33 (derived: 2 obsolete) | (derived) | nothing found | derived | | motherboard.md:39 (mounting position) | i-Droid 01 motherboard mounting position | nothing found | no external source | | voice.md:52 (mic/speaker connections) | i-Droid 01 fascicolo 27 microfono, fascicolo 25 speaker, fetched fascicolo 27 PDF | sourced | fascicolo 27 prints the microphone support and mounting; fascicolo 25 lists the speaker | | power.md:19 (fasc. 13 \"Vano definitivo\") | fetched fascicolo 13 PDF (Fascicolo_13-pagine_10-16.pdf) | nothing found | fascicolo 13 does not print \"definitivo\" or \"otto batterie\" | | power.md:52 (no power component) | (meta-statement about absence) | nothing found | no source expected | | power.md:53 (no public datasheet) | (meta-statement) | nothing found | no source expected | Net movement: 1 of the 13 (voice.md:52) moved from nothing found to sourced. The other 12 stay nothing found.",
+    "anchor": "second-pass-on-the-nothing-found-items",
+    "area": "ricerca",
+    "page_title": "Outside sources"
+  },
+  {
+    "page": "reports/outside-sources.html",
+    "title": "Of the 39 sourced items",
+    "text": "None of the 39 was redone this turn. By where the supporting page was opened: - 1 rests on a page fetched this turn (MC9S08GT16 datasheet, Farnell). - 16 rest on fascicolo scans opened in the previous turn (fascicoli 11, 14 and 23). - 22 rest on files already in the repository (sources/ PDFs and mirrors) fetched in earlier turns.",
+    "anchor": "of-the-39-sourced-items",
+    "area": "ricerca",
+    "page_title": "Outside sources"
+  },
+  {
+    "page": "reports/outside-sources.html",
+    "title": "3. What the site would have to change (after second pass)",
+    "text": "| Outcome | Count | Meaning | |---|---|---| | Keep claim | 40 | sourced (39 + 1 moved) | | Mark as our own wording | 7 | name-only | | Must go | 10 | nothing found (11 - 1 moved) | | Total | 57 | |",
+    "anchor": "3-what-the-site-would-have-to-change-after-second-pass",
     "area": "ricerca",
     "page_title": "Outside sources"
   },
@@ -5106,7 +5130,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 96. - Sections in the client-side search index: 688. - Internal relative links checked: 1273; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 96. - Sections in the client-side search index: 691. - Internal relative links checked: 1273; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

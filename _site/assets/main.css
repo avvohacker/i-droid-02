@@ -1,0 +1,10 @@
+body { background-color: #fdfdfb; color: #212121; }
+a { color: #1a4f8a; }
+a:visited { color: #5e2b7a; }
+blockquote { color: #3f3f3f; }
+table { color: #212121; }
+table tr:nth-child(even) { background-color: #f7f7f7; }
+table th { background-color: #f0efec; }
+.footer-col-wrapper { color: #3f3f3f; }
+.post-meta { color: #3f3f3f; }
+.site-title { color: #212121; }
