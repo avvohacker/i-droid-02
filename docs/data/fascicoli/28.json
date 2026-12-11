@@ -147,7 +147,26 @@
       "page": 15
     }
   ],
-  "measurements": [],
+  "measurements": [
+    {
+      "value": "3",
+      "unit": "connettori",
+      "page": 7,
+      "context": "connettori posteriori sulla Motherboard (Arms, Bluetooth, Voice)",
+      "source_key": "fascicolo 28",
+      "source_page": 7,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
+    },
+    {
+      "value": "5",
+      "unit": "connettori",
+      "page": 10,
+      "context": "connettori anteriori sulla Motherboard (BATTERY, KEY, LCD, BUS, HEAD)",
+      "source_key": "fascicolo 28",
+      "source_page": 10,
+      "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
+    }
+  ],
   "summary": "Assembly instructions for the Motherboard installation. Page 5: introduction — the Motherboard is the central 'heart' of the robot's electronic system, located in the center of the torso; it controls the Sound Follower module, display and keyboard. References fascicoli 25 (support), 24 (six-wire blue cable), 26 (six-wire white cables), 27 (three-wire cables). Page 6: rear connections — three connectors for Arms, Bluetooth and Voice modules. Page 7: Bluetooth connection via six-wire blue cable (fascicolo 24); Motherboard mounting on motor box supports with 3x8 mm screws. Page 8: frontal connections — power cable (three wires, black sheath) to BATTERY connector; two cables from fascicolo 27; 16-wire display cable to LCD; four-wire keyboard cable to KEY. Page 9: two-wire cable to BUS, three-wire cable to HEAD; verification of all connections. Page 10: external connections with Sound Follower — VIN cable disconnection, two-wire white cable through head cable pass-through to BUS connector on Sound Follower, three-wire white cable to VIN connector on Sound Follower. Page 11: reposition Sound Follower, close head with four screws. Page 12: completion of Motherboard installation. Page 13: LED test procedure (Macro Leds function) — green, red, yellow, blue LEDs sequence. Page 14: pelvis motor box description — ten transmission elements (gear wheels, shafts, belt), optical encoder, high load position. Page 15: pelvis elements 1-7 (five gear wheels, two shafts); note that element 6 is attached to a future fascicolo. Note: the 'Motherboard-Voice' phase will resume in a few fascicoli when the Voice module board is provided. No numeric measurements with units (cm, mm, m, kg, g) found — contains assembly steps, component counts, and connector descriptions instead. Text layer present. DISAGREEMENT REGISTER: The issue title on the cover suggests 'Ruote e alberi' (wheels and shafts), but the actual text on pages 14-16 describes 'I PRIMI ELEMENTI DEL BACINO' (the first elements of the pelvis/hip gearbox). The cover JPG lists '29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006'. The full 12-page scan is not hosted; only pages 14-16 are available.",
   "bytes": null,
   "sha256": null,

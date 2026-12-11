@@ -15,6 +15,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 ## Function
 
 - Processes the signals from three microphones placed inside the "eyes" and in the rear of the head, to determine the direction of a sound [23] (fascicolo 14, p. 12).
+- The Sound Follower board carries 15 connectors: 14 used, 1 (marked BUS) left free for a later phase [23] (fascicolo 15, p. 9).
 - Manages both degrees of mobility of the head: pan (left/right rotation) and tilt (up/down rotation) [23] (fascicolo 14, p. 12).
 - Uses the optical encoders connected to the two head motors to coordinate head movement and reach the desired position at any time [23] (fascicolo 14, p. 12).
 - Receives the touch sensor on the top of the head and forwards the information to all other modules over the bus, in particular to the Brain & Vision module, which implements the neural network that manages the robot's "personality" [23] (fascicolo 14, p. 12).

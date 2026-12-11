@@ -17,6 +17,8 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 - Supplies the correct voltage to all other modules; this is the origin of its name [23] (fascicolo 14, p. 12).
 - Monitors the battery voltage of both the motor batteries and the electronics batteries, and makes that information available over the communication bus [23] (fascicolo 14, p. 12).
 - Manages the alphanumeric display and the three-button keypad on the front of the robot's body [23] (fascicolo 14, p. 12).
+- Rear connectors: 3 (Arms, Bluetooth, Voice) [23] (fascicolo 28, p. 7-8).
+- Front connectors: 5 (BATTERY, KEY, LCD, BUS, HEAD) [23] (fascicolo 28, p. 10-11).
 
 ## Electronics
 

@@ -725,9 +725,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-head-controller.md-32 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-head-controller.md-32
+- Code: FIELD-hardware-modules-head-controller.md-33
 - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/head-controller.md
 - Instrument: not documented
@@ -749,7 +749,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-head-controller.md-32
+- id: FIELD-hardware-modules-head-controller.md-33
   outcome: measured
   value: ""
   unit: ""
@@ -760,9 +760,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-head-controller.md-48 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-head-controller.md-49 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-head-controller.md-48
+- Code: FIELD-hardware-modules-head-controller.md-49
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/head-controller.md
 - Instrument: not documented
@@ -784,7 +784,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-head-controller.md-48
+- id: FIELD-hardware-modules-head-controller.md-49
   outcome: measured
   value: ""
   unit: ""
@@ -795,9 +795,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-motherboard.md-44 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-motherboard.md-46 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-motherboard.md-44
+- Code: FIELD-hardware-modules-motherboard.md-46
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/motherboard.md
 - Instrument: not documented
@@ -819,7 +819,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-motherboard.md-44
+- id: FIELD-hardware-modules-motherboard.md-46
   outcome: measured
   value: ""
   unit: ""

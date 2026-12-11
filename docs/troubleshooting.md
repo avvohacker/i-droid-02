@@ -106,3 +106,38 @@ All entries below are third-party reports. They are not reproduced or verified b
 - **Android compatibility** (level L4, source [15]): Sony phones were reported to have problems with the Android app.
 - **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V senza fonte operation, solar panels, and an autonomous control attempt.
 - **Repair videos** (level L4, source [20]): the iDroid Repair channel documents repair work on i-Droid units.
+
+## LED test (Macro Leds)
+
+Procedure from fascicolo 29 (p. 16), source [23]:
+
+1. Power on the robot and wait for initialization to finish; if no error is detected, the green eye LEDs light up.
+2. Press the left button; when the display shows "Macro Leds", press the right button. The procedure starts.
+3. Green eye LEDs turn off, then quickly turn on again, then off.
+4. Red LEDs turn on and quickly off; yellow LEDs blink in the same way.
+5. Blue ear LEDs run a quick on/off sequence.
+6. All LEDs stay off. The Sound Follower function (steady green eye LEDs) stays disabled until the robot is powered off and on again, or until the Sound Follower module is reset (right button while the display shows "Module Head").
+
+Notes: LEDs are used for diagnostics and for expression/communication; the test disables Sound Follower until reset.
+
+
+## Display menu (motherboard)
+
+From fascicolo 28 (p. 15-16), source [23]:
+
+- Three menus, navigated with the left button; the centre button moves inside a menu; the right button selects and confirms.
+- Menu 1: battery state - battery logic (V), battery motors (V), temperature (Celsius).
+- Low-battery alerts: "Alert - Logic Low" (electronics rail) and "Alert - Motors Low" (motor rail).
+- Menu 2: LED macro test, ultrasound values (right, centre, left in cm).
+- Menu 3: module list (Head, Voice, B&V, Base, Arms with firmware version where present) and module reset.
+- NA is shown when a value is not available.
+
+
+## Hip motor box (pelvis)
+
+From fascicolo 29 (p. 14-15), source [23]:
+
+- The hip motor box is one of the most complex mechanical parts of the robot and one of the most delicate points: it sits at the base of the torso where most of the robot's weight concentrates.
+- The gear train has 10 elements (gears, shafts and other transmission elements, including a belt), driven by a motor that raises and lowers the lower part of the trunk.
+- The parts supplied in fascicolo 29 are 5 gears and 2 shafts, numbered 1, 2, 3, 4, 5 and 7 (part 6 comes in a later fascicolo); they are set aside until the remaining elements arrive.
+- Precision of the movement depends on correct initial alignment of the gears; an optical encoder verifies the movement.
