@@ -212,8 +212,9 @@ Linked from: [Fascicoli inventory](fascicoli-inventory.html)
 The following 32 measures exist in the register (`docs/measures.json`) but are
 not used by any content page. They are listed here so that every register
 entry has at least one page under `docs/` that names it, but listing them
-here does not make them used. Of the 32, 0 are used by a content page and
-32 exist only in the register.
+here does not make them used. The register holds 281 measures in total:
+115 are cited by a content page, 166 are held as readings not yet used.
+Of these 32, 0 are cited by a content page and 32 are held only.
 
 - F15-001: register-only (not used by a content page)
 - F15-002: register-only (not used by a content page)

@@ -186,20 +186,25 @@ def main():
         if mid not in corpus:
             reasons.append("orphan: not cited by any page under docs/")
 
-        # 4b. register-only: cited only in the provenance table, not in a content page.
-        #     This is allowed (a register may hold a measure nothing uses) but is
-        #     reported separately so the site does not pretend the measure is used.
-        content_corpus = ""
+        # 4b. register-only: not cited by any content page.
+        #     Computed the same way as build_measures_json.py (scan docs/*.md,
+        #     excluding measure-provenance.md), so the check and the register
+        #     cannot drift. The stored cited_by_page field must agree.
+        content_corpus_local = ""
         for path in DOCS.rglob("*.md"):
             if not path.is_file():
                 continue
             if path.name == "measure-provenance.md":
                 continue
             try:
-                content_corpus += path.read_text(encoding="utf-8", errors="ignore") + "\n"
+                content_corpus_local += path.read_text(encoding="utf-8", errors="ignore") + "\n"
             except Exception:
                 pass
-        if mid in corpus and mid not in content_corpus:
+        computed_cited = mid in content_corpus_local
+        stored_cited = m.get("cited_by_page")
+        if stored_cited is not None and bool(stored_cited) != computed_cited:
+            reasons.append("drift: cited_by_page field disagrees with docs/")
+        if not computed_cited:
             register_only.append(mid)
 
         if reasons:

@@ -1,5 +1,11 @@
 {
   "version": 1,
+  "summary": {
+    "held": 281,
+    "cited_by_page": 115,
+    "held_only": 166
+  },
+  "summary_line": "The register holds 281 measures: 115 are cited by a content page, 166 are held as readings not yet used.",
   "measures": [
     {
       "id": "F01-001",
@@ -18,7 +24,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F01-002",
@@ -37,7 +44,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F01-003",
@@ -56,7 +64,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F01-004",
@@ -75,7 +84,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F01-005",
@@ -94,7 +104,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F01-006",
@@ -113,7 +124,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F02-001",
@@ -132,7 +144,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F02-002",
@@ -151,7 +164,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F02-003",
@@ -170,7 +184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F03-001",
@@ -189,7 +204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F03-002",
@@ -208,7 +224,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F04-001",
@@ -227,7 +244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F05-001",
@@ -246,7 +264,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F06-001",
@@ -265,7 +284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F06-002",
@@ -284,7 +304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F06-003",
@@ -303,7 +324,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F06-004",
@@ -322,7 +344,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F06-005",
@@ -341,7 +364,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F09-001",
@@ -360,7 +384,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F09-002",
@@ -379,7 +404,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F09-003",
@@ -398,7 +424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F10-001",
@@ -417,7 +444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F10-002",
@@ -436,7 +464,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F10-003",
@@ -455,7 +484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F11-001",
@@ -474,7 +504,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F11-002",
@@ -493,7 +524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F11-003",
@@ -512,7 +544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F11-004",
@@ -531,7 +564,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F12-001",
@@ -550,7 +584,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F12-002",
@@ -569,7 +604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F12-003",
@@ -588,7 +624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F12-004",
@@ -607,7 +644,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F12-005",
@@ -626,7 +664,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F13-001",
@@ -645,7 +684,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F13-002",
@@ -664,7 +704,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F13-003",
@@ -683,7 +724,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F13-004",
@@ -702,7 +744,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-001",
@@ -721,7 +764,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-002",
@@ -740,7 +784,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-003",
@@ -759,7 +804,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-004",
@@ -778,7 +824,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-005",
@@ -797,7 +844,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-006",
@@ -816,7 +864,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-007",
@@ -835,7 +884,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-008",
@@ -854,7 +904,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-009",
@@ -873,7 +924,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-010",
@@ -892,7 +944,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-011",
@@ -911,7 +964,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-012",
@@ -930,7 +984,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-013",
@@ -949,7 +1004,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-014",
@@ -968,7 +1024,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-015",
@@ -987,7 +1044,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F14-016",
@@ -1006,7 +1064,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-017",
@@ -1025,7 +1084,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F14-018",
@@ -1044,7 +1104,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F15-001",
@@ -1063,7 +1124,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F15-002",
@@ -1082,7 +1144,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F15-003",
@@ -1101,7 +1164,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F15-004",
@@ -1120,7 +1184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F16-001",
@@ -1139,7 +1204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F16-002",
@@ -1158,7 +1224,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F16-003",
@@ -1177,7 +1244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F16-004",
@@ -1196,7 +1264,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F17-001",
@@ -1215,7 +1284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F17-002",
@@ -1234,7 +1304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F17-003",
@@ -1253,7 +1324,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F17-004",
@@ -1272,7 +1344,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F17-005",
@@ -1291,7 +1364,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F18-001",
@@ -1310,7 +1384,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F19-001",
@@ -1329,7 +1404,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F19-002",
@@ -1348,7 +1424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F19-003",
@@ -1367,7 +1444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F19-004",
@@ -1386,7 +1464,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F20-001",
@@ -1405,7 +1484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F22-001",
@@ -1424,7 +1504,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F22-002",
@@ -1443,7 +1524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F22-003",
@@ -1462,7 +1544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F22-004",
@@ -1481,7 +1564,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F23-001",
@@ -1500,7 +1584,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F23-002",
@@ -1519,7 +1604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F23-003",
@@ -1538,7 +1624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F23-004",
@@ -1557,7 +1644,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F23-005",
@@ -1576,7 +1664,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F23-006",
@@ -1595,7 +1684,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F23-007",
@@ -1614,7 +1704,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F24-001",
@@ -1633,7 +1724,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F24-002",
@@ -1652,7 +1744,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F24-003",
@@ -1671,7 +1764,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F25-001",
@@ -1690,7 +1784,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F25-002",
@@ -1709,7 +1804,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F25-003",
@@ -1728,7 +1824,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F25-004",
@@ -1747,7 +1844,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F25-005",
@@ -1766,7 +1864,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F26-001",
@@ -1785,7 +1884,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F26-002",
@@ -1804,7 +1904,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F26-003",
@@ -1823,7 +1924,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F27-001",
@@ -1842,7 +1944,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F27-002",
@@ -1861,7 +1964,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F28-001",
@@ -1880,7 +1984,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F28-002",
@@ -1899,7 +2004,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F29-001",
@@ -1918,7 +2024,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F29-002",
@@ -1937,7 +2044,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F29-003",
@@ -1956,7 +2064,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F31-001",
@@ -1975,7 +2084,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F32-001",
@@ -1994,7 +2104,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F32-002",
@@ -2013,7 +2124,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F32-003",
@@ -2032,7 +2144,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F33-001",
@@ -2051,7 +2164,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F34-001",
@@ -2070,7 +2184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F34-002",
@@ -2089,7 +2204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F34-003",
@@ -2108,7 +2224,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F35-001",
@@ -2127,7 +2244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F36-001",
@@ -2146,7 +2264,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F36-002",
@@ -2165,7 +2284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F37-001",
@@ -2184,7 +2304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F38-001",
@@ -2203,7 +2324,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F38-002",
@@ -2222,7 +2344,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F39-001",
@@ -2241,7 +2364,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F40-001",
@@ -2260,7 +2384,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F40-002",
@@ -2279,7 +2404,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F40-003",
@@ -2298,7 +2424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F40-004",
@@ -2317,7 +2444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F43-001",
@@ -2336,7 +2464,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F44-001",
@@ -2355,7 +2484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F45-001",
@@ -2374,7 +2504,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F46-001",
@@ -2393,7 +2524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F46-002",
@@ -2412,7 +2544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F46-003",
@@ -2431,7 +2564,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F46-004",
@@ -2450,7 +2584,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F46-005",
@@ -2469,7 +2604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F46-006",
@@ -2488,7 +2624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F46-007",
@@ -2507,7 +2644,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F46-008",
@@ -2526,7 +2664,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F46-009",
@@ -2545,7 +2684,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F46-010",
@@ -2564,7 +2704,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-001",
@@ -2583,7 +2724,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-002",
@@ -2602,7 +2744,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-003",
@@ -2621,7 +2764,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-004",
@@ -2640,7 +2784,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F47-005",
@@ -2659,7 +2804,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-006",
@@ -2678,7 +2824,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-007",
@@ -2697,7 +2844,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F47-008",
@@ -2716,7 +2864,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F47-009",
@@ -2735,7 +2884,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F47-010",
@@ -2754,7 +2904,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F47-011",
@@ -2773,7 +2924,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F48-001",
@@ -2792,7 +2944,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F48-002",
@@ -2811,7 +2964,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F48-003",
@@ -2830,7 +2984,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F49-001",
@@ -2849,7 +3004,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F49-002",
@@ -2868,7 +3024,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F49-003",
@@ -2887,7 +3044,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F50-001",
@@ -2906,7 +3064,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F51-001",
@@ -2925,7 +3084,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F52-001",
@@ -2944,7 +3104,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F53-001",
@@ -2963,7 +3124,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F55-001",
@@ -2982,7 +3144,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F56-001",
@@ -3001,7 +3164,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F57-001",
@@ -3020,7 +3184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F58-001",
@@ -3039,7 +3204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F59-001",
@@ -3058,7 +3224,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F59-002",
@@ -3077,7 +3244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F59-003",
@@ -3096,7 +3264,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F64-001",
@@ -3115,7 +3284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F66-001",
@@ -3134,7 +3304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F66-002",
@@ -3153,7 +3324,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F66-003",
@@ -3172,7 +3344,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F68-001",
@@ -3191,7 +3364,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F69-001",
@@ -3210,7 +3384,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F69-002",
@@ -3229,7 +3404,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F69-003",
@@ -3248,7 +3424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F69-004",
@@ -3267,7 +3444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F69-005",
@@ -3286,7 +3464,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F69-006",
@@ -3305,7 +3484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F69-007",
@@ -3324,7 +3504,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F70-001",
@@ -3343,7 +3524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-002",
@@ -3362,7 +3544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-003",
@@ -3381,7 +3564,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-004",
@@ -3400,7 +3584,8 @@
       "qualifier": "min",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-005",
@@ -3419,7 +3604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-006",
@@ -3438,7 +3624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F70-007",
@@ -3457,7 +3644,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F71-001",
@@ -3476,7 +3664,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F71-002",
@@ -3495,7 +3684,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-001",
@@ -3514,7 +3704,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-002",
@@ -3533,7 +3724,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-003",
@@ -3552,7 +3744,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-004",
@@ -3571,7 +3764,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F72-005",
@@ -3590,7 +3784,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-006",
@@ -3609,7 +3804,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-007",
@@ -3628,7 +3824,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-008",
@@ -3647,7 +3844,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-009",
@@ -3666,7 +3864,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F72-010",
@@ -3685,7 +3884,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-001",
@@ -3704,7 +3904,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-002",
@@ -3723,7 +3924,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-003",
@@ -3742,7 +3944,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-004",
@@ -3761,7 +3964,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-005",
@@ -3780,7 +3984,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F73-006",
@@ -3799,7 +4004,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F74-001",
@@ -3818,7 +4024,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F75-001",
@@ -3837,7 +4044,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "F75-002",
@@ -3856,7 +4064,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "GDM1602H-001",
@@ -3875,7 +4084,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "GDM1602H-002",
@@ -3894,7 +4104,8 @@
       "qualifier": "typical",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "GDM1602H-003",
@@ -3913,7 +4124,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "GDM1602H-004",
@@ -3932,7 +4144,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "GDM1602H-005",
@@ -3951,7 +4164,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "GDM1602H-006",
@@ -3970,7 +4184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LM324-001",
@@ -3989,7 +4204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "LM324-002",
@@ -4008,7 +4224,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "LM339-001",
@@ -4027,7 +4244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "LM339-002",
@@ -4046,7 +4264,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "LM35-001",
@@ -4065,7 +4284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LM35-002",
@@ -4084,7 +4304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LM35-003",
@@ -4103,7 +4324,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LM35-004",
@@ -4122,7 +4344,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-001",
@@ -4141,7 +4364,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-002",
@@ -4160,7 +4384,8 @@
       "qualifier": "min",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-003",
@@ -4179,7 +4404,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-004",
@@ -4198,7 +4424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-005",
@@ -4217,7 +4444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-006",
@@ -4236,7 +4464,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "LMX9830-007",
@@ -4255,7 +4484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC68HC908AP64-001",
@@ -4274,7 +4504,8 @@
       "qualifier": "min",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC68HC908AP64-002",
@@ -4293,7 +4524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC68HC908AP64-003",
@@ -4312,7 +4544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC68HC908AP64-004",
@@ -4331,7 +4564,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "MC9328MXL-001",
@@ -4350,7 +4584,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9328MXL-002",
@@ -4369,7 +4604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9328MXL-003",
@@ -4388,7 +4624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9328MXL-004",
@@ -4407,7 +4644,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9S08GB60-001",
@@ -4426,7 +4664,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9S08GB60-002",
@@ -4445,7 +4684,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "MC9S08GB60-003",
@@ -4464,7 +4704,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-001",
@@ -4483,7 +4724,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-002",
@@ -4502,7 +4744,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-003",
@@ -4521,7 +4764,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-004",
@@ -4540,7 +4784,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-005",
@@ -4559,7 +4804,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-006",
@@ -4578,7 +4824,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-007",
@@ -4597,7 +4844,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-008",
@@ -4616,7 +4864,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-009",
@@ -4635,7 +4884,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-010",
@@ -4654,7 +4904,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-011",
@@ -4673,7 +4924,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "PO2030N-012",
@@ -4692,7 +4944,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "RSC4128-001",
@@ -4711,7 +4964,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "RSC4128-002",
@@ -4730,7 +4984,8 @@
       "qualifier": "typical",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "RSC4128-003",
@@ -4749,7 +5004,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "RSC4128-004",
@@ -4768,7 +5024,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "RSC4128-005",
@@ -4787,7 +5044,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-001",
@@ -4806,7 +5064,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-002",
@@ -4825,7 +5084,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-003",
@@ -4844,7 +5104,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-004",
@@ -4863,7 +5124,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-005",
@@ -4882,7 +5144,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "TSAL6400-006",
@@ -4901,7 +5164,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-007",
@@ -4920,7 +5184,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-008",
@@ -4939,7 +5204,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-009",
@@ -4958,7 +5224,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-010",
@@ -4977,7 +5244,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-011",
@@ -4996,7 +5264,8 @@
       "qualifier": "typical",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL6400-012",
@@ -5015,7 +5284,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-001",
@@ -5034,7 +5304,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-002",
@@ -5053,7 +5324,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-003",
@@ -5072,7 +5344,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-004",
@@ -5091,7 +5364,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-005",
@@ -5110,7 +5384,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "TSAL7600-006",
@@ -5129,7 +5404,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-007",
@@ -5148,7 +5424,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-008",
@@ -5167,7 +5444,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-009",
@@ -5186,7 +5464,8 @@
       "qualifier": "max",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-010",
@@ -5205,7 +5484,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-011",
@@ -5224,7 +5504,8 @@
       "qualifier": "typical",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSAL7600-012",
@@ -5243,7 +5524,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSOP32238-001",
@@ -5262,7 +5544,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": false
     },
     {
       "id": "TSOP32238-002",
@@ -5281,7 +5564,8 @@
       "qualifier": "typical",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSOP32238-003",
@@ -5300,7 +5584,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSOP32238-004",
@@ -5319,7 +5604,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "TSOP32238-005",
@@ -5338,7 +5624,8 @@
       "qualifier": "",
       "note": null,
       "ours": null,
-      "derived": null
+      "derived": null,
+      "cited_by_page": true
     }
   ]
 }

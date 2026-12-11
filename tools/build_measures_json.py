@@ -19,6 +19,30 @@ FASCICOLI = DOCS / "data" / "fascicoli"
 DATASHEETS = DOCS / "data" / "datasheets"
 
 
+
+CONTENT_PAGES = None
+
+def content_corpus():
+    global CONTENT_PAGES
+    if CONTENT_PAGES is not None:
+        return CONTENT_PAGES
+    parts = []
+    for path in sorted(DOCS.rglob("*.md")):
+        if not path.is_file():
+            continue
+        if path.name == "measure-provenance.md":
+            continue
+        try:
+            parts.append(path.read_text(encoding="utf-8", errors="ignore"))
+        except Exception:
+            pass
+    CONTENT_PAGES = "\n".join(parts)
+    return CONTENT_PAGES
+
+def is_cited_by_page(mid):
+    return mid in content_corpus()
+
+
 def qualifier_from_context(context):
     low = (context or "").lower()
     if "typical" in low:
@@ -55,6 +79,7 @@ def load_measures():
                 "note": m.get("note"),
                 "ours": m.get("ours"),
                 "derived": m.get("derived"),
+                "cited_by_page": None,
             })
     # datasheets
     for path in sorted(DATASHEETS.glob("*.json")):
@@ -79,12 +104,32 @@ def load_measures():
                 "note": m.get("note"),
                 "ours": m.get("ours"),
                 "derived": m.get("derived"),
+                "cited_by_page": None,
             })
+    for m in measures:
+        m["cited_by_page"] = is_cited_by_page(m["id"])
     return measures
 
 
 def render():
-    return {"version": 1, "measures": load_measures()}
+    measures = load_measures()
+    held = len(measures)
+    cited = sum(1 for m in measures if m.get("cited_by_page"))
+    held_only = held - cited
+    summary_line = (
+        f"The register holds {held} measures: {cited} are cited by a content "
+        f"page, {held_only} are held as readings not yet used."
+    )
+    return {
+        "version": 1,
+        "summary": {
+            "held": held,
+            "cited_by_page": cited,
+            "held_only": held_only,
+        },
+        "summary_line": summary_line,
+        "measures": measures,
+    }
 
 
 def main():
