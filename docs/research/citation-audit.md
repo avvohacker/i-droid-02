@@ -6,7 +6,7 @@ title: Citation audit
 # Citation audit of the hardware (fascicolo-derived) pages
 
 
-Measures on this page: 31 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 31 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -27,7 +27,7 @@ Scope: the nine Markdown pages under `docs/hardware/` (`power.md` and `modules/*
 | hardware/power.md | 17 | 0 | 7 | 0 | 0 | 0 |
 | **Total** | **112** | **28** | **69** | **25** | **0** | **0** |
 
-Before this turn: 119 statements, 69 with a page; 25 component names, 0 with the Italian original. After this turn: 112 statements, 69 with a page; 25 component names, 0 with the Italian original. 18 false-attribution statements closed (10 re-sourced to the RoboTech slides [2][3], 8 deleted); 43 statements still without a fascicolo page. After the slides were held: 109 statements, 69 with a page; 7 of the 10 re-sourced statements slide-verified against the held RoboTech slides (slides 12, 16, 21), 3 deleted because the held slides do not print their substance; 40 statements still without a fascicolo page.
+Before this turn: 119 statements, 69 with a page; 25 component names, 0 with the Italian original. After this turn: 112 statements, 69 with a page; 25 component names, 0 with the Italian original. 18 false-attribution statements closed (10 re-sourced to the RoboTech slides [2][3], 8 deleted); 43 statements still without a fascicolo page. After the slides were held: 109 statements, 69 with a page; 7 of the 10 re-sourced statements slide-verified against the held RoboTech slides (slides 12, 16, 21), 3 deleted because the held slides do not print their substance; 40 statements still without a fascicolo page. After the slide-verification correction: 107 statements, 69 with a page; 5 of the 10 re-sourced statements slide-verified, 5 deleted (2 more: brain-and-vision old lines 19 and 20, the deck prints neither "faces" nor "coloured" nor "advanced programming"); the I2C bus citations in base, head, motherboard and voice were retargeted from "communication bus" to "I2C bus" per the deck (slide 16); base-controller old line 42 relabelled "five" as our count of transmitters plus receivers against the deck's "3 US senza fonte sensors"; 38 statements still without a fascicolo page.
 
 ## Statements that gained a page this turn
 
@@ -119,17 +119,17 @@ The RoboTech lecture slides are now held in this repository: `sources/outside/ro
 
 - `hardware/modules/arms-controller.md` (old line 43): deleted (mounting-position claim removed; absence statement kept).
 - `hardware/modules/arms-controller.md` (old line 47): deleted (held slides do not print arm-motor, temperature-sensor, position-light, tool or GPIO connections).
-- `hardware/modules/base-controller.md` (old line 42): slide-verified (slide 16, held file robotech-2008.pdf, block diagram: base controller connected to wheel motors and encoders, US sensor, hip/sit-stand motor).
-- `hardware/modules/base-controller.md` (old line 43): slide-verified (slide 16, held file robotech-2008.pdf, block diagram shows the I2C bus).
-- `hardware/modules/brain-and-vision.md` (old line 19): slide-verified (slides 12 and 16, held file robotech-2008.pdf: image processing and visual recognition; CMOS camera connected to the brain module).
-- `hardware/modules/brain-and-vision.md` (old line 20): slide-verified (slide 21, held file robotech-2008.pdf: three programming levels including Advanced).
+- `hardware/modules/base-controller.md` (old line 42): slide-verified (slide 16, held file robotech-2008.pdf, block diagram: base controller connected to wheel motors and encoders, US sensor, hip/sit-stand motor); count corrected: the deck prints "3 US senza fonte sensors" and "ULTRASOUND SENSORS (2 TRASMITTER, 3 RECEIVER)"; "five" relabelled as our count of transmitters plus receivers.
+- `hardware/modules/base-controller.md` (old line 43): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
+- `hardware/modules/brain-and-vision.md` (old line 19): deleted (the deck prints neither "faces" nor "coloured").
+- `hardware/modules/brain-and-vision.md` (old line 20): deleted (the deck does not print "advanced programming").
 - `hardware/modules/brain-and-vision.md` (old line 25): deleted.
 - `hardware/modules/brain-and-vision.md` (old line 55): deleted.
-- `hardware/modules/head-controller.md` (old line 47): slide-verified (slide 16, held file robotech-2008.pdf, block diagram shows the I2C bus).
+- `hardware/modules/head-controller.md` (old line 47): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
 - `hardware/modules/head-controller.md` (old line 48): deleted (held slides print 4 microphones senza fonte and one microphone connection to the head controller, not three).
-- `hardware/modules/motherboard.md` (old line 43): slide-verified (slide 16, held file robotech-2008.pdf, block diagram shows the I2C bus).
+- `hardware/modules/motherboard.md` (old line 43): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
 - `hardware/modules/motherboard.md` (old line 44): deleted (held slides do not print battery-pack or keypad connections to the motherboard).
-- `hardware/modules/voice.md` (old line 20): slide-verified (slide 16, held file robotech-2008.pdf, block diagram shows the I2C bus).
+- `hardware/modules/voice.md` (old line 20): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
 - `hardware/modules/voice.md` (old line 51): deleted.
 - `hardware/power.md` (old line 27): deleted.
 - `hardware/power.md` (old line 31): deleted.

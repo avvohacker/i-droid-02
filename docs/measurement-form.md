@@ -655,9 +655,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-32 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-32
+- Code: FIELD-hardware-modules-brain-and-vision.md-30
 - What to measure: CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -679,7 +679,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-32
+- id: FIELD-hardware-modules-brain-and-vision.md-30
   outcome: measured
   value: ""
   unit: ""
@@ -690,9 +690,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-54 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-52 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-54
+- Code: FIELD-hardware-modules-brain-and-vision.md-52
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -714,7 +714,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-54
+- id: FIELD-hardware-modules-brain-and-vision.md-52
   outcome: measured
   value: ""
   unit: ""

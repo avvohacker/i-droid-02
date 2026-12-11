@@ -6,7 +6,7 @@ title: Base Controller
 # Base Controller
 
 
-Measures on this page: 12 with source (fonte), 5 without source (senza fonte).
+Measures on this page: 14 with source (fonte), 5 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -39,8 +39,8 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Connections, power and signals
 
-- Connected to the wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
-- Information from the sensors is made available on the communication bus (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
+- Connected to the wheel motors and their optical encoders, the sit/stand motor, and the 3 ultrasonic sensors (2 transmitters [fonte](../../measures.json#F14-015) and 3 receivers [fonte](../../measures.json#F11-003); five is our count of transmitters plus receivers) (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
+- Information from the sensors is made available on the I2C bus (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears

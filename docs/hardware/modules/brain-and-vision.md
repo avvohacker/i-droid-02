@@ -16,8 +16,6 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 - Described as the most "powerful" module in the robot [23] (fascicolo 14, p. 13).
 - Manages the behaviour of I-Droid and its "emotional system", through a software neural network that evolves over time based on the sensory inputs received; changes in the neural network change the robot's mood and therefore its behaviour [23] (fascicolo 14, p. 13).
-- Directly connected to the CMOS camera, from which it receives and processes images "seen" by the robot, and can recognise the presence and movement of faces, hands or other coloured objects (RoboTech slides [2][3], slides 12 and 16, held file robotech-2008.pdf).
-- Necessary for advanced programming of the robot (RoboTech slides [2][3], slide 21, held file robotech-2008.pdf).
 
 ## Electronics
 
