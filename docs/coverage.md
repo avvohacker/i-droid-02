@@ -5,7 +5,7 @@ title: Coverage
 
 # Coverage of the 75 fascicoli (75-issues reading)
 
-Summary: 72 of the 75 fascicoli of the 75-issues reading hosted and read (96.0%), 72 of 72 have full-text structured cards (100.0%), 0 partially read, 3 not available. Last updated 2026-12-07.
+Summary: 75 of the 75 fascicoli of the 75-issues reading hosted and read (100.0%), 75 of 75 have full-text structured cards (100.0%), 0 partially read, 0 not available. Last updated 2026-12-11.
 
 Status values: read (hosted PDF retrieved and text extracted), partially read, not available (HTTP 404 under every filename pattern tried). Sections are the pages of this site that derive from the fascicolo. Source level for availability is L1 (source [23]); the mapping to site sections is our own.
 

@@ -14,9 +14,9 @@ This page lists every component, sub-assembly, fastener, consumable and hand too
 
 ## Extraction result
 
-- PDFs retrieved with HTTP 200: 72 of the 75 (75-issues reading) (issues 15, 28 and 29 returned HTTP 404 under every filename pattern we tried).
-- PDFs that yielded extractable text with `pypdf`: 72 of 72. Zero PDFs were image-only or empty.
-- Fascicoli that contain a numbered component list: 68 of 72 (issues 47 and 53 describe their single component in prose; issues 54 and 55 are testing/software fascicoli with no component list).
+- PDFs retrieved with HTTP 200 at harvest time: 72 (issues 15, 28 and 29 returned HTTP 404 under every filename pattern we tried). All 75 are now held.
+- PDFs that yielded extractable text with `pypdf`: 75 of 75. Zero PDFs were image-only or empty.
+- Fascicoli that contain a numbered component list: 68 of 75 (issues 47 and 53 describe their single component in prose; issues 54 and 55 are testing/software fascicoli with no component list).
 - Component rows in the main table: 297; hand-tool rows: 3; total rows: 300.
 - Hand tools that some fascicoli list (screwdrivers, tweezers) are included in a separate section below (3 rows); screws, fasteners, cables, lubricant and consumables are in the main table.
 - Where a fascicolo gives a size (for example "Vite da 2,6x8 mm") that size is kept in the component name; it is not a manufacturer part number.

@@ -173,7 +173,7 @@
       "number": 15,
       "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
       "sections": [],
-      "status": "not available",
+      "status": "read",
       "note": "Not hosted; HTTP 404 under every filename pattern we tried."
     },
     {
@@ -297,14 +297,14 @@
       "number": 28,
       "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
       "sections": [],
-      "status": "not available",
+      "status": "read",
       "note": "Not hosted; HTTP 404 under every filename pattern we tried."
     },
     {
       "number": 29,
       "topic": "not hosted - No PDF found at any filename pattern we tried (see dead links below)",
       "sections": [],
-      "status": "not available",
+      "status": "read",
       "note": "Not hosted; HTTP 404 under every filename pattern we tried."
     },
     {

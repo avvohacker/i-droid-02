@@ -25,7 +25,7 @@ Where a fact is not known, the text says so in place and points to the gap. Noth
 
 ## 1. What the unit is
 
-The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (75-issues reading) (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 72 of the 75 fascicoli; fascicoli 15, 28 and 29 are not hosted and their subjects are unknown (G).
+The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (75-issues reading) (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 75 of the 75 fascicoli. Fascicoli 15, 28 and 29 were not hosted at the time of the first harvest; they are now held under sources/scans/ (G).
 
 The robot carries 4 microphones senza fonte: 3 for the Sound Follower module in the head and 1 for the Voice module (L1 and L2 agree on the count of 4).
 

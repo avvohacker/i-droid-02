@@ -67,6 +67,9 @@ jobs:
       - name: Check slide citations name a slide number
         run: python3 tools/check_slide_citations.py --check
 
+      - name: Check self-referential counts agree with held data
+        run: python3 tools/check_counts.py --check
+
       - name: Check measures match Markdown tables
         run: python3 tools/verify_measures.py --check
 

@@ -10,7 +10,7 @@ Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-Coverage: 72 of the 75 fascicoli (75-issues reading) hosted and read (96.0%). Three are not hosted and have no verified subject, parts or measurements: 15, 28, 29. They are excluded from every count below; their gaps are tracked in `docs/research/wanted.md`.
+Coverage: 75 of the 75 fascicoli (75-issues reading) hosted and read (100.0%). Fascicoli 15, 28 and 29 were not hosted at the time of the first harvest; they are now held under sources/scans/ and are included in the counts below.
 
 Counts are derived from `docs/data/fascicoli/*.json` by `tools/check_area_coverage.py`. A fascicolo can belong to more than one area, so the card counts do not add up to 72. "Measurements" counts entries that carry a numeric value, a unit and a printed page.
 

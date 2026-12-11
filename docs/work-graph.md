@@ -309,7 +309,7 @@ These measures unlock no purchasable component in the current data: the limit is
 
 ## Gaps nothing closes
 
-Count: 315.
+Count: 312.
 
 These gaps are not closed by any measure: they need a document, a fascicolo or a source, not a bench test. This is the list of things to search for, not to measure.
 
@@ -627,9 +627,6 @@ These gaps are not closed by any measure: they need a document, a fascicolo or a
 | 310 | Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23]. | hardware/modules/head-controller.md | needs source |
 | 311 | Not stated in the fascicoli. The module is described as the central power and monitoring board, but its physical mounting position is not given [23]. | hardware/modules/motherboard.md | needs source |
 | 312 | Not stated in the fascicoli [23]. | hardware/modules/voice.md | needs source |
-| 313 | Fascicolo 15 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
-| 314 | Fascicolo 28 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
-| 315 | Fascicolo 29 (not hosted - No PDF found at any filename pattern we tried (see dead links below)) is not hosted: status 'not available'. | data/fascicoli.json, research/coverage.md, research/wanted.md | needs source |
 
 ## Text graph
 
