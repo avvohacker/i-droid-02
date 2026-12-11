@@ -107,6 +107,7 @@ The full research corpus — module cards, measurements, bill of materials, benc
 - [Link health (research)](research/link-health.html) - status of third-party technical document URLs.
 - [Source drift (research)](research/source-drift.html) - notes from full-text reading of the fascicoli.
 - [Site audit 2026-12-07](research/site-audit-2026-12-07.html) - audit of the published site.
+- [Site audit 2026-12-11](research/site-audit.html) - external check of the published site against main.
 ## Next steps
 
 See [Next steps](next-steps.html).
