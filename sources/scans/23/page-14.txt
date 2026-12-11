@@ -1,0 +1,70 @@
+14
+A
+bbiamo già avuto modo di far notare 
+come il centro di alimentazione di I-Droid01
+sia il marsupio, dove trovano spazio 
+il vano per le batterie e l’interruttore generale. 
+Il funzionamento di tutti i dispositivi a bordo 
+del robot dipende da una corretta alimentazione
+elettrica, e questo rende il marsupio un elemento
+fondamentale. Per questo motivo può essere 
+molto utile controllare che esso fornisca un apporto
+di corrente adeguato: tale verifica è effettuabile
+utilizzando un tester, uno strumento facilmente
+reperibile nei negozi di elettronica e fai-da-te.
+IL TESTER
+Il tester è uno strumento di misurazione elettrica, 
+in grado di rilevare la tensione, l’intensità di corrente
+e altri parametri 
+(ad esempio la 
+resistenza elettrica) 
+che caratterizzano 
+un circuito. I dati rilevati
+sono solitamente
+mostrati attraverso 
+un semplice display. 
+Il tester è dotato di due
+cavi, ciascuno dei quali
+termina con una sottile
+sonda metallica. I cavi
+sono distinguibili in 
+base al loro colore: di
+solito uno è nero ed 
+è il cavo detto ‘comune’, 
+che va posizionato 
+in corrispondenza 
+del riferimento di 
+massa, del circuito che 
+si vuole testare; l’altro
+GUIDA AL LABORATORIO
+I-D01 LAB
+COME TESTARE
+L’ALIMENTAZIONE
+COME TESTARE
+L’ALIMENTAZIONE
+Uno dei presupposti perché I-Droid01 funzioni 
+bene, ovviamente, è che tutti i suoi componenti 
+elettronici ed elettromeccanici siano alimentati 
+in modo corretto. Per questo avere a portata di 
+mano un semplice tester può rivelarsi molto utile.
+cavo, in genere rosso, invece, è quello 
+che va posto in corrispondenza del 
+punto del circuito riguardo al quale 
+si vogliono ottenere le informazioni. Il tester,
+inoltre, presenta di solito un selettore di
+modalità e scala (ad esempio una manopola),
+che permette di scegliere la grandezza 
+che si vuole misurare e la scala rispetto alla
+quale le informazioni saranno visualizzate.
+Seppure molto semplice da utilizzare, il
+tester va impiegato con molta attenzione,
+per non causare danneggiamenti, anche 
+seri. In particolare, bisogna evitare di 
+causare con le sonde eventuali corti circuiti
+nel dispositivo che si sta esaminando.
+I tester (in alto e a sinistra) di solito presentano 
+un display, tramite cui sono visualizzati i dati
+rilevati, un selettore di modalità, che permette di
+scegliere quali grandezze misurare e in che scala,
+e i connettori per i cavi, in genere nero e rosso. 
+F23-LAB  9-01-2006  10:47  Pagina 14

@@ -1,0 +1,90 @@
+13
+DESCRIZIONE TECNICA
+display alfanumerico e la tastiera a tre pulsanti
+presenti nella parte frontale del corpo del robot. 
+In alto viene mostrato un prototipo della scheda.
+VOICE
+Il modulo Voice è responsabile della gestione del
+riconoscimento vocale, della riproduzione della 
+voce del robot e della registrazione e riproduzione
+dei messaggi sonori. È basato su un microcontrollore
+specifico per applicazioni vocali e una memoria 
+Flash esterna di 1 MB. La parte di riconoscimento
+vocale è ‘speaker independent’, vale a dire che 
+il robot potrà essere comandato da qualsiasi
+persona. È però possibile configurare e attivare 
+una password biometrica in modo che il robot 
+non risponda più a utenti ‘estranei’ finché non 
+viene riattivato dalla persona che ha configurato 
+la password. Questo processo viene detto ‘speaker
+verification’. Come per tutti gli altri moduli, 
+anche le funzioni del Voice sono utilizzabili dagli
+altri moduli grazie al bus di comunicazione.
+BLUETOOTH MODULE
+Il modulo Bluetooth (a destra
+l’immagine del prototipo 
+della scheda) permette al robot
+di comunicare senza fili con
+dispositivi quali telefoni cellulari,
+palmari o personal computer
+compatibili. Il ‘cuore’ del modulo
+è un chip compatibile con 
+le specifiche dette ‘Bluetooth 
+1.2 Core Specification’. Il modulo
+è costituito da un dispositivo
+Bluetooth di classe 2, ovvero di
+classe di potenza intermedia. È bene ricordare, 
+però, che l’effettiva distanza coperta e la qualità del
+collegamento dipendono da molti fattori, tra cui 
+la presenza di ostacoli o di disturbi elettromagnetici
+e il dispositivo utilizzato come controparte nella
+connessione. Nella pratica, un collegamento tra due
+dispositivi ‘classe 2’ in campo aperto può avvenire
+anche a una distanza di una trentina di metri.
+BRAIN & VISION
+Il modulo Brain & Vision (B&V) è sicuramente il più
+‘potente’ all’interno del robot. Contiene infatti 
+un microprocessore Freescale DragonBall i.MXL 
+a 150 MHz con 16 MB di memoria Flash e 16 MB 
+di RAM. Il sistema operativo installato su questo
+modulo è di tipo Linux embedded, in particolare
+dotato di kernel Linux 2.4 con appositi ampliamenti
+e alcune modifiche ad-hoc. Il modulo B&V gestisce il
+comportamento di I-Droid e il suo ‘sistema emotivo’,
+attraverso l’uso di una rete neurale software 
+che evolve nel tempo in base agli input sensoriali
+ricevuti. Le modifiche della rete neurale comportano
+un cambiamento dello stato di umore del robot 
+e quindi anche del suo comportamento. Il modulo 
+è direttamente collegato alla telecamera CMOS,
+grazie alla quale può ricevere ed elaborare le
+immagini ‘viste’ dal robot e riconoscere la presenza 
+e il movimento di volti, mani o altri oggetti 
+colorati. Questo modulo, inoltre, è necessario 
+per la programmazione avanzata del robot.
+BASE CONTROLLER
+Il modulo chiamato ‘Base Controller’ è basato su 
+un microcontrollore a 8 bit, dotato di 16 KB di
+memoria Flash e 1 KB di RAM. Gestisce i due motori
+delle ruote del robot e i relativi encoder ottici,
+nonché il motore che permette al robot di ‘alzarsi 
+e sedersi’. Inoltre supervisiona direttamente i 
+cinque sensori a ultrasuoni (due trasmettitori e 
+tre ricevitori) che permettono a I-Droid01 di ‘vedere’
+gli ostacoli posti intorno a lui. 
+Le informazioni provenienti 
+dai sensori sono rese disponibili
+sul bus di comunicazione.
+ARMS CONTROLLER
+Il modulo Arms, equipaggiato
+anch’esso con un microcontrollore
+a 8 bit, dotato di 8 KB di memoria
+Flash e 1 KB di RAM, gestisce 
+i motori e i relativi encoder ottici
+delle braccia, da cui il suo nome 
+(infatti ‘braccia’ è la traduzione 
+di arms). Inoltre controlla il sensore di temperatura,
+le luci di posizione, i tool eventualmente collegati 
+alle braccia, nonché tutti gli ingressi e le uscite
+‘general purpose’ disponibili sulla breadboard
+montata al di sopra del marsupio di I-Droid01.

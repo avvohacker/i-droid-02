@@ -1,0 +1,6 @@
+source_url: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf
+downloaded: 2026-12-11
+page_printed: 12
+file: page-12.pdf
+bytes: 196565
+sha256: 03f24a06eff09c0365eb890807c95ac4c0510b547263b667c599c9ce45972c0a

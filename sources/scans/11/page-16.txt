@@ -1,0 +1,84 @@
+I-D01 LAB
+16
+ALLA BASE DELLE SCHEDE ELETTRONICHE
+Tutti i dispositivi elettronici, ad esempio quelli inseriti
+all’interno del marsupio di I-Droid01, si basano
+sull’impiego di circuiti, ossia di insiemi di elementi che
+elaborano e trasportano segnali elettrici (nella foto 
+in basso uno dei circuiti del marsupio di I-D01). Negli
+ultimi anni, le dimensioni dei circuiti sono state molto
+ridotte, eppure essi possono realizzare elaborazioni
+anche molto complesse. Soprattutto per alcune
+tipologie di dispositivi e di circuiti, in questa evoluzione
+grande peso ha avuto l’impiego di particolari materiali,
+i semiconduttori. Come noto, ciascun materiale ha 
+una diversa ‘predisposizione’ al trasporto di corrente
+elettrica, per cui è possibile
+distinguere tra isolanti e
+conduttori. I primi risultano
+piuttosto refrattari al
+passaggio al loro interno 
+di un flusso di elettroni,
+mentre i secondi (tra cui, 
+ad esempio, l’oro, il rame e l’argento) conducono 
+molto bene. In realtà esiste anche una terza categoria
+di materiali, i cosiddetti ‘semiconduttori’, elementi
+chimici che presentano un grado di conducibilità (ossia
+di predisposizione al passaggio di corrente elettrica)
+che è intermedio tra quello tipico degli isolanti e 
+quello dei conduttori. Nonostante non siano dei
+perfetti conduttori, i semiconduttori sono materiali
+fondamentali per la realizzazione di certi tipi di circuiti
+elettronici, soprattutto per quelli cosiddetti integrati. 
+I semiconduttori, infatti, in particolari condizioni
+possono trasportare segnali di corrente in modo 
+molto efficiente, permettendo di realizzare dispositivi
+economici e piccolissimi allo stesso tempo. Questo 
+loro pregio deriva da una caratteristica piuttosto
+particolare: i semiconduttori possono essere ‘drogati’,
+ossia ‘manipolati’ sostituendo alcuni loro atomi 
+con atomi di elementi diversi. L’introduzione 
+di impurità genera uno scompenso nell’equilibrio
+elettrico del semiconduttore, che quindi cambia anche
+la sua conducibilità. Ma
+ancora più importante 
+è l’effetto che si viene a
+creare quando porzioni
+contigue dello stesso
+semiconduttore vengono
+drogate in modo diverso:
+in questo modo si possono
+ottenere comportamenti
+elettrici particolari, come quelli dei
+diodi e dei transistor. Rispetto ai dispositivi che 
+non utilizzano i semiconduttori, quelli a semiconduttori
+risultano molto più piccoli, economici ed efficienti. 
+Il più diffuso (e uno dei più utilizzati nell’elettronica)
+dei semiconduttori è il silicio, molto impiegato per 
+le piastrine, dette chip, che fanno da base per schede 
+e circuiti integrati, talvolta detti anch’essi chip
+(nell’immagine sopra un wafer di silicio pronto per
+essere ritagliato in chip). Nei circuiti integrati, che in 
+I-D01 sono utilizzati, ad esempio, per realizzare diversi
+microcontrollori, la base di silicio viene manipolata 
+in modo da ottenere diversi dispositivi collegati 
+tra loro, indispensabili per effettuare l’elaborazione 
+dei segnali elettrici che arrivano al circuito (in basso,
+l’illustrazione di un circuito integrato). Drogando 
+in modo opportuno varie porzioni del silicio si possono
+ottenere sistemi di amplificazione, di deviazione, di
+cambiamento di polarità ecc. In questo modo si verrà 
+a ottenere un insieme di micro-elaboratori, che assieme
+implementeranno una funzione particolare. Oltre 
+ai circuiti integrati esistono altri tipi di circuito, ad
+esempio quelli stampati, in cui la piastra di supporto 
+è in materiale isolante, e quelli ‘ibridi’, che combinano
+elementi non integrati con altri invece ricavati
+drogando una piastrina base di silicio. In ogni caso,
+realizzati con semiconduttori o meno, i circuiti
+rappresentano l’unità basilare dei dispositivi elettronici.
+La combinazione di più circuiti, infatti, può dar 
+vita a sistemi anche molto sofisticati e complessi, 
+come quelli che installerai all’interno di I-Droid01.
+ROBOT FILE
+Porzione drogataDispositivoChip

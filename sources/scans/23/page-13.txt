@@ -1,0 +1,50 @@
+13
+IL DISPLAY PER IL TORSO DI I-D01
+MONTAGGIOIL DISPLAY (CONTINUA)
+5
+Usa le due viti da 2,6x8 mm allegate a
+questo fascicolo per fissare il supporto 
+al torso, serrandole bene nei due appositi fori.
+6
+Ecco come appare il torso al termine di
+questi passi di montaggio (in alto), con 
+il supporto che mantiene in posizione il display.
+I DISPLAY A CRISTALLI LIQUIDI
+Gli LCD (Liquid Crystal Displays, ‘Schermi a Cristalli
+Liquidi’) impiegano una particolare tipologia 
+di sostanze, i cristalli liquidi, appunto. Essi sono
+caratterizzati dall’esibire, in condizioni ambientali
+normali, un comportamento a metà tra quello delle
+sostanze solide e quello dei liquidi. Semplificando, 
+si può dire che le molecole di cristalli liquidi possono
+‘fluttuare’ come quelle dei liquidi, ma mantengono 
+un allineamento comune, come le molecole dei
+cristalli. In più, se sottoposte a una tensione elettrica,
+la direzione di allineamento può essere modificata. 
+Nei display, i cristalli liquidi sono inseriti in apposite
+celle, ognuna delle quali è posta tra due filtri realizzati
+con vetro polarizzato, che fanno passare solo le 
+onde luminose caratterizzate da una determinata
+direzione di oscillazione. Il fascio luminoso prodotto
+da una sorgente (1) attraversa il primo vetro
+polarizzato (2), che fa passare solo la luce che viaggia
+in una precisa direzione. Il fascio di luce rimasto passa
+attraverso la cella di cristalli liquidi (3) che, se non
+sottoposti a tensione (caso A), lascia tutto invariato. 
+La luce allora arriva al secondo filtro di polarizzazione
+(4), caratterizzato da una direzione diversa dal primo,
+che blocca il fascio luminoso, lasciando oscurato lo
+schermo (5). Se la cella, invece, è sottoposta a 
+tensione (caso B), i cristalli liquidi si orientano in 
+modo diverso dalla posizione ‘di riposo’, e modificano
+di conseguenza la direzione di oscillazione della luce
+che esce dal primo filtro polarizzato, che così può
+passare oltre il secondo filtro e illuminare lo schermo.
+ROBOT FILE
+/L55473 /L55474
+/L55475 /L55476 /L55477
+/L55473 /L55474
+/L55475 /L55476 /L55477
+A
+B
+F23-LAB  9-01-2006  10:47  Pagina 13

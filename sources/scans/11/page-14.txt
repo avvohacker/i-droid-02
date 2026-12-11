@@ -1,0 +1,63 @@
+I-D01 LAB
+SOUND FOLLOWER, 5
+14
+C
+on questo fascicolo comincia una serie di passi di montaggio che 
+ti porteranno ad assemblare uno degli elementi nevralgici di I-Droid01, 
+il marsupio. Questo componente ospiterà i sensori di prossimità che
+permetteranno a I-D01 di evitare gli ostacoli che incontrerà nel suo cammino. 
+Sul marsupio, inoltre, troverà posto la breadboard, 
+che ti darà la possibilità di dotare il robot di 
+nuovi circuiti e dispositivi da te stesso realizzati.
+Soprattutto, però, il marsupio sarà la centrale 
+di alimentazione di I-D01, visto che ospiterà 
+il vano definitivo delle batterie, dalle quali 
+tutti i dispositivi e 
+i moduli del robot
+riceveranno la
+corrente elettrica
+necessaria al loro
+funzionamento.
+Il vano provvisorio, posto nella testa, sarà presto
+rimosso per far spazio a nuovi elementi. A questo
+fascicolo sono allegati due componenti della 
+parte superiore del marsupio, in particolare 
+la metà superiore della scatola e il coperchio del
+vano delle batterie. Oltre a questi trovi anche 
+una vite, che servirà per richiudere il vano.
+LA PRIMA PARTE
+DEL MARSUPIO
+LA PRIMA PARTE 
+DEL MARSUPIO
+I componenti che trovi allegati a questo fascicolo 
+fanno parte del marsupio di I-Droid01, che andrà
+posizionato nella parte inferiore e frontale del tronco. 
+1. Metà superiore 
+della scatola 
+del marsupio
+2. Vite da 
+2,6x8 mm
+3. Coperchio del 
+vano definitivo 
+delle batterie
+COMPONENTI
+3.
+2.
+1.
+Prima di poter effettuare il montaggio del marsupio, dovrai
+avere a disposizione alcuni elementi che saranno allegati 
+nei prossimi fascicoli. Per il momento, quindi, metti da 
+parte i due componenti che hai trovato con questo fascicolo
+dopo averli osservati. La metà superiore della scatola del
+marsupio presenta frontalmente cinque fori, che serviranno 
+ad alloggiare i due emettitori e i tre ricevitori dei sensori 
+a ultrasuoni. In più sono visibili altri fori nella parte superiore,
+che serviranno per collegare la breadboard, per connettere il
+caricabatterie (da usare solo nel caso siano impiegate batterie
+ricaricabili) e per collegare il cavo che in uno dei prossimi
+passi di montaggio servirà ad alimentare la testa. Il coperchio
+per il vano batterie dovrà richiudere l’apertura centrale 
+della scatola. Prova ad agganciare le due staffe del coperchio
+nelle apposite sedi della metà della scatola e a richiudere 
+il coperchio: i due elementi dovrebbero combaciare.
+SUGGERIMENTI

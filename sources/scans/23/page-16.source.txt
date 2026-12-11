@@ -1,0 +1,6 @@
+source_url: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf
+downloaded: 2026-12-11
+page_printed: 16
+file: page-16.pdf
+bytes: 320661
+sha256: d64244bc949e424ca6f31f09ff7b1b389ff6f1a6c2e0d05b804cb90a23760000

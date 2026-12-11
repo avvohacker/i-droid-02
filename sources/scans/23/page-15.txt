@@ -1,0 +1,48 @@
+COME TESTARE L’ALIMENTAZIONE
+TESTARE LE BATTERIE
+La prima verifica che può essere utile riguarda 
+la tensione erogata dalle batterie. Il loro vano
+presenta tre piastrine metalliche: una è quella di
+massa, un’altra ‘raggruppa’ tre batterie, la terza 
+le rimanenti cinque. Affinché i dispositivi del robot
+funzionino adeguatamente, i due gruppi di batterie
+devono fornire, nel caso di batterie di tipo AA 
+‘usa e getta’, circa 4,5 volt (il gruppo da tre) e 
+7,5 volt (il gruppo da cinque); nel caso di batterie
+ricaricabili le tensioni sono invece minori (in genere,
+circa 3,6 e 6 volt rispettivamente). Data l’entità 
+delle tensioni in gioco (minori di 10 volt) e la loro
+tipologia (le batterie erogano corrente continua, 
+non alternata), il tester dovrebbe essere regolato per
+misurare tensioni in continua e di quell’ordine di
+grandezza. Una volta selezionate le giuste funzioni
+del tester, si può procedere ponendo il cavo comune
+in contatto con la piastrina di massa del vano. Essa 
+è l’unica presente sul lato del vano su cui si trova,
+mentre le altre due piastrine stanno sullo stesso lato,
+quello opposto (vedi le foto qui sopra). Mantenendo
+il cavo comune a contatto con la piastrina, bisogna
+toccare con l’altro cavo la piastrina relativa al 
+gruppo di tre batterie: sul tester apparirà la tensione
+fornita che, rimanendo al caso di batterie AA 
+‘usa e getta’, dovrebbe essere di circa 4,5 volt.
+Passando alla piastrina relativa al gruppo di cinque
+batterie, e mantenendo sempre in posizione il cavo
+comune, il tester dovrebbe indicare una tensione 
+di circa 7,5 volt (sempre nel caso di batterie AA 
+‘usa e getta’). Se vengono rilevati valori molto 
+diversi da quelli di riferimento occorre controllare 
+di aver effettuato correttamente le misure 
+e, se così fosse, provare a sostituire le batterie.
+Il livello di tensione rilevato dal tester per la piastrina
+corrispondente al gruppo di tre batterie (nel caso AA 
+‘usa e getta’) dovrebbe essere di circa 4,5 volt. Batterie 
+nuove possono fornire tensioni leggermente più elevate. 
+Per misurare le tensioni erogate dalle batterie e fornite dal marsupio,
+occorre regolare il tester (a sinistra) in modo che rilevi tensioni in
+corrente continua e in un ordine di grandezza di circa 10 volt. Nelle
+rilevazioni del vano delle batterie, il cavo comune va posto in contatto
+con la piastrina di riferimento-massa (vedi qui sotto), l’altro cavo va
+posto in contatto con le altre due piastrine (foto più in basso).
+15
+F23-LAB  9-01-2006  10:47  Pagina 15

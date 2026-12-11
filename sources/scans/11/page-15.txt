@@ -1,0 +1,65 @@
+LA PRIMA PARTE DEL MARSUPIO
+15
+DATIIL MARSUPIO
+2
+Il connettore 
+sul lato 
+destro permetterà 
+di collegare la
+breadboard e di
+metterla in contatto
+con il resto del robot.
+3
+I sensori a
+ultrasuoni
+verranno alloggiati 
+in corrispondenza 
+dei cinque fori
+circolari frontali.
+1
+La breadboard
+troverà posto 
+sul coperchio per il
+vano delle batterie;
+consentirà di
+espandere la dotazione
+hardware del robot. 5
+I due connettori
+nella parte
+sinistra del marsupio
+serviranno a collegare
+il caricabatterie (se 
+le batterie usate sono
+di tipo ricaricabile).
+4
+L’apertura nel tronco 
+di I-Droid01 permetterà il
+passaggio dei cavi dal marsupio
+(connettore sul retro) al corpo.
+6
+Per qualche
+tempo il
+connettore vicino 
+al bordo sinistro
+servirà per 
+alimentare la testa.
+Come detto, il marsupio sarà uno dei centri
+nevralgici dell’elettronica di I-Droid01. Grazie 
+ai diversi circuiti elettronici che conterrà, infatti, 
+a esso saranno collegati diversi dispositivi 
+molto importanti per il
+funzionamento del robot
+(vedi schema qui sotto); 
+in più il marsupio avrà 
+il compito di alloggiare 
+la fonte energetica che
+alimenterà I-D01, ossia otto
+batterie AA (ricaricabili 
+o non). Nella parte laterale
+del marsupio trova posto
+anche l’interruttore
+principale per l’accensione e
+lo spegnimento di I-Droid01 (foto a sinistra),
+mentre il connettore posto sul retro del marsupio
+(foto sopra a destra) permetterà la comunicazione
+tra quest’ultimo e il resto del corpo del robot.

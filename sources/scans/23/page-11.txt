@@ -1,0 +1,26 @@
+IL DISPLAY PER IL TORSO DI I-D01
+11
+MONTAGGIORIMOZIONE DEGLI ELEMENTI
+1
+Per prima cosa, stacca il cavo che porta
+l’alimentazione dal marsupio alla 
+scheda Sound Follower, poi rimuovi la base
+temporanea che sostiene il torso (a sinistra).
+2
+Rimuovi le due viti che fissano il supporto
+circolare al torso (in alto). Poi stacca la testa
+dal torso (a sinistra). Etichetta e tieni da parte 
+le due viti: ti serviranno per rimontare la testa.
+3
+Rimuovi ora le quattro viti 
+che fissano la scatola del motore
+per il movimento destra/sinistra 
+del collo (a destra); anch’esse vanno
+messe da parte. In seguito, togli 
+la scatola dalla sua sede (in basso).
+4
+Infine, rimuovi il supporto
+rettangolare (a destra),
+togliendo le due viti che lo fissano 
+e che vanno ora messe da parte.
+F23-LAB  9-01-2006  10:47  Pagina 11

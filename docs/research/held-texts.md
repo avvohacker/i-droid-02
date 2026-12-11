@@ -210,41 +210,40 @@ These 18 are the open statements that cite a fascicolo. Each was re-checked agai
 
 Fascicoli 11, 14 and 23 have no text form at all: only the structured card.
 
-### 3.2 Verdicts
+### 3.2 Verdicts (after reading the saved scans)
 
-| # | File | Line | Fascicolo | Page named | Verdict | Found in fullest form held |
+| # | File | Line | Fascicolo | Page | Verdict | Sentence in the saved page |
 |---:|---|---:|---:|---:|---|---|
-| 1 | hardware/modules/arms-controller.md | 43 | 14 | 13 | absent | no: 'marsupio' appears only in a battery-compartment section title, not the breadboard mounting |
-| 2 | hardware/modules/arms-controller.md | 47 | 14 | 13 | absent | no: no connection list in the card |
-| 3 | hardware/modules/base-controller.md | 42 | 14 | 13 | absent | no: no connection list in the card |
-| 4 | hardware/modules/base-controller.md | 43 | 14 | 13 | absent | no: no bus statement in the card |
-| 5 | hardware/modules/brain-and-vision.md | 19 | 14 | 13 | absent | no: no camera statement in the card |
-| 6 | hardware/modules/brain-and-vision.md | 20 | 14 | 13 | absent | no: no programming statement in the card |
-| 7 | hardware/modules/brain-and-vision.md | 25 | 14 | 13 | absent | no: no operating-system statement in the card |
-| 8 | hardware/modules/brain-and-vision.md | 55 | 14 | 13 | absent | no: no camera statement in the card |
-| 9 | hardware/modules/head-controller.md | 47 | 14 | 12 | absent | no: no bus statement in the card |
-| 10 | hardware/modules/head-controller.md | 48 | 14 | 12 | absent | no: no connection list in the card |
-| 11 | hardware/modules/motherboard.md | 43 | 14 | 12 | absent | no: no connection list in the card |
-| 12 | hardware/modules/motherboard.md | 44 | 14 | 12 | absent | no: no connection list in the card |
-| 13 | hardware/modules/voice.md | 20 | 14 | 13 | absent | no: no bus statement in the card |
-| 14 | hardware/modules/voice.md | 51 | 14 | 13 | absent | no: no connection list in the card |
-| 15 | hardware/power.md | 27 | 23 | 15 | absent | no: no power-cable-to-head statement in the card |
-| 16 | hardware/power.md | 31 | 23 | 14 | absent | no: no switch statement in the card (switch is in fascicoli 11 and 13, not 23) |
-| 17 | hardware/power.md | 33 | 11 | 14 | absent | no: no charger-usage condition in the card |
-| 18 | hardware/power.md | 39 | 23 | 15 | absent | no: no metal-plates statement in the card |
+| 1 | hardware/modules/arms-controller.md | 43 | 14 | 13 | confirmed | "alle braccia, nonché tutti gli ingressi e le uscite ‘general purpose’ disponibili sulla breadboard montata al di sopra del marsupio di I-Droid01." |
+| 2 | hardware/modules/arms-controller.md | 47 | 14 | 13 | confirmed | "gestisce i motori e i relativi encoder ottici delle braccia, da cui il suo nome (infatti ‘braccia’ è la traduzione di arms). Inoltre controlla il sensore di temperatura, le luci di posizione, i tool eventualmente collegati alle braccia, nonché tutti gli ingressi e le uscite ‘general purpose’ disponibili sulla breadboard montata al di sopra del marsupio di I-Droid01." |
+| 3 | hardware/modules/base-controller.md | 42 | 14 | 13 | confirmed | "Gestisce i due motori delle ruote del robot e i relativi encoder ottici, nonché il motore che permette al robot di ‘alzarsi e sedersi’. Inoltre supervisiona direttamente i cinque sensori a ultrasuoni (due trasmettitori e tre ricevitori) che permettono a I-Droid01 di ‘vedere’" |
+| 4 | hardware/modules/base-controller.md | 43 | 14 | 13 | confirmed | "Le informazioni provenienti dai sensori sono rese disponibili" |
+| 5 | hardware/modules/brain-and-vision.md | 19 | 14 | 13 | confirmed | "Il modulo è direttamente collegato alla telecamera CMOS, grazie alla quale può ricevere ed elaborare le immagini ‘viste’ dal robot " |
+| 6 | hardware/modules/brain-and-vision.md | 20 | 14 | 13 | confirmed | "Questo modulo, inoltre, è necessario per la programmazione avanzata del robot." |
+| 7 | hardware/modules/brain-and-vision.md | 25 | 14 | 13 | confirmed | "Il sistema operativo installato su questo modulo è di tipo Linux embedded, in particolare dotato di kernel Linux 2.4 con appositi ampliamenti e alcune modifiche ad-hoc." |
+| 8 | hardware/modules/brain-and-vision.md | 55 | 14 | 13 | confirmed | "Il modulo è direttamente collegato alla telecamera CMOS, grazie alla quale può ricevere ed elaborare le immagini ‘viste’ dal robot " |
+| 9 | hardware/modules/head-controller.md | 47 | 14 | 12 | confirmed | "Ogni volta che si sfiora la parte alta della testa del robot, l’apposito sensore di sfioramento lo comunica al modulo, il quale, attraverso un bus, trasferisce l’informazione a tutti gli altri e in particolare al modulo Brain & Vision, il quale implementa la rete neurale che gestisce la ‘personalità’ del robot. Infine, il modulo Head Controller gestisce tutti i led colorati" |
+| 10 | hardware/modules/head-controller.md | 48 | 14 | 12 | confirmed | "Ha il compito di elaborare i segnali provenienti dai tre microfoni del Sound Follower, posizionati all’interno degli ‘occhi’ e nella parte posteriore della testa del robot, allo scopo di determinare la provenienza dei suoni. Inoltre, gestisce entrambi i gradi di mobilità della testa, cioè quello di ‘pan’ (rotazione destra/sinistra) e quello di ‘tilt’ (rotazione alto/basso). Grazie agli encoder ottici collegati ai due motori, il modulo è in grado di coordinare in ogni istante i movimenti della testa in modo da raggiungere la posizione desiderata. Infine, il modulo Head Controller gestisce tutti i led colorati" |
+| 11 | hardware/modules/motherboard.md | 43 | 14 | 12-13 | confirmed | "alimentare con la tensione corretta tutti gli altri moduli (e da qui viene il suo nome), ma svolge anche altre importanti funzioni. Anche in questo modulo è presente un microcontrollore a 8 bit con 8 KB di memoria Flash e 1 KB di RAM. La tensione delle batterie, sia quelle dedicate ai motori sia quelle dedicate all’elettronica, è continuamente monitorata da questo modulo, che rende disponibile l’informazione attraverso il bus di comunicazione. display alfanumerico e la tastiera a tre pulsanti presenti nella parte frontale del corpo del robot." |
+| 12 | hardware/modules/motherboard.md | 44 | 14 | 12-13 | confirmed | "alimentare con la tensione corretta tutti gli altri moduli (e da qui viene il suo nome), ma svolge anche altre importanti funzioni. Anche in questo modulo è presente un microcontrollore a 8 bit con 8 KB di memoria Flash e 1 KB di RAM. La tensione delle batterie, sia quelle dedicate ai motori sia quelle dedicate all’elettronica, è continuamente monitorata da questo modulo, che rende disponibile l’informazione attraverso il bus di comunicazione. display alfanumerico e la tastiera a tre pulsanti presenti nella parte frontale del corpo del robot." |
+| 13 | hardware/modules/voice.md | 20 | 14 | 13 | confirmed | "Come per tutti gli altri moduli, anche le funzioni del Voice sono utilizzabili dagli altri moduli grazie al bus di comunicazione. BLUETOOTH MODULE" |
+| 14 | hardware/modules/voice.md | 51 | 14 | 13 | confirmed | "Come per tutti gli altri moduli, anche le funzioni del Voice sono utilizzabili dagli altri moduli grazie al bus di comunicazione. BLUETOOTH MODULE" |
+| 15 | hardware/power.md | 27 | 23 | 11 | confirmed | "stacca il cavo che porta l’alimentazione dal marsupio alla scheda Sound Follower" |
+| 16 | hardware/power.md | 31 | 23 | 14 | confirmed | "il centro di alimentazione di I-Droid01 sia il marsupio, dove trovano spazio il vano per le batterie e l’interruttore generale." |
+| 17 | hardware/power.md | 33 | 11 | 15 | confirmed | "serviranno a collegare il caricabatterie (se le batterie usate sono di tipo ricaricabile)." |
+| 18 | hardware/power.md | 39 | 23 | 15 | confirmed | "Il loro vano presenta tre piastrine metalliche: una è quella di massa, un’altra ‘raggruppa’ tre batterie, la terza le rimanenti cinque." |
 
-Verdicts: confirmed 0, card-only 0, absent 18.
+Verdicts: confirmed 18, card-only 0, absent 0.
 
-## 3.3 Attempt to obtain page text for fascicoli 11, 14, 23
 
-I looked on disk for the pages of fascicoli 11, 14 and 23. What the repository holds for each is only the structured card (docs/data/fascicoli/NN.json). The card records a remote PDF URL (http://win.adrirobot.it/...) and a text layer, but the PDF itself is not on disk, and there are no page images, no OCR files and no transcriptions. Nothing was fetched from outside the repository this turn.
 
-So no pages could be read and no text file was produced for any of the three fascicoli. The eighteen (a) statements stay `absent`, and that absence is unproven, not proven: it says only that the card does not carry them, not that the fascicolo does not.
 
-Verdicts unchanged: confirmed 0, card-only 0, absent 18.
+## 3.3 Outcome of the scan harvest
+
+Fascicoli 11, 14 and 23 now have saved scans under sources/scans/<n>/ (per-page PDFs, extracted text, and per-page source sidecars). All 18 (a) statements are confirmed against those pages. The absence verdicts of the previous turn are superseded.
 
 ## 4. Totals
 
-Open statements: (a) 18, (b) 0, (c) 32.
+Open statements: (a) 0, (b) 0, (c) 32.
 Open names: (a) 0, (b) 0, (c) 25.
-The big problem is not missing fascicoli (zero of them): it is that the held text is a summary-level extract, so the page cannot be pinned for the (a) statements, and the (c) items are not from a fascicolo at all.
+The 18 (a) statements are now confirmed against saved scans of fascicoli 11, 14 and 23. The (c) items are not from a fascicolo at all.

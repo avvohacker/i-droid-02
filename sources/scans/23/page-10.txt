@@ -1,0 +1,61 @@
+I-D01 LAB
+MOTHERBOARD-VOICE, 7
+10
+Allegato a questo fascicolo trovi un
+elemento molto importante: il display.
+Montato sulla parte frontale del 
+torso, permetterà di visualizzare varie
+informazioni sullo stato di I-Droid01.
+I
+-D01 è dotato di diversi ‘dispositivi di output’,
+tramite i quali può comunicare e fornire
+informazioni dirette a chi gli sta vicino: tra questi 
+ci sono i LED, ad esempio, oppure il suo sistema 
+vocale. Anche il display fa parte di questa dotazione:
+permetterà al robot di mostrare dati relativi al suo
+stato e, inoltre, potrà essere programmato per
+visualizzare i messaggi
+desiderati. Dal circuito del display
+fuoriescono due gruppi di fili, raggruppati
+in un unico connettore, che permetteranno
+di fornire al dispositivo le istruzioni
+necessarie per la visualizzazione. Il display
+troverà posto nella parte frontale del 
+torso, poco al di sotto dell’apertura 
+del collo, e verrà mantenuto in posizione
+da un elemento di sostegno, anch’esso
+allegato a questo fascicolo. Insieme ai due
+elementi trovi anche due viti da 2,6x8 mm,
+che permetteranno di fissare il supporto 
+(e perciò anche il display) al torso del robot.
+IL DISPLAY PER
+IL TORSO DI I-D01
+IL DISPLAY PER 
+IL TORSO DI I-D01
+COMPONENTI
+1. Display a 
+cristalli liquidi
+2. 2 viti da 2,6x8 mm
+3. Piastra di sostegno 
+per il display
+1.
+2. 3.
+COSA TI SERVE
+1. Un cacciavite 
+a croce 
+1
+DATIIL TORSO
+Prima di posizionare il display, dovrai
+rimuovere dal torso tutti gli elementi a esso
+connessi: la testa, la scatola contenente 
+il motore per il movimento destra/sinistra
+del collo, la base temporanea che sostiene
+il torso stesso. Solo così, infatti, potrai
+posizionare il display e il suo supporto.
+Anche il marsupio va scollegato: per farlo 
+è sufficiente staccare il cavo che da esso
+porta l’alimentazione alla scheda Sound
+Follower nella testa. Visto che al momento
+il marsupio non sarà usato, rimuovi dal
+vano le batterie, così da preservarne lo stato.
+F23-LAB  9-01-2006  10:47  Pagina 10

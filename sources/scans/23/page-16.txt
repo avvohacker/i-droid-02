@@ -1,0 +1,60 @@
+I-D01 LAB
+16
+TESTARE IL MARSUPIO
+Una volta testata la tensione erogata dalle batterie
+nel vano, si può passare a controllare il marsupio. 
+In questo caso la misurazione richiede più
+attenzione, in quanto è più alto il rischio di corto
+circuito. Il marsupio, proprio in corrispondenza
+dell’interruttore generale di I-Droid01, presenta 
+un connettore a tre pin, al quale viene collegato 
+il cavo che alimenta la scheda Sound Follower, 
+posta nella testa del robot. Visti da sinistra verso
+destra (e cioè, partendo da quello più vicino alla
+scritta ON dell’interruttore), i tre pin hanno la
+seguente funzione: il primo è quello di massa, il
+secondo (quello centrale) deve fornire circa 4,5 volt
+(per batterie AA ‘usa e getta’), il terzo (quello posto
+in corrispondenza della scritta OFF dell’interruttore)
+dovrebbe erogare circa 7,5 volt (sempre per batterie
+AA ‘usa e getta’). Ancora una volta, la tensione
+fornita è in corrente continua, quindi il tester 
+va regolato come fatto per il vano delle batterie.
+Prima di effettuare le misurazioni occorre porre
+l’interruttore del marsupio in posizione ON. 
+In seguito, il cavo comune va posto in contatto 
+con il pin corrispondente, quello a sinistra. 
+Poi il cavo rosso va posto in collegamento con 
+il pin centrale, prestando molta attenzione a non
+toccare la sonda del cavo di massa o gli altri pin: 
+se così non fosse, si potrebbero generare pericolosi
+corti circuiti. Nel caso di batterie AA ‘usa e getta’ 
+il tester dovrebbe rilevare una tensione di circa 
+4,5 volt. In seguito, si può passare al pin di destra;
+anche in questo caso la sonda del cavo rosso 
+deve essere posta in contatto solo ed esclusivamente
+con il pin. Il tester dovrebbe segnalare circa 
+7,5 volt. Se i dati rilevati sono adeguati, il marsupio
+funziona correttamente e può fornire la giusta
+alimentazione ai dispositivi ad esso collegati.
+SUGGERIMENTI
+Se il tester dovesse rilevare una tensione nulla sui
+pin del connettore del marsupio, mentre i livelli di
+tensione del vano per le batterie risultano corretti,
+potrebbe esserci un problema di contatto tra le
+piastrine del vano e gli elementi corrispondenti del
+marsupio. In questo caso, usando un paio di pinze 
+a becco d’anatra e con molta attenzione a non
+danneggiarle, si può provare a tirare verso l’interno
+le piastre del marsupio (vedi foto qui a destra) 
+in modo che il contatto con le piastrine sia facilitato.
+Ovviamente, prima di operare vale la pena
+controllare di non aver effettuato la misurazione 
+con l’interruttore posto in posizione OFF...
+La misurazione della tensione fornita dal marsupio va
+effettuata con attenzione per evitare corti circuiti. Il cavo
+comune va posto in corrispondenza del pin più a sinistra,
+l’altro cavo sul pin centrale e poi su quello a destra 
+(foto a sinistra). In quest’ultimo, il livello di tensione dovrebbe
+essere (per batterie AA ‘usa e getta’) di circa 7,5 volt.
+F23-LAB  9-01-2006  10:47  Pagina 16

@@ -1,0 +1,78 @@
+12
+A
+bbiamo già notato come il sistema nervoso 
+di I-D01 sia costituito principalmente da 
+sette moduli e schede elettroniche e di come
+queste siano collegate tra loro. Adesso vediamo 
+un po’ più da vicino le caratteristiche tecniche di
+ognuno dei moduli e la funzione che implementano.
+Presto riceverai e potrai inserire il primo di questi
+elementi, la scheda elettronica del Sound Follower.
+HEAD CONTROLLER
+(SOUND FOLLOWER)
+Questo modulo (in alto a destra il prototipo della
+scheda elettronica) è basato su un microcontrollore 
+a 8 bit, dotato di 8 KB di memoria Flash e 1 KB di
+RAM. Ha il compito di elaborare i segnali provenienti
+dai tre microfoni del Sound Follower, posizionati
+all’interno degli ‘occhi’ e nella parte posteriore 
+della testa del robot, allo scopo di determinare la
+provenienza dei suoni. Inoltre, gestisce entrambi 
+i gradi di mobilità della testa, cioè quello di 
+‘pan’ (rotazione destra/sinistra) e quello di ‘tilt’
+(rotazione alto/basso). Grazie agli encoder ottici
+collegati ai due motori, il modulo è in grado di
+coordinare in ogni istante i movimenti della testa 
+in modo da raggiungere la posizione desiderata.
+Ogni volta che si sfiora la parte alta della testa del
+robot, l’apposito sensore di sfioramento lo comunica
+al modulo, il quale, attraverso un bus, trasferisce
+l’informazione a tutti gli altri e in particolare al
+modulo Brain & Vision, il quale implementa la rete
+neurale che gestisce la ‘personalità’ del robot. Infine,
+il modulo Head Controller gestisce tutti i led colorati
+degli ‘occhi’ e delle ‘orecchie’, rendendoli utilizzabili
+anche da tutti gli altri moduli collegati al bus.
+MOTHERBOARD
+La Motherboard ha il compito fondamentale di
+alimentare con la tensione corretta tutti gli altri
+moduli (e da qui viene il suo nome), ma svolge 
+anche altre importanti funzioni. Anche in questo
+modulo è presente un microcontrollore a 8 bit 
+con 8 KB di memoria Flash e 1 KB di RAM. La
+tensione delle batterie, sia quelle dedicate ai motori
+sia quelle dedicate all’elettronica, è continuamente
+monitorata da questo modulo, che rende disponibile
+l’informazione attraverso il bus di comunicazione.
+Inoltre, la Motherboard si occupa di gestire il 
+DESCRIZIONE TECNICA
+I-D01 LAB
+DA SAPERE
+● MICROCONTROLLORE: è un particolare
+microprocessore utilizzato per il controllo di
+dispositivi elettronici; a differenza dei normali
+processori, un microcontrollore è progettato per
+scopi precisi (il controllo del dispositivo al quale è
+connesso) e perciò contiene già le memorie e le
+interfacce necessarie per espletare il suo compito. 
+● BUS: è un elemento di comunicazione usato nei
+computer e nelle reti informatiche per trasportare
+dati a diversi dispositivi, ad esso collegati.
+● MEMORIA FLASH: è una particolare tipologia di
+memoria ‘non volatile’ (mantiene i dati contenuti
+al suo interno anche a dispositivo spento) che
+può essere cancellata e riscritta all’occorrenza.
+● RAM: è l’acronimo di Random Access Memory
+(‘Memoria ad Accesso Casuale’); è una memoria
+‘volatile’ (cioè si resetta a dispositivo spento) che,
+data la velocità di accesso e scrittura che fornisce,
+viene usata dai processori per elaborare i dati.
+Prima di passare alle prossime
+istruzioni di montaggio, diamo
+un’occhiata un po’ più da vicino 
+alle principali schede elettroniche 
+di cui sarà dotato I-Droid01.
+UNO SGUARDO
+ALL’ELETTRONICA
+UNO SGUARDO
+ALL’ELETTRONICA

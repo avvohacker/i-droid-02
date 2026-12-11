@@ -1,0 +1,69 @@
+I-D01 LAB
+SOUND FOLLOWER, 8
+14
+Con le istruzioni descritte in 
+questo fascicolo potrai inserire nel
+marsupio il vano per le batterie 
+e così completare la scatola, almeno
+per questa fase di montaggio.
+H
+ai già avuto modo di inserire diversi elementi
+all’interno della scatola del marsupio; con 
+gli allegati a questo fascicolo potrai continuare
+l’opera: in una delle prossime fasi di montaggio 
+dovrai riaprire il marsupio per inserirvi altri dispositivi,
+ma sin d’ora potrai completare la parte ‘elettrica’. 
+A questo proposito, in allegato trovi il vano definitivo
+per le batterie che
+alimenteranno I-Droid01 e un cavo che
+servirà ad alimentare la testa del robot. 
+Il vano delle batterie prenderà posto 
+nella cavità centrale del marsupio e dovrà
+contenere otto pile di tipo AA. Il cavetto 
+nero (il più lungo tra quelli allegati) 
+servirà a collegare al marsupio la testa di 
+I-D01 per fornire l’adeguata alimentazione,
+visto che presto dovrai rimuovere il 
+vano delle batterie provvisorio. Gli altri
+due cavetti che trovi con questo fascicolo
+serviranno per il sensore di sfioramento 
+e per il momento vanno messi da parte.
+IL VANO DEFINITIVO
+PER LE BATTERIE
+IL VANO DEFINITIVO
+PER LE BATTERIE
+COMPONENTI
+1. Vano definitivo 
+per otto batterie
+2. Cavetto di 
+alimentazione per il 
+sensore di sfioramento
+3. Cavetto di
+comunicazione per il
+sensore di sfioramento
+4. Cavetto di 
+alimentazione
+per la testa
+1. 2.
+3.
+4.
+COSA TI SERVE
+1. Un cacciavite a croce 
+2. Otto batterie 
+di tipo AA
+1
+DATIIL VANO-BATTERIE
+Come abbiamo già detto più volte,
+il vano delle batterie che hai
+inserito nella testa è temporaneo.
+Adesso, invece, potrai montare 
+nel marsupio il vano definitivo. 
+A differenza di quello provvisorio,
+che poteva contenere tre batterie
+AA, questo ne conterrà ben 
+otto, necessarie ad alimentare 
+tutti i dispositivi del robot. Osserva
+bene il fianco del vano: su di 
+esso sono visibili le indicazioni 
+per la disposizione delle batterie.
+2

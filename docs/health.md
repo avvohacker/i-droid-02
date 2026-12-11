@@ -11,14 +11,14 @@ Counts grow only when a source is actually checked and recorded; absence from a 
 
 | Metric | Value |
 |---|---:|
-| Site pages (Markdown under docs/) | 94 |
-| Sections in the search index | 677 |
+| Site pages (Markdown under docs/) | 95 |
+| Sections in the search index | 680 |
 | Structured fascicolo cards | 75 (75-issues reading) |
 | Measurements with value, unit and page | 194 |
 | Measurements compared by the control | 267 |
 | Citations total | 224 |
 | Citations verified | 224 |
-| Internal relative links checked | 1271 |
+| Internal relative links checked | 1272 |
 | External links checked | 139 |
 | External links alive | 133 |
 | External links in the allowlist | 5 |
