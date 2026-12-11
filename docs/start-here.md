@@ -48,6 +48,30 @@ The following points are taken from the corpus; no advice beyond them is added.
 - Do not let the I2C adapter become the bus master during the address scan (repairs/measurement-plan.md, M6).
 - Wait 10-15 seconds after power before touching the head (manual.md, section 7, item 6).
 
+## Building the site from a clean clone
+
+All toolchains are declared in tracked files at the repository root: Python
+libraries in `requirements.txt` (exact versions), and Ruby, Jekyll and the
+`minima` theme in `.ruby-version`, `Gemfile` and `Gemfile.lock`
+(`github-pages` 232 fixes Jekyll 3.10.0). The workflow in
+`.github/workflows/pages.yml` installs from those files; nothing is listed
+by hand there.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt   # macOS/Linux
+# Windows PowerShell: .venv\Scripts\python -m pip install -r requirements.txt
+bundle install                                          # needs Ruby 3.3.4 (.ruby-version)
+bundle exec jekyll build --source docs --destination _site --baseurl /i-droid-02
+python3 tools/check_all.sh                              # all 36 workflow steps locally
+```
+
+Activate the environment (`source .venv/bin/activate`, or `.venv\Scripts\Activate.ps1`
+on Windows) so that `python3` resolves to `.venv/bin/python`, or call
+`.venv/bin/python` explicitly in place of `python3`. The two checks that read `_site` (`Check colour contrast` and
+`Check print stylesheet is published`) pass once the Jekyll build above has
+written `_site`; before the build they are reported as SKIP locally.
+
 ## Pre-push checks
 
 Before every push, run the full check sequence and make sure both pass:

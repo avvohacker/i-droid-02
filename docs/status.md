@@ -5,12 +5,12 @@ title: Status
 
 # Status
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-11.
 
 ## Repository metrics
 
 - Markdown pages under `docs/`: 91.
-- Sections in the client-side search index: 647.
+- Sections in the client-side search index: 649.
 - Internal relative links checked: 1195; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 75 of 75 expected; 72 marked read.

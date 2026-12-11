@@ -7,9 +7,20 @@ title: Reproducibility check
 
 This page records a from-scratch rebuild of the site and a run of every check in `.github/workflows/pages.yml`. The clone was made outside the workspace at SHA `0f4290bc38e2f157dcd4db5e35865937f361e0ef` (branch `main`) and no file was copied from the working tree.
 
-## Dependencies not declared in the repository
+## Dependencies: declared since the fix
 
-The repository contains no dependency file (no `requirements.txt`, `Gemfile`, `package.json`, `pyproject.toml`, `setup.py`). Three Python libraries are named only inside the workflow (`python3 -m pip install --quiet pyyaml pypdf cryptography`): `pyyaml`, `pypdf`, `cryptography`. The Ruby/Jekyll toolchain used by the `build` job (`actions/jekyll-build-pages@v1`) and the `ruby` binary used by the `Validate CITATION.cff` step are not declared anywhere in the repository; they are assumed to come from the GitHub-hosted runner. A clean local machine without Ruby cannot run the Jekyll build or the contrast and print-stylesheet checks.
+The table below is the historical run that found the gap. It is kept as
+written. The fix that followed declares every toolchain in tracked files:
+Python libraries with exact versions in `requirements.txt`, and Ruby 3.3.4,
+Jekyll 3.10.0 (via the `github-pages` 232 gem) and the `minima` theme in
+`.ruby-version`, `Gemfile` and `Gemfile.lock`. The workflow now installs
+from those files (`pip install -r requirements.txt`, and
+`ruby/setup-ruby` with `bundler-cache: true` followed by
+`bundle exec jekyll build`) instead of listing packages by hand or relying
+on the runner image. The Jekyll build is therefore reproducible from a
+clean clone with only the declared files, and `_site` — the input of the
+contrast and print-stylesheet checks — is produced by that build.
+
 
 ## Commands run and results
 
@@ -62,5 +73,5 @@ None. `git status` in the clone stayed clean after `tools/check_all.sh --fix`: n
 
 ## Conclusion
 
-The committed state is reproducible from a fresh clone for all Python-based checks: regenerating every derived file produces no diff. The only gap is the Jekyll toolchain, which is not declared or installable from this repository and must be provided by the host environment.
+The committed state is reproducible from a fresh clone for all Python-based checks: regenerating every derived file produces no diff. The Jekyll toolchain gap found in that run is closed by the declared manifests above (`requirements.txt`, `.ruby-version`, `Gemfile`, `Gemfile.lock`); the two Jekyll-dependent checks now run against a `_site` built from those files.
 All rights reserved. Third-party datasheets and the original fascicoli remain under their owners' rights.

@@ -32,7 +32,10 @@ jobs:
           python-version: "3.x"
 
       - name: Install Python dependencies
-        run: python3 -m pip install --quiet pyyaml pypdf cryptography
+        run: python3 -m pip install --quiet -r requirements.txt
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
 
       - name: Check search index freshness
         run: python3 tools/build_search_index.py --check
@@ -215,11 +218,24 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          source: ./docs
-          destination: ./_site
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        env:
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --source ./docs --destination ./_site --baseurl "/${GITHUB_REPOSITORY##*/}"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --quiet -r requirements.txt
 
       - name: Check colour contrast
         run: python3 tools/check_contrast.py --check --css _site/assets/main.css
