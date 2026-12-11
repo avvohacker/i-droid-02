@@ -32,8 +32,8 @@ title: Fascicoli inventory
 | 25 | MOTHERBOARD-VOICE, 9 | 6 | extractable |
 | 26 | MOTHERBOARD-VOICE, 10 | 3 | extractable |
 | 27 | MOTHERBOARD-VOICE, 11 | 5 | extractable |
-| 28 | MOTHERBOARD INSTALLATION | 1 | no (dead link) |
-| 29 | RUOTE E ALBERI | 1 | no (dead link) |
+| 28 | MOTHERBOARD INSTALLATION | 12 | extractable |
+| 29 | I PRIMI ELEMENTI DEL BACINO | 3 | partial (pages 14–16 only) |
 | 30 | MOTHERBOARD-VOICE, 14 | 4 | extractable |
 | 31 | (no phase heading) | 7 | extractable |
 | 32 | MOTHERBOARD-VOICE, 16 | 9 | extractable |

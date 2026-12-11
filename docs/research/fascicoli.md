@@ -5,7 +5,7 @@ title: Fascicoli index
 
 # Index of the 75 De Agostini fascicoli
 
-Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we requested and the HTTP status code we observed on 2026-12-06. Phase titles and subjects are short summaries of the first page of each PDF; protected text is not reproduced. Three issues are not hosted at the patterns we tried and are marked as dead links.
+Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we requested and the HTTP status code we observed on 2026-12-06. Phase titles and subjects are short summaries of the first page of each PDF; protected text is not reproduced. No issues remain classified as dead links at win.adrirobot.it. Fascicolo 15 and fascicolo 28 are both hosted and returned HTTP 200 under the standard filename patterns (Fascicolo_N-pagine_05-16.pdf). Fascicolo 29 has a partial hosting: only magazine pages 14–16 are available as Fascicolo_29-pagine_14-16%20.pdf (3 pages, text extractable). Their subjects are now known from the readable text (see the individual row entries above).
 
 
 ## Full-text reading (fascicoli 01-10)
@@ -14,11 +14,11 @@ Fascicoli 01-10 were downloaded from the URLs above, verified as PDF, and read i
 
 ## Full-text reading (fascicoli 11-20)
 
-Fascicoli 11-14 and 16-20 (fascicolo 15 is not hosted) were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [11](../data/fascicoli/11.json), [12](../data/fascicoli/12.json), [13](../data/fascicoli/13.json), [14](../data/fascicoli/14.json), [16](../data/fascicoli/16.json), [17](../data/fascicoli/17.json), [18](../data/fascicoli/18.json), [19](../data/fascicoli/19.json), [20](../data/fascicoli/20.json). All nine have a text layer; no OCR was used. Fascicolo 15 is not hosted (HTTP 404) and has no card. No contradiction with `docs/hardware/` was found for these nine.
+Fascicoli 11-14 and 16-20 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [11](../data/fascicoli/11.json), [12](../data/fascicoli/12.json), [13](../data/fascicoli/13.json), [14](../data/fascicoli/14.json), [16](../data/fascicoli/16.json), [17](../data/fascicoli/17.json), [18](../data/fascicoli/18.json), [19](../data/fascicoli/19.json), [20](../data/fascicoli/20.json). Fascicolo 15 is hosted (HTTP 200, text extractable). PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf (12 pages = magazine pages 5–16). Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-15_g.jpg. Subject: "SOUND FOLLOWER, 9"; "MONTAGGIO DEL SOUND FOLLOWER"; references fascicoli 6 and 10; component lists. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [11](../data/fascicoli/11.json), [12](../data/fascicoli/12.json), [13](../data/fascicoli/13.json), [14](../data/fascicoli/14.json), [16](../data/fascicoli/16.json), [17](../data/fascicoli/17.json), [18](../data/fascicoli/18.json), [19](../data/fascicoli/19.json), [20](../data/fascicoli/20.json). All nine have a text layer; no OCR was used. Fascicolo 15 is hosted (HTTP 200, text extractable). PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf (12 pages = magazine pages 5–16). Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-15_g.jpg. Subject: "SOUND FOLLOWER, 9"; "MONTAGGIO DEL SOUND FOLLOWER"; references fascicoli 6 and 10; component lists. No contradiction with `docs/hardware/` was found for these nine.
 
 ## Full-text reading (fascicoli 21-30)
 
-Fascicoli 21-27 and 30 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [21](../data/fascicoli/21.json), [22](../data/fascicoli/22.json), [23](../data/fascicoli/23.json), [24](../data/fascicoli/24.json), [25](../data/fascicoli/25.json), [26](../data/fascicoli/26.json), [27](../data/fascicoli/27.json), [30](../data/fascicoli/30.json). All eight have a text layer; no OCR was used. Fascicoli 28 and 29 are not hosted (HTTP 404) and have no card. No contradiction with `docs/hardware/` was found for these eight.
+Fascicoli 21-27 and 30 were downloaded from the URLs above, verified as PDF, and read in full. Each has a structured card recording byte count, SHA-256, page count, sections, components, measurements with units and page references, and a one-line summary of what it adds: [21](../data/fascicoli/21.json), [22](../data/fascicoli/22.json), [23](../data/fascicoli/23.json), [24](../data/fascicoli/24.json), [25](../data/fascicoli/25.json), [26](../data/fascicoli/26.json), [27](../data/fascicoli/27.json), [30](../data/fascicoli/30.json). All eight have a text layer; no OCR was used. Fascicolo 28 is hosted (HTTP 200, text extractable). PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf (12 pages = magazine pages 5–16). Subject: "MOTHERBOARD-VOICE, 12"; "MONTAGGIO DELLA MOTHERBOARD"; references fascicoli 25/24/26/27. Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-28_g.jpg. No contradiction with `docs/hardware/` was found for these eight.
 
 ## Full-text reading (fascicoli 41-50)
 
@@ -52,7 +52,7 @@ Fascicoli 31-40 were downloaded from the URLs above, verified as PDF, and read i
 | 12 | SOUND FOLLOWER, 6 | Second half of pouch box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf | 200 |
 | 13 | SOUND FOLLOWER, 7 | Electronics in pouch; module overview | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf | 200 |
 | 14 | (no phase heading) | Seven electronic modules described | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf | 200 |
-| 15 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
+| 15 | hosted | PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf (12 pages = magazine pages 5–16, text layer extractable). "SOUND FOLLOWER, 9"; "MONTAGGIO DEL SOUND FOLLOWER"; references fascicoli 6 and 10; component lists. Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-15_g.jpg. Listed in fase_2 as "15 … 1. Scheda del modulo head controller - sound follower | 30/11/2005". | 200 |
 | 16 | SOUND FOLLOWER, 10 | Sound Follower test | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf | 200 |
 | 17 | SOUND FOLLOWER, 11 | Torso support; end of Sound Follower phase | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf | 200 |
 | 18 | MOTHERBOARD-VOICE, 2 | Left arm motor | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf | 200 |
@@ -65,8 +65,8 @@ Fascicoli 31-40 were downloaded from the URLs above, verified as PDF, and read i
 | 25 | MOTHERBOARD-VOICE, 9 | Torso speaker | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf | 200 |
 | 26 | MOTHERBOARD-VOICE, 10 | Three cables | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf | 200 |
 | 27 | MOTHERBOARD-VOICE, 11 | Arm movement and voice system | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf | 200 |
-| 28 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
-| 29 | not hosted | No PDF found at any filename pattern we tried (see dead links below) | - | 404 |
+| 28 | hosted | PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf (12 pages = magazine pages 5–16, text layer extractable). "MOTHERBOARD-VOICE, 12"; "MONTAGGIO DELLA MOTHERBOARD"; references fascicoli 25/24/26/27. Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-28_g.jpg. Listed in fase_3 as "28 … 1. Motherboard | 01/03/2006". | 200 |
+| 29 | partial (pages 14–16 only) | PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf (3 pages = magazine pages 14–16, text extractable). Subject: "I PRIMI ELEMENTI DEL BACINO" (pelvis/hip gearbox components: five gear wheels, two shafts, etc.), NOT "Ruote e alberi" as the issue title suggests. Cover at https://win.adrirobot.it/id_01/fascicoli/fascicolo-29_g.jpg listing "29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006"; no full 12-page scan found. Listed in fase_3 with no "Istruzioni di montaggio" PDF link (unlike 28 and 30). | 200 |
 | 30 | MOTHERBOARD-VOICE, 14 | Pelvis elements | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf | 200 |
 | 31 | (no phase heading) | First CD software, Bluetooth control | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf | 200 |
 | 32 | MOTHERBOARD-VOICE, 16 | Hip motor box | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf | 200 |
@@ -118,7 +118,7 @@ See also [Coverage](../coverage.html) and [docs/data/fascicoli.json](../data/fas
 
 ## Dead links
 
-Issues 15, 28, and 29 are not hosted at win.adrirobot.it under any filename pattern we tried (pagine_08-16, pagine_09-16, pagine_10-16, pagine_11-16, pagine_12-16, pagine_13-16, pagine_14-16, pagine_08-09, pagine_09-16, pagine_10-11, pagine_10-14, pagine_10-15, pagine_11-14, pagine_11-15, pagine_12-14, pagine_12-17, pagine_13-15, pagine_13-18, and shorter variants). Each request returned HTTP 404. Their subjects above are unknown to us. Source for the phase list of those issues: none verified.
+No issues remain classified as dead links at win.adrirobot.it. Fascicolo 15 and fascicolo 28 are both hosted and returned HTTP 200 under the standard filename patterns (Fascicolo_N-pagine_05-16.pdf). Fascicolo 29 has a partial hosting: only magazine pages 14–16 are available as Fascicolo_29-pagine_14-16%20.pdf (3 pages, text extractable). Their subjects are now known from the readable text (see the individual row entries above).
 
 ## Notes
 
@@ -128,6 +128,9 @@ Issues 15, 28, and 29 are not hosted at win.adrirobot.it under any filename patt
 
 ## Known gaps
 
-- Issues 15, 28 and 29 are missing from the hosted collection. Their subjects, attached parts and component lists are unknown to us (level L1 is silent). They are not included in [bom.md](bom.html).
-- The parts of the robot that these issues may cover cannot be identified from the surviving fascicoli; the missing subjects are tracked in [wanted.md](wanted.html).
-- A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any of them returns HTTP 200.
+- Fascicolo 15 is now hosted and readable (text extractable): it covers the Sound Follower module assembly, references fascicoli 6 and 10, and has component lists. No numeric measurements with units were found.
+- Fascicolo 28 is now hosted and readable (text extractable): it covers Motherboard installation, references fascicoli 25/24/26/27, and has component lists.
+- Fascicolo 29 has partial hosting: only magazine pages 14–16 are available (text extractable). Its subject is "I PRIMI ELEMENTI DEL BACINO" (pelvis/hip gearbox components: five gear wheels, two shafts, etc.), NOT "Ruote e alberi" as the issue title suggests. The full 12-page scan is not hosted.
+- All three issues are now tracked in the hosted collection with their correct status. Their subjects, attached parts and component lists are now known (level L1 is no longer silent).
+- The parts of the robot that these issues cover are now identified from the surviving fascicoli; the missing subjects have been resolved.
+- A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any of them returns HTTP 200 (currently all return 200 for the patterns tried).

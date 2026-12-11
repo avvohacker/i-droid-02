@@ -9,9 +9,9 @@ This page lists what is missing from the hosted collection and from the document
 
 ## Missing fascicoli (level L1)
 
-- Fascicolo 15 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown; not inferable from the phase pages on win.adrirobot.it, which cover issues 1-6 (fase 1) and later phases only by phase, never by individual issue number.
-- Fascicolo 28 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown.
-- Fascicolo 29 - not hosted; HTTP 404 under every filename pattern tried (see search logs). Subject, attached parts and component list unknown.
+- Fascicolo 15 - **hosted**; HTTP 200 at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf. Subject: "SOUND FOLLOWER, 9"; "MONTAGGIO DEL SOUND FOLLOWER"; references fascicoli 6 and 10; component lists (12 pages = magazine pages 5–16). Text extractable with pypdf.
+- Fascicolo 28 - **hosted**; HTTP 200 at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf. Subject: "MOTHERBOARD-VOICE, 12"; "MONTAGGIO DELLA MOTHERBOARD"; references fascicoli 25/24/26/27 (12 pages = magazine pages 5–16). Text extractable.
+- Fascicolo 29 - **partially hosted**; HTTP 200 at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf (3 pages = magazine pages 14–16, text extractable). Subject: "I PRIMI ELEMENTI DEL BACINO" (pelvis/hip gearbox components: five gear wheels, two shafts, etc.). No full 12-page scan found.
 
 Their subjects, attached parts and component lists are unknown. A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any returns HTTP 200.
 
