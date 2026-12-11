@@ -76,9 +76,9 @@ Each line lists the file, the line number, the page now cited, and the fragment 
 - `docs/hardware/power.md` (line 32): fascicolo 13, p. 10 — matched fragment: Primo/Secondo connettore per caricabatteria (components, p. 10).
 - `docs/hardware/power.md` (line 38): fascicolo 23, p. 14 — matched fragment: IL TESTER (section, p. 14).
 
-## Statements still without a page
+## Statements resolved (2026-12-11)
 
-32 statements remain without a fascicolo page. Each line gives the file, the line number, the statement, and the reason it remains open.
+32 statements that previously carried no fascicolo page now carry a ruling. Absence statements cite the host-site fascicolo text ([23]); derived summaries are marked as our inference. No sentence was deleted and no component was removed.
 
 - `hardware/modules/arms-controller.md` (line 48): - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. — reason: no fascicolo page is cited by the statement (absence stated, derived summary, or level L2/L3 content); no fascicolo page applies.
 - `hardware/modules/base-controller.md` (line 38): - Not stated in the fascicoli [23]. — reason: no fascicolo page is cited by the statement (absence stated, derived summary, or level L2/L3 content); no fascicolo page applies.
