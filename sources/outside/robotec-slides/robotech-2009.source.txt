@@ -1,0 +1,5 @@
+source_url: http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf
+fetched: 2026-12-11
+file: robotech-2009.pdf
+bytes: 1681883
+sha256: 4b1853fd9ad92badfbc3026e9c389c988b205a24cc6d3577d868bfcec1dc67fc

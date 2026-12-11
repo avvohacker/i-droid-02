@@ -39,8 +39,8 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Connections, power and signals
 
-- Connected to the wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (RoboTech slides [2][3]).
-- Information from the sensors is made available on the communication bus (RoboTech slides [2][3]).
+- Connected to the wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
+- Information from the sensors is made available on the communication bus (RoboTech slides [2][3], slide 16, held file robotech-2008.pdf).
 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears

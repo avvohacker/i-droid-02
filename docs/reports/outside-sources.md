@@ -30,7 +30,7 @@ Method: each of the twenty-five component-name occurrences and thirty-two statem
 | 12 | Vishay TSOP32238 | Infrared receiver, 38 kHz | https://www.vishay.com/docs/82491/tsop322.pdf | "TSOP32238" IR receiver, 38 kHz | sourced |
 | 13 | Xiamen Ocular GDM1602H | 16x2 character LCD module | http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf | "GDM1602H" 16x2 character LCD | sourced |
 
-Files saved: sources/outside/{mc68hc908ap8, lm35, lmx9830, mc9328mxl, cmos-sensor-po2030n, rsc4128, tsal7600, tsop32238, gdm1602h}/ (9 PDFs copied). sources/outside/mc9s08gt16/ created but the Farnell fetch failed (network), so only the URL is recorded. Sidecars: *.source.txt with address, date fetched, byte size, SHA-256.
+Files saved: sources/outside/{mc68hc908ap8, lm35, lmx9830, mc9328mxl, cmos-sensor-po2030n, rsc4128, tsal7600, tsop32238, gdm1602h}/ (9 PDFs copied). sources/outside/mc9s08gt16/ created but the Farnell fetch failed (network), so only the URL is recorded. sources/outside/robotec-slides/{robotech-2008.pdf, robotech-2009.pdf} (2 PDFs, 28 pages each, readable; sidecars robotech-2008.source.txt and robotech-2009.source.txt). Sidecars: *.source.txt with address, date fetched, byte size, SHA-256.
 
 ## 2. Statements with no fascicolo (32)
 

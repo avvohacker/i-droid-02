@@ -1,0 +1,5 @@
+source_url: http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf
+fetched: 2026-12-11
+file: robotech-2008.pdf
+bytes: 7681451
+sha256: f1c99843ee51781424b81766bbceb0d3bd41972b6abc7ae9daf6861c89822bea
