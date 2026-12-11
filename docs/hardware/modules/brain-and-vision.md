@@ -21,7 +21,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Electronics
 
-- Microprocessor: Freescale DragonBall i.MXL at 150 MHz [fonte](../../measures.json#F14-006), with 16 MB [fonte](../../measures.json#F14-007) Flash and 16 MB [fonte](../../measures.json#F14-007) RAM [23] (fascicolo 14).
+- Microprocessor: Freescale DragonBall i.MXL at 150 MHz [fonte](../../measures.json#F14-006), with 16 MB [fonte](../../measures.json#F14-007) Flash and 16 MB [fonte](../../measures.json#F14-007) RAM [23] (fascicolo 14, p. 13).
 - Operating system: embedded Linux, in particular Linux kernel 2.4 with specific extensions and some ad-hoc modifications [23] (fascicolo 14).
 - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).
 

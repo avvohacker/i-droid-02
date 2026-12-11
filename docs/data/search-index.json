@@ -1186,7 +1186,7 @@
   {
     "page": "hardware/modules/brain-and-vision.html",
     "title": "Electronics",
-    "text": "- Microprocessor: Freescale DragonBall i.MXL at 150 MHz fonte, with 16 MB fonte Flash and 16 MB fonte RAM [23] (fascicolo 14). - Operating system: embedded Linux, in particular Linux kernel 2.4 with specific extensions and some ad-hoc modifications [23] (fascicolo 14). - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).",
+    "text": "- Microprocessor: Freescale DragonBall i.MXL at 150 MHz fonte, with 16 MB fonte Flash and 16 MB fonte RAM [23] (fascicolo 14, p. 13). - Operating system: embedded Linux, in particular Linux kernel 2.4 with specific extensions and some ad-hoc modifications [23] (fascicolo 14). - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).",
     "anchor": "electronics",
     "area": "hardware",
     "page_title": "Brain & Vision"
@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 92 | | Sections in the search index | 661 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1203 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 93 | | Sections in the search index | 666 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1333 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -2968,6 +2968,46 @@
     "page_title": "Bill of materials from the fascicoli"
   },
   {
+    "page": "research/citation-audit.html",
+    "title": "Citation audit of the hardware (fascicolo-derived) pages",
+    "text": "Measures on this page: 56 with source (fonte), 8 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Scope: the nine Markdown pages under docs/hardware/ (power.md and modules/*.md), which carry the robot facts taken from the fascicoli. JSON cards under docs/data/fascicoli/, the bill of materials and the index pages are not in this audit.",
+    "anchor": "citation-audit-of-the-hardware-fascicolo-derived-pages",
+    "area": "ricerca",
+    "page_title": "Citation audit"
+  },
+  {
+    "page": "research/citation-audit.html",
+    "title": "Summary",
+    "text": "| File | Statements | Carry a page | Component names | Carry Italian original | |---|---:|---:|---:|---:| | hardware/modules/arms-controller.md | 10 | 2 | 2 | 0 | | hardware/modules/base-controller.md | 11 | 1 | 2 | 0 | | hardware/modules/bluetooth.md | 13 | 6 | 1 | 0 | | hardware/modules/brain-and-vision.md | 18 | 7 | 2 | 0 | | hardware/modules/head-controller.md | 16 | 4 | 2 | 0 | | hardware/modules/index.md | 4 | 0 | 13 | 0 | | hardware/modules/motherboard.md | 12 | 3 | 2 | 0 | | hardware/modules/voice.md | 14 | 5 | 1 | 0 | | hardware/power.md | 21 | 0 | 0 | 0 | | **Total** | **119** | **28** | **25** | **0** |",
+    "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "Citation audit"
+  },
+  {
+    "page": "research/citation-audit.html",
+    "title": "Statements without a page",
+    "text": "- hardware/modules/arms-controller.md (line 17): - Manages the arm motors and their optical encoders [23] (fascicolo 14). - hardware/modules/arms-controller.md (line 18): - Controls the temperature sensor, the position lights, any tools connected to the arms, and all general-purpose inputs and outputs available on the breadboard mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). - hardware/modules/arms-controller.md (line 22): - Microcontroller: 8-bit, 8 KB fonte Flash, 1 KB fonte RAM [23] (fascicolo 14). - hardware/modules/arms-controller.md (line 28): - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB fonte flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights, arm tools and breadboard GPIO (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V fonte I/O, on-chip voltage regulator with 100 nF fonte bypass, crystal oscillator. Status: legacy 8-bit MCU. Functional substitute criterion: 8-bit (or better) MCU with at least 8 KB fonte flash, 1 KB fonte RAM, timers for motor and encoder capture, and an ADC for the temperature sensor; verify 5 V fonte I/O and clock. - hardware/modules/arms-controller.md (line 29): - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, level L1; part number from level L2). Datasheet: public, TI LM35 (https://www.ti.com/lit/ds/symlink/lm35.pdf). Restoration data: analog output 10 mV fonte per degree C, 4-30 V fonte supply, -55 to +150 C fonte range, under 60 uA fonte drain. Status: active (TI lists it as production data). Functional substitute criterion: analog temperature sensor with a documented transfer function and a supply range compatible with the module; verify calibration and self-heating. - hardware/modules/arms-controller.md (line 43): - The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. - hardware/modules/arms-controller.md (line 47): - Connected to the arm motors and their optical encoders, the temperature sensor, the position lights, any tools connected to the arms, and the general-purpose I/O on the breadboard [23] (fascicolo 14). - hardware/modules/arms-controller.md (line 48): - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. - hardware/modules/base-controller.md (line 17): - Manages the two wheel motors and their optical encoders [23] (fascicolo 14). - hardware/modules/base-controller.md (line 18): - Manages the motor that allows the robot to \"stand up and sit down\" [23] (fascicolo 14). - hardware/modules/base-controller.md (line 19): - Directly supervises the five ultrasonic sensors (two transmitters and three receivers) that let I-Droid01 \"see\" obstacles around it; the information from the sensors is made available on the communication bus [23] (fascicolo 14). - hardware/modules/base-controller.md (line 23): - Microcontroller: 8-bit, 16 KB fonte Flash, 1 KB fonte RAM [23] (fascicolo 14). - hardware/modules/base-controller.md (line 29): - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB fonte flash and 40 MHz fonte clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC9S08GB/GT Rev. 2.3 (mirror: http://win.adrirobot.it/",
+    "anchor": "statements-without-a-page",
+    "area": "ricerca",
+    "page_title": "Citation audit"
+  },
+  {
+    "page": "research/citation-audit.html",
+    "title": "Names without the Italian original",
+    "text": "- hardware/modules/arms-controller.md (line 28): Freescale MC68HC908AP8 microcontroller. - hardware/modules/arms-controller.md (line 29): National Semiconductor / Texas Instruments LM35 temperature sensor. - hardware/modules/base-controller.md (line 29): Freescale MC9S08GT16 microcontroller. - hardware/modules/base-controller.md (line 30): ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. - hardware/modules/bluetooth.md (line 30): National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. - hardware/modules/brain-and-vision.md (line 32): Freescale MC9328MXL (i.MXL) applications processor. - hardware/modules/brain-and-vision.md (line 33): CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). - hardware/modules/head-controller.md (line 31): Freescale MC68HC908AP8 microcontroller. - hardware/modules/head-controller.md (line 32): Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. - hardware/modules/index.md (line 14): Freescale MC9328MXL (i.MXL) - hardware/modules/index.md (line 15): CMOS image sensor: Sino-Pro SP2030x / Pixel Plus P02030NC - hardware/modules/index.md (line 16): National / TI LMX9830 - hardware/modules/index.md (line 17): Sensory RSC-4128 - hardware/modules/index.md (line 18): Freescale MC68HC908AP8 - hardware/modules/index.md (line 19): National / TI LM35 - hardware/modules/index.md (line 20): Freescale MC9S08GT16 - hardware/modules/index.md (line 21): ChinaSound CUR10G1A-40 / CUT10G1A-40 ultrasonic pair - hardware/modules/index.md (line 22): Freescale MC68HC908AP8 - hardware/modules/index.md (line 23): Vishay TSAL7600 IR emitter - hardware/modules/index.md (line 24): Vishay TSOP32238 IR receiver - hardware/modules/index.md (line 25): Freescale MC68HC908AP8 - hardware/modules/index.md (line 26): Xiamen Ocular GDM1602H 16x2 LCD - hardware/modules/motherboard.md (line 29): Freescale MC68HC908AP8 microcontroller. - hardware/modules/motherboard.md (line 30): Xiamen Ocular GDM1602H 16x2 character LCD module. - hardware/modules/voice.md (line 30): Sensory RSC-4128 speech-recognition processor.",
+    "anchor": "names-without-the-italian-original",
+    "area": "ricerca",
+    "page_title": "Citation audit"
+  },
+  {
+    "page": "research/citation-audit.html",
+    "title": "How the counts were made",
+    "text": "One statement is one bullet line beginning with \"- \" in the audited page, excluding pure navigation-link bullets; one component name is one bullet under \"## Identified components (level L2)\" (or one row of the modules index table). A statement \"carries a page\" only if its bullet contains a fascicolo page reference (\"p.\" or \"pp.\" or \"photo\"); a component name \"carries the Italian original\" only if its bullet or table cell contains the Italian wording in parentheses. Counts are taken from the pages as they stand after the mechanical fixes applied in this turn.",
+    "anchor": "how-the-counts-were-made",
+    "area": "ricerca",
+    "page_title": "Citation audit"
+  },
+  {
     "page": "research/coherence-audit-full.html",
     "title": "Full coherence audit of `docs/hardware/` against all 72 fascicolo cards",
     "text": "This page compares, for every component and every measurement, what the 72 structured fascicolo cards (docs/data/fascicoli/*.json) state against what docs/hardware/ and docs/data/ state. No correction was made in this turn: both values are recorded and the source is left to decide.",
@@ -3114,7 +3154,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-11. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 445. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-11. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 463. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -3162,7 +3202,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 26 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 0 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 11 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 385 | | Microphone count | 4 microphones | 15 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 3 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 0 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 11 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 402 | | Microphone count | 4 microphones | 15 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 3 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4050,7 +4090,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2][3][24].",
+    "text": "- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2][3][24]. See also the citation audit of the hardware pages.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -4890,7 +4930,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 92. - Sections in the client-side search index: 661. - Internal relative links checked: 1203; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 358; without source (senza fonte): 36. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 93. - Sections in the client-side search index: 666. - Internal relative links checked: 1333; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 414; without source (senza fonte): 44. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
