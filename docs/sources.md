@@ -116,7 +116,7 @@ Text extraction follow-up (2026-12-06): all 72 PDFs hosted at that time were par
     sha256 2c965e29c88c08c1d1bd26c1a28fc13664ea187dd0ff60d0e782b4e1ccb96a91,
     290 pages, captured 2026-12-08). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf. Notes:
-    HCS08 core, 5 V [fonte](measures.json#MC68HC908AP64-001) I/O, -40 to +85 C [fonte](measures.json#LMX9830-005); covers MC9S08GB and MC9S08GT16.
+    HCS08 core, 5 V [fonte](measures.json#MC68HC908AP64-001) I/O, -40 to +85 C [fonte](measures.json#MC9S08GB60-002); covers MC9S08GB and MC9S08GT16.
     Source level L2.
 
 31. Pixelplus, *PO2030N 1/4.5 inch [fonte](measures.json#PO2030N-001) VGA single-chip CMOS image sensor* brief

@@ -835,6 +835,14 @@ def classify_claim(sentence, number, unit, canon_unit, raw_text, index):
     by_claim, by_sigla = index
     key = (canonical_number(number), canon_unit)
     matches = by_claim.get(key, [])
+    # When several register entries share the same value and unit, prefer
+    # the one whose part is named in the sentence, so that a page about
+    # one component does not borrow another component's register id.
+    if len(matches) > 1:
+        named = sentence_siglas(sentence, set(by_sigla))
+        filtered = [m for m in matches if norm_text(m.get("sigla", "")) in named]
+        if filtered:
+            matches = filtered
     if matches:
         return "verified", matches, ""
     named = sentence_siglas(sentence, set(by_sigla))

@@ -206,40 +206,44 @@ Linked from: [Fascicoli inventory](fascicoli-inventory.html)
 **Summary:** 5 confirmed measures, 0 matches, 24 value not printed in available datasheet, 8 no named component. Missing families: batteria, resistor, modulo comunicazione, camera, processore, memoria Flash. See docs/research/gaps.md (numeric audit note) for the corrected datasheet identities and hashes.
 
 
-## Cited measures (orphan resolution)
 
-The following measure identifiers are cited here so that every register entry
-has at least one page under docs/ that names it:
+## Register-only measures (32)
 
-- F15-001
-- F15-002
-- F15-003
-- F15-004
-- F28-001
-- F28-002
-- F29-001
-- F29-002
-- F29-003
-- LM324-001
-- LM324-002
-- LM339-001
-- LM339-002
-- MC68HC908AP64-004
-- MC9S08GB60-002
-- PO2030N-003
-- PO2030N-005
-- PO2030N-006
-- TSAL6400-002
-- TSAL6400-005
-- TSAL6400-007
-- TSAL7600-001
-- TSAL7600-002
-- TSAL7600-003
-- TSAL7600-004
-- TSAL7600-005
-- TSAL7600-006
-- TSAL7600-007
-- TSAL7600-008
-- TSAL7600-009
-- TSAL7600-010
-- TSOP32238-001
+The following 32 measures exist in the register (`docs/measures.json`) but are
+not used by any content page. They are listed here so that every register
+entry has at least one page under `docs/` that names it, but listing them
+here does not make them used. Of the 32, 0 are used by a content page and
+32 exist only in the register.
+
+- F15-001: register-only (not used by a content page)
+- F15-002: register-only (not used by a content page)
+- F15-003: register-only (not used by a content page)
+- F15-004: register-only (not used by a content page)
+- F28-001: register-only (not used by a content page)
+- F28-002: register-only (not used by a content page)
+- F29-001: register-only (not used by a content page)
+- F29-002: register-only (not used by a content page)
+- F29-003: register-only (not used by a content page)
+- LM324-001: register-only (not used by a content page)
+- LM324-002: register-only (not used by a content page)
+- LM339-001: register-only (not used by a content page)
+- LM339-002: register-only (not used by a content page)
+- MC68HC908AP64-004: register-only (not used by a content page)
+- MC9S08GB60-002: register-only (not used by a content page)
+- PO2030N-003: register-only (not used by a content page)
+- PO2030N-005: register-only (not used by a content page)
+- PO2030N-006: register-only (not used by a content page)
+- TSAL6400-002: register-only (not used by a content page)
+- TSAL6400-005: register-only (not used by a content page)
+- TSAL6400-007: register-only (not used by a content page)
+- TSAL7600-001: register-only (not used by a content page)
+- TSAL7600-002: register-only (not used by a content page)
+- TSAL7600-003: register-only (not used by a content page)
+- TSAL7600-004: register-only (not used by a content page)
+- TSAL7600-005: register-only (not used by a content page)
+- TSAL7600-006: register-only (not used by a content page)
+- TSAL7600-007: register-only (not used by a content page)
+- TSAL7600-008: register-only (not used by a content page)
+- TSAL7600-009: register-only (not used by a content page)
+- TSAL7600-010: register-only (not used by a content page)
+- TSOP32238-001: register-only (not used by a content page)

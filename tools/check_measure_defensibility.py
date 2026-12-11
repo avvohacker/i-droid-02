@@ -136,6 +136,7 @@ def main():
             pass
 
     flagged = []  # list of (id, reason)
+    register_only = []
 
     for m in measures:
         mid = m.get("id", "?")
@@ -181,9 +182,25 @@ def main():
                 elif not any(w.lower() in low for w in words):
                     reasons.append(f"unit {unit!r} not in held text")
 
-        # 4. orphan
+        # 4a. orphan: not cited by any page under docs/ at all
         if mid not in corpus:
             reasons.append("orphan: not cited by any page under docs/")
+
+        # 4b. register-only: cited only in the provenance table, not in a content page.
+        #     This is allowed (a register may hold a measure nothing uses) but is
+        #     reported separately so the site does not pretend the measure is used.
+        content_corpus = ""
+        for path in DOCS.rglob("*.md"):
+            if not path.is_file():
+                continue
+            if path.name == "measure-provenance.md":
+                continue
+            try:
+                content_corpus += path.read_text(encoding="utf-8", errors="ignore") + "\n"
+            except Exception:
+                pass
+        if mid in corpus and mid not in content_corpus:
+            register_only.append(mid)
 
         if reasons:
             flagged.append((mid, reasons))
@@ -217,7 +234,12 @@ def main():
         print(f"FLAGGED: {mid}: {reason}")
 
     print()
-    print(f"checked: {len(measures)} entries; flagged: {len(unique)}")
+    if register_only:
+        print("register-only (exist in the register, not used by a content page):")
+        for mid in register_only:
+            print(f"  {mid}")
+        print()
+    print(f"checked: {len(measures)} entries; flagged: {len(unique)}; register-only: {len(register_only)}")
 
     if unique:
         sys.exit(1)

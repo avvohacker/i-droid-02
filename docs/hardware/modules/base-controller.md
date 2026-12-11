@@ -31,7 +31,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Imported values (datasheet sources)
 
-- MC9S08GT16 (scheda MC9S08GB60, p. 1): I/O supply 1.8-3.6 V [fonte](../../measures.json#MC9S08GB60-001); operating -40 to 85 C [fonte](../../measures.json#LMX9830-005); HCS08 core up to 40 MHz [fonte](../../measures.json#MC9S08GB60-003).
+- MC9S08GT16 (scheda MC9S08GB60, p. 1): I/O supply 1.8-3.6 V [fonte](../../measures.json#MC9S08GB60-001); operating -40 to 85 C [fonte](../../measures.json#MC9S08GB60-002); HCS08 core up to 40 MHz [fonte](../../measures.json#MC9S08GB60-003).
 
 ## Mounting location
 
