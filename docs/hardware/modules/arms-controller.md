@@ -40,11 +40,11 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 ## Mounting location
 
-- The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli.
+- The mounting position of the Arms controller board itself is not stated in the fascicoli [23].
 
 ## Connections, power and signals
 
-- Connected to the arm motors and their optical encoders, the temperature sensor, the position lights, any tools connected to the arms, and the general-purpose I/O on the breadboard [23] (fascicolo 14).
+- Connected to the arm motors and their optical encoders, the temperature sensor, the position lights, any tools connected to the arms, and the general-purpose I/O on the breadboard (RoboTech slides [2][3]).
 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears

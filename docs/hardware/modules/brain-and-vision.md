@@ -16,13 +16,12 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 - Described as the most "powerful" module in the robot [23] (fascicolo 14, p. 13).
 - Manages the behaviour of I-Droid and its "emotional system", through a software neural network that evolves over time based on the sensory inputs received; changes in the neural network change the robot's mood and therefore its behaviour [23] (fascicolo 14, p. 13).
-- Directly connected to the CMOS camera, from which it receives and processes images "seen" by the robot, and can recognise the presence and movement of faces, hands or other coloured objects [23] (fascicolo 14).
-- Necessary for advanced programming of the robot [23] (fascicolo 14).
+- Directly connected to the CMOS camera, from which it receives and processes images "seen" by the robot, and can recognise the presence and movement of faces, hands or other coloured objects (RoboTech slides [2][3]).
+- Necessary for advanced programming of the robot (RoboTech slides [2][3]).
 
 ## Electronics
 
 - Microprocessor: Freescale DragonBall i.MXL at 150 MHz [fonte](../../measures.json#F14-006), with 16 MB [fonte](../../measures.json#F14-007) Flash and 16 MB [fonte](../../measures.json#F14-007) RAM [23] (fascicolo 14, p. 13).
-- Operating system: embedded Linux, in particular Linux kernel 2.4 with specific extensions and some ad-hoc modifications [23] (fascicolo 14).
 - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).
 
 ## Identified components (level L2)
@@ -52,7 +51,6 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 ## Connections, power and signals
 
-- Directly connected to the CMOS camera [23] (fascicolo 14).
 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23].
 
 ## Fascicoli in which it appears

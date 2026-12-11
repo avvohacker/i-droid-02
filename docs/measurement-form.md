@@ -655,9 +655,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-33 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-32 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-33
+- Code: FIELD-hardware-modules-brain-and-vision.md-32
 - What to measure: CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond "CMOS camera". Public brief datasheet found for the Pixel Plus P02030NC designation: Pixelplus PO2030N, 1/4.5 inch VGA single-chip CMOS image sensor, 640x480, 9-page brief (mirror: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf; original Pixelplus product pages not located). For the Sino-Pro SP2030x designation no public datasheet was found in this search. Status: unknown; treat as obsolete VGA CMOS sensor. Functional substitute criterion: VGA CMOS sensor with parallel digital output compatible with the i.MXL video port and 2.5-3.3 V I/O; verify pinout and clock before use. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -679,7 +679,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-33
+- id: FIELD-hardware-modules-brain-and-vision.md-32
   outcome: measured
   value: ""
   unit: ""
@@ -690,9 +690,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-brain-and-vision.md-56 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-54 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-modules-brain-and-vision.md-56
+- Code: FIELD-hardware-modules-brain-and-vision.md-54
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/modules/brain-and-vision.md
 - Instrument: not documented
@@ -714,7 +714,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-brain-and-vision.md-56
+- id: FIELD-hardware-modules-brain-and-vision.md-54
   outcome: measured
   value: ""
   unit: ""
@@ -830,9 +830,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-modules-voice.md-52 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-51 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
-- Code: FIELD-hardware-modules-voice.md-52
+- Code: FIELD-hardware-modules-voice.md-51
 - What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 - Where to touch: hardware/modules/voice.md
 - Instrument: not documented
@@ -854,7 +854,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-modules-voice.md-52
+- id: FIELD-hardware-modules-voice.md-51
   outcome: measured
   value: ""
   unit: ""
@@ -865,9 +865,9 @@ YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to
   replaced_by: ""
 ```
 
-### FIELD-hardware-power.md-43 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)
+### FIELD-hardware-power.md-39 - Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)
 
-- Code: FIELD-hardware-power.md-43
+- Code: FIELD-hardware-power.md-39
 - What to measure: Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement)
 - Where to touch: hardware/power.md
 - Instrument: not documented
@@ -889,7 +889,7 @@ Fields to fill:
 YAML block (copy, fill, paste into `measurements/values.yaml`). Set `outcome` to one of `measured`, `not doable`, `not needed` and fill the matching field; the validator rejects an entry whose supporting field is empty.
 
 ```yaml
-- id: FIELD-hardware-power.md-43
+- id: FIELD-hardware-power.md-39
   outcome: measured
   value: ""
   unit: ""

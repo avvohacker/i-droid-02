@@ -365,7 +365,7 @@ Counts by component type (derived from the component name in research/bom.md):
 
 | # | Missing | Where in the corpus | How to close | Status |
 | --- | --- | --- | --- | --- |
-| 1 | The breadboard it manages is mounted above the pouch (marsupio) of I-Droid01 [23] (fascicolo 14). The mounting position of the Arms controller board itself is not stated in the fascicoli. | hardware/modules/arms-controller.md | Locate the information in a source or on the physical unit. | needs source |
+| 1 | The mounting position of the Arms controller board itself is not stated in the fascicoli [23]. | hardware/modules/arms-controller.md | Locate the information in a source or on the physical unit. | needs source |
 | 2 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/arms-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |
 | 3 | Not stated in the fascicoli [23]. | hardware/modules/base-controller.md | Locate the information in a source or on the physical unit. | needs source |
 | 4 | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) | hardware/modules/base-controller.md | Measure the value on a real unit and record it in repairs/measurement-sheet.md. | needs measurement |

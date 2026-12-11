@@ -17,7 +17,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 - Responsible for voice recognition, speech synthesis, and recording and playback of sound messages [23] (fascicolo 14, p. 13).
 - Voice recognition is speaker-independent: the robot can be commanded by any person [23] (fascicolo 14, p. 13).
 - A biometric password can be configured and activated so that the robot no longer responds to "stranger" users until it is reactivated by the person who configured the password; this process is called speaker verification [23] (fascicolo 14, p. 13).
-- Its functions are available to the other modules through the communication bus [23] (fascicolo 14).
+- Its functions are available to the other modules through the communication bus (RoboTech slides [2][3]).
 
 ## Electronics
 
@@ -48,7 +48,6 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 ## Connections, power and signals
 
-- Connected to the other modules through the communication bus [23] (fascicolo 14).
 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
 
 ## Fascicoli in which it appears

@@ -24,19 +24,15 @@ This page records only what the fascicoli (level L1, source [23]) state about th
 - For disposable AA cells, the group of three cells should provide about 4.5 V [fonte](../measures.json#F23-002) and the group of five cells about 7.5 V [fonte](../measures.json#F23-003) [23] (fascicolo 23, p. 15).
 - For rechargeable cells the voltages are lower: about 3.6 V [fonte](../measures.json#F23-004) and 6 V [fonte](../measures.json#F23-005) respectively [23] (fascicolo 23, p. 15).
 - The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V [fonte](../measures.json#F23-002), pin 3 about 7.5 V [fonte](../measures.json#F23-003) (disposable AA cells) [23] (fascicolo 23, p. 16).
-- The power cable from the pouch to the head carries power to the Sound Follower board [23] (fascicolo 23).
 
 ## Switches and charging
 
-- A general switch (interruttore generale) is located on the pouch [23] (fascicolo 23).
 - The pouch carries connectors for the battery charger [23] (fascicolo 13, p. 10).
-- The charger is to be used only if rechargeable batteries are used [23] (fascicolo 11).
 - Fascicolo 11 describes a charger connector and the pouch connections for the charger cable [23].
 
 ## Testing
 
 - A tester (multimeter) can be used to check the voltage of the battery compartment and of the pouch connector [23] (fascicolo 23, p. 14).
-- The battery compartment has three metal plates: one ground, one grouping three cells, one grouping the remaining five [23] (fascicolo 23).
 
 ## What the fascicoli do not state
 
