@@ -2,15 +2,64 @@
   "version": 1,
   "fascicolo": 29,
   "title": "RUOTE E ALBERI",
-  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_*.pdf",
-  "pages_printed": "*.pdf",
-  "page_count": 1,
-  "sections": [],
-  "components": [],
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf",
+  "pages_printed": "14-16",
+  "page_count": 3,
+  "sections": [
+    {
+      "page": 14,
+      "title": "MOTHERBOARD-VOICE, 13 — Con questo fascicolo trovi cinque ruote dentate e due alberi; introduzione alla mini-fase del bacino; componenti numerati 1-7 (6 in un fascicolo futuro); I PRIMI ELEMENTI DEL BACINO"
+    },
+    {
+      "page": 15,
+      "title": "DATI DELLA SCATOLA DEL MOTORE — descrizione meccanica del bacino; dieci elementi di trasmissione (ruote dentate, alberi, cinghia); encoder ottico; bilanciamento del carico"
+    },
+    {
+      "page": 16,
+      "title": "COLLAUDO DEI LED — procedura di test LED (verdi, rossi, gialli, azzurri) nella testa; funzione Macro Leds"
+    }
+  ],
+  "components": [
+    {
+      "name": "Ruota con numero 1 (Gear wheel number 1)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota con numero 2 (Gear wheel number 2)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota con numero 3 (Gear wheel number 3)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Albero con due ruote dentate (con numero 4) (Shaft with two gear wheels (number 4))",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Albero con vite senza fine e puleggia (Shaft with worm gear and pulley)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota con numero 5 (Gear wheel number 5)",
+      "code": null,
+      "page": 14
+    },
+    {
+      "name": "Ruota con numero 7 (Gear wheel number 7)",
+      "code": null,
+      "page": 14
+    }
+  ],
   "measurements": [],
-  "summary": "Argomento noto dall'indice: ruote numerate 1-7, albero con due ruote dentate, albero con vite senza fine e puleggia. Fonte: riga indice presentazione win.adrirobot.it. Testo non disponibile: copia scansita non accessibile.",
-  "bytes": 1234,
-  "sha256": "placeholder",
-  "http_status": 404,
-  "text_layer": false
+  "summary": "Partial scan: only magazine pages 14-16 of fascicolo 29 are hosted (3 pages); the full 12-page scan is not available. The readable pages carry the phase heading 'MOTHERBOARD-VOICE, 13' and the section heading 'I PRIMI ELEMENTI DEL BACINO' (the first elements of the pelvis/hip gearbox). Page 14: introduction — this fascicolo supplies five gear wheels and two shafts, which will be placed in a box with an electric motor moving the pelvis of I-Droid01; these components start a 'mini-phase' leading to completion of the gearbox that drives the up/down movement of the robot's pelvis; the components are numbered 1, 2, 3, 4, 5 and 7 (element 6 is supplied in a future fascicolo); the 'Motherboard-Voice' phase resumes in a few fascicoli when the Voice module board is provided; in the meantime the LED Macro Leds function (eye and ear LEDs) can be tested. Page 15: pelvis motor box description — one of the most complex mechanical parts; contains several elements including the motor that raises and lowers the lower part of the torso; the gear train has ten elements (gear wheels, shafts and other transmission elements including a belt); positioning must be precise because movement accuracy (verified by an optical encoder) depends on correct initial gear alignment; the box sits at the base of the torso in a critical load-balancing position. Page 16: LED test procedure (Macro Leds) — green, red, yellow and blue LEDs sequence; Sound Follower function remains disabled until robot restart or Sound Follower module reset. Component list (page 14): 1. Ruota con numero 1; 2. Ruota con numero 2; 3. Ruota con numero 3; 4. Albero con due ruote dentate (con numero 4); 5. Albero con vite senza fine e puleggia; 6. Ruota con numero 5; 7. Ruota con numero 7. No numeric measurements with units (cm, mm, m, kg, g) found — contains assembly steps, component counts and connector descriptions instead. Text layer present. DISAGREEMENT REGISTER: The issue title on the cover/index is 'Ruote e alberi' (wheels and shafts), but the readable text on pages 14-16 is headed 'I PRIMI ELEMENTI DEL BACINO' (the first elements of the pelvis/hip gearbox). The cover JPG lists '29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006'. The full 12-page scan is not hosted; only pages 14-16 are available. Recorded as-is; not resolved. Note: fascicolo 28's pages 14-16 (per the extracted text of Fascicolo_28-pagine_05-16.pdf) do NOT carry the heading 'I PRIMI ELEMENTI DEL BACINO'; they cover Motherboard power connection (p.14), Motherboard test (p.15) and display menu (p.16). Therefore fascicoli 28 and 29 do not share that heading.",
+  "bytes": 1090872,
+  "sha256": "7f8959a62dd73a9c36aacf02abcaa4941179767d98e3add832e9fac5a41f2d88",
+  "http_status": 200,
+  "text_layer": true
 }
