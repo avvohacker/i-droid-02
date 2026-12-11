@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 95 | | Sections in the search index | 680 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1272 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 95 | | Sections in the search index | 683 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1272 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -4296,6 +4296,30 @@
     "page_title": "Scan harvest"
   },
   {
+    "page": "research/scan-harvest.html",
+    "title": "Spot checks (re-run from the saved PDFs, not from the .txt files)",
+    "text": "Rule for choosing: one confirmed statement from each of the three fascicoli, the first in document order. 1. fascicolo 14, printed p. 13, arms-controller.md:43 — re-extracted from sources/scans/14/page-13.pdf. The page prints \"‘general purpose’ disponibili sulla breadboard montata al di sopra del marsupio di I-Droid01.\" The quoted sentence is there. Verdict holds: confirmed. 2. fascicolo 23, printed p. 11, power.md:27 — re-extracted from sources/scans/23/page-11.pdf. The page prints \"Per prima cosa, stacca il cavo che porta l’alimentazione dal marsupio alla scheda Sound Follower\". The quoted sentence is there. Verdict holds: confirmed. 3. fascicolo 11, printed p. 15, power.md:33 — re-extracted from sources/scans/11/page-15.pdf. The page prints \"il caricabatterie (se le batterie usate sono di tipo ricaricabile).\" The quoted sentence is there. Verdict holds: confirmed. All three spot checks pass. None marked back.",
+    "anchor": "spot-checks-re-run-from-the-saved-pdfs-not-from-the-txt-files",
+    "area": "ricerca",
+    "page_title": "Scan harvest"
+  },
+  {
+    "page": "research/scan-harvest.html",
+    "title": "Addresses behind the fifteen saved pages",
+    "text": "Three distinct addresses, one PDF per fascicolo: - http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf (3 pages) - http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf (5 pages) - http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf (7 pages) All three are a third party's collection (adrirobot.it, a hobbyist site), not the publisher's (De Agostini) own pages. The publication's own pages are not hosted there under the publisher's name. No archive.org or publisher mirror was found for these fascicoli in this turn.",
+    "anchor": "addresses-behind-the-fifteen-saved-pages",
+    "area": "ricerca",
+    "page_title": "Scan harvest"
+  },
+  {
+    "page": "research/scan-harvest.html",
+    "title": "Further harvest",
+    "text": "No fascicolo is behind any of the remaining 32 open statements or the 25 names without an Italian original: those items cite datasheets, slides or other sources, not a fascicolo. Nothing new was opened this turn.",
+    "anchor": "further-harvest",
+    "area": "ricerca",
+    "page_title": "Scan harvest"
+  },
+  {
     "page": "research/site-audit-2026-12-07.html",
     "title": "Site audit, 2026-12-07",
     "text": "Audit of the published site after the 72 hosted fascicoli were added. Methods are listed per check. No content was corrected in this pass except broken internal links.",
@@ -5042,7 +5066,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 95. - Sections in the client-side search index: 680. - Internal relative links checked: 1272; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 95. - Sections in the client-side search index: 683. - Internal relative links checked: 1272; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

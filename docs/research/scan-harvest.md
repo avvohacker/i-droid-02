@@ -26,3 +26,42 @@ page, with the page and the sentence. No statement stayed absent. The 32
 (c) statements cite no fascicolo and were not part of this harvest.
 
 Total pages saved: 15.
+
+## Spot checks (re-run from the saved PDFs, not from the .txt files)
+
+Rule for choosing: one confirmed statement from each of the three fascicoli,
+the first in document order.
+
+1. fascicolo 14, printed p. 13, arms-controller.md:43 — re-extracted from
+   `sources/scans/14/page-13.pdf`. The page prints "‘general purpose’ disponibili
+   sulla breadboard montata al di sopra del marsupio di I-Droid01." The quoted
+   sentence is there. Verdict holds: confirmed.
+2. fascicolo 23, printed p. 11, power.md:27 — re-extracted from
+   `sources/scans/23/page-11.pdf`. The page prints "Per prima cosa, stacca il cavo
+   che porta l’alimentazione dal marsupio alla scheda Sound Follower". The quoted
+   sentence is there. Verdict holds: confirmed.
+3. fascicolo 11, printed p. 15, power.md:33 — re-extracted from
+   `sources/scans/11/page-15.pdf`. The page prints "il caricabatterie (se le
+   batterie usate sono di tipo ricaricabile)." The quoted sentence is there.
+   Verdict holds: confirmed.
+
+All three spot checks pass. None marked back.
+
+## Addresses behind the fifteen saved pages
+
+Three distinct addresses, one PDF per fascicolo:
+
+- http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf (3 pages)
+- http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf (5 pages)
+- http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf (7 pages)
+
+All three are a third party's collection (adrirobot.it, a hobbyist site), not
+the publisher's (De Agostini) own pages. The publication's own pages are not
+hosted there under the publisher's name. No archive.org or publisher mirror was
+found for these fascicoli in this turn.
+
+## Further harvest
+
+No fascicolo is behind any of the remaining 32 open statements or the 25 names
+without an Italian original: those items cite datasheets, slides or other
+sources, not a fascicolo. Nothing new was opened this turn.
