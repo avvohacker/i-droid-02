@@ -14,7 +14,7 @@ This page records the systematic check of every source we could reach for i-Droi
 | 1 | Wayback Machine (web.archive.org) for `www.i-droid01.com` | CDX API for URLs under `i-droid01.com`; sampled captures from 2006 | Captures exist from 2005-2007; original De Agostini site, Italian language, fascicolo-oriented; no new part numbers in the sampled pages | Found |
 | 2 | Wayback Machine (web.archive.org) for De Agostini pages | Search for `deagostiniedicola.it` collections pages | Captures not located by URL; the collection page is referenced by community posts | Empty |
 | 3 | Internet Archive (archive.org) full-text search | Search for "i-Droid 01" and "i-Droid01" | No item containing fascicoli 15, 28 or 29; RoboTech lecture slides and a Tomb Raider model are the only relevant hits | Empty for missing fascicoli |
-| 4 | win.adrirobot.it fascicoli collection | Re-check every issue URL pattern | 72 of 75 PDFs return HTTP 200; issues 15, 28, 29 return HTTP 404 | Found (72), missing (3) |
+| 4 | win.adrirobot.it fascicoli collection | Re-check every issue URL pattern | 72 of the 75 PDFs (75-issues reading) return HTTP 200; issues 15, 28, 29 return HTTP 404 | Found (72), missing (3) |
 | 5 | eBay (ebay.it / ebay.com) | Search for "i-Droid 01" fascicoli and spare parts | No listing for single missing fascicoli; occasional complete kits and parts, no part numbers useful for restoration | Empty for missing fascicoli |
 | 6 | Subito.it | Search for "i-Droid 01" | No listing offering single missing fascicoli or identifiable spare parts | Empty |
 | 7 | YouTube | Search for "i-Droid 01" assembly, repair, teardown | Channels and videos exist (Rafal Jackiewicz modifications; repair channels); no new part numbers or schematics | Found, no new data |

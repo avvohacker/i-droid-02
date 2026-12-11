@@ -10,7 +10,7 @@ Measures on this page: 6 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork ("fascicoli") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, a university spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].
+i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork ("fascicoli") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, a university spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues (75-issues reading) [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].
 
 ## Form factor and capabilities
 
@@ -36,5 +36,5 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 
 - We have not inspected a physical unit.
 - We have not verified the exact battery compartment layout or the original charger.
-- We now have a per-issue index of all 75 fascicoli: 72 hosted PDFs were retrieved (HTTP 200) and 3 (issues 15, 28, 29) returned HTTP 404 under every filename pattern we tried [23]; see [fascicoli.md](fascicoli.html). Only the first page of each hosted PDF was read, so the subject column is a summary, not a full table of contents.
+- We now have a per-issue index of all 75 fascicoli (75-issues reading): 72 hosted PDFs were retrieved (HTTP 200) and 3 (issues 15, 28, 29) returned HTTP 404 under every filename pattern we tried [23]; see [fascicoli.md](fascicoli.html). Only the first page of each hosted PDF was read, so the subject column is a summary, not a full table of contents.
 - We have not found an official De Agostini support channel or spare-parts source. (Unknown; to be confirmed.)

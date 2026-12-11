@@ -42,7 +42,7 @@ The sources disagree on how many issues there were, and this site does not settl
 | 75 issues at 8.90 euros | Gandolfo, history page[^s2]; Solarbotics mirror presents the work without settling the added-issue count[^s4] |
 | A revision log entry records inserting descriptions of issues 83 to 89 (15 May 2007), and a phase-9 page covering issues 76 to 90 | Gandolfo, presentation page revision list[^s1]; phase-9 page[^s3] |
 
-This corpus holds 72 of the 75 numbered fascicoli 1–75 (issues 15, 28 and 29 are not hosted) and describes no issue above 75 as senza fonte a fascicolo in its register.[^s5] Issues 76–90 are therefore shown only as a reading, with their source, on the [assembly phases](assembly-phases.html) page.
+This corpus holds 72 of the 75 numbered fascicoli 1–75 (75-issues reading) (issues 15, 28 and 29 are not hosted) and describes no issue above 75 as senza fonte a fascicolo in its register.[^s5] Issues 76–90 are therefore shown only as a reading, with their source, on the [assembly phases](assembly-phases.html) page.
 
 ## Sources not verified for this edition
 

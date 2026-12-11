@@ -63,7 +63,7 @@ found.
 | Declared total | Source | Counted value | Result |
 |---|---|---|---|
 | Markdown pages under `docs/`: 77 | `status.md` | 77 `*.md` files | consistent |
-| Structured fascicolo cards: 72 of 75 | `status.md`, `coverage.md` | 72 hosted fascicoli | consistent |
+| Structured fascicolo cards: 72 of the 75 (75-issues reading) | `status.md`, `coverage.md` | 72 hosted fascicoli | consistent |
 | Measurements with value, unit and page: 194 | `status.md` | 194 entries in `docs/data/fascicoli/*.json` | consistent |
 | Sections in the search index: 597 | `status.md` | 597 entries in `docs/data/search-index.json` | consistent |
 | Component-module pairs: 13 | `modules/index.md` | 13 table rows | consistent |

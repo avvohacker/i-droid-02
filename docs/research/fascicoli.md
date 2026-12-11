@@ -3,7 +3,7 @@ layout: default
 title: Fascicoli index
 ---
 
-# Index of the 75 De Agostini fascicoli
+# Index of the 75 De Agostini fascicoli (75-issues reading)
 
 Source family: win.adrirobot.it instruction PDFs [23]. Each row is the URL we requested and the HTTP status code we observed on 2026-12-06. Phase titles and subjects are short summaries of the first page of each PDF; protected text is not reproduced. No issues remain classified as dead links at win.adrirobot.it. Fascicolo 15 and fascicolo 28 are both hosted and returned HTTP 200 under the standard filename patterns (Fascicolo_N-pagine_05-16.pdf). Fascicolo 29 has a partial hosting: only magazine pages 14–16 are available as Fascicolo_29-pagine_14-16%20.pdf (3 pages, text extractable). Their subjects are now known from the readable text (see the individual row entries above).
 
@@ -143,3 +143,14 @@ No issues remain classified as dead links at win.adrirobot.it. Fascicolo 15 and 
   - The site records both readings with their sources and pages and does not reconcile them; no resolution is attempted.
   - Note on fascicolo 28: the heading "I PRIMI ELEMENTI DEL BACINO" does NOT appear in fascicolo 28. Re-extraction of `Fascicolo_28-pagine_05-16%20.pdf` shows pages 14–16 cover Motherboard power connection (p. 14), Motherboard test (p. 15) and the display menu (p. 16). Therefore fascicoli 28 and 29 do not share that heading; the earlier note claiming they did is not supported by the extracted text. Recorded as-is; not resolved.
 - **Fascicolo 28**: The issue title is "MOTHERBOARD-VOICE, 12" and pages 5–13 describe "MONTAGGIO DELLA MOTHERBOARD" (Motherboard installation in the torso). Pages 14–16 cover Motherboard power connection (p. 14), Motherboard test (p. 15) and the display menu (p. 16) (per extracted text of `Fascicolo_28-pagine_05-16%20.pdf`). Recorded as-is; not resolved.
+
+- **Total number of fascicles in the collection** (three readings, side by side; the site does not choose among them):
+  - Reading A — 75 issues planned, then 15 more added during the run. Source: De Agostini presentation page `http://win.adrirobot.it/id_01/principale/id_01.htm`, opening paragraph (retrieved 2026-12-06).
+  - Reading B — 75 issues at 8.90 euros. Source: Gandolfo, "Storia della robotica a fascicoli", `http://win.adrirobot.it/storia_robot/storia_robotica_a_fascicoli.htm` (retrieved 2026-12-06).
+  - Reading C — issues 83 to 89 (a revision-log entry records inserting descriptions of issues 83 to 89, dated 15 May 2007). Source: De Agostini presentation page revision list `http://win.adrirobot.it/id_01/principale/id_01.htm` (retrieved 2026-12-06).
+  - Reading D — issues 76 to 90 (phase 9: gripper hand, universal remote, two infrared sensors). Source: phase-9 page `http://win.adrirobot.it/id_01/fase_9/fase_9.htm` (retrieved 2026-12-06).
+  - The site records all readings with their sources and pages and does not reconcile them; no resolution is attempted.
+
+### How to read these numbers
+
+The 75 reading counts the issues the presentation page planned, 75 plus 15 more added during the run, at 8.90 euros each. The 83-to-89 reading counts a revision-log entry inserting descriptions of issues 83 to 89 on 15 May 2007. The 76-to-90 reading counts the phase-9 page, which covers issues 76 to 90 (gripper hand, universal remote, two infrared sensors). The three readings are different counts from different sources, and the divergence between them is not an error to correct.

@@ -14,7 +14,7 @@ This page lists every component, sub-assembly, fastener, consumable and hand too
 
 ## Extraction result
 
-- PDFs retrieved with HTTP 200: 72 of 75 (issues 15, 28 and 29 returned HTTP 404 under every filename pattern we tried).
+- PDFs retrieved with HTTP 200: 72 of the 75 (75-issues reading) (issues 15, 28 and 29 returned HTTP 404 under every filename pattern we tried).
 - PDFs that yielded extractable text with `pypdf`: 72 of 72. Zero PDFs were image-only or empty.
 - Fascicoli that contain a numbered component list: 68 of 72 (issues 47 and 53 describe their single component in prose; issues 54 and 55 are testing/software fascicoli with no component list).
 - Component rows in the main table: 297; hand-tool rows: 3; total rows: 300.

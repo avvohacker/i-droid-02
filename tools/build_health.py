@@ -127,7 +127,7 @@ def build():
         "|---|---:|",
         f"| Site pages (Markdown under docs/) | {pages} |",
         f"| Sections in the search index | {sections} |",
-        f"| Structured fascicolo cards | {cards} |",
+        f"| Structured fascicolo cards | {cards} (75-issues reading) |",
         f"| Measurements with value, unit and page | {measures_total} |",
         f"| Measurements compared by the control | {measures_compared} |",
         f"| Citations total | {citations_total} |",

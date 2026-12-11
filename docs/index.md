@@ -17,7 +17,7 @@ The machine is a small humanoid (human-shaped) robot on wheels, built around sev
 
 - [Technical sheet](technical-sheet.html) — the seven modules, their processors, the operating system (sistema operativo, Embedded Linux 2.4), the neural network (rete neurale), voice recognition (riconoscimento vocale) and voice synthesis (sintesi vocale), each row with its source.
 - [Assembly phases](assembly-phases.html) — the nine building phases (fasi di montaggio) and their issue ranges.
-- [Fascicoli index](fascicoli-index.html) — the 75 numbered issues, filterable, with parts supplied and release dates.
+- [Fascicoli index](fascicoli-index.html) — the 75 numbered issues (75-issues reading), filterable, with parts supplied and release dates.
 - [Reconstruction and sources](reconstruction-and-sources.html) — every claim on these pages with its source in a footnote, including the unresolved issue count.
 - [Site revision log](site-revisions.html) — dated revisions of this site.
 

@@ -12,7 +12,7 @@ Source marks are generated from the measures register (`measures.json`); a measu
 
 Last updated: 2026-12-06.
 
-This manual is for a person who has the robot on the bench and does not have the 75 fascicoli. It puts the corpus in reading order. It adds no new data: every number, voltage, part name and procedure comes from the corpus, and each technical statement carries its source level.
+This manual is for a person who has the robot on the bench and does not have the 75 fascicoli (75-issues reading). It puts the corpus in reading order. It adds no new data: every number, voltage, part name and procedure comes from the corpus, and each technical statement carries its source level.
 
 Source levels used in this manual:
 
@@ -25,7 +25,7 @@ Where a fact is not known, the text says so in place and points to the gap. Noth
 
 ## 1. What the unit is
 
-The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 72 of the 75 fascicoli; fascicoli 15, 28 and 29 are not hosted and their subjects are unknown (G).
+The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (75-issues reading) (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 72 of the 75 fascicoli; fascicoli 15, 28 and 29 are not hosted and their subjects are unknown (G).
 
 The robot carries 4 microphones senza fonte: 3 for the Sound Follower module in the head and 1 for the Voice module (L1 and L2 agree on the count of 4).
 
@@ -50,7 +50,7 @@ Power, before you open the box:
 
 ## 3. Assembly sequence
 
-Work through the 12 phases in the order printed on the fascicoli. The full sequence, with the parts needed for each phase and the check to perform before moving on, is in `assembly.html`. The assembly index groups the 75 fascicoli by the phase heading printed on their first page.
+Work through the 12 phases in the order printed on the fascicoli. The full sequence, with the parts needed for each phase and the check to perform before moving on, is in `assembly.html`. The assembly index groups the 75 fascicoli (75-issues reading) by the phase heading printed on their first page.
 
 Issues 15, 28 and 29 are not hosted, so their position in the sequence is unknown and no step has been invented for them (G).
 
