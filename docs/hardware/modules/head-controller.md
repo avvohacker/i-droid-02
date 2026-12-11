@@ -14,21 +14,21 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Function
 
-- Processes the signals from three microphones placed inside the "eyes" and in the rear of the head, to determine the direction of a sound [23] (fascicolo 14).
-- Manages both degrees of mobility of the head: pan (left/right rotation) and tilt (up/down rotation) [23] (fascicolo 14).
-- Uses the optical encoders connected to the two head motors to coordinate head movement and reach the desired position at any time [23] (fascicolo 14).
-- Receives the touch sensor on the top of the head and forwards the information to all other modules over the bus, in particular to the Brain & Vision module, which implements the neural network that manages the robot's "personality" [23] (fascicolo 14).
-- Controls all coloured LEDs of the "eyes" and "ears", making them usable by all other modules connected to the bus [23] (fascicolo 14).
+- Processes the signals from three microphones placed inside the "eyes" and in the rear of the head, to determine the direction of a sound [23] (fascicolo 14, p. 12).
+- Manages both degrees of mobility of the head: pan (left/right rotation) and tilt (up/down rotation) [23] (fascicolo 14, p. 12).
+- Uses the optical encoders connected to the two head motors to coordinate head movement and reach the desired position at any time [23] (fascicolo 14, p. 12).
+- Receives the touch sensor on the top of the head and forwards the information to all other modules over the bus, in particular to the Brain & Vision module, which implements the neural network that manages the robot's "personality" [23] (fascicolo 14, p. 12).
+- Controls all coloured LEDs of the "eyes" and "ears", making them usable by all other modules connected to the bus [23] (fascicolo 14, p. 12).
 
 ## Electronics
 
-- Microcontroller: 8-bit, 8 KB [fonte](../../measures.json#F14-001) Flash, 1 KB [fonte](../../measures.json#F14-002) RAM [23] (fascicolo 14).
+- Microcontroller: 8-bit, 8 KB [fonte](../../measures.json#F14-001) Flash, 1 KB [fonte](../../measures.json#F14-002) RAM [23] (fascicolo 14, p. 12).
 
 ## Identified components (level L2)
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
-- Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals for sound direction, manages pan and tilt motors and their encoders, the touch sensor, and the eye and ear LEDs (function stated in fascicolo 14, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O, on-chip regulator with 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller.
+- Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals for sound direction, manages pan and tilt motors and their encoders, the touch sensor, and the eye and ear LEDs (function stated in fascicolo 14, p. 12, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O, on-chip regulator with 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller.
 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm [fonte](../../measures.json#TSAL6400-001) GaAlAs IR LED, 100 mA [fonte](../../measures.json#TSAL6400-003) forward current, 5 V [fonte](../../measures.json#MC68HC908AP64-001) reverse, T-1 3/4 package; TSOP32238 is a 38 kHz [fonte](../../measures.json#TSOP32238-004) IR receiver module, 6.0 x 6.95 x 5.6 mm [fonte](../../measures.json#TSOP32238-003). Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm [fonte](../../measures.json#TSAL6400-001) IR emitter with similar radiant intensity and forward current, and a 38 kHz [fonte](../../measures.json#TSOP32238-004) IR receiver module with matching pinout and supply voltage.
 
 ## Imported values (datasheet sources)
