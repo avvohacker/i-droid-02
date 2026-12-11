@@ -81,6 +81,10 @@
       "fonte": 2,
       "senza fonte": 0
     },
+    "docs/reports/outside-sources.md": {
+      "fonte": 0,
+      "senza fonte": 1
+    },
     "docs/research/bom.md": {
       "fonte": 0,
       "senza fonte": 1
@@ -158,6 +162,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 39,
-  "senza fonte": 37
+  "pages_touched": 40,
+  "senza fonte": 38
 }

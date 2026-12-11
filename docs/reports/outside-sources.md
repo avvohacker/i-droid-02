@@ -5,6 +5,11 @@ title: Outside sources
 
 # Outside sources for the open citation list
 
+
+Measures on this page: 0 with source (fonte), 1 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 Method: each of the twenty-five component-name occurrences and thirty-two statements that cite no fascicolo was checked against an opened page or file (a web page or a PDF read in full or in part), not against a search snippet. Verdicts: `sourced` (the source prints the part name and the claim), `name-only` (the source names the part but not the claim), `nothing found` (no openable source found this turn). Files opened are saved under `sources/outside/` with a sidecar giving the address, the date fetched, the byte size and the SHA-256. No site page and no claim was changed this turn.
 
 ## 1. Component names (13 unique parts, 25 occurrences)
@@ -114,6 +119,8 @@ None of the 39 was redone this turn. By where the supporting page was opened:
 
 ## Verification of the repository-backed sourced items
 
+The MC9S08GT16 file was missing in the previous pass; it is now held as `sources/outside/mc9s08gt16/mc9s08gb60.pdf` (NXP/Freescale MC9S08GB/GT Data Sheet, Rev. 2.3, 12/2004; SHA-256 5017c9b2269cd983b8fe0e5f86ab42b9de8528301dd77584cde091b9e4bfe4ee; 2,421,438 bytes; fetched 2026-12-11 from https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf). It is the manufacturer's document, not a summary or reseller page.
+
 Each of the twenty-two sourced items that rest on a file in the repository was re-opened and checked against that file. Verdicts: `confirmed` (the file says it), `weaker` (the file says something close but less), `not confirmed` (the file does not say it), `file unreadable` (the file could not be opened).
 
 | # | Item | File opened | Quote (location) | Verdict |
@@ -127,11 +134,13 @@ Each of the twenty-two sourced items that rest on a file in the repository was r
 | 7 | TSAL7600, IR emitter, 940 nm | sources/tsal7600.pdf p.1 | "High Power Infrared Emitting Diode, 940 nm, GaAlAs/GaAs" | confirmed |
 | 8 | TSOP32238, IR receiver, 38 kHz | sources/tsop32238.pdf p.2 | "38 kHz TSOP32238" | confirmed |
 | 9 | GDM1602H, 16x2 character LCD | sources/gdm1602h.pdf p.1 | "Display character address code: 1...16" and "DDRAM address 00...0F / 40...4F" (two lines of 16) | confirmed |
-| 10 | MC9S08GT16, 8-bit MCU, 16 KB Flash, 1 KB RAM | sources/outside/mc9s08gt16/mc9s08gt16.pdf | file not saved (fetch failed in the previous turn) | file unreadable (2 occurrences) |
+| 10 | MC9S08GT16, 8-bit MCU, 16 KB Flash, 1 KB RAM | sources/outside/mc9s08gt16/mc9s08gb60.pdf (NXP/Freescale MC9S08GB/GT Data Sheet, Rev. 2.3, 12/2004) | p.1 title: "MC9S08GB60 MC9S08GB32 MC9S08GT60 MC9S08GT32 MC9S08GT16 Data Sheet"; p.18 Table 1-1: "MC9S08GT16 16K 1K"; p.47: "MC9S08GT16 — 16384 bytes (32 pages of 512 bytes each)"; HCS08 = 8-bit CPU | confirmed |
 
 The other twelve occurrences (MC68HC908AP8 x5, LM35 x1, LMX9830 x1, MC9328MXL x1, TSAL7600 x1, TSOP32238 x1, GDM1602H x1, Pixel Plus x1) resolve to the same files above and carry the same verdicts.
 
-Summary: 20 confirmed, 1 weaker (Pixel Plus 160x120), 0 not confirmed, 2 file unreadable (MC9S08GT16).
+Summary: 22 confirmed, 1 weaker (Pixel Plus 160x120), 0 not confirmed, 0 file unreadable.
+
+Re-run of the whole check after the MC9S08GT16 file was held: no earlier `confirmed` verdict changed. The MC9S08GT16 datasheet (Rev. 2.3, 12/2004) is a different document from the other eight PDFs, so the earlier verdicts still rest on their own files and revisions.
 
 ## Must-go items still on the site
 

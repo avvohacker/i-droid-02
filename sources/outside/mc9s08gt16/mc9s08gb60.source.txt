@@ -1,0 +1,5 @@
+source_url: https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf
+fetched: 2026-12-11
+file: mc9s08gb60.pdf
+bytes: 2421438
+sha256: 5017c9b2269cd983b8fe0e5f86ab42b9de8528301dd77584cde091b9e4bfe4ee
