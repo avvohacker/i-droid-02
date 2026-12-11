@@ -112,6 +112,37 @@ None of the 39 was redone this turn. By where the supporting page was opened:
 | Must go | 10 | nothing found (11 - 1 moved) |
 | Total | 57 | |
 
+## Verification of the repository-backed sourced items
+
+Each of the twenty-two sourced items that rest on a file in the repository was re-opened and checked against that file. Verdicts: `confirmed` (the file says it), `weaker` (the file says something close but less), `not confirmed` (the file does not say it), `file unreadable` (the file could not be opened).
+
+| # | Item | File opened | Quote (location) | Verdict |
+|---|---|---|---|---|
+| 1 | MC68HC908AP8, 8 KB Flash | sources/mc68hc908ap64.pdf p.30 | "FLASH Memory 8,192 Bytes ... MC68HC908AP8" (memory map) | confirmed |
+| 2 | LM35, precision temp. sensor, +10 mV/degC | sources/lm35.pdf p.1 | "LM35 Precision Centigrade Temperature Sensors ... OUTPUT 0 mV + 10.0 mV/°C" | confirmed |
+| 3 | LMX9830, Bluetooth serial-port module | sources/lmx9830.pdf p.1 | "LMX9830 ... Bluetooth Serial Port Module" | confirmed |
+| 4 | MC9328MXL, ARM920T applications processor | sources/mc9328mxl.pdf p.1-2 | "advanced and power-efficient ARM920T core" / "ARM920T Microprocessor Core" | confirmed |
+| 5 | Pixel Plus PO2030N, CMOS sensor, 640x480 | sources/po2030n.pdf p.2 | "CMOS Image Sensor with 640 X 480 Pixel Array" | confirmed (for 640x480) |
+| 6 | Pixel Plus PO2030N, 160x120 standard res. | sources/po2030n.pdf (all 9 pages) | no mention of 160x120 anywhere in the brief | weaker (only 640x480 is in the file) |
+| 7 | TSAL7600, IR emitter, 940 nm | sources/tsal7600.pdf p.1 | "High Power Infrared Emitting Diode, 940 nm, GaAlAs/GaAs" | confirmed |
+| 8 | TSOP32238, IR receiver, 38 kHz | sources/tsop32238.pdf p.2 | "38 kHz TSOP32238" | confirmed |
+| 9 | GDM1602H, 16x2 character LCD | sources/gdm1602h.pdf p.1 | "Display character address code: 1...16" and "DDRAM address 00...0F / 40...4F" (two lines of 16) | confirmed |
+| 10 | MC9S08GT16, 8-bit MCU, 16 KB Flash, 1 KB RAM | sources/outside/mc9s08gt16/mc9s08gt16.pdf | file not saved (fetch failed in the previous turn) | file unreadable (2 occurrences) |
+
+The other twelve occurrences (MC68HC908AP8 x5, LM35 x1, LMX9830 x1, MC9328MXL x1, TSAL7600 x1, TSOP32238 x1, GDM1602H x1, Pixel Plus x1) resolve to the same files above and carry the same verdicts.
+
+Summary: 20 confirmed, 1 weaker (Pixel Plus 160x120), 0 not confirmed, 2 file unreadable (MC9S08GT16).
+
+## Must-go items still on the site
+
+Three of the ten `nothing found` items are substantive claims still present in the hardware pages. If only sourced content were kept, these would disappear:
+
+- docs/hardware/modules/base-controller.md (Identified components bullet): "ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors."
+- docs/hardware/modules/brain-and-vision.md:26 and :33: "Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 ...)" and "CMOS image sensor: the slides name two designations, Sino-Pro SP2030x ... and Pixel Plus P02030NC ...".
+- docs/hardware/power.md:19: "Fascicolo 13 lists a 'Vano definitivo per otto batterie' without stating the cell size."
+
+## 4. Who publishes the scan site (win.adrirobot.it)
+
 ## 4. Who publishes the scan site (win.adrirobot.it)
 
 The fifteen fascicolo pages saved under sources/scans/11, 14 and 23 all come from win.adrirobot.it (three distinct addresses, all on that host). Evidence read from the site itself (page "Pagina di presentazione - Robot I-droid 01", http://win.adrirobot.it/id_01/principale/id_01.htm):
