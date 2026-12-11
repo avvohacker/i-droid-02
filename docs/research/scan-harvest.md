@@ -65,3 +65,18 @@ found for these fascicoli in this turn.
 No fascicolo is behind any of the remaining 32 open statements or the 25 names
 without an Italian original: those items cite datasheets, slides or other
 sources, not a fascicolo. Nothing new was opened this turn.
+
+## Foreign-edition harvest (2026-12-11)
+
+Fascicoli 15, 28 and 29 were re-checked against the Italian scans on
+win.adrirobot.it, which are reachable and carry an extractable text layer.
+No foreign-edition scan was obtained. The Italian originals were saved in full
+under sources/scans/:
+
+| Fascicolo | Printed pages | Pages saved | Source address | Text layer |
+|---:|---|---:|---|---|
+| 15 | 5-16 | 12 | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf | readable (12 491 chars) |
+| 28 | 5-16 | 12 | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf | readable (15 028 chars) |
+| 29 | 14-16 | 3 | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf | readable (5 736 chars) |
+
+See docs/research/edizioni-estere.md for the foreign-edition search record.

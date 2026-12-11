@@ -1,0 +1,5 @@
+source_url: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf
+downloaded: 2026-12-11
+file: Fascicolo_29-pagine_14-16.pdf
+bytes: 1090872
+sha256: 7f8959a62dd73a9c36aacf02abcaa4941179767d98e3add832e9fac5a41f2d88

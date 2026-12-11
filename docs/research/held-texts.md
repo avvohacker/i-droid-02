@@ -25,7 +25,7 @@ Inventory of the fascicolo material actually held in the repository. No web sear
 | 12 | 14-16 | docs/data/fascicoli/12.json | extract (text layer of the PDF, structured card) |  |
 | 13 | 10-16 | docs/data/fascicoli/13.json | extract (text layer of the PDF, structured card) |  |
 | 14 | 12-16 | docs/data/fascicoli/14.json | extract (text layer of the PDF, structured card) |  |
-| 15 | 5-16 | docs/data/fascicoli/15.json, docs/data/fascicolo15_text.txt | extract (text layer) + full-text extract | Full 12-page scan held; text extract present. |
+| 15 | 5-16 | docs/data/fascicoli/15.json, docs/data/fascicolo15_text.txt, sources/scans/15/ | extract (text layer) + full-text extract + saved PDF scan | Full 12-page scan saved under sources/scans/15/; text extract present and readable. |
 | 16 | 11-16 | docs/data/fascicoli/16.json | extract (text layer of the PDF, structured card) |  |
 | 17 | 11-16 | docs/data/fascicoli/17.json | extract (text layer of the PDF, structured card) |  |
 | 18 | 14-16 | docs/data/fascicoli/18.json | extract (text layer of the PDF, structured card) |  |
@@ -38,8 +38,8 @@ Inventory of the fascicolo material actually held in the repository. No web sear
 | 25 | 11-16 | docs/data/fascicoli/25.json | extract (text layer of the PDF, structured card) |  |
 | 26 | 14-16 | docs/data/fascicoli/26.json | extract (text layer of the PDF, structured card) |  |
 | 27 | 12-16 | docs/data/fascicoli/27.json | extract (text layer of the PDF, structured card) |  |
-| 28 | 5-16 | docs/data/fascicoli/28.json, docs/data/fascicolo28_text.txt | extract (text layer) + full-text extract | Full 12-page scan held; text extract present. |
-| 29 | 14-16 | docs/data/fascicoli/29.json, docs/data/fascicolo29_text.txt | extract (text layer) + full-text extract | Partial scan: only pages 14-16 of 12 are hosted (see JSON summary). |
+| 28 | 5-16 | docs/data/fascicoli/28.json, docs/data/fascicolo28_text.txt, sources/scans/28/ | extract (text layer) + full-text extract + saved PDF scan | Full 12-page scan saved under sources/scans/28/; text extract present and readable. |
+| 29 | 14-16 | docs/data/fascicoli/29.json, docs/data/fascicolo29_text.txt, sources/scans/29/ | extract (text layer) + full-text extract + saved PDF scan | Partial scan: only pages 14-16 of 12 are hosted (see JSON summary). Full 3-page PDF saved under sources/scans/29/; text extract present and readable. |
 | 30 | 13-16 | docs/data/fascicoli/30.json | extract (text layer of the PDF, structured card) |  |
 | 31 | 10-16 | docs/data/fascicoli/31.json | extract (text layer of the PDF, structured card) |  |
 | 32 | 8-16 | docs/data/fascicoli/32.json | extract (text layer of the PDF, structured card) |  |

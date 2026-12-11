@@ -1,0 +1,5 @@
+source_url: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf
+downloaded: 2026-12-11
+file: Fascicolo_28-pagine_05-16.pdf
+bytes: 2315530
+sha256: 5785b99282164e56eb5c588be19437ee97d42058ede3ad5fb8c39ef89995976e

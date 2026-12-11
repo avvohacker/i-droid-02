@@ -1,0 +1,5 @@
+source_url: http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf
+downloaded: 2026-12-11
+file: Fascicolo_15-pagine_05-16.pdf
+bytes: 2436205
+sha256: 3f7dda07aa655207f6cfc951fc090ad310e3c4eda475a55d7219ebfbdeeab1bc

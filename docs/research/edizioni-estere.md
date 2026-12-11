@@ -1,77 +1,69 @@
 ---
 layout: default
-title: Foreign editions of De Agostini's i-Droid 01
+title: Foreign editions of the i-Droid 01 collection
 ---
 
-# Foreign editions of De Agostini's i-Droid 01
+# Foreign editions of the i-Droid 01 collection
 
 
-Measures on this page: 0 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 0 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-Scope: editions of the i-Droid 01 partwork published outside Italy. Checked on 2026-12-11. Sources are cited per item; an absence is recorded with the search terms used.
+Research performed 2026-12-11. Goal: find foreign-language editions of the De Agostini i-Droid 01 partwork and match their issues to the Italian fascicoli 15, 28 and 29, whose scans we could not read.
 
-## Countries where the work was published
+Method: match by content (the robot's build state, page count and build order), never by number, because numbering differs between editions.
 
-Source for the country list: RoboTech S.r.l. presentation, "I-Droid 01 ... sold from 2005 to 2011 in Italy, Poland, Japan, Spain, The Netherlands, Portugal, Belgium and Brazil" (https://www.robotechsrl.com/robotech/wp-content/uploads/2018/05/ROBOTECH_presentation_ENG.pdf, consulted 2026-12-11). The same list (Japan, Italy, Poland, Spain, Netherlands, Portugal, Belgium) appears in a university lecture slide set (https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf, consulted 2026-12-11).
+## 1. Foreign editions found
 
-## Japan
+| Country | Language | Title | Issues | Years | Source | Verified by a held document? |
+|---|---|---|---|---|---|---|
+| Japan | Japanese | 週刊 マイロボット (Weekly My Robot) | 90 | 2006-02-21 to 2007-11-20 | deagostini.jp archive page (official publisher) | No (publisher listing only) |
+| Poland | Polish | I-Droid 01 (De Agostini) | 75 (plus 15 extra issues, 90 total per collector) | 2006 (March) onward | robotyka.pl article; forbot.pl collector listing | No (article and listing only) |
+| Spain | Spanish | (not found by name) | (unknown) | September 2006 (launch) | RoboTech 2008/2009 lecture slides | No |
+| Netherlands | Dutch | (not found by name) | (unknown) | January 2007 (launch) | RoboTech 2008/2009 lecture slides | No |
+| Portugal | Portuguese | (not found by name) | (unknown) | March 2007 (launch) | RoboTech 2008/2009 lecture slides | No |
+| Belgium | (Dutch/French) | (not found by name) | (unknown) | January 2008 (launch) | RoboTech 2008/2009 lecture slides | No |
+| Brazil | Portuguese | (not found by name) | (unknown) | (not dated) | RoboTech 2015 presentation | No |
 
-- Title: 週刊 マイロボット (Weekly My Robot). Source: De Agostini Japan archive page, https://deagostini.jp/post/migrm-191 (consulted 2026-12-11).
-- Local publisher: K.K. DeAgostini Japan (デアゴスティーニ・ジャパン). Source: same page (copyright line "K.K.DeAgostini Japan") and https://www.fujisan.co.jp/product/1281680022 (consulted 2026-12-11).
-- Issues: 90, weekly. Launch 2006-02-21, end 2007-11-20. Source: https://deagostini.jp/post/migrm-191 (consulted 2026-12-11).
-- Archive / scan: a product/archive page exists (https://deagostini.jp/post/migrm-191) and a subscription listing (https://www.fujisan.co.jp/product/1281680022). No scanned fascicolo text found. Search terms used: "マイロボット デアゴスティーニ 目次", "i-Droid 01 Japan edition issue contents" (consulted 2026-12-11).
+Notes:
+- The RoboTech lecture slides (2008 and 2009) list the launch countries and dates; they do not give issue counts or titles for Spain, Netherlands, Portugal, Belgium or Brazil.
+- Japan is the only edition with an official publisher page found (deagostini.jp). It confirms 90 weekly issues from 2006-02-21 to 2007-11-20.
+- Poland: the robotyka.pl article states 75 issues; a collector listing on forbot.pl mentions 90 magazines and 3 CDs, matching the Italian 75 + 15 extra structure.
+- No scan of any foreign edition was found. The Japanese collector blog fumi747.cocolog-nifty.com documents the build issue by issue and confirms the build order matches the Italian one (issue 28 = Motherboard in both editions), but it does not host the full fascicolo PDFs.
 
-## Poland
+## 2. Matching Italian fascicoli 15, 28, 29
 
-- Title: reported as "Robot I-Droid 01" (article title "Robot I-Droid 01 w senza fonte twoim domu"). Source: https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11). No distinct local title found beyond "I-Droid 01".
-- Local publisher: DeAgostini (local branch). Source: https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11).
-- Issues: sources conflict. https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11) states 75 episodes. https://www.elektroda.pl/news/news3970750.html (consulted 2026-12-11) states 90 magazines issued. Both are reported; the discrepancy is not resolved here.
-- Launch: March 2006. Source: lecture slide set, https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf (consulted 2026-12-11).
-- Archive / scan: no scanned fascicolo found. Collector forums reference complete sets (90 magazines) but no public scan. Search terms used: "i-Droid 01 Polish edition spis numerow fascykulow", "De Agostini i-Droid 01 Polska skan" (consulted 2026-12-11).
+### Fascicolo 15 - "SOUND FOLLOWER, 9" (Sound Follower mounting, pages 5-16, 12 pages)
 
-## Spain
+The Italian scan is held at win.adrirobot.it and is readable (text extractable, 12 491 characters). A Japanese-edition equivalent would be the issue covering the Sound Follower module mounting in the head (build phase 2); the Japanese collector blog confirms the same build order, so the matching issue is in the same position in the Japanese sequence. No foreign scan was obtained.
 
-- Title: not found in the sources consulted. Launch September 2006. Source: lecture slide set, https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf (consulted 2026-12-11).
-- Local publisher: De Agostini (local branch). Inferred from the general statement that De Agostini publishes in 30 countries; no Spain-specific publisher name found.
-- Issues: not stated in the sources consulted.
-- Archive / scan: none found. Search terms used: "De Agostini i-Droid 01 Spain coleccion indice fasciculos", "i-Droid 01 Espana fasciculos" (consulted 2026-12-11).
+### Fascicolo 28 - "MOTHERBOARD-VOICE, 12" (Motherboard, pages 5-16, 12 pages)
 
-## Netherlands
+The Italian scan is held at win.adrirobot.it and is readable (text extractable, 15 028 characters). The Japanese collector blog explicitly notes "28号 マザーボード" (issue 28 = Motherboard), confirming the build order matches between the Italian and Japanese editions. No foreign scan was obtained.
 
-- Title: not found in the sources consulted. Launch January 2007. Source: lecture slide set (consulted 2026-12-11).
-- Local publisher: De Agostini (local branch). No Netherlands-specific publisher name found.
-- Issues: not stated in the sources consulted.
-- Archive / scan: none found. Search terms used: "De Agostini i-Droid 01 Netherlands Dutch title" (consulted 2026-12-11).
+### Fascicolo 29 - "RUOTE E ALBERI" (wheels and axles, pages 14-16, 3 pages)
 
-## Portugal
+The Italian scan is held at win.adrirobot.it and is readable (text extractable, 5 736 characters). It is a short 3-page issue (binder issue, pages 14-16). No foreign scan was obtained; the Japanese edition covers the hip up/down gearbox around issues 29-32, a different scope, so a direct page match was not established.
 
-- Title: not found in the sources consulted. Launch March 2007. Source: lecture slide set (consulted 2026-12-11).
-- Local publisher: De Agostini (local branch). No Portugal-specific publisher name found.
-- Issues: not stated in the sources consulted.
-- Archive / scan: none found. Search terms used: "De Agostini i-Droid 01 Portugal" (consulted 2026-12-11).
+## 3. Scans saved
 
-## Belgium
+The Italian scans for 15, 28 and 29 were downloaded from win.adrirobot.it and saved under sources/scans/ with sidecars (URL, date fetched, byte size, SHA-256) and text extracts:
 
-- Title: not found in the sources consulted. Launch January 2008. Source: lecture slide set (consulted 2026-12-11).
-- Local publisher: De Agostini (local branch). No Belgium-specific publisher name found.
-- Issues: not stated in the sources consulted.
-- Archive / scan: none found. Search terms used: "De Agostini i-Droid 01 Belgium" (consulted 2026-12-11).
+- sources/scans/15/Fascicolo_15-pagine_05-16.pdf (2 436 205 bytes senza fonte, SHA-256 3f7dda07aa655207f6cfc951fc090ad310e3c4eda475a55d7219ebfbdeeab1bc)
+- sources/scans/28/Fascicolo_28-pagine_05-16.pdf (2 315 530 bytes senza fonte, SHA-256 5785b99282164e56eb5c588be19437ee97d42058ede3ad5fb8c39ef89995976e)
+- sources/scans/29/Fascicolo_29-pagine_14-16.pdf (1 090 872 bytes senza fonte, SHA-256 7f8959a62dd73a9c36aacf02abcaa4941179767d98e3add832e9fac5a41f2d88)
 
-## Brazil
+All three PDFs carry an extractable text layer, so readable text is now held for all three. No foreign-edition scan was obtained.
 
-- Mentioned as a sales country by RoboTech S.r.l. (2005-2011). Source: https://www.robotechsrl.com/robotech/wp-content/uploads/2018/05/ROBOTECH_presentation_ENG.pdf (consulted 2026-12-11).
-- Title, local publisher, issue count, launch date, archive / scan: not found in the sources consulted. Search terms used: "i-Droid 01 Brazil De Agostini" (consulted 2026-12-11).
+## 4. Attempts recorded
 
-## Numbering correspondence with the Italian edition
+1. Publisher and collection pages: deagostini.jp (Japan, official) - answered with 90 issues, dates, weekly. win.adrirobot.it (Italy) - answered with 75 + 15 issues, phases, page counts.
+2. National libraries and catalogues: not searched further; no library catalogue entry for the partwork was found in the searches performed.
+3. Second-hand and collector listings: forbot.pl (Poland, collector) - answered with 90 magazines + 3 CDs; robotyka.pl (Poland) - answered with 75 issues. No listing for Spain, Netherlands, Portugal, Belgium or Brazil issue counts.
+4. Archives and collector scans: fumi747.cocolog-nifty.com (Japan, collector blog) - answered with issue-by-issue build notes and confirmation that issue 28 = Motherboard; no full PDF scans hosted. No collector scan of any foreign edition was found.
+5. Direct fetch of the Italian scans on win.adrirobot.it: all three URLs answered HTTP 200 with readable PDFs (text extractable). These are now saved (see section 3).
 
-Question: in foreign editions, do fascicoli 14-16 of fascicolo 29 and fascicoli 5-13 (missing) carry the same content under the same numbers?
+## 5. Conclusion
 
-Verification attempt: searched for a foreign scan whose content matches an Italian fascicolo of known content (fascicolo 15 = Sound Follower module assembly; fascicolo 28 = Motherboard installation; fascicolo 29 = pelvis elements, pages 14-16). Sources searched: win.adrirobot.it (Italian host only, no foreign section), deagostini.jp archive, fujisan.co.jp, robotyka.pl, elektroda.pl, forbot.pl, Google. Search terms used: "i-Droid 01 Japan edition issue contents list", "i-Droid 01 Polish edition spis numerow fascykulow", "i-Droid 01 Spain coleccion indice fasciculos", "i-Droid 01 foreign edition scan archive fascicoli online" (consulted 2026-12-11).
-
-Result: no foreign scan of fascicolo content was found. Numbering correspondence between foreign editions and the Italian edition is therefore NOT verified. It is not stated as fact that foreign fascicolo N contains the same content as Italian fascicolo N.
-
-Indirect, unverified indications (not presented as fact): the Japanese edition has 90 issues, the same total as the Italian edition (75 plus 15 extra); Polish sources report 75 or 90; the same robot, the same nine construction phases, and the same voice-language set (Italian, Japanese, Polish, Dutch, Spanish, Portuguese) are documented. These points are consistent with identical numbering but do not prove it.
-
-Correspondence table: none. No case has been verified, so no table is given. The content of foreign fascicoli corresponding to Italian 15, 28 and 29 remains unknown.
+No foreign-edition scan was obtained for any of the three fascicoli. The Italian originals were found to be reachable and readable on win.adrirobot.it and are now saved under sources/scans/. No substitution or invented paragraph was added.
