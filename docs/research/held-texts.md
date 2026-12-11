@@ -184,7 +184,58 @@ Statements: (a) 18, (b) 0, (c) 32.
 
 Names: (a) 0, (b) 0, (c) 25.
 
-## 3. Totals
+## 3. Re-check of the 18 (a) statements
+
+These 18 are the open statements that cite a fascicolo. Each was re-checked against the fullest form held for that fascicolo, in the order: full extract, transcription, OCR, then the structured card.
+
+### 3.1 Forms held for fascicoli 11, 14 and 23
+
+| Fascicolo | Piece on disk | Form |
+|---:|---|---|
+| 11 | docs/data/fascicoli/11.json | structured card (fields filled by hand from the PDF text layer) |
+| 11 | (none) | full extract: not held |
+| 11 | (none) | transcription: not held |
+| 11 | (none) | OCR file: not held |
+| 11 | (none) | image or scan: not held |
+| 14 | docs/data/fascicoli/14.json | structured card (fields filled by hand from the PDF text layer) |
+| 14 | (none) | full extract: not held |
+| 14 | (none) | transcription: not held |
+| 14 | (none) | OCR file: not held |
+| 14 | (none) | image or scan: not held |
+| 23 | docs/data/fascicoli/23.json | structured card (fields filled by hand from the PDF text layer) |
+| 23 | (none) | full extract: not held |
+| 23 | (none) | transcription: not held |
+| 23 | (none) | OCR file: not held |
+| 23 | (none) | image or scan: not held |
+
+Fascicoli 11, 14 and 23 have no text form at all: only the structured card.
+
+### 3.2 Verdicts
+
+| # | File | Line | Fascicolo | Page named | Verdict | Found in fullest form held |
+|---:|---|---:|---:|---:|---|---|
+| 1 | hardware/modules/arms-controller.md | 43 | 14 | 13 | absent | no: 'marsupio' appears only in a battery-compartment section title, not the breadboard mounting |
+| 2 | hardware/modules/arms-controller.md | 47 | 14 | 13 | absent | no: no connection list in the card |
+| 3 | hardware/modules/base-controller.md | 42 | 14 | 13 | absent | no: no connection list in the card |
+| 4 | hardware/modules/base-controller.md | 43 | 14 | 13 | absent | no: no bus statement in the card |
+| 5 | hardware/modules/brain-and-vision.md | 19 | 14 | 13 | absent | no: no camera statement in the card |
+| 6 | hardware/modules/brain-and-vision.md | 20 | 14 | 13 | absent | no: no programming statement in the card |
+| 7 | hardware/modules/brain-and-vision.md | 25 | 14 | 13 | absent | no: no operating-system statement in the card |
+| 8 | hardware/modules/brain-and-vision.md | 55 | 14 | 13 | absent | no: no camera statement in the card |
+| 9 | hardware/modules/head-controller.md | 47 | 14 | 12 | absent | no: no bus statement in the card |
+| 10 | hardware/modules/head-controller.md | 48 | 14 | 12 | absent | no: no connection list in the card |
+| 11 | hardware/modules/motherboard.md | 43 | 14 | 12 | absent | no: no connection list in the card |
+| 12 | hardware/modules/motherboard.md | 44 | 14 | 12 | absent | no: no connection list in the card |
+| 13 | hardware/modules/voice.md | 20 | 14 | 13 | absent | no: no bus statement in the card |
+| 14 | hardware/modules/voice.md | 51 | 14 | 13 | absent | no: no connection list in the card |
+| 15 | hardware/power.md | 27 | 23 | 15 | absent | no: no power-cable-to-head statement in the card |
+| 16 | hardware/power.md | 31 | 23 | 14 | absent | no: no switch statement in the card (switch is in fascicoli 11 and 13, not 23) |
+| 17 | hardware/power.md | 33 | 11 | 14 | absent | no: no charger-usage condition in the card |
+| 18 | hardware/power.md | 39 | 23 | 15 | absent | no: no metal-plates statement in the card |
+
+Verdicts: confirmed 0, card-only 0, absent 18.
+
+## 4. Totals
 
 Open statements: (a) 18, (b) 0, (c) 32.
 Open names: (a) 0, (b) 0, (c) 25.
