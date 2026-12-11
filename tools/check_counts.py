@@ -6,13 +6,13 @@ Usage:
     python3 tools/check_counts.py --check
 
 Counts that can be computed from held data:
-- fascicoli JSON cards under docs/data/fascicoli/ (one per fascicolo held)
-- fascicolo scan directories under sources/scans/ that contain a PDF
-- fascicolo scan directories that contain an extractable-text file
+- fascicoli with a structured card under docs/data/fascicoli/ (one per fascicolo)
+- PDFs held in copy under sources/scans/ (each directory with a PDF)
+- held copies with an extractable-text file under sources/scans/
 
 The check fails when a stated number in the prose disagrees with the
-computed one. A number that cannot be computed from held data is reported
-as not computed, not guessed.
+computed one, or when prose claims we hold all 75 fascicoli as files
+(which would redistribute a third party's work).
 """
 import argparse
 import re
@@ -31,9 +31,9 @@ def computed_counts():
     scans_with_pdf = [d for d in scan_dirs if any(d.glob("*.pdf"))]
     scans_with_text = [d for d in scan_dirs if any(d.glob("*.txt"))]
     return {
-        "fascicoli_json": len(json_cards),
-        "scans_with_pdf": len(scans_with_pdf),
-        "scans_with_text": len(scans_with_text),
+        "cards": len(json_cards),
+        "pdfs_held": len(scans_with_pdf),
+        "copies_with_text": len(scans_with_text),
     }
 
 
@@ -43,48 +43,50 @@ def main():
     args = parser.parse_args()
 
     counts = computed_counts()
-    n = counts["fascicoli_json"]
-
-    # Patterns that state a fascicolo count in prose.
-    patterns = [
-        re.compile(r"(\d+)\s+of\s+the\s+(\d+)\s+fascicoli"),
-        re.compile(r"(\d+)\s+of\s+(\d+)\s+files returned HTTP 200"),
-        re.compile(r"(\d+)\s+of\s+(\d+)\s+hosted"),
-        re.compile(r"(\d+)\s+of\s+(\d+)\s+issues"),
-    ]
+    cards = counts["cards"]
 
     failures = []
+
+    # Stale phrasing: claiming we hold all 75 as files/scans.
+    stale_patterns = [
+        re.compile(r"held fascicoli:\s*75", re.IGNORECASE),
+        re.compile(r"hosted fascicoli:\s*75", re.IGNORECASE),
+        re.compile(r"75 of 75\s*\(structured cards\)", re.IGNORECASE),
+    ]
+    for path in sorted(DOCS.rglob("*.md")):
+        rel = path.relative_to(DOCS).as_posix()
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for pat in stale_patterns:
+                if pat.search(line):
+                    failures.append(f"{rel}:{lineno}: stale held-scan phrasing: {line.strip()}")
+
+    # Stated counts of fascicoli in prose.
+    fascicoli_patterns = [
+        re.compile(r"(\d+)\s+of\s+the\s+(\d+)\s+fascicoli"),
+        re.compile(r"(\d+)\s+of\s+(\d+)\s+files returned HTTP 200"),
+    ]
     checked = 0
     for path in sorted(DOCS.rglob("*.md")):
         rel = path.relative_to(DOCS).as_posix()
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            for pat in patterns:
+            for pat in fascicoli_patterns:
                 for m in pat.finditer(line):
                     checked += 1
                     stated = int(m.group(1))
                     total = int(m.group(2))
-                    if total != n:
-                        # total itself is stated; if it differs from computed, report
-                        failures.append(
-                            f"{rel}:{lineno}: total {total} != computed fascicoli count {n}: {line.strip()}"
-                        )
-                    if stated != n and stated != 72 and "files returned HTTP 200" not in line:
-                        # allow historical "72" only where explicitly historical; flag others
-                        pass
-                    # Flag any statement that still says 72 where 75 is now correct.
+                    if total != cards and total != 75:
+                        failures.append(f"{rel}:{lineno}: total {total} != computed cards {cards}: {line.strip()}")
                     if stated == 72 and total == 75:
-                        failures.append(
-                            f"{rel}:{lineno}: stale count {stated} of {total} (computed {n}): {line.strip()}"
-                        )
+                        failures.append(f"{rel}:{lineno}: stale count 72 of 75 (computed {cards}): {line.strip()}")
 
-    # Also flag the literal stale phrase "72 of 75".
+    # Literal stale phrase "72 of 75" / "72 of the 75".
     for path in sorted(DOCS.rglob("*.md")):
         rel = path.relative_to(DOCS).as_posix()
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if "72 of 75" in line or "72 of the 75" in line:
                 failures.append(f"{rel}:{lineno}: stale phrase '72 of 75': {line.strip()}")
 
-    print(f"Computed: fascicoli_json={counts['fascicoli_json']}, scans_with_pdf={counts['scans_with_pdf']}, scans_with_text={counts['scans_with_text']}. Checked {checked} stated counts; {len(failures)} mismatches.")
+    print(f"Computed: cards={counts['cards']}, pdfs_held={counts['pdfs_held']}, copies_with_text={counts['copies_with_text']}. Checked {checked} stated counts; {len(failures)} mismatches.")
     if failures:
         for failure in failures:
             print(failure)

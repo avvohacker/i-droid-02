@@ -89,7 +89,7 @@ Inventory of the fascicolo material actually held in the repository. No web sear
 
 All 75 fascicoli have a structured card (`docs/data/fascicoli/NN.json`) built from the PDF text layer: section titles, component lists, measurements, and a summary. Only fascicoli 15, 28 and 29 also have a full-text extract (`docs/data/fascicoloNN_text.txt`). Fascicolo 29's full scan is not hosted: only pages 14-16 are held.
 
-Held fascicoli: 75 of 75 (structured cards). Full-text extracts: 3 (15, 28, 29).
+Fascicoli with a structured card: 75 (built from text read at the host site for 69 of them; 6 from held PDF copies). Full-text extracts held in copy: 3 (15, 28, 29).
 
 ## 2. Open items: reason for each
 
