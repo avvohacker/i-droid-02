@@ -1,0 +1,5 @@
+source_url: https://www.sensory.com/
+fetched: 2026-12-11
+file: rsc4128.pdf
+bytes: 711843
+sha256: 1246f159325eb692f949c689e2e16a7da5c1a20ca0c19da319b2cb384882935a

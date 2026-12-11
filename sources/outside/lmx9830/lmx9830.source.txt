@@ -1,0 +1,5 @@
+source_url: https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf
+fetched: 2026-12-11
+file: lmx9830.pdf
+bytes: 2303707
+sha256: 1a3882339829de60947cb29fe9db3d4ef9362b8bd3c93225dd58f38d962b47d4

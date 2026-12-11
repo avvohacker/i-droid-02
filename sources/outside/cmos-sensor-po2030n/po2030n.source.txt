@@ -1,0 +1,5 @@
+source_url: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf
+fetched: 2026-12-11
+file: po2030n.pdf
+bytes: 125333
+sha256: ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945

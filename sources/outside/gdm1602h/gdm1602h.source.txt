@@ -1,0 +1,5 @@
+source_url: http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf
+fetched: 2026-12-11
+file: gdm1602h.pdf
+bytes: 473561
+sha256: 61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6

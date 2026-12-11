@@ -1,0 +1,5 @@
+source_url: https://www.vishay.com/docs/82491/tsop322.pdf
+fetched: 2026-12-11
+file: tsop32238.pdf
+bytes: 256613
+sha256: 4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24

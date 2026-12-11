@@ -1,0 +1,5 @@
+source_url: https://www.ti.com/lit/ds/symlink/lm35.pdf
+fetched: 2026-12-11
+file: lm35.pdf
+bytes: 1416803
+sha256: 889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1

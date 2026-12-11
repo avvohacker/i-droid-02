@@ -1,0 +1,5 @@
+source_url: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf
+fetched: 2026-12-11
+file: tsal7600.pdf
+bytes: 98754
+sha256: adbea8ea75a66f35e2e5768bae58f416341fe6a878e80059041c410de9d46527

@@ -1,0 +1,5 @@
+source_url: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf
+fetched: 2026-12-11
+file: mc68hc908ap64.pdf
+bytes: 1992435
+sha256: 278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2

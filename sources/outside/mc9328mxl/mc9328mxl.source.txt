@@ -1,0 +1,5 @@
+source_url: http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf
+fetched: 2026-12-11
+file: mc9328mxl.pdf
+bytes: 1604945
+sha256: a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4
