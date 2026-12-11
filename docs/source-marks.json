@@ -97,6 +97,10 @@
       "fonte": 2,
       "senza fonte": 0
     },
+    "docs/research/edizioni-estere.md": {
+      "fonte": 0,
+      "senza fonte": 1
+    },
     "docs/research/gaps/bus-protocol.md": {
       "fonte": 6,
       "senza fonte": 0
@@ -150,6 +154,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 37,
-  "senza fonte": 35
+  "pages_touched": 38,
+  "senza fonte": 36
 }

@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 91 | | Sections in the search index | 650 | | Structured fascicolo cards | 75 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1202 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 92 | | Sections in the search index | 660 | | Structured fascicolo cards | 75 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1203 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3192,6 +3192,86 @@
     "page_title": "Coverage by robot area"
   },
   {
+    "page": "research/edizioni-estere.html",
+    "title": "Foreign editions of De Agostini's i-Droid 01",
+    "text": "Measures on this page: 0 with source (fonte), 1 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Scope: editions of the i-Droid 01 partwork published outside Italy. Checked on 2026-12-11. Sources are cited per item; an absence is recorded with the search terms used.",
+    "anchor": "foreign-editions-of-de-agostinis-i-droid-01",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Countries where the work was published",
+    "text": "Source for the country list: RoboTech S.r.l. presentation, \"I-Droid 01 ... sold from 2005 to 2011 in Italy, Poland, Japan, Spain, The Netherlands, Portugal, Belgium and Brazil\" (https://www.robotechsrl.com/robotech/wp-content/uploads/2018/05/ROBOTECH_presentation_ENG.pdf, consulted 2026-12-11). The same list (Japan, Italy, Poland, Spain, Netherlands, Portugal, Belgium) appears in a university lecture slide set (https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf, consulted 2026-12-11).",
+    "anchor": "countries-where-the-work-was-published",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Japan",
+    "text": "- Title: 週刊 マイロボット (Weekly My Robot). Source: De Agostini Japan archive page, https://deagostini.jp/post/migrm-191 (consulted 2026-12-11). - Local publisher: K.K. DeAgostini Japan (デアゴスティーニ・ジャパン). Source: same page (copyright line \"K.K.DeAgostini Japan\") and https://www.fujisan.co.jp/product/1281680022 (consulted 2026-12-11). - Issues: 90, weekly. Launch 2006-02-21, end 2007-11-20. Source: https://deagostini.jp/post/migrm-191 (consulted 2026-12-11). - Archive / scan: a product/archive page exists (https://deagostini.jp/post/migrm-191) and a subscription listing (https://www.fujisan.co.jp/product/1281680022). No scanned fascicolo text found. Search terms used: \"マイロボット デアゴスティーニ 目次\", \"i-Droid 01 Japan edition issue contents\" (consulted 2026-12-11).",
+    "anchor": "japan",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Poland",
+    "text": "- Title: reported as \"Robot I-Droid 01\" (article title \"Robot I-Droid 01 w senza fonte twoim domu\"). Source: https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11). No distinct local title found beyond \"I-Droid 01\". - Local publisher: DeAgostini (local branch). Source: https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11). - Issues: sources conflict. https://robotyka.pl/robot-i-droid-01-w-twoim-domu (consulted 2026-12-11) states 75 episodes. https://www.elektroda.pl/news/news3970750.html (consulted 2026-12-11) states 90 magazines issued. Both are reported; the discrepancy is not resolved here. - Launch: March 2006. Source: lecture slide set, https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf (consulted 2026-12-11). - Archive / scan: no scanned fascicolo found. Collector forums reference complete sets (90 magazines) but no public scan. Search terms used: \"i-Droid 01 Polish edition spis numerow fascykulow\", \"De Agostini i-Droid 01 Polska skan\" (consulted 2026-12-11).",
+    "anchor": "poland",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Spain",
+    "text": "- Title: not found in the sources consulted. Launch September 2006. Source: lecture slide set, https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf (consulted 2026-12-11). - Local publisher: De Agostini (local branch). Inferred from the general statement that De Agostini publishes in 30 countries; no Spain-specific publisher name found. - Issues: not stated in the sources consulted. - Archive / scan: none found. Search terms used: \"De Agostini i-Droid 01 Spain coleccion indice fasciculos\", \"i-Droid 01 Espana fasciculos\" (consulted 2026-12-11).",
+    "anchor": "spain",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Netherlands",
+    "text": "- Title: not found in the sources consulted. Launch January 2007. Source: lecture slide set (consulted 2026-12-11). - Local publisher: De Agostini (local branch). No Netherlands-specific publisher name found. - Issues: not stated in the sources consulted. - Archive / scan: none found. Search terms used: \"De Agostini i-Droid 01 Netherlands Dutch title\" (consulted 2026-12-11).",
+    "anchor": "netherlands",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Portugal",
+    "text": "- Title: not found in the sources consulted. Launch March 2007. Source: lecture slide set (consulted 2026-12-11). - Local publisher: De Agostini (local branch). No Portugal-specific publisher name found. - Issues: not stated in the sources consulted. - Archive / scan: none found. Search terms used: \"De Agostini i-Droid 01 Portugal\" (consulted 2026-12-11).",
+    "anchor": "portugal",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Belgium",
+    "text": "- Title: not found in the sources consulted. Launch January 2008. Source: lecture slide set (consulted 2026-12-11). - Local publisher: De Agostini (local branch). No Belgium-specific publisher name found. - Issues: not stated in the sources consulted. - Archive / scan: none found. Search terms used: \"De Agostini i-Droid 01 Belgium\" (consulted 2026-12-11).",
+    "anchor": "belgium",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Brazil",
+    "text": "- Mentioned as a sales country by RoboTech S.r.l. (2005-2011). Source: https://www.robotechsrl.com/robotech/wp-content/uploads/2018/05/ROBOTECH_presentation_ENG.pdf (consulted 2026-12-11). - Title, local publisher, issue count, launch date, archive / scan: not found in the sources consulted. Search terms used: \"i-Droid 01 Brazil De Agostini\" (consulted 2026-12-11).",
+    "anchor": "brazil",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
+    "page": "research/edizioni-estere.html",
+    "title": "Numbering correspondence with the Italian edition",
+    "text": "Question: in foreign editions, do fascicoli 14-16 of fascicolo 29 and fascicoli 5-13 (missing) carry the same content under the same numbers? Verification attempt: searched for a foreign scan whose content matches an Italian fascicolo of known content (fascicolo 15 = Sound Follower module assembly; fascicolo 28 = Motherboard installation; fascicolo 29 = pelvis elements, pages 14-16). Sources searched: win.adrirobot.it (Italian host only, no foreign section), deagostini.jp archive, fujisan.co.jp, robotyka.pl, elektroda.pl, forbot.pl, Google. Search terms used: \"i-Droid 01 Japan edition issue contents list\", \"i-Droid 01 Polish edition spis numerow fascykulow\", \"i-Droid 01 Spain coleccion indice fasciculos\", \"i-Droid 01 foreign edition scan archive fascicoli online\" (consulted 2026-12-11). Result: no foreign scan of fascicolo content was found. Numbering correspondence between foreign editions and the Italian edition is therefore NOT verified. It is not stated as fact that foreign fascicolo N contains the same content as Italian fascicolo N. Indirect, unverified indications (not presented as fact): the Japanese edition has 90 issues, the same total as the Italian edition (75 plus 15 extra); Polish sources report 75 or 90; the same robot, the same nine construction phases, and the same voice-language set (Italian, Japanese, Polish, Dutch, Spanish, Portuguese) are documented. These points are consistent with identical numbering but do not prove it. Correspondence table: none. No case has been verified, so no table is given. The content of foreign fascicoli corresponding to Italian 15, 28 and 29 remains unknown.",
+    "anchor": "numbering-correspondence-with-the-italian-edition",
+    "area": "ricerca",
+    "page_title": "Foreign editions of De Agostini's i-Droid 01"
+  },
+  {
     "page": "research/fascicoli-inventory.html",
     "title": "Fascicoli inventory",
     "text": "| Fascicolo | Argomento | Pagine | Testo | |-----------|-----------|--------|-------| | 1 | ASSEMBLAGGIO DELLA TESTA, 1 | 5 | extractable | | 2 | ASSEMBLAGGIO DELLA TESTA, 2 | 4 | extractable | | 3 | ASSEMBLAGGIO DELLA TESTA, 3 | 5 | extractable | | 4 | ASSEMBLAGGIO DELLA TESTA, 4 | 5 | extractable | | 5 | ASSEMBLAGGIO DELLA TESTA, 5 | 4 | extractable | | 6 | ASSEMBLAGGIO DELLA TESTA, 6 | 6 | extractable | | 7 | SOUND FOLLOWER, 1 | 4 | extractable | | 8 | SOUND FOLLOWER, 2 | 3 | extractable | | 9 | SOUND FOLLOWER, 3 | 3 | extractable | | 10 | SOUND FOLLOWER, 4 | 4 | extractable | | 11 | SOUND FOLLOWER, 5 | 3 | extractable | | 12 | SOUND FOLLOWER, 6 | 3 | extractable | | 13 | SOUND FOLLOWER, 7 | 7 | extractable | | 14 | (no phase heading) | 5 | extractable | | 15 | Fascicolo 15 (pagine 01-12) | 12 | extractable | | 16 | SOUND FOLLOWER, 10 | 6 | extractable | | 17 | SOUND FOLLOWER, 11 | 6 | extractable | | 18 | MOTHERBOARD-VOICE, 2 | 3 | extractable | | 19 | MOTHERBOARD-VOICE, 3 | 4 | extractable | | 20 | (no phase heading) | 3 | extractable | | 21 | MOTHERBOARD-VOICE, 5 | 3 | extractable | | 22 | MOTHERBOARD-VOICE, 6 | 4 | extractable | | 23 | MOTHERBOARD-VOICE, 7 | 7 | extractable | | 24 | MOTHERBOARD-VOICE, 8 | 6 | extractable | | 25 | MOTHERBOARD-VOICE, 9 | 6 | extractable | | 26 | MOTHERBOARD-VOICE, 10 | 3 | extractable | | 27 | MOTHERBOARD-VOICE, 11 | 5 | extractable | | 28 | MOTHERBOARD INSTALLATION | 12 | extractable | | 29 | I PRIMI ELEMENTI DEL BACINO | 3 | partial (pages 14–16 only) | | 30 | MOTHERBOARD-VOICE, 14 | 4 | extractable | | 31 | (no phase heading) | 7 | extractable | | 32 | MOTHERBOARD-VOICE, 16 | 9 | extractable | | 33 | MOTHERBOARD-VOICE, 17 | 6 | extractable | | 34 | LOCOMOZIONE-BLUETOOTH, 1 | 3 | extractable | | 35 | (no phase heading) | 3 | extractable | | 36 | LOCOMOZIONE-BLUETOOTH, 3 | 3 | extractable | | 37 | LOCOMOZIONE-BLUETOOTH, 4 | 3 | extractable | | 38 | LOCOMOZIONE-BLUETOOTH, 5 | 6 | extractable | | 39 | LOCOMOZIONE-BLUETOOTH, 6 | 3 | extractable | | 40 | LOCOMOZIONE-BLUETOOTH, 7 | 3 | extractable | | 41 | LOCOMOZIONE-BLUETOOTH, 8 | 5 | extractable | | 42 | LOCOMOZIONE-BLUETOOTH, 9 | 6 | extractable | | 43 | (no phase heading) | 3 | extractable | | 44 | (no phase heading) | 3 | extractable | | 45 | (no phase heading) | 3 | extractable | | 46 | (no phase heading) | 3 | extractable | | 47 | (no phase heading) | 3 | extractable | | 48 | LOCOMOZIONE-BRAIN & VISION, 6 | 7 | extractable | | 49 | LOCOMOZIONE-BRAIN & VISION, 7 | 8 | extractable | | 50 | LOCOMOZIONE-BRAIN & VISION, 8 | 4 | extractable | | 51 | LOCOMOZIONE-BRAIN & VISION, 9 | 4 | extractable | | 52 | LOCOMOZIONE-BRAIN & VISION, 10 | 6 | extractable | | 53 | LOCOMOZIONE-BRAIN & VISION, 11 | 7 | extractable | | 54 | COLLAUDO DEL MODULO B&V, 1 | 6 | extractable | | 55 | COLLAUDO DEL MODULO B&V, 2 | 6 | extractable | | 56 | LOCOMOZIONE-NAVIGAZIONE, 3 | 3 | extractable | | 57 | LOCOMOZIONE-NAVIGAZIONE, 4 | 3 | extractable | | 58 | LOCOMOZIONE-NAVIGAZIONE, 5 | 3 | extractable | | 59 | LOCOMOZIONE-NAVIGAZIONE, 6 | 3 | extractable | | 60 | LOCOMOZIONE-NAVIGAZIONE, 7 | 3 | extractable | | 61 | LOCOMOZIONE-NAVIGAZIONE, 8 | 4 | extractable | | 62 | LOCOMOZIONE-NAVIGAZIONE, 9 | 3 | extractable | | 63 | LOCOMOZIONE-NAVIGAZIONE, 10 | 3 | extractable | | 64 | BREADBOARD, 1 | 3 | extractable | | 65 | BREADBOARD, 2 | 3 | extractable | | 66 | BREADBOARD, 3 | 7 | extractable | | 67 | BREADBOARD, 4 | 6 | extractable | | 68 | BRACCIA E HAND TOOL, 1 | 7 | extractable | | 69 | BRACCIA E HAND TOOL, 2 | 3 | extractable | | 70 | BRACCIA E HAND TOOL, 3 | 8 | extractable | | 71 | BRACCIA E HAND TOOL, 4 | 5 | extractable | | 72 | BRACCIA E HAND TOOL, 5 | 8 | extractable | | 73 | BRACCIA E HAND TOOL, 6 | 7 | extractable | | 74 | BRACCIA E HAND TOOL, 7 | 3 | extractable | | 75 | BRACCIA E HAND TOOL, 8 | 4 | extractable |",
@@ -4626,7 +4706,7 @@
   {
     "page": "sources.html",
     "title": "F. win.adrirobot.it fascicoli collection",
-    "text": "23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried. Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with pypdf; every one yielded extractable text (0 image-only). The resulting component list is in docs/research/bom.md: 297 component rows across 68 of the 72 fascicoli, with phase, fascicolo number and source [23] for each row. No part number is stated in any fascicolo we read.",
+    "text": "23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried. Foreign editions of the same partwork are documented in research/edizioni-estere.md. Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with pypdf; every one yielded extractable text (0 image-only). The resulting component list is in docs/research/bom.md: 297 component rows across 68 of the 72 fascicoli, with phase, fascicolo number and source [23] for each row. No part number is stated in any fascicolo we read.",
     "anchor": "f-winadrirobotit-fascicoli-collection",
     "area": "ricerca",
     "page_title": "Sources"
@@ -4802,7 +4882,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 91. - Sections in the client-side search index: 650. - Internal relative links checked: 1202; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 358; without source (senza fonte): 35. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 92. - Sections in the client-side search index: 660. - Internal relative links checked: 1203; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 358; without source (senza fonte): 36. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

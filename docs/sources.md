@@ -53,6 +53,8 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried.
 
+Foreign editions of the same partwork are documented in [research/edizioni-estere.md](research/edizioni-estere.md).
+
 Text extraction follow-up (2026-12-06): all 72 hosted PDFs were parsed with `pypdf`; every one yielded extractable text (0 image-only). The resulting component list is in [docs/research/bom.md](research/bom.md): 297 component rows across 68 of the 72 fascicoli, with phase, fascicolo number and source [23] for each row. No part number is stated in any fascicolo we read.
 
 ## H. Communication module (LMX9830)
