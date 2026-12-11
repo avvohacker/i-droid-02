@@ -32,7 +32,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 - Up to 10 recordable messages of 16 seconds [fonte](../measures.json#F43-001) each [2][3].
 - Batteries: 8 cells [fonte](../measures.json#F11-004) (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V [fonte](../measures.json#F06-004) each (4.5 V [fonte](../measures.json#F23-002) electronics, 7.5 V [fonte](../measures.json#F23-003) motors), about 4 hours autonomy [2][3][24].
 
-See also the [citation audit](citation-audit.html) of the hardware pages.
+See also the [citation audit](citation-audit.html) and the [held-texts inventory](held-texts.html) of the hardware pages.
 
 ## What we do not know yet
 
