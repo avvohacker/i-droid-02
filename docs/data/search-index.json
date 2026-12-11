@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 94 | | Sections in the search index | 676 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1271 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 94 | | Sections in the search index | 677 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1271 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3897,6 +3897,14 @@
   },
   {
     "page": "research/held-texts.html",
+    "title": "3.3 Attempt to obtain page text for fascicoli 11, 14, 23",
+    "text": "I looked on disk for the pages of fascicoli 11, 14 and 23. What the repository holds for each is only the structured card (docs/data/fascicoli/NN.json). The card records a remote PDF URL (http://win.adrirobot.it/...) and a text layer, but the PDF itself is not on disk, and there are no page images, no OCR files and no transcriptions. Nothing was fetched from outside the repository this turn. So no pages could be read and no text file was produced for any of the three fascicoli. The eighteen (a) statements stay absent, and that absence is unproven, not proven: it says only that the card does not carry them, not that the fascicolo does not. Verdicts unchanged: confirmed 0, card-only 0, absent 18.",
+    "anchor": "33-attempt-to-obtain-page-text-for-fascicoli-11-14-23",
+    "area": "ricerca",
+    "page_title": "Held texts"
+  },
+  {
+    "page": "research/held-texts.html",
     "title": "4. Totals",
     "text": "Open statements: (a) 18, (b) 0, (c) 32. Open names: (a) 0, (b) 0, (c) 25. The big problem is not missing fascicoli (zero of them): it is that the held text is a summary-level extract, so the page cannot be pinned for the (a) statements, and the (c) items are not from a fascicolo at all.",
     "anchor": "4-totals",
@@ -5010,7 +5018,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 94. - Sections in the client-side search index: 676. - Internal relative links checked: 1271; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 94. - Sections in the client-side search index: 677. - Internal relative links checked: 1271; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 389; without source (senza fonte): 37. - Hosted fascicoli: 72 of 75 (75-issues reading) (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

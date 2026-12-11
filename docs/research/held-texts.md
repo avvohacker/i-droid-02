@@ -235,6 +235,14 @@ Fascicoli 11, 14 and 23 have no text form at all: only the structured card.
 
 Verdicts: confirmed 0, card-only 0, absent 18.
 
+## 3.3 Attempt to obtain page text for fascicoli 11, 14, 23
+
+I looked on disk for the pages of fascicoli 11, 14 and 23. What the repository holds for each is only the structured card (docs/data/fascicoli/NN.json). The card records a remote PDF URL (http://win.adrirobot.it/...) and a text layer, but the PDF itself is not on disk, and there are no page images, no OCR files and no transcriptions. Nothing was fetched from outside the repository this turn.
+
+So no pages could be read and no text file was produced for any of the three fascicoli. The eighteen (a) statements stay `absent`, and that absence is unproven, not proven: it says only that the card does not carry them, not that the fascicolo does not.
+
+Verdicts unchanged: confirmed 0, card-only 0, absent 18.
+
 ## 4. Totals
 
 Open statements: (a) 18, (b) 0, (c) 32.
