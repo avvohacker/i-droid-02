@@ -51,7 +51,7 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 ## F. win.adrirobot.it fascicoli collection
 
-23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried.
+23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by us on 2026-12-06; 72 of 75 files returned HTTP 200, issues 15, 28, and 29 returned HTTP 404 under every filename pattern we tried. Issues 15, 28 and 29 were later found hosted under different filename patterns and saved under `sources/scans/` (see `docs/research/edizioni-estere.md`).
 
 Foreign editions of the same partwork are documented in [research/edizioni-estere.md](research/edizioni-estere.md).
 

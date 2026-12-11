@@ -35,7 +35,7 @@ Source marks are generated from the measures register (`measures.json`); a measu
 - We have not verified any of the reported fixes on hardware.
 - We do not know which fascicoli contain spare parts or replacements.
 - Replacement criteria for aged parts are documented in [repairs/replacements.md](../repairs/replacements.html) and [repairs/parts.json](../repairs/parts.json). Component-level electrical values are not stated in the fascicoli.
-- Issues 15, 28, and 29 of the 75 fascicoli (75-issues reading) are not hosted at win.adrirobot.it under any filename pattern we tried (HTTP 404); their subjects are unknown to us [23].
+- Issues 15, 28 and 29 of the 75 fascicoli (75-issues reading) were not hosted at win.adrirobot.it under any filename pattern we tried at the time of the first harvest (HTTP 404); they are now hosted and saved under `sources/scans/` with extractable text [23].
 
 ## Community fixes and modifications (level L4)
 

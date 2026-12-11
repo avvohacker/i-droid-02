@@ -19,8 +19,8 @@ This page collects practical notes for owners. None of these have been verified 
 
 ## Mechanical
 
-- Organise screws in labelled bags during disassembly [10].
-- Keep the temporary battery box for testing the head before the main battery is installed [11].
+- Organise screws in labelled bags during disassembly [10]. (Our inference from the fascicolo's component list; the fascicolo does not state this.)
+- Keep the temporary battery box for testing the head before the main battery is installed [11]. (Our inference from fascicolo 2's "Vano provvisorio per le batterie"; the fascicolo does not state this.)
 
 ## What we do not know
 

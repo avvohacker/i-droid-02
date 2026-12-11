@@ -413,7 +413,7 @@ These are the hand tools that the fascicoli themselves list as supplied items. T
 
 ## Discrepancies and gaps
 
-1. **Dead fascicoli.** Issues 15, 28 and 29 are not hosted at win.adrirobot.it under any filename pattern we tried (HTTP 404). Their subjects and component lists are unknown to us; they are excluded from the table above.
+1. **Previously dead fascicoli.** Issues 15, 28 and 29 were not hosted at win.adrirobot.it under any filename pattern we tried at the time of the first harvest (HTTP 404). They are now hosted and saved under `sources/scans/15/`, `sources/scans/28/` and `sources/scans/29/` (fascicoli 15, 28 and 29, with extractable text). Their subjects and component lists are now known; they remain excluded from the table above because the table was built from the first harvest.
 2. **No component list.** Issues 54 and 55 are testing/software fascicoli and list no components. Issues 47 and 53 describe a single component in prose (the Brain & Vision board and the CMOS camera) without a numbered list; both are included as one row each.
 3. **No phase heading printed.** Issues 14, 20, 31, 35, 43, 44, 45, 46, 47 and 53 carry no phase heading on the first page we read; their phase column says "(no phase heading printed)".
 4. **Possible contradiction: battery size.** The hardware overview taken from RoboTech's lecture material says 8 AAA cells [2][3], while fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size; the cell size is not stated in the fascicoli. Resolved in favour of AA by direct owner observation (L0, source [24]); level L2's AAA value is retained as RoboTech's data.

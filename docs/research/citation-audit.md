@@ -136,6 +136,20 @@ The RoboTech lecture slides are now held in this repository: `sources/outside/ro
 - `hardware/power.md` (old line 33): deleted.
 - `hardware/power.md` (old line 39): deleted.
 
+## Other pages
+
+Audit of pages outside `docs/hardware/` (2026-12-11). For each sentence that cites a held source: the cited passage was located in the held file and quoted; where the held file prints nothing of the kind the sentence was deleted; where the sentence is our reasoning it is marked as our inference.
+
+- `docs/research/restoration.md`: held-source sentences 2 (organise screws [10], keep temporary battery box [11]); stand 0; inference 2 (both are our advice, not statements in the fascicoli); deleted 0.
+- `docs/software.md`: held-source sentences 16 ("What the fascicoli say", each with fascicolo and page); stand 16; inference 6 ("Running it today" section, marked as our assessment); deleted 0.
+- `docs/research/bom.md`: held-source sentences 3 (battery size, microphone count, motor part numbers); stand 3; inference 6 (extraction-result counts, derived by us); deleted 0 (1 statement corrected: issues 15, 28, 29 are now hosted and saved).
+- `docs/research/components.md`: held-source sentences 23 (RoboTech slides [2][3]); stand 23 (verified against the held slide decks); inference 0; deleted 0.
+- `docs/research/overview.md`: held-source sentences 17 (RoboTech slides [2][3]); stand 17; inference 0; deleted 0.
+- `docs/research/known-issues.md`: held-source sentences 4 (battery size, screw work area, issues 15/28/29); stand 4; inference 0 (community items already marked level L4); deleted 0 (1 statement corrected: issues 15, 28, 29 are now hosted and saved).
+- `docs/methodology.md`: held-source sentences 2 (battery cell size, microphone count); stand 2; inference 0; deleted 0.
+
+Worst page: `docs/research/restoration.md` (0 of 2 held-source sentences stand as source statements; both are our advice).
+
 ## Component names: Italian original
 
 25 component names were checked against the held fascicolo text. None carries the Italian original, because the held text (the JSON cards under `docs/data/fascicoli/`) does not print an Italian wording in parentheses for any of these names. Each name is therefore left as it is and marked below.
