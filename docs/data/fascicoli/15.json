@@ -1,14 +1,154 @@
 {
   "version": 1,
   "fascicolo": 15,
-  "title": "Fascicolo 15 (pagine 01-12)",
+  "title": "SOUND FOLLOWER, 9",
   "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf",
   "pages_printed": "05-16",
   "page_count": 12,
-  "sections": [],
-  "components": [],
+  "sections": [
+    {
+      "page": 5,
+      "title": "MONTAGGIO DEL SOUND FOLLOWER — introduzione; scheda del modulo Head Controller – Sound Follower"
+    },
+    {
+      "page": 6,
+      "title": "MONTAGGIO DELLA TESTA — preparazione testa, rimozione collegamenti esistenti"
+    },
+    {
+      "page": 7,
+      "title": "MONTAGGIO DEL SOUND FOLLOWER — scollegamento cavetti dalla scheda con circuito stampato"
+    },
+    {
+      "page": 8,
+      "title": "MONTAGGIO COLLEGAMENTI — cavetti arancione e blu (fascicolo 14), collegamento a POWER e PULSE"
+    },
+    {
+      "page": 9,
+      "title": "MONTAGGIO DEL SOUND FOLLOWER — identificazione connettori sulla scheda Sound Follower (15 connettori, 14 usati, 1 BUS libero)"
+    },
+    {
+      "page": 10,
+      "title": "MONTAGGIO DEL SOUND FOLLOWER — collegamenti pulse e power"
+    },
+    {
+      "page": 11,
+      "title": "MONTAGGIO DEL SOUND FOLLOWER — collegamento led occhi, encoder alto/basso, led orecchie"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO IL SUPPORTO DELLA SCHEDA — supporto del Sound Follower (fascicolo 10), posizionamento sui supporti della testa"
+    },
+    {
+      "page": 13,
+      "title": "MONTAGGIO COLLEGAMENTI ESTERNI — encoder destra/sinistra, motore destra/sinistra, alimentazione"
+    },
+    {
+      "page": 14,
+      "title": "MONTAGGIO IL MICROFONO POSTERIORE — chiusura testa, controllo connettori"
+    },
+    {
+      "page": 15,
+      "title": "MONTAGGIO COLLEGAMENTI ESTERNI (CONTINUA) — posizionamento scheda sul supporto, microfono posteriore"
+    },
+    {
+      "page": 16,
+      "title": "MONTAGGIO IL MICROFONO POSTERIORE — completamento, richiusura testa"
+    }
+  ],
+  "components": [
+    {
+      "name": "Scheda del modulo Head Controller – Sound Follower",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavi arancio, blu e nero",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Supporto della scatola-motore",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Supporto per il modulo Sound Follower (fascicolo 10)",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavetto blu del connettore PULSE della scheda del sensore di sfioramento",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Cavo del motore di movimento alto/basso",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Microfoni degli occhi destro e sinistro",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Circuito per l'encoder del movimento alto/basso",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Led delle orecchie",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Motore di movimento destra/sinistra",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Cavo di alimentazione dal marsupio",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Microfono posteriore",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Encoder di movimento alto/basso",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Encoder di movimento destra/sinistra",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Led orecchio destro",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Led orecchio sinistro",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Cavo da connettore POWER",
+      "code": null,
+      "page": 9
+    },
+    {
+      "name": "Scatola del motore di movimento destra/sinistra (assemblata in precedenza)",
+      "code": null,
+      "page": 13
+    }
+  ],
   "measurements": [],
-  "summary": "PDF extracted with pypdf: Italian assembly instructions for Sound Follower module (9 pages), references fascicoli 6 and 10, component lists. 12 pages total. No numeric measurements with units (cm, mm, m, kg, g, fori, viti) found — contains assembly steps, component counts, and connector descriptions instead. Text layer present.",
+  "summary": "Assembly instructions for the Sound Follower module (head controller). Page 5: introduction — the attached Sound Follower board controls head movements and eye/ear LEDs, uses three microphones for sound localization. References fascicoli 6 (printed circuit board), 10 (support for Sound Follower module), and 14 (orange and blue cables). Page 6: head preparation — disconnect all cables from the existing board except the yellow touch-sensor cable (SENSOR connector); remove four screws holding the two head halves. Page 7: careful cable disconnection procedure with oscillating motion; re-use only PULSE and POWER connectors. Page 8: orange and blue cables from fascicolo 14 connected to POWER and PULSE. Page 9: connector identification — 15 connectors total, 14 used, 1 BUS left free for future use. Page 10: pulse and power connection details. Page 11: eye LEDs, up/down encoder, ear LEDs connected; five connectors remain free (four for immediate use, one BUS for future). Page 12: support installation on head supports. Page 13: external connections — encoder and motor cables through cable pass-through, power cable. Page 14: rear microphone connection, head closure. Page 15: board positioning on support brackets, final connections. Page 16: completion, head closure with four screws. No numeric measurements with units (cm, mm, m, kg, g) found — contains assembly steps, component counts, and connector descriptions instead. Text layer present.",
   "bytes": 2436205,
   "sha256": "3f7dda07aa655207f6cfc951fc090ad310e3c4eda475a55d7219ebfbdeeab1bc",
   "http_status": 200,

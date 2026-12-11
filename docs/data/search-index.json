@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 91 | | Sections in the search index | 649 | | Structured fascicolo cards | 75 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1195 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 91 | | Sections in the search index | 650 | | Structured fascicolo cards | 75 | | Measurements with value, unit and page | 194 | | Measurements compared by the control | 267 | | Citations total | 224 | | Citations verified | 224 | | Internal relative links checked | 1202 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-07 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3288,6 +3288,14 @@
     "page_title": "Fascicoli index"
   },
   {
+    "page": "research/fascicoli.html",
+    "title": "Disagreement register",
+    "text": "- **Fascicolo 29**: The cover/title announces \"Ruote e alberi\" (wheels and shafts), but the readable text (pages 14–16) describes \"I PRIMI ELEMENTI DEL BACINO\" (the first elements of the pelvis/hip gearbox: five gear wheels, two shafts, etc.). The cover JPG lists \"29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006\". The full 12-page scan is not hosted. Recorded as-is; not resolved. (See also docs/research/sources-wanted.md.) - **Fascicolo 28**: The issue title is \"MOTHERBOARD-VOICE, 12\" and pages 5–13 describe \"MONTAGGIO DELLA MOTHERBOARD\" (Motherboard installation in the torso). However, pages 14–16 describe \"I PRIMI ELEMENTI DEL BACINO\" (pelvis/hip gearbox components: gear wheels 1–7, shafts). The same heading \"I PRIMI ELEMENTI DEL BACINO\" appears in fascicolo 29's readable text. Whether fascicolo 28's pages 14–16 are a preview of fascicolo 29's content, a reprint, or an error in the original publication is not determinable from the available text. Recorded as-is; not resolved.",
+    "anchor": "disagreement-register",
+    "area": "ricerca",
+    "page_title": "Fascicoli index"
+  },
+  {
     "page": "research/gaps/bus-addresses-timing.html",
     "title": "Gap: bus addresses and timing",
     "text": "Gap: bus addresses and timing",
@@ -4794,7 +4802,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 91. - Sections in the client-side search index: 649. - Internal relative links checked: 1202; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 358; without source (senza fonte): 35. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
+    "text": "- Markdown pages under docs/: 91. - Sections in the client-side search index: 650. - Internal relative links checked: 1202; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 expected; 72 marked read. - Measurements with a numeric value, unit and page: 194. - Measures with source (fonte): 358; without source (senza fonte): 35. - Hosted fascicoli: 72 of 75 (issues 15, 28 and 29 are not hosted).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

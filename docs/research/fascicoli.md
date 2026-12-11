@@ -134,3 +134,8 @@ No issues remain classified as dead links at win.adrirobot.it. Fascicolo 15 and 
 - All three issues are now tracked in the hosted collection with their correct status. Their subjects, attached parts and component lists are now known (level L1 is no longer silent).
 - The parts of the robot that these issues cover are now identified from the surviving fascicoli; the missing subjects have been resolved.
 - A monthly workflow (`.github/workflows/check-dead-fascicoli.yml`) re-tries the known URLs and opens an issue if any of them returns HTTP 200 (currently all return 200 for the patterns tried).
+
+## Disagreement register
+
+- **Fascicolo 29**: The cover/title announces "Ruote e alberi" (wheels and shafts), but the readable text (pages 14–16) describes "I PRIMI ELEMENTI DEL BACINO" (the first elements of the pelvis/hip gearbox: five gear wheels, two shafts, etc.). The cover JPG lists "29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006". The full 12-page scan is not hosted. Recorded as-is; not resolved. (See also `docs/research/sources-wanted.md`.)
+- **Fascicolo 28**: The issue title is "MOTHERBOARD-VOICE, 12" and pages 5–13 describe "MONTAGGIO DELLA MOTHERBOARD" (Motherboard installation in the torso). However, pages 14–16 describe "I PRIMI ELEMENTI DEL BACINO" (pelvis/hip gearbox components: gear wheels 1–7, shafts). The same heading "I PRIMI ELEMENTI DEL BACINO" appears in fascicolo 29's readable text. Whether fascicolo 28's pages 14–16 are a preview of fascicolo 29's content, a reprint, or an error in the original publication is not determinable from the available text. Recorded as-is; not resolved.

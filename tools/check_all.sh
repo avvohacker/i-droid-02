@@ -16,6 +16,11 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# Prefer the virtual environment Python when available (local dev)
+if [[ -x /tmp/v/bin/python3 ]]; then
+    export PATH="/tmp/v/bin:$PATH"
+fi
+
 WORKFLOW=".github/workflows/pages.yml"
 FIX=0
 DEPLOY=0

@@ -12,7 +12,7 @@ Counts grow only when a source is actually checked and recorded; absence from a 
 | Metric | Value |
 |---|---:|
 | Site pages (Markdown under docs/) | 91 |
-| Sections in the search index | 649 |
+| Sections in the search index | 650 |
 | Structured fascicolo cards | 75 |
 | Measurements with value, unit and page | 194 |
 | Measurements compared by the control | 267 |

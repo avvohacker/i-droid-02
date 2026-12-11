@@ -1,16 +1,156 @@
 {
   "version": 1,
   "fascicolo": 28,
-  "title": "MOTHERBOARD INSTALLATION",
-  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_*.pdf",
-  "pages_printed": "*.pdf",
-  "page_count": 1,
-  "sections": [],
-  "components": [],
+  "title": "MOTHERBOARD-VOICE, 12",
+  "url": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf",
+  "pages_printed": "05-16",
+  "page_count": 12,
+  "sections": [
+    {
+      "page": 5,
+      "title": "MONTAGGIO DELLA MOTHERBOARD — introduzione; scheda madre al centro del torso"
+    },
+    {
+      "page": 6,
+      "title": "MONTAGGIO COLLEGAMENTI SUL RETRO — cavi per Arms, Bluetooth, Voice"
+    },
+    {
+      "page": 7,
+      "title": "MONTAGGIO COLLEGAMENTI SUL RETRO (CONTINUA) — cavo a sei fili blu (fascicolo 24) per Motherboard-Bluetooth; montaggio della Motherboard sul supporto"
+    },
+    {
+      "page": 8,
+      "title": "MONTAGGIO COLLEGAMENTI FRONTALI — alimentazione, cavi fascicolo 27, display LCD, tastiera"
+    },
+    {
+      "page": 9,
+      "title": "MONTAGGIO COLLEGAMENTI FRONTALI (CONTINUA) — cavi a due e tre fili, connettori BUS e HEAD"
+    },
+    {
+      "page": 10,
+      "title": "MONTAGGIO DELLA MOTHERBOARD — collegamenti con Sound Follower: VIN, BUS, HEAD"
+    },
+    {
+      "page": 11,
+      "title": "MONTAGGIO COLLEGAMENTI ESTERNI (CONTINUA) — riposizionamento scheda Sound Follower, chiusura testa"
+    },
+    {
+      "page": 12,
+      "title": "MONTAGGIO DELLA MOTHERBOARD — completamento installazione"
+    },
+    {
+      "page": 13,
+      "title": "COLLAUDO DEI LED — procedura di test dei LED (verdi, rossi, gialli, azzurri)"
+    },
+    {
+      "page": 14,
+      "title": "DATI DELLA SCATOLA DEL MOTORE DEL BACINO — descrizione meccanica, dieci elementi di trasmissione"
+    },
+    {
+      "page": 15,
+      "title": "I PRIMI ELEMENTI DEL BACINO — componenti 1-7 (ruote dentate, alberi)"
+    },
+    {
+      "page": 16,
+      "title": "I PRIMI ELEMENTI DEL BACINO — conferma visiva dei componenti"
+    }
+  ],
+  "components": [
+    {
+      "name": "Scheda elettronica Motherboard ('madre')",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Supporto per Motherboard (fascicolo 25)",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavi a sei fili bianchi (fascicolo 26)",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavo a sei fili blu (fascicolo 24)",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavi a tre fili (fascicolo 27)",
+      "code": null,
+      "page": 5
+    },
+    {
+      "name": "Cavo a sei fili blu per collegamento Motherboard-Bluetooth (fascicolo 24)",
+      "code": null,
+      "page": 7
+    },
+    {
+      "name": "Cavo di alimentazione a tre fili (guaina nera)",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Cavo del display a 16 fili",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Cavo della tastiera a quattro fili",
+      "code": null,
+      "page": 8
+    },
+    {
+      "name": "Cavo a due fili bianchi (connessione BUS)",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Cavo a tre fili bianchi (connessione HEAD/VIN)",
+      "code": null,
+      "page": 10
+    },
+    {
+      "name": "Ruota con numero 1",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Ruota con numero 2",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Ruota con numero 3",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Albero con due ruote dentate (con numero 4)",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Albero con vite senza fine e puleggia",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Ruota con numero 5",
+      "code": null,
+      "page": 15
+    },
+    {
+      "name": "Ruota con numero 7",
+      "code": null,
+      "page": 15
+    }
+  ],
   "measurements": [],
-  "summary": "Argomento noto dall'indice: scheda madre. Fonte: riga indice presentazione win.adrirobot.it. Testo non disponibile: copia scansita non accessibile.",
-  "bytes": 1234,
-  "sha256": "placeholder",
-  "http_status": 404,
-  "text_layer": false
+  "summary": "Assembly instructions for the Motherboard installation. Page 5: introduction — the Motherboard is the central 'heart' of the robot's electronic system, located in the center of the torso; it controls the Sound Follower module, display and keyboard. References fascicoli 25 (support), 24 (six-wire blue cable), 26 (six-wire white cables), 27 (three-wire cables). Page 6: rear connections — three connectors for Arms, Bluetooth and Voice modules. Page 7: Bluetooth connection via six-wire blue cable (fascicolo 24); Motherboard mounting on motor box supports with 3x8 mm screws. Page 8: frontal connections — power cable (three wires, black sheath) to BATTERY connector; two cables from fascicolo 27; 16-wire display cable to LCD; four-wire keyboard cable to KEY. Page 9: two-wire cable to BUS, three-wire cable to HEAD; verification of all connections. Page 10: external connections with Sound Follower — VIN cable disconnection, two-wire white cable through head cable pass-through to BUS connector on Sound Follower, three-wire white cable to VIN connector on Sound Follower. Page 11: reposition Sound Follower, close head with four screws. Page 12: completion of Motherboard installation. Page 13: LED test procedure (Macro Leds function) — green, red, yellow, blue LEDs sequence. Page 14: pelvis motor box description — ten transmission elements (gear wheels, shafts, belt), optical encoder, high load position. Page 15: pelvis elements 1-7 (five gear wheels, two shafts); note that element 6 is attached to a future fascicolo. Note: the 'Motherboard-Voice' phase will resume in a few fascicoli when the Voice module board is provided. No numeric measurements with units (cm, mm, m, kg, g) found — contains assembly steps, component counts, and connector descriptions instead. Text layer present. DISAGREEMENT REGISTER: The issue title on the cover suggests 'Ruote e alberi' (wheels and shafts), but the actual text on pages 14-16 describes 'I PRIMI ELEMENTI DEL BACINO' (the first elements of the pelvis/hip gearbox). The cover JPG lists '29 … 1. Ruota con numero 1 … 7. Ruota con numero 7 | 08/03/2006'. The full 12-page scan is not hosted; only pages 14-16 are available.",
+  "bytes": null,
+  "sha256": null,
+  "http_status": 200,
+  "text_layer": true
 }
