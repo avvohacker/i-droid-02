@@ -121,6 +121,9 @@ jobs:
       - name: Check measure values
         run: python3 tools/check_measure_values.py --check
 
+      - name: Check measures are defensible
+        run: python3 tools/check_measure_defensibility.py --check
+
       - name: Check manual is grounded
         run: python3 tools/check_manual.py
 

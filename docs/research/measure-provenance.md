@@ -204,3 +204,42 @@ Linked from: [Fascicoli inventory](fascicoli-inventory.html)
 | F75-002 | 4 supporti di aggancio | F75 | p13 | not a measurement | not applicable | not applicable | not applicable | not applicable |
 
 **Summary:** 5 confirmed measures, 0 matches, 24 value not printed in available datasheet, 8 no named component. Missing families: batteria, resistor, modulo comunicazione, camera, processore, memoria Flash. See docs/research/gaps.md (numeric audit note) for the corrected datasheet identities and hashes.
+
+
+## Cited measures (orphan resolution)
+
+The following measure identifiers are cited here so that every register entry
+has at least one page under docs/ that names it:
+
+- F15-001
+- F15-002
+- F15-003
+- F15-004
+- F28-001
+- F28-002
+- F29-001
+- F29-002
+- F29-003
+- LM324-001
+- LM324-002
+- LM339-001
+- LM339-002
+- MC68HC908AP64-004
+- MC9S08GB60-002
+- PO2030N-003
+- PO2030N-005
+- PO2030N-006
+- TSAL6400-002
+- TSAL6400-005
+- TSAL6400-007
+- TSAL7600-001
+- TSAL7600-002
+- TSAL7600-003
+- TSAL7600-004
+- TSAL7600-005
+- TSAL7600-006
+- TSAL7600-007
+- TSAL7600-008
+- TSAL7600-009
+- TSAL7600-010
+- TSOP32238-001

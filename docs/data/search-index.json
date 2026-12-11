@@ -1538,7 +1538,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 97 | | Sections in the search index | 711 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 276 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1276 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 97 | | Sections in the search index | 712 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 276 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1276 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -4216,6 +4216,14 @@
     "page_title": "Measure provenance"
   },
   {
+    "page": "research/measure-provenance.html",
+    "title": "Cited measures (orphan resolution)",
+    "text": "The following measure identifiers are cited here so that every register entry has at least one page under docs/ that names it: - F15-001 - F15-002 - F15-003 - F15-004 - F28-001 - F28-002 - F29-001 - F29-002 - F29-003 - LM324-001 - LM324-002 - LM339-001 - LM339-002 - MC68HC908AP64-004 - MC9S08GB60-002 - PO2030N-003 - PO2030N-005 - PO2030N-006 - TSAL6400-002 - TSAL6400-005 - TSAL6400-007 - TSAL7600-001 - TSAL7600-002 - TSAL7600-003 - TSAL7600-004 - TSAL7600-005 - TSAL7600-006 - TSAL7600-007 - TSAL7600-008 - TSAL7600-009 - TSAL7600-010 - TSOP32238-001",
+    "anchor": "cited-measures-orphan-resolution",
+    "area": "ricerca",
+    "page_title": "Measure provenance"
+  },
+  {
     "page": "research/numeric-audit.html",
     "title": "Numeric audit of `docs/hardware/`",
     "text": "This page records the verification of every numeric claim in docs/hardware/ (module pages and power.md) that attributes a value to an external, downloadable document (fascicolo PDF, RoboTech lecture slide, manufacturer datasheet). It implements the audit requested for the repository.",
@@ -5266,7 +5274,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 97. - Sections in the client-side search index: 711. - Internal relative links checked: 1276; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 391; without source (senza fonte): 43. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 97. - Sections in the client-side search index: 712. - Internal relative links checked: 1276; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 391; without source (senza fonte): 43. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

@@ -15,7 +15,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F01-002",
@@ -31,7 +34,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F01-003",
@@ -47,7 +53,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F01-004",
@@ -63,7 +72,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F01-005",
@@ -79,7 +91,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F01-006",
@@ -95,7 +110,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F02-001",
@@ -111,7 +129,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F02-002",
@@ -127,7 +148,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F02-003",
@@ -143,7 +167,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F03-001",
@@ -159,7 +186,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F03-002",
@@ -175,7 +205,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F04-001",
@@ -191,7 +224,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F05-001",
@@ -207,7 +243,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F06-001",
@@ -223,7 +262,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F06-002",
@@ -239,7 +281,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F06-003",
@@ -255,7 +300,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F06-004",
@@ -271,7 +319,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F06-005",
@@ -287,7 +338,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F09-001",
@@ -303,7 +357,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F09-002",
@@ -319,7 +376,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F09-003",
@@ -335,7 +395,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F10-001",
@@ -351,7 +414,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F10-002",
@@ -367,7 +433,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F10-003",
@@ -383,7 +452,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F11-001",
@@ -399,7 +471,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F11-002",
@@ -415,7 +490,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F11-003",
@@ -431,7 +509,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F11-004",
@@ -447,7 +528,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F12-001",
@@ -463,7 +547,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F12-002",
@@ -479,7 +566,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F12-003",
@@ -495,7 +585,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F12-004",
@@ -511,7 +604,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F12-005",
@@ -527,7 +623,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F13-001",
@@ -543,7 +642,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F13-002",
@@ -559,7 +661,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F13-003",
@@ -575,7 +680,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F13-004",
@@ -591,7 +699,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-001",
@@ -607,7 +718,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-002",
@@ -623,7 +737,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-003",
@@ -639,7 +756,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-004",
@@ -655,7 +775,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-005",
@@ -671,7 +794,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-006",
@@ -687,7 +813,10 @@
       "datasheet_unit": "MHz",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-007",
@@ -703,7 +832,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-008",
@@ -719,7 +851,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-009",
@@ -735,7 +870,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-010",
@@ -751,7 +889,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-011",
@@ -767,7 +908,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-012",
@@ -783,7 +927,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-013",
@@ -799,7 +946,10 @@
       "datasheet_unit": "approx. 30 m in open field",
       "datasheet_verdict": "different-quantity",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-014",
@@ -815,7 +965,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-015",
@@ -831,7 +984,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-016",
@@ -847,7 +1003,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-017",
@@ -863,7 +1022,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F14-018",
@@ -879,7 +1041,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F15-001",
@@ -895,7 +1060,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F15-002",
@@ -911,7 +1079,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F15-003",
@@ -927,7 +1098,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F15-004",
@@ -943,7 +1117,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F16-001",
@@ -959,7 +1136,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F16-002",
@@ -975,7 +1155,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F16-003",
@@ -991,7 +1174,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F16-004",
@@ -1007,7 +1193,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F17-001",
@@ -1023,7 +1212,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F17-002",
@@ -1039,7 +1231,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F17-003",
@@ -1055,7 +1250,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F17-004",
@@ -1071,7 +1269,10 @@
       "datasheet_unit": "KB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F17-005",
@@ -1087,7 +1288,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F18-001",
@@ -1103,7 +1307,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F19-001",
@@ -1119,7 +1326,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F19-002",
@@ -1135,7 +1345,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F19-003",
@@ -1151,7 +1364,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F19-004",
@@ -1167,7 +1383,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F20-001",
@@ -1183,7 +1402,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F22-001",
@@ -1199,7 +1421,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F22-002",
@@ -1215,7 +1440,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F22-003",
@@ -1231,7 +1459,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F22-004",
@@ -1247,7 +1478,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-001",
@@ -1263,7 +1497,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-002",
@@ -1279,7 +1516,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-003",
@@ -1295,7 +1535,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-004",
@@ -1311,7 +1554,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-005",
@@ -1327,7 +1573,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-006",
@@ -1343,7 +1592,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F23-007",
@@ -1359,7 +1611,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F24-001",
@@ -1375,7 +1630,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F24-002",
@@ -1391,7 +1649,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F24-003",
@@ -1407,7 +1668,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F25-001",
@@ -1423,7 +1687,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F25-002",
@@ -1439,7 +1706,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F25-003",
@@ -1455,7 +1725,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F25-004",
@@ -1471,7 +1744,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F25-005",
@@ -1487,7 +1763,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F26-001",
@@ -1503,7 +1782,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F26-002",
@@ -1519,7 +1801,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F26-003",
@@ -1535,7 +1820,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F27-001",
@@ -1551,7 +1839,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F27-002",
@@ -1567,7 +1858,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F28-001",
@@ -1583,7 +1877,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F28-002",
@@ -1599,7 +1896,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F29-001",
@@ -1615,7 +1915,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F29-002",
@@ -1631,7 +1934,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F29-003",
@@ -1647,7 +1953,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F31-001",
@@ -1663,7 +1972,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F32-001",
@@ -1679,7 +1991,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F32-002",
@@ -1695,7 +2010,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F32-003",
@@ -1711,7 +2029,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F33-001",
@@ -1727,7 +2048,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F34-001",
@@ -1743,7 +2067,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F34-002",
@@ -1759,7 +2086,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F34-003",
@@ -1775,7 +2105,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F35-001",
@@ -1791,7 +2124,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F36-001",
@@ -1807,7 +2143,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F36-002",
@@ -1823,7 +2162,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F37-001",
@@ -1839,7 +2181,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F38-001",
@@ -1855,7 +2200,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F38-002",
@@ -1871,7 +2219,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F39-001",
@@ -1887,7 +2238,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F40-001",
@@ -1903,7 +2257,10 @@
       "datasheet_unit": "GHz ISM band",
       "datasheet_verdict": "conflict",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F40-002",
@@ -1919,7 +2276,10 @@
       "datasheet_unit": "channels",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F40-003",
@@ -1935,7 +2295,10 @@
       "datasheet_unit": "class 2 operation (no range in metres stated)",
       "datasheet_verdict": "different-quantity",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F40-004",
@@ -1951,7 +2314,10 @@
       "datasheet_unit": "kbps RFComm max.",
       "datasheet_verdict": "conflict",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F43-001",
@@ -1967,7 +2333,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F44-001",
@@ -1983,7 +2352,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F45-001",
@@ -1999,7 +2371,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-001",
@@ -2015,7 +2390,10 @@
       "datasheet_unit": "pixels",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-002",
@@ -2031,7 +2409,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-003",
@@ -2047,7 +2428,10 @@
       "datasheet_unit": "um",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-004",
@@ -2063,7 +2447,10 @@
       "datasheet_unit": "fps",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-005",
@@ -2079,7 +2466,10 @@
       "datasheet_unit": "MHz",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-006",
@@ -2095,7 +2485,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-007",
@@ -2111,7 +2504,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-008",
@@ -2127,7 +2523,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-009",
@@ -2143,7 +2542,10 @@
       "datasheet_unit": "RGB",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F46-010",
@@ -2159,7 +2561,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-001",
@@ -2175,7 +2580,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-002",
@@ -2191,7 +2599,10 @@
       "datasheet_unit": "MHz",
       "datasheet_verdict": "matches",
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-003",
@@ -2207,7 +2618,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-004",
@@ -2223,7 +2637,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-005",
@@ -2239,7 +2656,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-006",
@@ -2255,7 +2675,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-007",
@@ -2271,7 +2694,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-008",
@@ -2287,7 +2713,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-009",
@@ -2303,7 +2732,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-010",
@@ -2319,7 +2751,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F47-011",
@@ -2335,7 +2770,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F48-001",
@@ -2351,7 +2789,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F48-002",
@@ -2367,7 +2808,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F48-003",
@@ -2383,7 +2827,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F49-001",
@@ -2399,7 +2846,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F49-002",
@@ -2415,7 +2865,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F49-003",
@@ -2431,7 +2884,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F50-001",
@@ -2447,7 +2903,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F51-001",
@@ -2463,7 +2922,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F52-001",
@@ -2479,7 +2941,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F53-001",
@@ -2495,7 +2960,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F55-001",
@@ -2511,7 +2979,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F56-001",
@@ -2527,7 +2998,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F57-001",
@@ -2543,7 +3017,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F58-001",
@@ -2559,7 +3036,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F59-001",
@@ -2575,7 +3055,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F59-002",
@@ -2591,7 +3074,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F59-003",
@@ -2607,7 +3093,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F64-001",
@@ -2623,7 +3112,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F66-001",
@@ -2639,7 +3131,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F66-002",
@@ -2655,7 +3150,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F66-003",
@@ -2671,7 +3169,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F68-001",
@@ -2687,7 +3188,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-001",
@@ -2703,7 +3207,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-002",
@@ -2719,7 +3226,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-003",
@@ -2735,7 +3245,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-004",
@@ -2751,7 +3264,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-005",
@@ -2767,7 +3283,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-006",
@@ -2783,7 +3302,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F69-007",
@@ -2799,7 +3321,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "electrical value on a board or battery pack, not a chip datasheet value; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-001",
@@ -2815,7 +3340,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-002",
@@ -2831,7 +3359,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-003",
@@ -2847,7 +3378,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-004",
@@ -2863,7 +3397,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": "min"
+      "qualifier": "min",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-005",
@@ -2879,7 +3416,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-006",
@@ -2895,7 +3435,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F70-007",
@@ -2911,7 +3454,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F71-001",
@@ -2927,7 +3473,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F71-002",
@@ -2943,7 +3492,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-001",
@@ -2959,7 +3511,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-002",
@@ -2975,7 +3530,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-003",
@@ -2991,7 +3549,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "no datasheet for this component in the repository; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-004",
@@ -3007,7 +3568,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-005",
@@ -3023,7 +3587,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-006",
@@ -3039,7 +3606,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-007",
@@ -3055,7 +3625,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-008",
@@ -3071,7 +3644,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-009",
@@ -3087,7 +3663,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F72-010",
@@ -3103,7 +3682,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-001",
@@ -3119,7 +3701,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-002",
@@ -3135,7 +3720,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-003",
@@ -3151,7 +3739,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-004",
@@ -3167,7 +3758,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-005",
@@ -3183,7 +3777,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F73-006",
@@ -3199,7 +3796,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F74-001",
@@ -3215,7 +3815,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F75-001",
@@ -3231,7 +3834,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "F75-002",
@@ -3247,7 +3853,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-001",
@@ -3263,7 +3872,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-002",
@@ -3279,7 +3891,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "typical"
+      "qualifier": "typical",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-003",
@@ -3295,7 +3910,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-004",
@@ -3311,7 +3929,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-005",
@@ -3327,7 +3948,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "GDM1602H-006",
@@ -3343,7 +3967,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM324-001",
@@ -3359,7 +3986,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM324-002",
@@ -3375,7 +4005,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM339-001",
@@ -3391,7 +4024,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM339-002",
@@ -3407,7 +4043,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM35-001",
@@ -3423,7 +4062,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM35-002",
@@ -3439,7 +4081,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM35-003",
@@ -3455,7 +4100,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LM35-004",
@@ -3471,7 +4119,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-001",
@@ -3487,7 +4138,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-002",
@@ -3503,7 +4157,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "min"
+      "qualifier": "min",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-003",
@@ -3519,7 +4176,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-004",
@@ -3535,7 +4195,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-005",
@@ -3551,7 +4214,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-006",
@@ -3567,7 +4233,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "LMX9830-007",
@@ -3583,7 +4252,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC68HC908AP64-001",
@@ -3599,7 +4271,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "min"
+      "qualifier": "min",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC68HC908AP64-002",
@@ -3615,7 +4290,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC68HC908AP64-003",
@@ -3631,7 +4309,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC68HC908AP64-004",
@@ -3647,7 +4328,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9328MXL-001",
@@ -3663,7 +4347,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9328MXL-002",
@@ -3679,7 +4366,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9328MXL-003",
@@ -3695,7 +4385,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9328MXL-004",
@@ -3711,7 +4404,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9S08GB60-001",
@@ -3727,7 +4423,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9S08GB60-002",
@@ -3743,7 +4442,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "MC9S08GB60-003",
@@ -3759,7 +4461,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-001",
@@ -3775,7 +4480,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-002",
@@ -3791,7 +4499,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-003",
@@ -3807,7 +4518,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-004",
@@ -3823,7 +4537,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-005",
@@ -3839,7 +4556,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-006",
@@ -3855,7 +4575,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-007",
@@ -3871,7 +4594,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-008",
@@ -3887,7 +4613,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-009",
@@ -3903,7 +4632,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-010",
@@ -3919,7 +4651,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-011",
@@ -3935,7 +4670,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "PO2030N-012",
@@ -3951,7 +4689,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "RSC4128-001",
@@ -3967,7 +4708,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "RSC4128-002",
@@ -3983,7 +4727,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "typical"
+      "qualifier": "typical",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "RSC4128-003",
@@ -3999,7 +4746,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "RSC4128-004",
@@ -4015,7 +4765,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "RSC4128-005",
@@ -4031,7 +4784,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-001",
@@ -4047,7 +4803,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-002",
@@ -4063,7 +4822,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-003",
@@ -4079,7 +4841,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-004",
@@ -4095,7 +4860,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-005",
@@ -4111,7 +4879,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-006",
@@ -4127,7 +4898,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-007",
@@ -4143,7 +4917,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-008",
@@ -4159,7 +4936,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-009",
@@ -4175,7 +4955,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-010",
@@ -4191,7 +4974,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-011",
@@ -4207,7 +4993,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "typical"
+      "qualifier": "typical",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL6400-012",
@@ -4223,7 +5012,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-001",
@@ -4239,7 +5031,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-002",
@@ -4255,7 +5050,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-003",
@@ -4271,7 +5069,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-004",
@@ -4287,7 +5088,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-005",
@@ -4303,7 +5107,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-006",
@@ -4319,7 +5126,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-007",
@@ -4335,7 +5145,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-008",
@@ -4351,7 +5164,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-009",
@@ -4367,7 +5183,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "max"
+      "qualifier": "max",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-010",
@@ -4383,7 +5202,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-011",
@@ -4399,7 +5221,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "typical"
+      "qualifier": "typical",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSAL7600-012",
@@ -4415,7 +5240,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSOP32238-001",
@@ -4431,7 +5259,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSOP32238-002",
@@ -4447,7 +5278,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": "typical"
+      "qualifier": "typical",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSOP32238-003",
@@ -4463,7 +5297,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSOP32238-004",
@@ -4479,7 +5316,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     },
     {
       "id": "TSOP32238-005",
@@ -4495,7 +5335,10 @@
       "datasheet_unit": null,
       "datasheet_verdict": null,
       "no_page_reason": null,
-      "qualifier": ""
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null
     }
   ]
 }

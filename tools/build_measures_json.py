@@ -52,6 +52,9 @@ def load_measures():
                 "datasheet_verdict": m.get("datasheet_verdict"),
                 "no_page_reason": m.get("no_page_reason"),
                 "qualifier": qualifier_from_context(m.get("context", "")),
+                "note": m.get("note"),
+                "ours": m.get("ours"),
+                "derived": m.get("derived"),
             })
     # datasheets
     for path in sorted(DATASHEETS.glob("*.json")):
@@ -73,6 +76,9 @@ def load_measures():
                 "datasheet_verdict": m.get("datasheet_verdict"),
                 "no_page_reason": m.get("no_page_reason"),
                 "qualifier": qualifier_from_context(m.get("context", "")),
+                "note": m.get("note"),
+                "ours": m.get("ours"),
+                "derived": m.get("derived"),
             })
     return measures
 
