@@ -64,7 +64,7 @@ The 8 ohm [fonte](../../measures.json#F25-001) speaker and 0.25 W [fonte](../../
 
 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.)
 
-See [Fascicle pages we do not hold](https://avvohacker.github.io/i-droid-02/fascicle-pages-not-held.html).
+See [Fascicle pages we do not hold](../../fascicle-pages-not-held.html).
 
 ## Fascicoli in which it appears
 

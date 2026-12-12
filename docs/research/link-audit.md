@@ -22,7 +22,7 @@ Checked 139 unique http(s) URLs found in the Markdown pages of `docs/` with a HE
 
 ## Resolution of the ten dead links
 
-- `https://www.jotrin.com/product/parts/GDM1602H` -> `http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf` (manufacturer page).
+- `http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf` (manufacturer page; the distributor page that pointed to it is no longer reachable).
 - `https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf` -> `http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf` (archived).
 - `https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf` -> `http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf` (archived).
 - `https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf` -> `http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf` (archived).
