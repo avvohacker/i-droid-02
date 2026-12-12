@@ -1,5 +1,5 @@
 {
-  "fonte": 419,
+  "fonte": 426,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -80,6 +80,10 @@
     "docs/repairs/replacements.md": {
       "fonte": 2,
       "senza fonte": 0
+    },
+    "docs/reports/facts-7408341.md": {
+      "fonte": 7,
+      "senza fonte": 5
     },
     "docs/reports/outside-sources.md": {
       "fonte": 0,
@@ -170,6 +174,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 42,
-  "senza fonte": 59
+  "pages_touched": 43,
+  "senza fonte": 64
 }

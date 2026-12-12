@@ -14,7 +14,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 
 ## Form factor and capabilities
 
-- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14].
+- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. Status: the figure is not in the slide that the page cites and that its origin is under review.
 - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms [fonte](../measures.json#F72-004) (shoulders), 2 head (pan/tilt), 1 hand [2][3].
 - 4 non-actuated joints [2].
 - 7 encoders [2].
@@ -30,7 +30,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3].
 - 220 preloaded phrases and sounds [2][3].
 - Up to 10 recordable messages of 16 seconds [fonte](../measures.json#F43-001) each [2][3].
-- Batteries: 8 cells [fonte](../measures.json#F11-004) (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V [fonte](../measures.json#F06-004) each (4.5 V [fonte](../measures.json#F23-002) electronics, 7.5 V [fonte](../measures.json#F23-003) motors), about 4 hours autonomy [2][3][24].
+- Batteries: 8 cells [fonte](../measures.json#F11-004) (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V [fonte](../measures.json#F06-004) each (4.5 V [fonte](../measures.json#F23-002) electronics, 7.5 V [fonte](../measures.json#F23-003) motors), about 4 hours autonomy [2] p.5 [24].
 
 See also the [citation audit](citation-audit.html), the [held-texts inventory](held-texts.html) and the [scan harvest](scan-harvest.html) of the hardware pages, and the [outside-sources report](../reports/outside-sources.html).
 
