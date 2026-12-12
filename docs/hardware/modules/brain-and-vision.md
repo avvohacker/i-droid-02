@@ -73,6 +73,8 @@ PO2030N CMOS image sensor (scheda PO2030N, p. 2):
 
 The Sino-Pro SP2030x designation has no public datasheet in this repository; no substitute table is given for it.
 
+See [Components without a held document](../../components-without-held-document.html).
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

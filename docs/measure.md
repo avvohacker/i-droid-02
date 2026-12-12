@@ -239,7 +239,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-base-controller.md-56 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-base-controller.md-58 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/base-controller.md
@@ -284,7 +284,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-brain-and-vision.md-82 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-brain-and-vision.md-84 - Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Other connections, power supply voltage and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/brain-and-vision.md

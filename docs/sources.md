@@ -12,6 +12,8 @@ Source marks are generated from the measures register (`measures.json`); a measu
 
 All URLs below were retrieved and read by us on **2026-12-06** unless a different date is stated. Summaries are ours; protected text is not reproduced. Third-party material keeps its own licence. Measures that have no register entry are listed in [unsourced measures](decisions/unsourced-measures.html).
 
+Two components of the robot have no held document at all; their slide values are not in the register. See [Components without a held document](components-without-held-document.html).
+
 ## A. Designer and manufacturer (RoboTech srl)
 
 1. RoboTech srl, *SERVICE ROBOTICS* presentation (PDF), 2015. URL: https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf. Notes: confirms i-Droid 01 was sold 2005-2011 in Italy, Poland, Japan, Spain, Netherlands, Portugal, Belgium, Brazil; about 100,000 units; De Agostini partnership; 2008 EURON/EUnited Robotics Technology Transfer Award.

@@ -45,6 +45,8 @@ MC9S08GT16 (scheda MC9S08GB60):
 
 The five ultrasonic sensors (ChinaSound CUR10G1A-40 / CUT10G1A-40) have no public datasheet in this repository; their 40 kHz senza fonte drive frequency, 9.9 x 6.0 mm size, 260-1000 mm senza fonte range, and 55 degree beam are slide values without a register entry, so no substitute table is given here.
 
+See [Components without a held document](../../components-without-held-document.html).
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].
