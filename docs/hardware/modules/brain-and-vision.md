@@ -43,6 +43,36 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 - Conflict note (explained): the fascicolo states 150 MHz [fonte](../../measures.json#F14-006) for the i.MXL (fascicolo 14, p. 13) while the datasheet lists a maximum core clock of 200 MHz [fonte](../../measures.json#MC9328MXL-001) (scheda MC9328MXL, p. 3); the two figures are the operating clock used on the robot and the device maximum, not the same quantity.
 - PO2030N (scheda PO2030N, p. 2): 1/4.5 inch [fonte](../../measures.json#PO2030N-001), 640 x 480 pixels [fonte](../../measures.json#PO2030N-002); core 2.5 V [fonte](../../measures.json#PO2030N-003); I/O 2.5-2.8 V [fonte](../../measures.json#PO2030N-004) (max 3.1 V [fonte](../../measures.json#PO2030N-012)); 27 MHz [fonte](../../measures.json#PO2030N-005) master clock; 30 fps [fonte](../../measures.json#PO2030N-006); 32 mA [fonte](../../measures.json#PO2030N-007) active, 30 uW [fonte](../../measures.json#PO2030N-008) standby; operating -30 to 40 C [fonte](../../measures.json#PO2030N-009); image area 3.37 x 2.54 mm [fonte](../../measures.json#PO2030N-010); pixel 5.2 um [fonte](../../measures.json#PO2030N-011).
 
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+MC9328MXL applications processor (scheda MC9328MXL, p. 3):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| ARM920T core clock (max) | 200 MHz | MC9328MXL-001 | p. 1 |
+| Core supply voltage | 1.7-1.9 V | MC9328MXL-002 | p. 3 |
+| I/O supply voltage | 1.7-3.3 V | MC9328MXL-003 | p. 3 |
+| Package | 225/256 MAPBGA | MC9328MXL-004 | p. 1 |
+
+PO2030N CMOS image sensor (scheda PO2030N, p. 2):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Image sensor optical format | 1/4.5 inch | PO2030N-001 | p. 2 |
+| Active pixel array | 640 x 480 pixels | PO2030N-002 | p. 2 |
+| Core supply voltage | 2.5 V | PO2030N-003 | p. 2 |
+| I/O supply voltage | 2.5-2.8 V | PO2030N-004 | p. 2 |
+| Master clock (max) | 27 MHz | PO2030N-005 | p. 2 |
+| Frame rate (max) | 30 fps | PO2030N-006 | p. 2 |
+| Power consumption (active) | 32 mA | PO2030N-007 | p. 2 |
+| Power consumption (standby) | 30 uW | PO2030N-008 | p. 2 |
+| Operating temperature range | -30 to 40 C | PO2030N-009 | p. 2 |
+| Image area | 3.37 x 2.54 mm | PO2030N-010 | p. 2 |
+| Pixel size | 5.2 um | PO2030N-011 | p. 2 |
+| I/O supply voltage (max) | 3.1 V | PO2030N-012 | p. 2 |
+
+The Sino-Pro SP2030x designation has no public datasheet in this repository; no substitute table is given for it.
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

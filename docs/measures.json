@@ -2,10 +2,10 @@
   "version": 1,
   "summary": {
     "held": 287,
-    "cited_by_page": 122,
-    "held_only": 165
+    "cited_by_page": 123,
+    "held_only": 164
   },
-  "summary_line": "The register holds 287 measures: 122 are cited by a content page, 165 are held as readings not yet used.",
+  "summary_line": "The register holds 287 measures: 123 are cited by a content page, 164 are held as readings not yet used.",
   "measures": [
     {
       "id": "F01-001",
@@ -5665,7 +5665,7 @@
       "note": null,
       "ours": null,
       "derived": null,
-      "cited_by_page": false
+      "cited_by_page": true
     },
     {
       "id": "TSOP32238-002",

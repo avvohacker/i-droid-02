@@ -39,6 +39,50 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 - TSOP32238 (scheda TSOP32238, p. 2): supply 2.0-5.5 V; supply current 0.35 mA [fonte](../../measures.json#TSOP32238-002) (typical); dimensions 6.0 x 6.95 x 5.6 mm [fonte](../../measures.json#TSOP32238-003); carrier 38 kHz [fonte](../../measures.json#TSOP32238-004); operating -25 to 85 C [fonte](../../measures.json#TSOP32238-005).
 - TSAL6400 (scheda TSAL6400, p. 1): 940 nm [fonte](../../measures.json#TSAL6400-001); reverse voltage 5 V [fonte](../../measures.json#TSAL6400-002) (max); forward current 100 mA [fonte](../../measures.json#TSAL6400-003) (max); peak forward 200 mA [fonte](../../measures.json#TSAL6400-004); surge 1.5 A; power dissipation 160 mW [fonte](../../measures.json#TSAL6400-006); operating -40 to 85 C [fonte](../../measures.json#TSAL6400-007); storage -40 to 100 C [fonte](../../measures.json#TSAL6400-008); soldering 260 C [fonte](../../measures.json#TSAL6400-009); thermal resistance 230 K/W [fonte](../../measures.json#TSAL6400-010); radiant intensity 50 mW/sr [fonte](../../measures.json#TSAL6400-011) (typical); angle 25 deg [fonte](../../measures.json#TSAL6400-012).
 
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+MC68HC908AP8 (scheda MC68HC908AP64):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Supply voltage (operating range) | 2.7 to 5.5 V | MC68HC908AP64-005 | p. 298 |
+| I/O supply voltage (nominal) | 5 V | MC68HC908AP64-001 | p. 299 |
+| On-chip regulator output (VREG) | 2.5 V | MC68HC908AP64-002 | p. 25 |
+| Regulator bypass capacitor | 100 nF | MC68HC908AP64-003 | p. 27 |
+| Supply current, run (8 MHz), typical | 10 mA | MC68HC908AP64-006 | p. 299 |
+| Supply current, run (8 MHz), max | 20 mA | MC68HC908AP64-007 | p. 299 |
+| Supply current, wait, typical | 2.5 mA | MC68HC908AP64-008 | p. 299 |
+| Supply current, wait, max | 10 mA | MC68HC908AP64-009 | p. 299 |
+| Operating temperature range | -40 to +85 C | MC68HC908AP64-004 | p. 298 |
+| Package pin count | 42 pins | MC68HC908AP64-010 | p. 24 |
+| Flash memory | 8 KB Flash | F14-001 | fascicolo 14, p. 12 |
+| RAM | 1 KB RAM | F14-002 | fascicolo 14, p. 12 |
+
+TSAL7600 infrared emitter (scheda TSAL7600, p. 1):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Peak wavelength | 940 nm | TSAL7600-001 | p. 1 |
+| Reverse voltage (max) | 5 V | TSAL7600-002 | p. 1 |
+| Forward current (max) | 100 mA | TSAL7600-003 | p. 1 |
+| Peak forward current (max) | 200 mA | TSAL7600-004 | p. 1 |
+| Power dissipation (max) | 160 mW | TSAL7600-006 | p. 1 |
+| Operating temperature range | -40 to 85 C | TSAL7600-007 | p. 1 |
+| Radiant intensity (typical) | 25 mW/sr | TSAL7600-011 | p. 1 |
+| Angle of half intensity | 30 deg | TSAL7600-012 | p. 1 |
+
+TSOP32238 infrared receiver (scheda TSOP32238, p. 2):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Supply voltage range | 2.0-5.5 V | TSOP32238-001 | p. 1 |
+| Supply current (typical) | 0.35 mA | TSOP32238-002 | p. 3 |
+| Package dimensions (W x H x D) | 6.0 x 6.95 x 5.6 mm | TSOP32238-003 | p. 2 |
+| Carrier frequency | 38 kHz | TSOP32238-004 | p. 2 |
+| Operating temperature range | -25 to 85 C | TSOP32238-005 | p. 2 |
+
+Surge current, storage temperature, soldering temperature and thermal resistance for the TSAL devices are manufacturing/transient limits and are not listed here; they stay in the register.
+
 ## Mounting location
 
 - Not stated in the fascicoli. The module is called the head controller, but its physical mounting position is not described [23].

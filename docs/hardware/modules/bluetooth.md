@@ -42,6 +42,20 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 - Conflict note (explained): throughput 1-3 Mbps [fonte](../../measures.json#F40-004) (fascicolo 40, p. 16) is the radio link rate, while 704 kbps [fonte](../../measures.json#LMX9830-006) (scheda LMX9830, p. 1) is the theoretical maximum over RFComm; they are different layers of the same stack.
 - Conflict note (explained): range 1-100 m [fonte](../../measures.json#F40-003) (fascicolo 40, p. 16) is the generic Bluetooth class 1-3 range, while about 30 m [fonte](../../measures.json#F14-013) (scheda LMX9830, p. 1) is the class 2 open-field figure for this device.
 
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+LMX9830 Bluetooth serial-port module (scheda LMX9830, p. 3):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Module dimensions (L x W x H) | 6.1 x 9.1 x 1.2 mm | LMX9830-001 | p. 3 |
+| Radio supply voltage (nominal) | 3.3 V | LMX9830-002 | p. 6 |
+| UART baud rate range | 2.4-921.6 kbps | LMX9830-003 | pp. 1, 13 |
+| Input sensitivity (better than) | -80 dBm | LMX9830-004 | pp. 1-2 |
+| Operating temperature range | -40 to 85 C | LMX9830-005 | p. 23 |
+| Theoretical maximum data rate over RFComm | 704 kbps | LMX9830-006 | p. 1 |
+| Radio band (ISM) | 2.4 GHz | LMX9830-007 | p. 1 |
+
 ## Mounting location
 
 - Not stated in the fascicoli [23].

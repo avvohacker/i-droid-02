@@ -6,7 +6,7 @@ title: Base Controller
 # Base Controller
 
 
-Measures on this page: 14 with source (fonte), 5 without source (senza fonte).
+Measures on this page: 15 with source (fonte), 7 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -32,6 +32,18 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 ## Imported values (datasheet sources)
 
 - MC9S08GT16 (scheda MC9S08GB60, p. 1): I/O supply 1.8-3.6 V [fonte](../../measures.json#MC9S08GB60-001); operating -40 to 85 C [fonte](../../measures.json#MC9S08GB60-002); HCS08 core up to 40 MHz [fonte](../../measures.json#MC9S08GB60-003).
+
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+MC9S08GT16 (scheda MC9S08GB60):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| I/O supply voltage (VDD range) | 1.8-3.6 V | MC9S08GB60-001 | p. 261 |
+| Operating temperature range | -40 to +85 C | MC9S08GB60-002 | p. 260 |
+| HCS08 core clock (max) | 40 MHz | MC9S08GB60-003 | p. 272 |
+
+The five ultrasonic sensors (ChinaSound CUR10G1A-40 / CUT10G1A-40) have no public datasheet in this repository; their 40 kHz senza fonte drive frequency, 9.9 x 6.0 mm size, 260-1000 mm senza fonte range, and 55 degree beam are slide values without a register entry, so no substitute table is given here.
 
 ## Mounting location
 

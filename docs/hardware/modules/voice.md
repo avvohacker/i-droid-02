@@ -6,7 +6,7 @@ title: Voice
 # Voice
 
 
-Measures on this page: 18 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 20 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -41,6 +41,20 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 ## Imported values (datasheet sources)
 
 - RSC-4128 (scheda RSC4128, p. 1): VDD 2.4-3.6 V [fonte](../../measures.json#RSC4128-001); typical current 12 mA [fonte](../../measures.json#RSC4128-002) at 3 V [fonte](../../measures.json#F06-004); sleep under 20 uA [fonte](../../measures.json#RSC4128-003); system clock 14.32 MHz [fonte](../../measures.json#RSC4128-004) from 3.58 MHz [fonte](../../measures.json#RSC4128-005) crystal.
+
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+RSC-4128 speech-recognition processor (scheda RSC4128, p. 1):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| VDD supply range | 2.4-3.6 V | RSC4128-001 | p. 1 |
+| Typical current at 3 V | 12 mA | RSC4128-002 | p. 1 |
+| Sleep current (max) | 20 uA | RSC4128-003 | p. 1 |
+| System clock (from 3.58 MHz crystal) | 14.32 MHz | RSC4128-004 | p. 38 |
+| Crystal frequency | 3.58 MHz | RSC4128-005 | p. 1 |
+
+The 8 ohm [fonte](../../measures.json#F25-001) speaker and 0.25 W [fonte](../../measures.json#F25-002) output power are stated in fascicolo 25 (p. 11) and are not in the held document; they stay cited to the fascicolo.
 
 ## Mounting location
 

@@ -38,6 +38,36 @@ These values are stated in the fascicoli and are not present in the RoboTech sli
 
 - MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O; on-chip regulator 2.5 V [fonte](../../measures.json#MC68HC908AP64-002) (p. 27); 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass.
 
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+Values a restorer needs to check a substitute microcontroller (MC68HC908AP family, Rev. 3) and temperature sensor (LM35).
+
+MC68HC908AP8 (scheda MC68HC908AP64):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Supply voltage (operating range) | 2.7 to 5.5 V | MC68HC908AP64-005 | p. 298 |
+| I/O supply voltage (nominal) | 5 V | MC68HC908AP64-001 | p. 299 |
+| On-chip regulator output (VREG) | 2.5 V | MC68HC908AP64-002 | p. 25 |
+| Regulator bypass capacitor | 100 nF | MC68HC908AP64-003 | p. 27 |
+| Supply current, run (8 MHz), typical | 10 mA | MC68HC908AP64-006 | p. 299 |
+| Supply current, run (8 MHz), max | 20 mA | MC68HC908AP64-007 | p. 299 |
+| Supply current, wait, typical | 2.5 mA | MC68HC908AP64-008 | p. 299 |
+| Supply current, wait, max | 10 mA | MC68HC908AP64-009 | p. 299 |
+| Operating temperature range | -40 to +85 C | MC68HC908AP64-004 | p. 298 |
+| Package pin count | 42 pins | MC68HC908AP64-010 | p. 24 |
+| Flash memory | 8 KB Flash | F14-001 | fascicolo 14, p. 13 |
+| RAM | 1 KB RAM | F14-002 | fascicolo 14, p. 13 |
+
+LM35 temperature sensor (scheda LM35, p. 1):
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Linear scale factor | 10 mV/°C | LM35-001 | p. 1 |
+| Operating supply voltage range | 4-30 V | LM35-002 | p. 1 |
+| Supply current (less than) | 60 μA | LM35-003 | p. 1 |
+| Rated temperature range | -55 to +150 C | LM35-004 | p. 1 |
+
 ## Mounting location
 
 - The mounting position of the Arms controller board itself is not stated in the fascicoli [23].
