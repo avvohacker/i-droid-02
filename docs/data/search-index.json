@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 109 | | Sections in the search index | 815 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1777 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 109 | | Sections in the search index | 815 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1782 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3234,7 +3234,7 @@
   {
     "page": "reports/facts-7408341.html",
     "title": "Facts introduced in commit 7408341",
-    "text": "Measures on this page: 7 with source (fonte), 5 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Commit 7408341 (2026-12-06, \"Add i-Droid 01 research bibliography and project documentation\") introduced the hardware and component facts that the repository still carries. This report checks every claim in that commit that contains a number, a dimension, a frequency, a range, or a part number, against the Teti lecture slides [2] (2007), [3] (2008), and [4] (2009) that the commit cites.",
+    "text": "Measures on this page: 7 with source (fonte), 6 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Commit 7408341 (2026-12-06, \"Add i-Droid 01 research bibliography and project documentation\") introduced the hardware and component facts that the repository still carries. This report checks every claim in that commit that contains a number, a dimension, a frequency, a range, or a part number, against the Teti lecture slides [2] (2007), [3] (2008), and [4] (2009) that the commit cites.",
     "anchor": "facts-introduced-in-commit-7408341",
     "area": "ricerca",
     "page_title": "Facts introduced in commit 7408341"
@@ -3258,7 +3258,7 @@
   {
     "page": "reports/facts-7408341.html",
     "title": "Claims that are not in their slide",
-    "text": "1. **CUR10G1A-40 (transmitter) and CUT10G1A-40 (receiver)** — the slide says CUR10G1A-40 is the receiver and CUT10G1A-40 is the transmitter (roles are swapped in the commit). Appears in docs/research/hardware.md. 2. **Height about 40-41 cm senza fonte senza fonte** — the slide gives no height (it says \"Weight: 2 Kg senza fonte senza fonte\" only). Appears in docs/research/overview.md and docs/research/components.md. 3. **weight about 2-3 kg senza fonte senza fonte** — the slide says \"Weight: 2 Kg senza fonte senza fonte\", not \"2-3 kg senza fonte senza fonte\". Appears in docs/research/overview.md and docs/research/components.md.",
+    "text": "1. **CUR10G1A-40 (transmitter) and CUT10G1A-40 (receiver)** — the slide says CUR10G1A-40 is the receiver and CUT10G1A-40 is the transmitter (roles are swapped in the commit). Appears in docs/research/hardware.md. Fixed on the page: the sheet now reads \"ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter)\". 2. **Height about 40-41 cm senza fonte senza fonte** — the slide gives no height (it says \"Weight: 2 Kg senza fonte senza fonte\" only). Appears in docs/research/overview.md and docs/research/components.md. Fixed on the pages: both now read \"Height: not stated in the slides we hold\" and no longer print a height. 3. **weight about 2-3 kg senza fonte senza fonte** — the slide says \"Weight: 2 Kg senza fonte senza fonte\", not \"2-3 kg senza fonte senza fonte\". Appears in docs/research/overview.md and docs/research/components.md. Fixed on the pages: both now read \"Weight: 2 kg senza fonte senza fonte\". All three are corrected on the pages a reader meets, so no reader meets a not-in-the-slide figure from this commit any more.",
     "anchor": "claims-that-are-not-in-their-slide",
     "area": "ricerca",
     "page_title": "Facts introduced in commit 7408341"
@@ -4090,7 +4090,7 @@
   {
     "page": "research/components.html",
     "title": "Components",
-    "text": "Measures on this page: 0 with source (fonte), 3 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
+    "text": "Measures on this page: 0 with source (fonte), 5 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
     "anchor": "components",
     "area": "ricerca",
     "page_title": "Components"
@@ -4122,7 +4122,7 @@
   {
     "page": "research/components.html",
     "title": "Other",
-    "text": "- 24 LEDs (eyes, ears, and others) [2] p.2. - 6 additional GPIO (4 digital, 2 analog) [2] p.4. - Breadboard area for user circuits [2][3].",
+    "text": "- 24 LEDs (eyes, ears, and others) [2] p.2. - 6 additional GPIO (4 digital, 2 analog) [2] p.4 (2007 p.4 / 2008 p.8 / 2009 p.8: \"6 ADDITIONAL GPIO (GENERAL PURPOSE IO 4 DIO, 2 AI)\"). Conflicting reading on the hardware-architecture page: 2007 p.12 / 2008 p.16 / 2009 p.16: \"GPIO (3DI,3DO,2AI)\" (3 digital in, 3 digital out, 2 analog in). The slides do not agree; both readings are printed above. - Breadboard area for user circuits [2][3].",
     "anchor": "other",
     "area": "ricerca",
     "page_title": "Components"
@@ -4130,7 +4130,7 @@
   {
     "page": "research/components.html",
     "title": "Mechanical",
-    "text": "- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. Status: the figure is not in the slide that the page cites and that its origin is under review. - Head pan: 13 positions; head tilt: 5 positions [2] p.6. - Arms: 16 positions [2] p.6. - Hand: 2 positions; hip: 2 positions [2] p.5.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. (Commit 7408341 printed \"Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte senza fonte\"; the slides give only \"Weight: 2 Kg senza fonte senza fonte\" and no height.) - Head pan: 13 positions; head tilt: 5 positions [2] p.6. - Arms: 16 positions [2] p.6. - Hand: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HAND: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 dof hand\". Hip: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HIP: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 actuated hip joint\". The slides do not agree; both readings are printed above.",
     "anchor": "mechanical",
     "area": "ricerca",
     "page_title": "Components"
@@ -4762,7 +4762,7 @@
   {
     "page": "research/hardware.html",
     "title": "Hardware",
-    "text": "Measures on this page: 11 with source (fonte), 3 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Sources: RoboTech lecture slides [2][3][4] and RoboTech presentation [1].",
+    "text": "Measures on this page: 12 with source (fonte), 3 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Sources: RoboTech lecture slides [2][3][4] and RoboTech presentation [1].",
     "anchor": "hardware",
     "area": "ricerca",
     "page_title": "Hardware"
@@ -4778,7 +4778,7 @@
   {
     "page": "research/hardware.html",
     "title": "Buses and interfaces",
-    "text": "- I2C bus between modules [2] p.12. - RS-232 [2] p.6. - Bluetooth 2.0 module [3] p.11. - USB (device) [3] p.11. - 1 analog output (Brain and Vision module): PWM, 8 kHz senza fonte low-pass [3] p.11. - 2 analog inputs (Arms module) [3] p.11. - 4 digital input/output (Arms module) [3] p.11. - 6 additional GPIO: 4 digital I/O, 2 analog inputs [2] p.4. - \"Breadboard\" area for user custom circuits [2][3].",
+    "text": "- I2C bus between modules [2] p.12. - RS-232 [2] p.6. - Bluetooth 2.0 module [3] p.11. - USB (device) [3] p.11. - 1 analog output (Brain and Vision module): PWM, 8 kHz senza fonte low-pass [3] p.11. - 2 analog inputs (Arms module) [3] p.11. - 4 digital input/output (Arms module) [3] p.11. - 6 additional GPIO: 4 digital I/O, 2 analog inputs [2] p.4 (2007 p.4 / 2008 p.8 / 2009 p.8: \"6 ADDITIONAL GPIO (GENERAL PURPOSE IO 4 DIO, 2 AI)\"). Conflicting reading on the hardware-architecture page: 2007 p.12 / 2008 p.16 / 2009 p.16: \"GPIO (3DI,3DO,2AI)\" (3 digital in, 3 digital out, 2 analog in). The slides do not agree; both readings are printed above. - \"Breadboard\" area for user custom circuits [2][3].",
     "anchor": "buses-and-interfaces",
     "area": "ricerca",
     "page_title": "Hardware"
@@ -4786,7 +4786,7 @@
   {
     "page": "research/hardware.html",
     "title": "Sensors and actuators (component-level)",
-    "text": "- CMOS camera: Sino-Pro SP2030x [3] p.10, RGB, 0.3 MP, max 640x480 [2] p.6, standard 160x120 [2] p.5. - Ultrasonic sensors: ChinaSound CUR10G1A-40 (transmitter) and CUT10G1A-40 (receiver), 2 transmitters fonte and 3 receivers fonte [2][3]. Status: the figure is not in the slide that the page cites and that its origin is under review. - IR transmitter: Vishay TSAL7600 [3] p.10. - IR receiver: Vishay TSOP32238 [3] p.10. - Temperature sensor: National LM35 [2] p.8. - Microphones: 4 in total, 3 for the Sound Follower module in the head and 1 for the Voice module [23] [2] p.2. The fascicoli give the functional split; the slide count of 4 agrees. - LCD: Xiamen Ocular GDM1602H [3] p.10. - Motors and encoders: not specified by part number in the sources read [2][3].",
+    "text": "- CMOS camera: Sino-Pro SP2030x [3] p.10, RGB, 0.3 MP, max 640x480 [2] p.6, standard 160x120 [2] p.5. - Ultrasonic sensors: ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter), 2 transmitters fonte and 3 receivers fonte [2] p.7. - IR transmitter: Vishay TSAL7600 [3] p.10. - IR receiver: Vishay TSOP32238 [3] p.10. - Temperature sensor: National LM35 [2] p.8. - Microphones: 4 in total, 3 for the Sound Follower module in the head and 1 for the Voice module [23] [2] p.2. The fascicoli give the functional split; the slide count of 4 agrees. - LCD: Xiamen Ocular GDM1602H [3] p.10. - Motors and encoders: not specified by part number in the sources read [2][3].",
     "anchor": "sensors-and-actuators-component-level",
     "area": "ricerca",
     "page_title": "Hardware"
@@ -4794,7 +4794,7 @@
   {
     "page": "research/hardware.html",
     "title": "Power",
-    "text": "- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2] p.5 state 8 AAA cells, 1.5 V fonte each, giving 4.5 V fonte for electronics, 7.5 V fonte for motors and about 4 hours autonomy. The two levels disagreed on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. - Community upgrade to LiPo cells has been reported (see known-issues.md) [15].",
+    "text": "- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2] p.5 state 8 AAA cells, 1.5 V fonte each, giving 4.5 V fonte for electronics, 7.5 V fonte for motors and about 4 hours autonomy. Conflicting reading on the Technical Specifications page: 2007 p.6 \"Batteries: 8 stilo, 4 hours autonomy (tipical)\" and 2008 p.11 \"Batteries: 8 AA fonte, 4 hours autonomy (typical)\". The slides do not agree on the cell size; both readings are printed above. The two levels disagreed on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. - Community upgrade to LiPo cells has been reported (see known-issues.md) [15].",
     "anchor": "power",
     "area": "ricerca",
     "page_title": "Hardware"
@@ -5162,7 +5162,7 @@
   {
     "page": "research/overview.html",
     "title": "i-Droid 01 overview",
-    "text": "Measures on this page: 6 with source (fonte), 4 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork (\"fascicoli\") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, a university spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues (75-issues reading) [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].",
+    "text": "Measures on this page: 6 with source (fonte), 3 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazine partwork (\"fascicoli\") starting in August 2005 [6][14]. It was designed and manufactured by RoboTech srl, a university spin-off of the Scuola Superiore Sant'Anna of Pisa [1][2]. The build was divided into 9 phases and 75 issues (75-issues reading) [6][14]. About 100,000 units were sold worldwide between 2005 and 2011 in Italy, Poland, Japan, Spain, the Netherlands, Portugal, Belgium, and Brazil [1]. The project won the Fifth EURON/EUnited Robotics Technology Transfer Award in 2008 [1][5].",
     "anchor": "i-droid-01-overview",
     "area": "ricerca",
     "page_title": "Overview"
@@ -5170,7 +5170,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. Status: the figure is not in the slide that the page cites and that its origin is under review. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -6098,7 +6098,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 109. - Sections in the client-side search index: 815. - Internal relative links checked: 1777; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 426; without source (senza fonte): 64. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 109. - Sections in the client-side search index: 815. - Internal relative links checked: 1782; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 66. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

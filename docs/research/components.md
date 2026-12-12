@@ -6,7 +6,7 @@ title: Components
 # Components
 
 
-Measures on this page: 0 with source (fonte), 3 without source (senza fonte).
+Measures on this page: 0 with source (fonte), 5 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -47,15 +47,15 @@ This page lists components we could identify from RoboTech's lecture material [2
 ## Other
 
 - 24 LEDs (eyes, ears, and others) [2] p.2.
-- 6 additional GPIO (4 digital, 2 analog) [2] p.4.
+- 6 additional GPIO (4 digital, 2 analog) [2] p.4 (2007 p.4 / 2008 p.8 / 2009 p.8: "6 ADDITIONAL GPIO (GENERAL PURPOSE IO 4 DIO, 2 AI)"). Conflicting reading on the hardware-architecture page: 2007 p.12 / 2008 p.16 / 2009 p.16: "GPIO (3DI,3DO,2AI)" (3 digital in, 3 digital out, 2 analog in). The slides do not agree; both readings are printed above.
 - Breadboard area for user circuits [2][3].
 
 ## Mechanical
 
-- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. Status: the figure is not in the slide that the page cites and that its origin is under review.
+- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. (Commit 7408341 printed "Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte senza fonte"; the slides give only "Weight: 2 Kg senza fonte senza fonte" and no height.)
 - Head pan: 13 positions; head tilt: 5 positions [2] p.6.
 - Arms: 16 positions [2] p.6.
-- Hand: 2 positions; hip: 2 positions [2] p.5.
+- Hand: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: "HAND: 2 positions"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: "1 dof hand". Hip: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: "HIP: 2 positions"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: "1 actuated hip joint". The slides do not agree; both readings are printed above.
 
 ## What we do not know
 

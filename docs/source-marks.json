@@ -1,5 +1,5 @@
 {
-  "fonte": 426,
+  "fonte": 427,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -83,7 +83,7 @@
     },
     "docs/reports/facts-7408341.md": {
       "fonte": 7,
-      "senza fonte": 5
+      "senza fonte": 6
     },
     "docs/reports/outside-sources.md": {
       "fonte": 0,
@@ -111,7 +111,7 @@
     },
     "docs/research/components.md": {
       "fonte": 0,
-      "senza fonte": 3
+      "senza fonte": 5
     },
     "docs/research/coverage-by-area.md": {
       "fonte": 2,
@@ -126,7 +126,7 @@
       "senza fonte": 0
     },
     "docs/research/hardware.md": {
-      "fonte": 11,
+      "fonte": 12,
       "senza fonte": 3
     },
     "docs/research/known-issues.md": {
@@ -139,7 +139,7 @@
     },
     "docs/research/overview.md": {
       "fonte": 6,
-      "senza fonte": 4
+      "senza fonte": 3
     },
     "docs/research/software.md": {
       "fonte": 2,
@@ -175,5 +175,5 @@
     }
   },
   "pages_touched": 43,
-  "senza fonte": 64
+  "senza fonte": 66
 }

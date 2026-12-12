@@ -6,7 +6,7 @@ title: Overview
 # i-Droid 01 overview
 
 
-Measures on this page: 6 with source (fonte), 4 without source (senza fonte).
+Measures on this page: 6 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -14,7 +14,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 
 ## Form factor and capabilities
 
-- Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte [2][14]. Status: the figure is not in the slide that the page cites and that its origin is under review.
+- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold.
 - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms [fonte](../measures.json#F72-004) (shoulders), 2 head (pan/tilt), 1 hand [2][3].
 - 4 non-actuated joints [2].
 - 7 encoders [2].

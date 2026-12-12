@@ -6,7 +6,7 @@ title: Hardware
 # Hardware
 
 
-Measures on this page: 11 with source (fonte), 3 without source (senza fonte).
+Measures on this page: 12 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -35,13 +35,13 @@ I-Droid 01 uses distributed control across 9 microcontrollers [2] p.11:
 - 1 analog output (Brain and Vision module): PWM, 8 kHz senza fonte low-pass [3] p.11.
 - 2 analog inputs (Arms module) [3] p.11.
 - 4 digital input/output (Arms module) [3] p.11.
-- 6 additional GPIO: 4 digital I/O, 2 analog inputs [2] p.4.
+- 6 additional GPIO: 4 digital I/O, 2 analog inputs [2] p.4 (2007 p.4 / 2008 p.8 / 2009 p.8: "6 ADDITIONAL GPIO (GENERAL PURPOSE IO 4 DIO, 2 AI)"). Conflicting reading on the hardware-architecture page: 2007 p.12 / 2008 p.16 / 2009 p.16: "GPIO (3DI,3DO,2AI)" (3 digital in, 3 digital out, 2 analog in). The slides do not agree; both readings are printed above.
 - "Breadboard" area for user custom circuits [2][3].
 
 ## Sensors and actuators (component-level)
 
 - CMOS camera: Sino-Pro SP2030x [3] p.10, RGB, 0.3 MP, max 640x480 [2] p.6, standard 160x120 [2] p.5.
-- Ultrasonic sensors: ChinaSound CUR10G1A-40 (transmitter) and CUT10G1A-40 (receiver), 2 transmitters [fonte](../measures.json#F14-015) and 3 receivers [fonte](../measures.json#F11-003) [2][3]. Status: the figure is not in the slide that the page cites and that its origin is under review.
+- Ultrasonic sensors: ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter), 2 transmitters [fonte](../measures.json#F14-015) and 3 receivers [fonte](../measures.json#F11-003) [2] p.7.
 - IR transmitter: Vishay TSAL7600 [3] p.10.
 - IR receiver: Vishay TSOP32238 [3] p.10.
 - Temperature sensor: National LM35 [2] p.8.
@@ -51,7 +51,7 @@ I-Droid 01 uses distributed control across 9 microcontrollers [2] p.11:
 
 ## Power
 
-- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2] p.5 state 8 AAA cells, 1.5 V [fonte](../measures.json#F06-004) each, giving 4.5 V [fonte](../measures.json#F23-002) for electronics, 7.5 V [fonte](../measures.json#F23-003) for motors and about 4 hours autonomy. The two levels disagreed on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data.
+- Cells: fascicolo 14 states 'otto pile di tipo AA' [23]; RoboTech's lecture slides [2] p.5 state 8 AAA cells, 1.5 V [fonte](../measures.json#F06-004) each, giving 4.5 V [fonte](../measures.json#F23-002) for electronics, 7.5 V [fonte](../measures.json#F23-003) for motors and about 4 hours autonomy. Conflicting reading on the Technical Specifications page: 2007 p.6 "Batteries: 8 stilo, 4 hours autonomy (tipical)" and 2008 p.11 "Batteries: 8 AA [fonte](../measures.json#F11-004), 4 hours autonomy (typical)". The slides do not agree on the cell size; both readings are printed above. The two levels disagreed on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data.
 - Community upgrade to LiPo cells has been reported (see [known-issues.md](known-issues.html)) [15].
 
 ## What we do not know
