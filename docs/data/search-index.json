@@ -4090,7 +4090,7 @@
   {
     "page": "research/components.html",
     "title": "Components",
-    "text": "Measures on this page: 0 with source (fonte), 5 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
+    "text": "Measures on this page: 0 with source (fonte), 2 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
     "anchor": "components",
     "area": "ricerca",
     "page_title": "Components"
@@ -4130,7 +4130,7 @@
   {
     "page": "research/components.html",
     "title": "Mechanical",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. (Commit 7408341 printed \"Height about 40-41 cm senza fonte, weight about 2-3 kg senza fonte senza fonte\"; the slides give only \"Weight: 2 Kg senza fonte senza fonte\" and no height.) - Head pan: 13 positions; head tilt: 5 positions [2] p.6. - Arms: 16 positions [2] p.6. - Hand: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HAND: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 dof hand\". Hip: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HIP: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 actuated hip joint\". The slides do not agree; both readings are printed above.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - Head pan: 13 positions; head tilt: 5 positions [2] p.6. - Arms: 16 positions [2] p.6. - Hand: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HAND: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 dof hand\". Hip: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: \"HIP: 2 positions\"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: \"1 actuated hip joint\". The slides do not agree; both readings are printed above.",
     "anchor": "mechanical",
     "area": "ricerca",
     "page_title": "Components"
@@ -6098,7 +6098,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 109. - Sections in the client-side search index: 815. - Internal relative links checked: 1782; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 66. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 109. - Sections in the client-side search index: 815. - Internal relative links checked: 1782; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 63. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
