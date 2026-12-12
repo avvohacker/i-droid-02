@@ -125,6 +125,7 @@ No part was identified. No register exists in the repository for part identifica
 - [part-number-index.md](part-number-index.md) — index of every part number printed in the 75 fascicoli.
 - [part-number-provenance.md](part-number-provenance.md) — provenance of the three unidentified part numbers (sourced / derived / unsourced).
 - [facts-7408341.md](facts-7408341.md) — audit of every numeric claim introduced in commit 7408341 against the Teti slides.
+- [facts-a0b8464.md](facts-a0b8464.md) — audit of every numeric claim introduced in commit a0b8464 (module datasheets, power page) against fascicolo 14 and 23.
 
 ## Links from sheets
 

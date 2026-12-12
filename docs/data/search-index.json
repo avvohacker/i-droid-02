@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 109 | | Sections in the search index | 815 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1782 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 110 | | Sections in the search index | 820 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1783 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3272,6 +3272,46 @@
     "page_title": "Facts introduced in commit 7408341"
   },
   {
+    "page": "reports/facts-a0b8464.html",
+    "title": "Numeric claims introduced in commit `a0b8464` (Add module datasheets, power page, assembly index, expanded known issues), audited against the source that commit cites",
+    "text": "Commit: a0b84644eddc741c7c3c2b2f6bd62c6c8b7d342a Source cited: level L1, source [23] (fascicolo 14 held text) for the module sheets and power page. Counts: **47 claims with a number, dimension, frequency, range or part number. 37 in the fascicolo, 0 not in the fascicolo, 10 another source.**",
+    "anchor": "numeric-claims-introduced-in-commit-a0b8464-add-module-datasheets-power-page-assembly-index-expanded-known-issues-audited-against-the-source-that-commit-cites",
+    "area": "ricerca",
+    "page_title": "Facts introduced in commit a0b8464"
+  },
+  {
+    "page": "reports/facts-a0b8464.html",
+    "title": "Claims",
+    "text": "| # | Page | Claim | Source words | Verdict | |---|---|---|---|---| | 1 | arms-controller.md | Microcontroller: 8-bit | fasc. 14 p.13: \"microcontrollore a 8 bit\" | in the fascicolo | | 2 | arms-controller.md | 8 KB Flash | fasc. 14 p.13: \"8 KB di memoria Flash\" | in the fascicolo | | 3 | arms-controller.md | 1 KB RAM | fasc. 14 p.13: \"1 KB di RAM\" | in the fascicolo | | 4 | base-controller.md | Microcontroller: 8-bit | fasc. 14 p.13: \"microcontrollore a 8 bit\" | in the fascicolo | | 5 | base-controller.md | 16 KB Flash | fasc. 14 p.13: \"16 KB di memoria Flash\" | in the fascicolo | | 6 | base-controller.md | 1 KB RAM | fasc. 14 p.13: \"1 KB di RAM\" | in the fascicolo | | 7 | base-controller.md | two wheel motors | fasc. 14 p.13: \"i due motori delle ruote\" | in the fascicolo | | 8 | base-controller.md | five ultrasonic sensors | fasc. 14 p.13: \"i cinque sensori a ultrasuoni\" | in the fascicolo | | 9 | base-controller.md | two transmitters, three receivers | fasc. 14 p.13: \"due trasmettitori e tre ricevitori\" | in the fascicolo | | 10 | bluetooth.md | Bluetooth 1.2 Core Specification | fasc. 14 p.13: \"specifiche 'Bluetooth 1.2 Core Specification'\" | in the fascicolo | | 11 | bluetooth.md | class 2 device | fasc. 14 p.13: \"Bluetooth di classe 2\" | in the fascicolo | | 12 | bluetooth.md | about thirty metres range | fasc. 14 p.13: \"una trentina di metri\" | in the fascicolo | | 13 | brain-and-vision.md | 150 MHz | fasc. 14 p.13: \"a 150 MHz\" | in the fascicolo | | 14 | brain-and-vision.md | 16 MB Flash | fasc. 14 p.13: \"16 MB di memoria Flash\" | in the fascicolo | | 15 | brain-and-vision.md | 16 MB RAM | fasc. 14 p.13: \"16 MB di RAM\" | in the fascicolo | | 16 | brain-and-vision.md | Linux kernel 2.4 | fasc. 14 p.13: \"kernel Linux 2.4\" | in the fascicolo | | 17 | brain-and-vision.md | Sino-Pro SP2030x camera part number | fasc. 14 does not state it; level L2 [2][3] | another source | | 18 | head-controller.md | three microphones | fasc. 14 p.12: \"i tre microfoni\" | in the fascicolo | | 19 | head-controller.md | two head motors | fasc. 14 p.12: \"i due motori\" | in the fascicolo | | 20 | head-controller.md | 8-bit microcontroller | fasc. 14 p.12: \"microcontrollore a 8 bit\" | in the fascicolo | | 21 | head-controller.md | 8 KB Flash | fasc. 14 p.12: \"8 KB di memoria Flash\" | in the fascicolo | | 22 | head-controller.md | 1 KB RAM | fasc. 14 p.12: \"1 KB di RAM\" | in the fascicolo | | 23 | motherboard.md | 8-bit microcontroller | fasc. 14 p.12: \"microcontrollore a 8 bit\" | in the fascicolo | | 24 | motherboard.md | 8 KB Flash | fasc. 14 p.12: \"8 KB di memoria Flash\" | in the fascicolo | | 25 | motherboard.md | 1 KB RAM | fasc. 14 p.12: \"1 KB di RAM\" | in the fascicolo | | 26 | voice.md | 1 MB external Flash | fasc. 14 p.13: \"Flash esterna di 1 MB\" | in the fascicolo | | 27 | power.md | eight cells | fasc. 14 p.14: \"otto pile di tipo AA\" | in the fascicolo | | 28 | power.md | AA cell size | fasc. 14 p.14: \"otto pile di tipo AA\" | in the fascicolo | | 29 | power.md | three cells (group of three) | fasc. 23 p.15: \"il gruppo da tre\" | in the fascicolo | | 30 | power.md | five cells (group of five) | fasc. 23 p.15: \"il gruppo da cinque\" | in the fascicolo | | 31 | power.md | about 4.5 V (three cells) | fasc. 23 p.15: \"circa 4,5 volt (il gruppo da tre)\" | in the fascicolo | | 32 | power.md | about 7.5 V (five cells) | fasc. 23 p.15: \"7,5 volt (il gruppo da cinque)\" | in the fascicolo | | 33 | power.md | about 3.6 V (rechargeable, three cells) | fasc. 23 p.15: \"circa 3,6 e 6 volt rispettivamente\" | in the fascicolo | | 34 | power.md | about 6 V (rechargeable, five cells) | fasc. 23 p.15: \"circa 3,6 e 6 volt rispettivamente\" | in the fascicolo | | 35 | power.md | pin 1 ground | fasc. 23 p.16: \"il primo è quello di massa\" | in the fascicolo | | 36 | power.md | pin 2 about 4.5 V | fasc. 23 p.16: \"il secondo ... circa 4,5 volt\" | in the fascicolo | | 37 | power.md | pin 3 about 7.5 V | fasc. 23 p.16: \"il terzo ... circa 7,5 volt\" | in the fascicolo | ",
+    "anchor": "claims",
+    "area": "ricerca",
+    "page_title": "Facts introduced in commit a0b8464"
+  },
+  {
+    "page": "reports/facts-a0b8464.html",
+    "title": "Claims not in the fascicolo",
+    "text": "None. Every numeric claim in the module sheets and power page verifies against fascicolo 14 or fascicolo 23.",
+    "anchor": "claims-not-in-the-fascicolo",
+    "area": "ricerca",
+    "page_title": "Facts introduced in commit a0b8464"
+  },
+  {
+    "page": "reports/facts-a0b8464.html",
+    "title": "Claims from another source",
+    "text": "- brain-and-vision.md: Sino-Pro SP2030x camera part number (level L2 [2][3]; fascicolo 14 does not state a part number). - power.md: about 4 hours autonomy (level L2 [2][3]; no autonomy figure at level L1). - Fascicolo-number lists on the eight module pages (level L1 grouping; the list itself is taken from the fascicoli index, not from fascicolo 14 text).",
+    "anchor": "claims-from-another-source",
+    "area": "ricerca",
+    "page_title": "Facts introduced in commit a0b8464"
+  },
+  {
+    "page": "reports/facts-a0b8464.html",
+    "title": "Page changes made this turn",
+    "text": "None required. All numeric claims verify against fascicolo 14 or fascicolo 23. The two level-L2 items (SP2030x part number, 4 hours autonomy) were already attributed to level L2 in the pages. The fascicolo-number lists are cited to source [23]; they are not in fascicolo 14 text and come from the fascicoli index. They are left in place and recorded above as \"another source\".",
+    "anchor": "page-changes-made-this-turn",
+    "area": "ricerca",
+    "page_title": "Facts introduced in commit a0b8464"
+  },
+  {
     "page": "reports/foreign-editions.html",
     "title": "Foreign editions of the i-Droid 01 manual",
     "text": "This report records the search for other-language editions of the De Agostini i-Droid 01 assembly instructions. The goal was to find pages that the Italian edition does not hold: pages 1-4 of fascicolo 15 and pages 1-13 of fascicolo 29.",
@@ -3802,7 +3842,7 @@
   {
     "page": "reports/part-numbers.html",
     "title": "Related reports",
-    "text": "- part-number-index.md — index of every part number printed in the 75 fascicoli. - part-number-provenance.md — provenance of the three unidentified part numbers (sourced / derived / unsourced). - facts-7408341.md — audit of every numeric claim introduced in commit 7408341 against the Teti slides.",
+    "text": "- part-number-index.md — index of every part number printed in the 75 fascicoli. - part-number-provenance.md — provenance of the three unidentified part numbers (sourced / derived / unsourced). - facts-7408341.md — audit of every numeric claim introduced in commit 7408341 against the Teti slides. - facts-a0b8464.md — audit of every numeric claim introduced in commit a0b8464 (module datasheets, power page) against fascicolo 14 and 23.",
     "anchor": "related-reports",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
@@ -4146,7 +4186,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-12. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 525. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-12. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 531. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4194,7 +4234,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 14 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 455 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 5 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 14 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 461 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 5 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -6098,7 +6138,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 109. - Sections in the client-side search index: 815. - Internal relative links checked: 1782; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 63. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 110. - Sections in the client-side search index: 820. - Internal relative links checked: 1783; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 63. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
