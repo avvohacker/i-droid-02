@@ -162,7 +162,7 @@
   {
     "page": "assembly/index.html",
     "title": "How to use it",
-    "text": "1. Work through the phases in the order printed on the fascicoli. 2. For each phase, open the listed fascicoli and their \"COSA TI SERVE\" section before opening any parts bag. 3. Take the parts list for the phase from bom.md (filter by the phase name); do not re-type it. 4. Issues 15, 28 and 29 are missing from the hosted collection and are excluded from the counts below.",
+    "text": "1. Work through the phases in the order printed on the fascicoli. 2. For each phase, open the listed fascicoli and their \"COSA TI SERVE\" section before opening any parts bag. 3. Take the parts list for the phase from bom.md (filter by the phase name); do not re-type it. 4. Issues 15, 28 and 29 were not hosted at harvest time but are now held in copy; their phase headings are printed on their first pages and they are listed in the phases below. They still have no derived assembly step, because no step text was extracted for them.",
     "anchor": "how-to-use-it",
     "area": "montaggio",
     "page_title": "Assembly index"
@@ -170,7 +170,7 @@
   {
     "page": "assembly/index.html",
     "title": "Phases",
-    "text": "| Phase (as printed) | Issues | Component rows in bom.md | What is built in this phase | |---|---|---:|---| | (introduction) | 01 | 7 | Work area, tools, \"robot file\"; general assembly notes | | ASSEMBLAGGIO DELLA TESTA, 2-6 | 02, 03, 04, 05, 06 | 31 | Head: microphones, neck motor box, ears, eyes, head sub-assemblies | | SOUND FOLLOWER, 1-7 | 07, 08, 09, 10, 11, 12, 13 | 33 | Sound Follower module, neck, pouch, torso support | | (no phase heading printed) | 14, 20, 31, 35, 43, 44, 45, 46, 47 | 33 | Seven electronic modules described; various assemblies without a printed phase | | SOUND FOLLOWER, 10-11 | 16, 17 | 8 | Sound Follower test, torso support, end of Sound Follower phase | | MOTHERBOARD-VOICE, 2-17 | 18, 19, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33 | 42 | Motherboard and Voice modules, arms, pelvis, display, keypad, torso speaker | | LOCOMOZIONE-BLUETOOTH, 1-9 | 34, 36, 37, 38, 39, 40, 41, 42 | 33 | Locomotion start, wheels, encoders, Bluetooth module | | LOCOMOZIONE-BRAIN & VISION, 6-11 | 48, 49, 50, 51, 52, 53 | 22 | Wheels, CMOS camera, Brain & Vision board | | COLLAUDO DEL MODULO B&V, 1-2 | 54, 55 | 0 | Testing of the Brain & Vision module (no component list) | | LOCOMOZIONE-NAVIGAZIONE, 3-10 | 56, 57, 58, 59, 60, 61, 62, 63 | 15 | Wheels, ultrasonic sensors, base board | | BREADBOARD, 1-4 | 64, 65, 66, 67 | 6 | Breadboard, sensors, connection cables | | BRACCIA E HAND TOOL, 1-8 | 68, 69, 70, 71, 72, 73, 74, 75 | 67 | Arms, hand tools, backpack rear, body completion |",
+    "text": "| Phase (as printed) | Issues | Component rows in bom.md | What is built in this phase | |---|---|---:|---| | (introduction) | 01 | 7 | Work area, tools, \"robot file\"; general assembly notes | | ASSEMBLAGGIO DELLA TESTA, 2-6 | 02, 03, 04, 05, 06 | 31 | Head: microphones, neck motor box, ears, eyes, head sub-assemblies | | SOUND FOLLOWER, 1-7 | 07, 08, 09, 10, 11, 12, 13 | 33 | Sound Follower module, neck, pouch, torso support | | SOUND FOLLOWER, 9 | 15 | 0 | Sound Follower board installation (Head Controller - Sound Follower); references fascicoli 6, 10, 14. Held in copy; no derived step text. | | (no phase heading printed) | 14, 20, 31, 35, 43, 44, 45, 46, 47 | 33 | Seven electronic modules described; various assemblies without a printed phase | | SOUND FOLLOWER, 10-11 | 16, 17 | 8 | Sound Follower test, torso support, end of Sound Follower phase | | MOTHERBOARD-VOICE, 2-17 | 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33 | 42 | Motherboard and Voice modules, arms, pelvis, display, keypad, torso speaker | | LOCOMOZIONE-BLUETOOTH, 1-9 | 34, 36, 37, 38, 39, 40, 41, 42 | 33 | Locomotion start, wheels, encoders, Bluetooth module | | LOCOMOZIONE-BRAIN & VISION, 6-11 | 48, 49, 50, 51, 52, 53 | 22 | Wheels, CMOS camera, Brain & Vision board | | COLLAUDO DEL MODULO B&V, 1-2 | 54, 55 | 0 | Testing of the Brain & Vision module (no component list) | | LOCOMOZIONE-NAVIGAZIONE, 3-10 | 56, 57, 58, 59, 60, 61, 62, 63 | 15 | Wheels, ultrasonic sensors, base board | | BREADBOARD, 1-4 | 64, 65, 66, 67 | 6 | Breadboard, sensors, connection cables | | BRACCIA E HAND TOOL, 1-8 | 68, 69, 70, 71, 72, 73, 74, 75 | 67 | Arms, hand tools, backpack rear, body completion |",
     "anchor": "phases",
     "area": "montaggio",
     "page_title": "Assembly index"
@@ -186,7 +186,7 @@
   {
     "page": "assembly/index.html",
     "title": "Notes",
-    "text": "- The \"(no phase heading printed)\" group contains issues whose first page carries no phase heading; they are listed here in issue order. - Issues 15, 28 and 29 are not hosted and their phase is unknown; they are omitted. - Phase names and subjects are short summaries of the first page of each fascicolo; protected text is not reproduced.",
+    "text": "- The \"(no phase heading printed)\" group contains issues whose first page carries no phase heading; they are listed here in issue order. - Issues 15, 28 and 29 were not hosted at harvest time but are now held in copy. Their phase headings are printed on their first pages (15: SOUND FOLLOWER, 9; 28: MOTHERBOARD-VOICE, 12; 29: MOTHERBOARD-VOICE, 13) and they are listed in the phases above. No derived assembly step exists for them, because no step text was extracted. See docs/reports/assembly-sequence-evidence.md. - Assembly sequence evidence report: docs/reports/assembly-sequence-evidence.md. - Phase names and subjects are short summaries of the first page of each fascicolo; protected text is not reproduced.",
     "anchor": "notes",
     "area": "montaggio",
     "page_title": "Assembly index"
@@ -314,7 +314,7 @@
   {
     "page": "assembly.html",
     "title": "Assembly sequence",
-    "text": "Last updated: 2026-12-12. This page is generated by tools/build_assembly.py from the phase index, the bill of materials and the assembly tests. Every step cites the fascicoli that document it. No step is invented: where a fascicolo is missing or a step has no source, it is recorded in the sequence-gaps section instead of being guessed. Work through the phases in the order printed on the fascicoli. For each phase, open the listed fascicoli and their \"COSA TI SERVE\" section before opening any parts bag. Steps with a source: 12 of 12.",
+    "text": "Last updated: 2026-12-12. This page is generated by tools/build_assembly.py from the phase index, the bill of materials and the assembly tests. Every step cites the fascicoli that document it. No step is invented: where a fascicolo is missing or a step has no source, it is recorded in the sequence-gaps section instead of being guessed. Work through the phases in the order printed on the fascicoli. For each phase, open the listed fascicoli and their \"COSA TI SERVE\" section before opening any parts bag. Steps with a source: 13 of 13.",
     "anchor": "assembly-sequence",
     "area": "ricerca",
     "page_title": "Assembly sequence"
@@ -345,73 +345,81 @@
   },
   {
     "page": "assembly.html",
-    "title": "Step 4: (no phase heading printed)",
+    "title": "Step 4: SOUND FOLLOWER, 9",
+    "text": "**What is built:** Sound Follower board installation (Head Controller - Sound Follower); references fascicoli 6, 10, 14. Held in copy; no derived step text. **Fascicoli:** 15 **Pieces needed (from research/bom.md):** - No component rows are recorded for these fascicoli. **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 15; assembly/index.md; research/bom.md.",
+    "anchor": "step-4-sound-follower-9",
+    "area": "ricerca",
+    "page_title": "Assembly sequence"
+  },
+  {
+    "page": "assembly.html",
+    "title": "Step 5: (no phase heading printed)",
     "text": "**What is built:** Seven electronic modules described; various assemblies without a printed phase **Fascicoli:** 14, 20, 31, 35, 43, 44, 45, 46, 47 **Pieces needed (from research/bom.md):** - Final compartment for eight batteries (Vano definitivo per otto batterie) - Power cable for the touch sensor (Cavetto di alimentazione per il sensore di sfioramento) - Communication cable for the touch sensor (Cavetto di comunicazione per il sensore di sfioramento) - Power cable for the head (Cavetto di alimentazione per la testa) - Toothed-wheel elements for the motor box: a. large/medium wheel element b. large/small wheel element c. shaft with spring and two toothed wheels d. shaft with small toothed wheel e. medium/small wheel element (Elementi con ruote dentate per la scatola del motore: a. Elemento con ruote grande/media b. Elemento con ruote grande/piccola c. Albero con molla e due ruote dentate d. Albero con piccola ruota dentata e. Elemento con ruote media/piccola) - First part of motor box for right arm (Prima parte della scatola del motore per il braccio destro) - Cover for the encoder disk seat (Coperchio della sede per il disco dell’encoder) - Pulley cover (Coperchio per la puleggia) - Right half of the pelvis box (Metà destra della scatola del bacino) - Left half of the pelvis box (Metà sinistra della scatola del bacino) - Support element for cables (Elemento di supporto per i cavi) - 8 screws 2.6x8 mm (8 viti da 2,6x8 mm) - Sachet of lubricating grease (Bustina di grasso lubrificante) - Right part of pelvis (Parte destra del bacino) - 7 screws 3x10 mm (7 viti da 3x10 mm) - Cylinder for pelvis movement (Cilindro per il movimento del bacino) - Piston for pelvis movement (Pistone per il movimento del bacino) - Spring (Molla) - Left part of rear support (Parte sinistra del supporto posteriore) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - Connection element for left wheel (Elemento di connessione della ruota sinistra) - Optical encoder circuit (Circuito per l’encoder ottico) - Position LED (LED di posizione) - Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) - Cable support (Supporto per cavi) - Movement shaft with toothed wheel (Albero di movimento con ruota dentata) - Pulley (Puleggia) - Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) - Drive belt (Cinghia di trasmissione) - Encoder disk (Disco per l’encoder) - Screw 2.6x8 mm (Vite da 2,6x8 mm) - Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 14, 20, 31, 35, 43, 44, 45, 46, 47; assembly/index.md; research/bom.md.",
-    "anchor": "step-4-no-phase-heading-printed",
+    "anchor": "step-5-no-phase-heading-printed",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 5: SOUND FOLLOWER, 10-11",
+    "title": "Step 6: SOUND FOLLOWER, 10-11",
     "text": "**What is built:** Sound Follower test, torso support, end of Sound Follower phase **Fascicoli:** 16, 17 **Pieces needed (from research/bom.md):** - Front part of torso (Parte frontale del torace) - Rectangular support (Supporto rettangolare) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) - Support for torso (Supporto per il torso) - First part of motor box for left arm drive (Prima parte della scatola del motore di azionamento del braccio sinistro) - Cover for the encoder disk seat (Coperchio della sede per disco dell’encoder) - Toothed wheels for motor box (Ruote dentate per la scatola del motore) **Before moving to the next step, check:** - **What is verified:** Sound Follower module test with the temporary support [23] (fascicolo 16). The head is fixed to the front torso, the torso is held upright by hand, and the eight AA cells are placed in the pouch. The robot runs an initialisation sequence: head moves up and down to the limit and back to a middle position, then turns left to the limit and back to centre, green \"eye\" LEDs turn on. Yellow \"eye\" LEDs flash if an error is detected in the up/down movement; red \"eye\" LEDs flash if an error is detected in the left/right movement. - **Tool:** eight AA cells, temporary support, hand-held torso. - **Expected result:** initialisation sequence completes and the robot waits for a touch on the head or a sharp sound; yellow LEDs flash on up/down error, red LEDs flash on left/right error. - **If it fails:** the fascicolo describes the LED error signals but does not state a repair procedure. - **Reference:** fascicolo 16 [23]. - **What is verified:** the head is well fixed to the torso, the white toothed wheel at the base of the neck meshes with the motor box wheel, the head is straight (if not, remove the screws and repeat the positioning), the encoder circuit disc is close to but not touching the circuit, and the motor wire is free [23] (fascicolo 16). - **Tool:** visual inspection. - **Expected result:** all items above satisfied. - **If it fails:** remove the screws and repeat the positioning (for the head alignment). - **Reference:** fascicolo 16 [23]. - **What is verified:** marsupio power, head pan/tilt, and the three microphones [23] (fascicolo 17). The robot is powered from the pouch and the head is free to move. - **Tool:** power from the pouch (eight AA cells). - **Expected result:** the head moves up/down on touch and left/right in response to a sharp sound, with the \"eye\" LEDs indicating the sound direction. - **If it fails:** not stated in the fascicoli. - **Reference:** fascicolo 17 [23]. **Source:** fascicoli 16, 17; assembly/index.md; research/bom.md.",
-    "anchor": "step-5-sound-follower-10-11",
+    "anchor": "step-6-sound-follower-10-11",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 6: MOTHERBOARD-VOICE, 2-17",
-    "text": "**What is built:** Motherboard and Voice modules, arms, pelvis, display, keypad, torso speaker **Fascicoli:** 18, 19, 21, 22, 23, 24, 25, 26, 27, 30, 32, 33 **Pieces needed (from research/bom.md):** - Electric motor for left arm (Motore elettrico per braccio sinistro) - Arm movement shaft (Albero di movimento del braccio) - Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) - Second part of motor box (Seconda parte della scatola del motore) - Drive belt (Cinghia di trasmissione) - Encoder disk (Disco per l’encoder) - 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) - 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) - Sachet of lubricating grease (Bustina di grasso lubrificante) - Electric motor for right arm (Motore elettrico per braccio destro) - Right arm movement shaft (Albero di movimento del braccio destro) - Liquid crystal display (Display a cristalli liquidi) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - Support plate for display (Piastra di sostegno per il display) - Keypad circuit (Circuito del tastierino) - Six-wire connection cable for the Motherboard (Cavo di collegamento a sei fili per la Motherboard) - 3 keypad buttons (3 bottoni per il tastierino) - Support for Motherboard, Base module and Brain & Vision (Supporto per la Motherboard, il modulo Base e il Brain & Vision) - 10 screws 2x6 mm (10 viti da 2x6 mm) - Support with H-shaped slot for speaker (Supporto con fessura ad H per lo speaker) - Speaker (Speaker) - 2 screws 3x8 mm (2 viti da 3x8 mm) - Twenty-wire cable for pouch-Base and pouch-Arms connection (Cavo a venti fili per il collegamento marsupio-Base e marsupio-Arms) - Six-wire cable for Motherboard-Voice connection (Cavo a sei fili per il collegamento Motherboard-Voice) - Three-wire cable for Motherboard power (Cavo a tre fili per l’alimentazione della Motherboard) - Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) - Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) (hand tool) - Optical encoder circuit for right arm (Circuito per l’encoder ottico del braccio destro) - Support for microphone (Supporto per il microfono) - Optical encoder circuit for left arm (Circuito per l’encoder ottico del braccio sinistro) - Five-wire cable (Cavo a cinque fili) - Three-wire cable (Cavo a tre fili) - Two-wire cable (Cavo a due fili) - Microphone for Voice module (Microfono per modulo Voice) - Optical encoder circuit (Circuito per l’encoder ottico) - Element number 8 of the gear sequence (Elemento numero 8 della sequenza di ingranaggi) - Element number 6 of the gear sequence (Elemento numero 6 della sequenza di ingranaggi) - Electric motor for pelvis movement (Motore elettrico per movimento del bacino) - Board for Voice module (Scheda per il modulo Voice) **Before moving to the next step, check:** - **What is verified:** the three elements of the motor box mesh correctly [23] (fascicolo 21). - **Tool:** manual check of gear meshing. - **Expected result:** the three elements mesh. - **If it fails:** not stated in the fascicoli. - **Reference:** fascicolo 21 [23]. - **What is verified:** the box is closed properly and the motor wires are routed [23] (fascicolo 22). - **Tool:** visual inspection. - **Expected result:** box closed, wires clear. - **If it fails:** not stated in the fascicoli. - **Reference:** fascicolo 22 [23]. - **What is verified:** battery and pouch voltages [23] (fascicolo 23). With disposable AA cells, the three-cell group should read about 4.5 V and the five-cell group about 7.5 V at the battery compartment plates; at the three-pin pouch connector, pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V. - **Tool:** tester (multimeter) set to DC voltage in the 10 V range. - **Expected result:** voltages as above. - **If it fails:** check the contact between the battery compartment plates and the pouch elements; with the switch in the ON position, measure again. If still zero, suspect a contact problem. - **Reference:** fascicolo 23 [23]. **Source:** fascicoli 18, 19, 21, 22, ",
-    "anchor": "step-6-motherboard-voice-2-17",
+    "title": "Step 7: MOTHERBOARD-VOICE, 2-17",
+    "text": "**What is built:** Motherboard and Voice modules, arms, pelvis, display, keypad, torso speaker **Fascicoli:** 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33 **Pieces needed (from research/bom.md):** - Electric motor for left arm (Motore elettrico per braccio sinistro) - Arm movement shaft (Albero di movimento del braccio) - Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) - Second part of motor box (Seconda parte della scatola del motore) - Drive belt (Cinghia di trasmissione) - Encoder disk (Disco per l’encoder) - 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) - 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) - Sachet of lubricating grease (Bustina di grasso lubrificante) - Electric motor for right arm (Motore elettrico per braccio destro) - Right arm movement shaft (Albero di movimento del braccio destro) - Liquid crystal display (Display a cristalli liquidi) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - Support plate for display (Piastra di sostegno per il display) - Keypad circuit (Circuito del tastierino) - Six-wire connection cable for the Motherboard (Cavo di collegamento a sei fili per la Motherboard) - 3 keypad buttons (3 bottoni per il tastierino) - Support for Motherboard, Base module and Brain & Vision (Supporto per la Motherboard, il modulo Base e il Brain & Vision) - 10 screws 2x6 mm (10 viti da 2x6 mm) - Support with H-shaped slot for speaker (Supporto con fessura ad H per lo speaker) - Speaker (Speaker) - 2 screws 3x8 mm (2 viti da 3x8 mm) - Twenty-wire cable for pouch-Base and pouch-Arms connection (Cavo a venti fili per il collegamento marsupio-Base e marsupio-Arms) - Six-wire cable for Motherboard-Voice connection (Cavo a sei fili per il collegamento Motherboard-Voice) - Three-wire cable for Motherboard power (Cavo a tre fili per l’alimentazione della Motherboard) - Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) - Un cacciavite a croce magnetico (Un cacciavite a croce magnetico) (hand tool) - Optical encoder circuit for right arm (Circuito per l’encoder ottico del braccio destro) - Support for microphone (Supporto per il microfono) - Optical encoder circuit for left arm (Circuito per l’encoder ottico del braccio sinistro) - Five-wire cable (Cavo a cinque fili) - Three-wire cable (Cavo a tre fili) - Two-wire cable (Cavo a due fili) - Microphone for Voice module (Microfono per modulo Voice) - Optical encoder circuit (Circuito per l’encoder ottico) - Element number 8 of the gear sequence (Elemento numero 8 della sequenza di ingranaggi) - Element number 6 of the gear sequence (Elemento numero 6 della sequenza di ingranaggi) - Electric motor for pelvis movement (Motore elettrico per movimento del bacino) - Board for Voice module (Scheda per il modulo Voice) **Before moving to the next step, check:** - **What is verified:** the three elements of the motor box mesh correctly [23] (fascicolo 21). - **Tool:** manual check of gear meshing. - **Expected result:** the three elements mesh. - **If it fails:** not stated in the fascicoli. - **Reference:** fascicolo 21 [23]. - **What is verified:** the box is closed properly and the motor wires are routed [23] (fascicolo 22). - **Tool:** visual inspection. - **Expected result:** box closed, wires clear. - **If it fails:** not stated in the fascicoli. - **Reference:** fascicolo 22 [23]. - **What is verified:** battery and pouch voltages [23] (fascicolo 23). With disposable AA cells, the three-cell group should read about 4.5 V and the five-cell group about 7.5 V at the battery compartment plates; at the three-pin pouch connector, pin 1 ground, pin 2 about 4.5 V, pin 3 about 7.5 V. - **Tool:** tester (multimeter) set to DC voltage in the 10 V range. - **Expected result:** voltages as above. - **If it fails:** check the contact between the battery compartment plates and the pouch elements; with the switch in the ON position, measure again. If still zero, suspect a contact problem. - **Reference:** fascicolo 23 [23]. **Source:** fascicoli 18, 19, ",
+    "anchor": "step-7-motherboard-voice-2-17",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 7: LOCOMOZIONE-BLUETOOTH, 1-9",
+    "title": "Step 8: LOCOMOZIONE-BLUETOOTH, 1-9",
     "text": "**What is built:** Locomotion start, wheels, encoders, Bluetooth module **Fascicoli:** 34, 36, 37, 38, 39, 40, 41, 42 **Pieces needed (from research/bom.md):** - Right part of rear wheel support (Parte destra del supporto per la ruota posteriore) - 4 flanged screws 3x8 mm (4 viti da 3x8 mm di tipo flangiato) - Screw 2.6x6 mm (Vite da 2,6x6 mm) - 4 screws 3.8x8 mm (4 viti da 3,8x8 mm) - Connection element for right wheel (Elemento di connessione della ruota destra) - Optical encoder circuit (Circuito per l’encoder ottico) - Position LED (LED di posizione) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - Sachet of lubricating grease (Bustina di grasso lubrificante) - Toothed wheel with coarse teeth (Ruota dentata a denti ‘grossi’) - Screw 2.6x8 mm (Vite da 2,6x8 mm) - Encoder disk (Disco per l’encoder) - Movement shaft with toothed wheel (Albero di movimento con ruota dentata) - Toothed wheel with fine teeth (Ruota dentata a denti ‘piccoli’) - Pulley (Puleggia) - Cable support (Supporto per cavi) - Drive belt (Cinghia di trasmissione) - Support for movement shaft (Supporto per l’albero di movimento) - Electric motor for right front wheel movement (Motore elettrico per il movimento della ruota anteriore destra) - 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) - 2 screws 2.6x4 mm (2 viti da 2,6x4 mm) - Plastic cover for pulleys and belt (Coperchio plastico per le pulegge e la cinghia) - 3 screws 3x10 mm (3 viti da 3x10 mm) - 2 side wheel covers (2 coperchi laterali della ruota) - Lower part of wheel structure (Parte inferiore della struttura della ruota) - Upper part of wheel structure (Parte superiore della struttura della ruota) - Metal axle (Asse metallico) - Cylindrical support (Supporto cilindrico) - Wheel (Ruota) - Screw with washers (Vite con rondelle) - 34 metal spheres (34 sfere metalliche) - Board for Bluetooth module (Scheda per il modulo Bluetooth) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 34, 36, 37, 38, 39, 40, 41, 42; assembly/index.md; research/bom.md.",
-    "anchor": "step-7-locomozione-bluetooth-1-9",
+    "anchor": "step-8-locomozione-bluetooth-1-9",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 8: LOCOMOZIONE-BRAIN & VISION, 6-11",
+    "title": "Step 9: LOCOMOZIONE-BRAIN & VISION, 6-11",
     "text": "**What is built:** Wheels, CMOS camera, Brain & Vision board **Fascicoli:** 48, 49, 50, 51, 52, 53 **Pieces needed (from research/bom.md):** - Left part of pelvis (Parte sinistra del bacino) - Connection cable for the encoder circuit (Cavo di collegamento per il circuito dell’encoder) - Board for connection cables (Scheda per cavi di collegamento) - 3 screws 3x10 mm (3 viti da 3x10 mm) - Connection cable for the motor (Cavo di collegamento per il motore) - Connection cable for the LEDs (Cavo di collegamento per i LED) - Plastic cover (Coperchio in plastica) - PC-B&V connection board (Scheda di connessione PC-B&V) - Three-wire USB connection cable (Cavo a tre fili di connessione USB) - Six-wire RS232 connection cable (Cavo a sei fili di connessione RS232) - 2 screws 2.6x8 mm (2 viti da 2,6x8 mm) - RS232 cable for PC (Cavo RS232 per PC) - USB cable for PC (Cavo USB per PC) - 2 screws 2.6x10 mm (2 viti da 2,6x10 mm) - Ten-wire blue cable (Cavo a dieci fili blu) - Support for camera (Supporto per la telecamera) - Hollow cylinder for the camera (Cilindro cavo per la telecamera) - Electronic board for camera (Scheda elettronica per la telecamera) - Eight-wire blue cable (Cavo a otto fili blu) - Electronic board for Brain & Vision module (Scheda elettronica del modulo Brain & Vision) - CMOS camera (CMOS camera) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 48, 49, 50, 51, 52, 53; assembly/index.md; research/bom.md.",
-    "anchor": "step-8-locomozione-brain-vision-6-11",
+    "anchor": "step-9-locomozione-brain-vision-6-11",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 9: COLLAUDO DEL MODULO B&V, 1-2",
+    "title": "Step 10: COLLAUDO DEL MODULO B&V, 1-2",
     "text": "**What is built:** Testing of the Brain & Vision module (no component list) **Fascicoli:** 54, 55 **Pieces needed (from research/bom.md):** - No component rows are recorded for these fascicoli. **Before moving to the next step, check:** - No component assembly; this phase is the testing of the Brain & Vision module. The fascicoli describe word sets and voice recognition testing [23] (fascicolo 55), but do not give a pass/fail criterion. **Source:** fascicoli 54, 55; assembly/index.md; research/bom.md.",
-    "anchor": "step-9-collaudo-del-modulo-bv-1-2",
+    "anchor": "step-10-collaudo-del-modulo-bv-1-2",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 10: LOCOMOZIONE-NAVIGAZIONE, 3-10",
+    "title": "Step 11: LOCOMOZIONE-NAVIGAZIONE, 3-10",
     "text": "**What is built:** Wheels, ultrasonic sensors, base board **Fascicoli:** 56, 57, 58, 59, 60, 61, 62, 63 **Pieces needed (from research/bom.md):** - Outer element of right wheel (Elemento esterno della ruota destra) - Inner element of right wheel (Elemento interno della ruota destra) - Tire for right wheel (Pneumatico per la ruota destra) - 4 screws 3x10 mm (4 viti da 3x10 mm) - Rear part of torso (Parte posteriore del torso) - Cable support (Supporto per cavi) - 6 screws 3x10 mm (6 viti da 3x10 mm) - Inner part of backpack box (Parte interna della scatola dello zaino) - 4 screws 3x8 mm (4 viti da 3x8 mm) - 6 flanged screws 2.6x8 mm (6 viti da 2,6x8 mm di tipo flangiato) - 2 screws 2.3x6 mm (2 viti da 2,3x6 mm) - Electronic board for Base module (Scheda elettronica del modulo Base) - Board with two transmitters and one ultrasonic receiver (Scheda con due emettitori e un ricevitore a ultrasuoni) - Ultrasonic receiver (Ricevitore a ultrasuoni) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 56, 57, 58, 59, 60, 61, 62, 63; assembly/index.md; research/bom.md.",
-    "anchor": "step-10-locomozione-navigazione-3-10",
+    "anchor": "step-11-locomozione-navigazione-3-10",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 11: BREADBOARD, 1-4",
+    "title": "Step 12: BREADBOARD, 1-4",
     "text": "**What is built:** Breadboard, sensors, connection cables **Fascicoli:** 64, 65, 66, 67 **Pieces needed (from research/bom.md):** - Temperature sensor (Sensore di temperatura) - Breadboard for expanding I-Droid01 equipment (Breadboard per l’espansione della dotazione di I-Droid01) - 2 linear light sensors (2 sensori lineari di luce) - 2 resistors 10 kΩ (2 resistori da 10 kΩ) - Set of spare screws (Set di viti di scorta) - Set of connection cables for breadboard (Set di cavi di collegamento per breadboard) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 64, 65, 66, 67; assembly/index.md; research/bom.md.",
-    "anchor": "step-11-breadboard-1-4",
+    "anchor": "step-12-breadboard-1-4",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
   {
     "page": "assembly.html",
-    "title": "Step 12: BRACCIA E HAND TOOL, 1-8",
+    "title": "Step 13: BRACCIA E HAND TOOL, 1-8",
     "text": "**What is built:** Arms, hand tools, backpack rear, body completion **Fascicoli:** 68, 69, 70, 71, 72, 73, 74, 75 **Pieces needed (from research/bom.md):** - Electronic board for Arms module (Scheda elettronica del modulo Arms) - Front part of left arm (Parte anteriore del braccio sinistro) - Left shoulder cover (Coperchio della spalla sinistra) - Interface board for Arms module (Scheda di interfaccia con il modulo Arms) - 7 screws 2.6x6 mm (7 viti da 2,6x6 mm) - Rear part of left arm (Parte posteriore del braccio sinistro) - Rear part of left shoulder support (Parte posteriore del supporto della spalla sinistra) - Front part of left shoulder support (Parte anteriore del supporto della spalla sinistra) - Board with mini port (Scheda con mini porta) - Connection cable for the Arms module (Cavo di collegamento con il modulo Arms) - 4 screws 3x10 mm (4 viti da 3x10 mm) - Inner part of left forearm (Parte interna dell’avambraccio sinistro) - 2 washers (2 rondelle) - Cap for left arm (Tappo del braccio sinistro) - Outer part of left forearm (Parte esterna dell’avambraccio sinistro) - Threaded shaft with cross head (Albero filettato con testa a croce) - 2 screws 3x10 mm (2 viti da 3x10 mm) - Nut (Dado) - 4 screws 2.6x6 mm (4 viti da 2,6x6 mm) - 2 elbow-joint covers (2 coperchi per il giunto del gomito) - Two toothed rings for elbow joint (Sistema a due ghiere dentate per il giunto del gomito) - Close-coiled spring (Molla a spire fitte) - Open-coiled spring (Molla a spire rade) - Support for push-button system (Supporto per il sistema a pulsante) - Push-button system (Sistema a pulsante) - First half of connector (Prima metà del connettore) - Second half of connector (Seconda metà del connettore) - Metal shaft (Albero di metallo) - Left part of tray (Parte sinistra del vassoio) - Right part of tray (Parte destra del vassoio) - Front part of right arm (Parte anteriore del braccio destro) - Right shoulder cover (Coperchio della spalla destra) - Rear part of right arm (Parte posteriore del braccio destro) - Rear part of right shoulder support (Parte posteriore del supporto della spalla destra) - Front part of right shoulder support (Parte anteriore del supporto della spalla destra) - Inner part of right forearm (Parte interna dell’avambraccio destro) - Cap for right arm (Tappo del braccio destro) - Outer part of right forearm (Parte esterna dell’avambraccio destro) - Parte sinistra della torcia (Parte sinistra della torcia) - Parte destra della torcia (Parte destra della torcia) - LED con cavo di collegamento (LED con cavo di collegamento) - Un paio di pinzette (Un paio di pinzette) - Un paio di pinzette (Un paio di pinzette) (hand tool) - Door for communication ports compartment (Sportello del vano per le porte di comunicazione) - 4 screws 2.6x8 mm (4 viti da 2,6x8 mm) - Rear part of backpack (Parte posteriore dello zaino) - 4 mounting brackets (4 supporti di aggancio) - Un cacciavite magnetico a croce (Un cacciavite magnetico a croce) - Un cacciavite magnetico a croce (Un cacciavite magnetico a croce) (hand tool) **Before moving to the next step, check:** - No test stated in the fascicoli for this phase. **Source:** fascicoli 68, 69, 70, 71, 72, 73, 74, 75; assembly/index.md; research/bom.md.",
-    "anchor": "step-12-braccia-e-hand-tool-1-8",
+    "anchor": "step-13-braccia-e-hand-tool-1-8",
     "area": "ricerca",
     "page_title": "Assembly sequence"
   },
@@ -776,6 +784,14 @@
     "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
   },
   {
+    "page": "data/fascicoli/15.html",
+    "title": "Position in the assembly sequence",
+    "text": "- Printed phase heading on the first page: \"SOUND FOLLOWER, 9\" (fascicolo 15, p. 5, held scan). Source: docs/data/fascicolo15_text.txt line 2; docs/data/fascicoli/15.json (title). - This places fascicolo 15 in the Sound Follower phase, between fascicolo 13 (SOUND FOLLOWER, 7) and fascicolo 16 (SOUND FOLLOWER, 10). Evidence level: strong (printed phase number gives an ordinal). - Cross-references inside the fascicolo: it uses the support from fascicolo 10, the head board from fascicolo 6, and a cable from fascicolo 14 (\"fascicolo scorso\"). Source: docs/data/fascicolo15_text.txt lines 30-33, 59, 131. These are consistent with a position after fascicolo 14. - Conclusion: between fascicolo 13 and fascicolo 16, most likely immediately after fascicolo 14. No derived assembly step exists, because no step text was extracted for this fascicolo.",
+    "anchor": "position-in-the-assembly-sequence",
+    "area": "dati",
+    "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
+  },
+  {
     "page": "data/fascicoli/28.html",
     "title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12",
     "text": "Sheet for a fascicolo that was not hosted at harvest time; held in copy under sources/scans/28/. - Publication date (fascicoli-index.md): 2006-03-01. Source: fascicoli-index.md row 28. - Pages held: 05-16. Source: docs/data/fascicoli/28.json (pages_printed). - Status: held in copy (scanned PDF + text extract). See held-texts.md.",
@@ -808,6 +824,14 @@
     "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
   },
   {
+    "page": "data/fascicoli/28.html",
+    "title": "Position in the assembly sequence",
+    "text": "- Printed phase heading on the first page: \"MOTHERBOARD-VOICE, 12\" (fascicolo 28, p. 5, hosted PDF). Source: docs/data/fascicolo28_text.txt line 2; docs/data/fascicoli/28.json (title). - This places fascicolo 28 in the Motherboard-Voice phase, between fascicolo 27 (MOTHERBOARD-VOICE, 11) and fascicolo 29 (MOTHERBOARD-VOICE, 13). Evidence level: strong (printed phase number gives an ordinal). - Cross-references inside the fascicolo: it uses parts from fascicoli 24, 25, 26 and 27. Source: docs/data/fascicolo28_text.txt lines 27-33, 88, 102, 127, 156, 202, 236. These are consistent with a position after fascicolo 27. - Conclusion: between fascicolo 27 and fascicolo 29 (and before fascicolo 30). No derived assembly step exists, because no step text was extracted for this fascicolo.",
+    "anchor": "position-in-the-assembly-sequence",
+    "area": "dati",
+    "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
+  },
+  {
     "page": "data/fascicoli/29.html",
     "title": "Fascicolo 29 — RUOTE E ALBERI",
     "text": "Sheet for a fascicolo that was not hosted at harvest time; held in copy under sources/scans/29/. - Publication date (fascicoli-index.md): 2006-03-08. Source: fascicoli-index.md row 29. - Pages held: 14-16. Source: docs/data/fascicoli/29.json (pages_printed). - Status: held in copy (scanned PDF + text extract). See held-texts.md. - The pages held (14-16) are among the pages we do not hold for this fascicolo (pages 1-13 are missing). This sheet rests on an unheld page. See Fascicle pages we do not hold.",
@@ -836,6 +860,14 @@
     "title": "What no source prints",
     "text": "- No manufacturer part numbers are printed for any piece (all code fields are null). Source: docs/data/fascicoli/29.json. - No measurements are recorded beyond those in the JSON card. Source: docs/data/fascicoli/29.json (measurements).",
     "anchor": "what-no-source-prints",
+    "area": "dati",
+    "page_title": "Fascicolo 29 — RUOTE E ALBERI"
+  },
+  {
+    "page": "data/fascicoli/29.html",
+    "title": "Position in the assembly sequence",
+    "text": "- Printed phase heading on the first page (held page 14): \"MOTHERBOARD-VOICE, 13\" (fascicolo 29, p. 14, held scan). Source: docs/data/fascicolo29_text.txt line 2; docs/data/fascicoli/29.json (title). - This places fascicolo 29 in the Motherboard-Voice phase, after fascicolo 28 (MOTHERBOARD-VOICE, 12) and before fascicolo 30 (MOTHERBOARD-VOICE, 14). Evidence level: strong (printed phase number gives an ordinal). - Cross-references inside the fascicolo: none to other fascicoli by number. The text says the gear parts are set aside and that part 6 comes in a later fascicolo, and that the Motherboard-Voice phase resumes in a few fascicoli when the Voice module board is provided. Source: docs/data/fascicolo29_text.txt. These do not name a specific fascicolo, so they give no further constraint. - The held pages are 14-16 only; pages 1-13 are missing. This sheet rests on an unheld page. See Fascicle pages we do not hold. - Conclusion: between fascicolo 28 and fascicolo 30. No derived assembly step exists, because no step text was extracted for this fascicolo.",
+    "anchor": "position-in-the-assembly-sequence",
     "area": "dati",
     "page_title": "Fascicolo 29 — RUOTE E ALBERI"
   },
@@ -1770,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 102 | | Sections in the search index | 742 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1697 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 103 | | Sections in the search index | 753 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1701 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3142,6 +3174,62 @@
     "anchor": "cross-reference",
     "area": "ricambi",
     "page_title": "Replacements"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Assembly sequence evidence",
+    "text": "This report records what evidence can place a fascicolo in the assembly sequence, and applies it to fascicoli 15, 28 and 29. It does not invent an order. Where the evidence gives only a range, the range is stated. Where it gives nothing, the position is stated as unknown.",
+    "anchor": "assembly-sequence-evidence",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Kinds of evidence and their strength",
+    "text": "1. **Printed phase heading on the fascicolo's first page.** The fascicolo prints a phase name and a number, for example \"SOUND FOLLOWER, 9\" or \"MOTHERBOARD-VOICE, 12\". This gives an ordinal inside that phase. Strength: strong. It is a printed value from the source, read from the held scan or hosted PDF. It is the strongest kind of evidence in this corpus. 2. **Explicit cross-reference from one fascicolo to another.** A fascicolo says it uses a part \"allegato al fascicolo 14\" or \"trovato allegato al fascicolo 10\". This proves the referenced fascicolo comes before the referencing one. Strength: strong for a lower bound. It never gives an upper bound, because the referenced fascicolo may be used much later. 3. **Publication date printed on the cover.** The cover JPG and the presentation page print a date, for example \"30/11/2005\". Strength: moderate. The dates rise with the issue numbers in most cases, but they are not a strict order: some issues share a date, and the partwork was published weekly. A date can narrow a fascicolo to a month, not to a position in the sequence. 4. **Numbered identifiers on supplied parts.** A fascicolo says its parts are numbered 1 to 7 and that \"l'elemento numero 6 sarà allegato a uno dei prossimi fascicoli\". Strength: weak. It proves a later fascicolo exists, but it does not name it, so it gives no position. 5. **Content match to a phase subject.** A fascicolo's parts (for example hip gears) belong to a phase whose subject is that mechanism (for example the Motherboard-Voice phase, which includes the pelvis). Strength: moderate. It narrows the fascicolo to a phase, not to a position inside it. 6. **Printed page numbers on the sheet.** Every fascicolo in this collection prints magazine pages 5 to 16 (or a subset). Strength: none for ordering. All fascicoli share the same page range, so it cannot place one before another. 7. **Absence of a mention.** No other fascicolo in the corpus names fascicolo 15, 28 or 29 by number. Strength: none. Absence of a mention is not evidence of absence; it only means no constraint was found.",
+    "anchor": "kinds-of-evidence-and-their-strength",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Evidence found for fascicolo 15",
+    "text": "- Printed phase heading: \"SOUND FOLLOWER, 9\", on page 5 of the held scan (docs/data/fascicolo15_text.txt, line 2; docs/data/fascicoli/15.json title). This places it in the Sound Follower phase, between fascicolo 13 (\"SOUND FOLLOWER, 7\") and fascicolo 16 (\"SOUND FOLLOWER, 10\"). - Cross-reference to fascicolo 6: the head board installed \"con le istruzioni del fascicolo 6\" (docs/data/fascicolo15_text.txt, line 59). - Cross-reference to fascicolo 10: the support \"allegato al fascicolo 10\" (docs/data/fascicolo15_text.txt, lines 30-33, 267). - Cross-reference to fascicolo 14: a cable \"allegato con il fascicolo 14\"; also \"fascicolo scorso\" (the previous fascicolo) (docs/data/fascicolo15_text.txt, lines 33, 131). - Publication date on the cover: 30/11/2005 (fascicoli.md row 15; cover JPG). - No other fascicolo in the corpus names fascicolo 15 by number (search of docs/). Conclusion for fascicolo 15: between fascicolo 13 and fascicolo 16, most likely immediately after fascicolo 14. Evidence level: strong (printed phase number plus consistent cross-references).",
+    "anchor": "evidence-found-for-fascicolo-15",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Evidence found for fascicolo 28",
+    "text": "- Printed phase heading: \"MOTHERBOARD-VOICE, 12\", on page 5 of the hosted PDF (docs/data/fascicolo28_text.txt, line 2; docs/data/fascicoli/28.json title). This places it in the Motherboard-Voice phase, between fascicolo 27 (\"MOTHERBOARD-VOICE, 11\") and fascicolo 29 (\"MOTHERBOARD-VOICE, 13\"). - Cross-references inside the fascicolo: parts from fascicoli 24, 25, 26 and 27 (docs/data/fascicolo28_text.txt, lines 27-33, 88, 102, 127, 156, 202, 236). - Publication date on the cover: 01/03/2006 (fascicoli.md row 28; cover JPG). - No other fascicolo in the corpus names fascicolo 28 by number (search of docs/). Conclusion for fascicolo 28: between fascicolo 27 and fascicolo 29 (and before fascicolo 30). Evidence level: strong (printed phase number plus consistent cross-references).",
+    "anchor": "evidence-found-for-fascicolo-28",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Evidence found for fascicolo 29",
+    "text": "- Printed phase heading: \"MOTHERBOARD-VOICE, 13\", on held page 14 (docs/data/fascicolo29_text.txt, line 2; docs/data/fascicoli/29.json title). This places it in the Motherboard-Voice phase, after fascicolo 28 (\"MOTHERBOARD-VOICE, 12\") and before fascicolo 30 (\"MOTHERBOARD-VOICE, 14\"). - Cross-references inside the fascicolo: none to other fascicoli by number. The text says the gear parts are set aside, that part 6 comes in a later fascicolo, and that the Motherboard-Voice phase resumes in a few fascicoli when the Voice module board is provided (docs/data/fascicolo29_text.txt). None of these name a specific fascicolo, so they give no further constraint. - Publication date on the cover: 08/03/2006 (fascicoli.md row 29; cover JPG). - The held pages are 14-16 only; pages 1-13 are missing. This sheet rests on an unheld page. - No other fascicolo in the corpus names fascicolo 29 by number (search of docs/). Conclusion for fascicolo 29: between fascicolo 28 and fascicolo 30. Evidence level: strong for the phase and the lower bound (printed phase number); the upper bound rests on the printed phase number of fascicolo 30, which is held and read.",
+    "anchor": "evidence-found-for-fascicolo-29",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "What the evidence does not support",
+    "text": "- No evidence places any of the three at a single position. The printed phase numbers give a position inside a phase, not a position in the whole sequence, because the phase spans several issues and the phase numbers are not contiguous with the issue numbers. - No evidence links the gear parts of fascicolo 29 to a specific later fascicolo. \"Part 6 comes in a later fascicolo\" names no number. - No evidence fixes the publication order of fascicoli 15, 28 and 29 relative to fascicoli in other phases. Their dates (November 2005, March 2006) are consistent with their phases but do not prove a position.",
+    "anchor": "what-the-evidence-does-not-support",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
+  },
+  {
+    "page": "reports/assembly-sequence-evidence.html",
+    "title": "Summary table",
+    "text": "| Fascicolo | Position we now believe | Evidence level | Still needed from the copy we do not hold | |---|---|---|---| | 15 | Between fascicolo 13 and fascicolo 16 (Sound Follower, 9); most likely right after fascicolo 14. | Strong (printed phase number + cross-references to 6, 10, 14). | Pages 1-4 and 17+ if the magazine carries them; the held scan covers pages 5-16. No step text is available, so no derived assembly step can be written. | | 28 | Between fascicolo 27 and fascicolo 29 (Motherboard-Voice, 12); before fascicolo 30. | Strong (printed phase number + cross-references to 24, 25, 26, 27). | Nothing: the hosted PDF covers pages 5-16 with a text layer. No step text was extracted, so no derived assembly step exists. | | 29 | Between fascicolo 28 and fascicolo 30 (Motherboard-Voice, 13). | Strong for phase and lower bound (printed phase number on held page 14); upper bound rests on fascicolo 30's printed phase number. | Pages 1-13 (held pages are 14-16 only). These may name a more precise position or a later fascicolo for part 6. |",
+    "anchor": "summary-table",
+    "area": "ricerca",
+    "page_title": "Assembly sequence evidence"
   },
   {
     "page": "reports/outside-sources.html",
@@ -5514,7 +5602,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 102. - Sections in the client-side search index: 742. - Internal relative links checked: 1697; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 400; without source (senza fonte): 47. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 103. - Sections in the client-side search index: 753. - Internal relative links checked: 1701; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 400; without source (senza fonte): 47. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
