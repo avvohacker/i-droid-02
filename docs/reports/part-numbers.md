@@ -62,6 +62,8 @@ Additional checks (this turn): the part number does not appear in any of the 75 
 
 ## SP2030x (Sino-Pro, CMOS image sensor)
 
+Status: the number appears in no document we hold and that its origin is under review.
+
 ### What our fascicoli say
 
 - Fascicolo 45, pp. 14-16: "BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA" — describes the Brain & Vision module and the CMOS camera; adds the left-wheel encoder circuit, position LEDs, connection element, screws and grease.
@@ -118,9 +120,10 @@ No part was identified. No register exists in the repository for part identifica
 
 ---
 
-## Related report
+## Related reports
 
 - [part-number-index.md](part-number-index.md) — index of every part number printed in the 75 fascicoli.
+- [part-number-provenance.md](part-number-provenance.md) — provenance of the three unidentified part numbers (sourced / derived / unsourced).
 
 ## Links from sheets
 

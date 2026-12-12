@@ -1410,7 +1410,7 @@
   {
     "page": "hardware/modules/brain-and-vision.html",
     "title": "Electronics",
-    "text": "- Microprocessor: Freescale DragonBall i.MXL at 150 MHz fonte, with 16 MB fonte Flash and 16 MB fonte RAM [23] (fascicolo 14, p. 13). - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]).",
+    "text": "- Microprocessor: Freescale DragonBall i.MXL at 150 MHz fonte, with 16 MB fonte Flash and 16 MB fonte RAM [23] (fascicolo 14, p. 13). - Camera: CMOS (the fascicolo does not state the part number; the Sino-Pro SP2030x part number comes from level L2 [2][3]). Status: the number appears in no document we hold and that its origin is under review.",
     "anchor": "electronics",
     "area": "hardware",
     "page_title": "Brain & Vision"
@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 107 | | Sections in the search index | 796 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1722 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 108 | | Sections in the search index | 810 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1727 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3512,6 +3512,118 @@
     "page_title": "Part-number index of the 75 fascicoli"
   },
   {
+    "page": "reports/part-number-provenance.html",
+    "title": "Part number provenance",
+    "text": "Measures on this page: 4 with source (fonte), 5 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This report traces three unidentified part numbers to the commit that first introduced each into the repository and gives one verdict per number: sourced, derived, or unsourced. Verdicts come from git history and from the documents the introducing commit cites; no value is filled in by plausibility. A sourced number is one that a commit points at a document that names it. A derived number is one that a commit derives from another named part and writes the derivation down. An unsourced number has no document behind it.",
+    "anchor": "part-number-provenance",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Search method",
+    "text": "For each number the command git log -S \"<number>\" --oneline was run over the whole repository. The commit that first introduced the number was then read: its message, the file it changed, the surrounding paragraph, and the cited sources. Neighbouring facts introduced in the same commit were checked against the same sources.",
+    "anchor": "search-method",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "CUR10G1A-40",
+    "text": "CUR10G1A-40",
+    "anchor": "cur10g1a-40",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "First introduction",
+    "text": "- Commit: 7408341, dated Sun Dec 6 2026 19:01:14 +0000. - Message: \"Add i-Droid 01 research bibliography and project documentation\" (no body). - File: docs/research/hardware.md and docs/research/components.md. - Paragraph in docs/research/hardware.md: \"US Sensors: CUR10G1A-40 & CUT10G1A-40 by ChinaSound\" with roles \"Receiver: ChinaSound CUR10G1A-40\" and \"Transmitter: ChinaSound - CUT10G1A-40\". - Cited sources: [2] and [3], Teti, G. (RoboTech), lecture slides 2007 and 2008, hosted at didawiki.cli.di.unipi.it.",
+    "anchor": "first-introduction",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Verdict: sourced",
+    "text": "The RoboTech slides [2][3] name the exact part number. Slide text (2007): \"Receiver: ChinaSound CUR10G1A-40\". Slide text (2008): \"US Sensors: CUR10G1A-40 & CUT10G1A-40 by ChinaSound\". The commit points at documents that name it, so the number is sourced. The slide values attached to it (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not in the slides and remain without source.",
+    "anchor": "verdict-sourced",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "CUT10G1A-40",
+    "text": "CUT10G1A-40",
+    "anchor": "cut10g1a-40",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "First introduction",
+    "text": "- Commit: 7408341, dated Sun Dec 6 2026 19:01:14 +0000. - Message: \"Add i-Droid 01 research bibliography and project documentation\" (no body). - File: docs/research/hardware.md and docs/research/components.md. - Paragraph in docs/research/hardware.md: \"Transmitter: ChinaSound - CUT10G1A-40\". - Cited sources: [2] and [3], Teti, G. (RoboTech), lecture slides 2007 and 2008.",
+    "anchor": "first-introduction",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Verdict: sourced",
+    "text": "The RoboTech slides [2][3] name the exact part number. Slide text (2007): \"Transmitter: ChinaSound - CUT10G1A-40\". Slide text (2008): \"US Sensors: CUR10G1A-40 & CUT10G1A-40 by ChinaSound\". The commit points at documents that name it, so the number is sourced. The two numbers differ by one character (R vs T in the third position) and are treated as different parts until a datasheet says otherwise; no datasheet was found for either.",
+    "anchor": "verdict-sourced",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "SP2030x",
+    "text": "Status: the number appears in no document we hold and that its origin is under review.",
+    "anchor": "sp2030x",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "First introduction",
+    "text": "- Commit: 7408341, dated Sun Dec 6 2026 19:01:14 +0000. - Message: \"Add i-Droid 01 research bibliography and project documentation\" (no body). - File: docs/research/hardware.md and docs/research/components.md. - Paragraph in docs/research/hardware.md: \"CMOS Camera sensors: RGB max resolution 640x480\" with the Sino-Pro SP2030x designation attributed to the 2008 lecture. - Cited sources: [2] and [3], Teti, G. (RoboTech), lecture slides 2007 and 2008.",
+    "anchor": "first-introduction",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Verdict: unsourced",
+    "text": "The commit cites [2] and [3] for the Sino-Pro SP2030x designation, but neither slide set names it. Slide text (2007): \"CMOS Camera sensors: RGB, 0,3 Mega Pixel, max resolution 640x480\" with no part number. Slide text (2008): \"CMOS Camera sensors: RGB max resolution 640x480\" with no part number. The number SP2030x (with a space: \"SP 2030x\") does appear in the 2009 lecture slides [4] as \"SP 2030x by Sino-Pro Ltd\", but commit 7408341 did not cite [4] for it; the commit's own citation ([2][3]) does not name the number. Under the rule \"a commit points at a document that names it\", the number is unsourced at introduction time. The number is not invented: it is a real designation from a later slide set, but the repository's history does not link it to a document at the point it entered.",
+    "anchor": "verdict-unsourced",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Neighbouring facts introduced in the same commit",
+    "text": "Commit 7408341 introduced the following facts in the same paragraph of docs/research/hardware.md, all citing [2][3]: - \"2 transmitters fonte and 3 receivers fonte\" for the ultrasonic sensors: sourced (slides show \"3 RECEIVER\" and two transmitters). - \"RGB, 0,3 Mega Pixel; max resolution 640x480\" for the CMOS camera: sourced (slides state both values). - \"standard 160x120\" resolution: unsourced (the slides state \"160x120.\" as a bare value; the word \"standard\" and the claim that it is the standard resolution are not in the slides). - \"40 kHz senza fonte senza fonte\" drive frequency: unsourced (not in the slides). - \"9.9 x 6.0 mm\" sensor size: unsourced (not in the slides). - \"260-1000 mm senza fonte senza fonte\" range: unsourced (not in the slides). - \"55 degree beam\": unsourced (not in the slides). The same commit also introduced other component facts citing [2][3]: MC68HC908AP8, MC9328MXL, LMX9830A, MC9S08GT16, RSC-4128, QG8/QG4, TSAL7600, TSOP32238, LM35, GDM1602H. None of those were independently verified against a datasheet at introduction time. The ultrasonic part numbers CUR10G1A-40 and CUT10G1A-40 are sourced from the slides; SP2030x is unsourced from the commit's own citation. The slide-only values (40 kHz senza fonte, size, range, beam, \"standard 160x120\") remain without a register entry and are marked on the module sheets.",
+    "anchor": "neighbouring-facts-introduced-in-the-same-commit",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Status markers",
+    "text": "Where a number is unsourced, the sheets and this report carry the marker: \"the number appears in no document we hold and that its origin is under review.\" Applied to: SP2030x (on docs/hardware/modules/brain-and-vision.md and on this report). Not applied to CUR10G1A-40 and CUT10G1A-40, which are sourced from the slides.",
+    "anchor": "status-markers",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
+    "page": "reports/part-number-provenance.html",
+    "title": "Related reports",
+    "text": "- part-numbers.md — identification report for the three parts. - part-number-index.md — index of every part number printed in the 75 fascicoli.",
+    "anchor": "related-reports",
+    "area": "ricerca",
+    "page_title": "Part number provenance"
+  },
+  {
     "page": "reports/part-numbers.html",
     "title": "Part numbers without a datasheet",
     "text": "Measures on this page: 15 with source (fonte), 7 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Three part numbers in the repository have no datasheet and no identified maker entry beyond a name and a role: CUR10G1A-40 and CUT10G1A-40 (ChinaSound) and SP2030x (Sino-Pro). This report tries to close each gap from evidence. A part is identified only when a document names the exact part number and states what the part is; a shopping-list entry that shows the number with no specification is not an identification. Two numbers that differ by one character are different parts until a datasheet says otherwise. ---",
@@ -3586,7 +3698,7 @@
   {
     "page": "reports/part-numbers.html",
     "title": "SP2030x (Sino-Pro, CMOS image sensor)",
-    "text": "SP2030x (Sino-Pro, CMOS image sensor)",
+    "text": "Status: the number appears in no document we hold and that its origin is under review.",
     "anchor": "sp2030x-sino-pro-cmos-image-sensor",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
@@ -3649,9 +3761,9 @@
   },
   {
     "page": "reports/part-numbers.html",
-    "title": "Related report",
-    "text": "- part-number-index.md — index of every part number printed in the 75 fascicoli.",
-    "anchor": "related-report",
+    "title": "Related reports",
+    "text": "- part-number-index.md — index of every part number printed in the 75 fascicoli. - part-number-provenance.md — provenance of the three unidentified part numbers (sourced / derived / unsourced).",
+    "anchor": "related-reports",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
   },
@@ -5946,7 +6058,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 107. - Sections in the client-side search index: 796. - Internal relative links checked: 1722; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 415; without source (senza fonte): 54. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 108. - Sections in the client-side search index: 810. - Internal relative links checked: 1727; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 419; without source (senza fonte): 59. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
