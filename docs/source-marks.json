@@ -1,5 +1,5 @@
 {
-  "fonte": 414,
+  "fonte": 415,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -86,7 +86,7 @@
       "senza fonte": 1
     },
     "docs/reports/part-numbers.md": {
-      "fonte": 14,
+      "fonte": 15,
       "senza fonte": 7
     },
     "docs/research/bom.md": {

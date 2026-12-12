@@ -2,10 +2,10 @@
   "version": 1,
   "summary": {
     "held": 287,
-    "cited_by_page": 124,
-    "held_only": 163
+    "cited_by_page": 125,
+    "held_only": 162
   },
-  "summary_line": "The register holds 287 measures: 124 are cited by a content page, 163 are held as readings not yet used.",
+  "summary_line": "The register holds 287 measures: 125 are cited by a content page, 162 are held as readings not yet used.",
   "measures": [
     {
       "id": "F01-001",
@@ -2245,7 +2245,7 @@
       "note": null,
       "ours": null,
       "derived": null,
-      "cited_by_page": false
+      "cited_by_page": true
     },
     {
       "id": "F36-001",

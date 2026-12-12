@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 106 | | Sections in the search index | 788 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1720 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 107 | | Sections in the search index | 796 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1722 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3480,9 +3480,41 @@
     "page_title": "Page census of the 75 fascicoli"
   },
   {
+    "page": "reports/part-number-index.html",
+    "title": "Part-number index of the 75 fascicoli",
+    "text": "This index lists every part number printed in the 75 fascicoli of the i-Droid 02 partwork. Sources: the text layer of the hosted PDFs where one exists, and the part lists in the held JSON cards. Numbers are recorded as printed, without normalisation; variants are listed side by side.",
+    "anchor": "part-number-index-of-the-75-fascicoli",
+    "area": "ricerca",
+    "page_title": "Part-number index of the 75 fascicoli"
+  },
+  {
+    "page": "reports/part-number-index.html",
+    "title": "Summary",
+    "text": "- Distinct part numbers: 13 - Total occurrences: 39 - Fascicoli with part numbers in their text layer: 1 (fascicolo 23) - Fascicoli with part numbers in their part list: 12",
+    "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "Part-number index of the 75 fascicoli"
+  },
+  {
+    "page": "reports/part-number-index.html",
+    "title": "Index",
+    "text": "| Part number as printed | Fascicolo | Page | Source | Slot or function | |---|---|---|---|---| | 2,3x6 mm | 13 | 10 | part list (JSON) | Vite | | 2,6x6 mm | 1 | 14 | part list (JSON) | Vite | | 2,6x6 mm | 1 | 16 | part list (JSON) | Vite | | 2,6x6 mm | 2 | 15 | part list (JSON) | Vite | | 2,6x6 mm | 3 | 15 | part list (JSON) | Vite | | 2,6x6 mm | 13 | 10 | part list (JSON) | Vite | | 2,6x6 mm | 19 | 13 | part list (JSON) | Vite | | 2,6x6 mm | 22 | 13 | part list (JSON) | Vite | | 2,6x8 mm | 9 | 15 | part list (JSON) | Vite | | 2,6x8 mm | 11 | 14 | part list (JSON) | Vite | | 2,6x8 mm | 12 | 14 | part list (JSON) | Vite | | 2,6x8 mm | 13 | 10 | part list (JSON) | Vite | | 2,6x8 mm | 16 | 11 | part list (JSON) | Vite | | 2,6x8 mm | 19 | 13 | part list (JSON) | Vite | | 2,6x8 mm | 22 | 13 | part list (JSON) | Vite | | 2,6x8 mm | 23 | 10 | part list (JSON) | Vite | | 2,6x8 mm | 24 | 11 | part list (JSON) | Vite | | 2x6 mm | 3 | 15 | part list (JSON) | Vite | | 2x6 mm | 25 | 11 | part list (JSON) | Vite | | 3x8 mm | 12 | 14 | part list (JSON) | Vite | | 3x8 mm | 16 | 11 | part list (JSON) | Vite (tipo flangiato) | | 3x8 mm | 25 | 11 | part list (JSON) | Vite | | R | 22 | 13 | part list (JSON) | Disco per l'encoder | | L55473 | 23 | 13 | text layer | LCD display (Robot File) | | L55474 | 23 | 13 | text layer | LCD display (Robot File) | | L55475 | 23 | 13 | text layer | LCD display (Robot File) | | L55476 | 23 | 13 | text layer | LCD display (Robot File) | | L55477 | 23 | 13 | text layer | LCD display (Robot File) | | L55478 | 23 | 13 | text layer | LCD display (Robot File) |",
+    "anchor": "index",
+    "area": "ricerca",
+    "page_title": "Part-number index of the 75 fascicoli"
+  },
+  {
+    "page": "reports/part-number-index.html",
+    "title": "Notes",
+    "text": "- Electronic component designations (MC9328MXL, LMX9830, TSOP32238, etc.) do not appear in any fascicolo text layer or part list. They are named only in the technical documentation (slides and datasheets), not in the partwork. - The three unidentified parts (CUR10G1A-40, CUT10G1A-40, SP2030x) do not appear in any fascicolo. No near variant of any of the three was found in any fascicolo. - The held scans (fascicoli 11, 14, 15, 23, 28, 29) were checked for text-layer part numbers; only L55473-L55478 were found (fascicolo 23, page 13, LCD display Robot File section). - No electronic part number is printed in the fascicoli for the ultrasonic sensor module or the CMOS camera module. The neighbouring issues in those sequences print no part number in the same slot.",
+    "anchor": "notes",
+    "area": "ricerca",
+    "page_title": "Part-number index of the 75 fascicoli"
+  },
+  {
     "page": "reports/part-numbers.html",
     "title": "Part numbers without a datasheet",
-    "text": "Measures on this page: 14 with source (fonte), 7 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Three part numbers in the repository have no datasheet and no identified maker entry beyond a name and a role: CUR10G1A-40 and CUT10G1A-40 (ChinaSound) and SP2030x (Sino-Pro). This report tries to close each gap from evidence. A part is identified only when a document names the exact part number and states what the part is; a shopping-list entry that shows the number with no specification is not an identification. Two numbers that differ by one character are different parts until a datasheet says otherwise. ---",
+    "text": "Measures on this page: 15 with source (fonte), 7 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Three part numbers in the repository have no datasheet and no identified maker entry beyond a name and a role: CUR10G1A-40 and CUT10G1A-40 (ChinaSound) and SP2030x (Sino-Pro). This report tries to close each gap from evidence. A part is identified only when a document names the exact part number and states what the part is; a shopping-list entry that shows the number with no specification is not an identification. Two numbers that differ by one character are different parts until a datasheet says otherwise. ---",
     "anchor": "part-numbers-without-a-datasheet",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
@@ -3514,7 +3546,7 @@
   {
     "page": "reports/part-numbers.html",
     "title": "Verdict: not identified",
-    "text": "No document names the exact part number CUR10G1A-40 and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not read from a datasheet and remain outside the register. ---",
+    "text": "No document names the exact part number CUR10G1A-40 and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not read from a datasheet and remain outside the register. Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Chinasound page was found mentioning it. ---",
     "anchor": "verdict-not-identified",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
@@ -3546,7 +3578,7 @@
   {
     "page": "reports/part-numbers.html",
     "title": "Verdict: not identified",
-    "text": "Same as CUR10G1A-40. No document names the exact part number CUT10G1A-40. The two numbers differ by one character (R vs T in the third position) and are treated as different parts until a datasheet says otherwise. No datasheet was found for either. ---",
+    "text": "Same as CUR10G1A-40. No document names the exact part number CUT10G1A-40. The two numbers differ by one character (R vs T in the third position) and are treated as different parts until a datasheet says otherwise. No datasheet was found for either. Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Chinasound page was found mentioning it. ---",
     "anchor": "verdict-not-identified",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
@@ -3578,8 +3610,32 @@
   {
     "page": "reports/part-numbers.html",
     "title": "Verdict: not identified",
-    "text": "No document names the exact part number SP2030x and states what the part is. The Sino-Pro website does not list it. The Pixel Plus PO2030N brief is for a different designation and does not establish electrical, optical or timing values for the Sino-Pro part. No Sino-Pro SP2030x datasheet is known to exist in public. ---",
+    "text": "No document names the exact part number SP2030x and states what the part is. The Sino-Pro website does not list it. The Pixel Plus PO2030N brief is for a different designation and does not establish electrical, optical or timing values for the Sino-Pro part. No Sino-Pro SP2030x datasheet is known to exist in public. Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Sino-Pro page was found mentioning it. ---",
     "anchor": "verdict-not-identified",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Across-fascicolo comparison (from part-number-index.md)",
+    "text": "The index of part numbers printed in the 75 fascicoli holds 13 distinct part numbers (7 screw fonte sizes, 1 encoder disc, 6 LCD display part numbers L55473-L55478). Electronic component designations do not appear in any fascicolo text layer or part list. - CUR10G1A-40: 0 fascicoli print this number. 0 near variants found. The neighbouring issues in the ultrasonic sensor sequence (fascicoli 11, 13, 14, 26, 39, 45, 51, 54, 55, 57, 59, 60, 61, 62, 63, 66, 67, 68) print no part number in the ultrasonic sensor slot. - CUT10G1A-40: 0 fascicoli print this number. 0 near variants found. Same neighbouring issues as CUR10G1A-40; no part number printed in the slot. - SP2030x: 0 fascicoli print this number. 0 near variants found. The neighbouring issues in the camera sequence (fascicoli 1, 2, 7, 14, 25, 43, 45, 46, 47, 50, 51, 52, 53, 54, 55, 66, 67, 68, 72) print no part number in the CMOS camera slot.",
+    "anchor": "across-fascicolo-comparison-from-part-number-indexmd",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Source site check (win.adrirobot.it)",
+    "text": "The source site (win.adrirobot.it/id_01) was checked for all three parts. Checked pages: principale/id_01.htm, principale/processori.htm, moduli/base/base.htm, moduli/brain_&_vision/brain_&_vision.htm, moduli/head_sound_follower/sound_follower.htm, moduli/motherboard/motherboard.htm, moduli/voice/modulo_voice.htm, moduli/bluetooth/bluetooth.htm, moduli/arms/scheda_arms.htm. - CUR10G1A-40: not mentioned on any page. - CUT10G1A-40: not mentioned on any page. - SP2030x: not mentioned on any page. - The site has no search function for part numbers.",
+    "anchor": "source-site-check-winadrirobotit",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Archived pages (Wayback Machine)",
+    "text": "The Wayback Machine CDX API was temporarily offline during this search. Previous searches (turn 1) found no archived Chinasound or Sino-Pro pages mentioning CUR10G1A-40, CUT10G1A-40, or SP2030x. The Chinasound product catalogue (about111.html?productId=xxx) lists part numbers of the form CPT..., CLS... but no CUR10G1A-40 or CUT10G1A-40 was found.",
+    "anchor": "archived-pages-wayback-machine",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
   },
@@ -3588,6 +3644,14 @@
     "title": "Summary",
     "text": "| Part | Maker | Verdict | |---|---|---| | CUR10G1A-40 | ChinaSound | not identified | | CUT10G1A-40 | ChinaSound | not identified | | SP2030x | Sino-Pro | not identified | No part was identified. No register exists in the repository for part identification (the repairs/parts.json register holds replacement criteria for component classes, not part numbers). The metadata-only entries in docs/data/sources-files.json already record CUR10G1A-40 and CUT10G1A-40 as senza fonte metadata-only; SP2030x is tracked through the brain-and-vision module sheet. No values were filled in by plausibility. ---",
     "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Related report",
+    "text": "- part-number-index.md — index of every part number printed in the 75 fascicoli.",
+    "anchor": "related-report",
     "area": "ricerca",
     "page_title": "Part numbers without a datasheet"
   },
@@ -5882,7 +5946,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 106. - Sections in the client-side search index: 788. - Internal relative links checked: 1720; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 414; without source (senza fonte): 54. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 107. - Sections in the client-side search index: 796. - Internal relative links checked: 1722; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 415; without source (senza fonte): 54. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

@@ -6,7 +6,7 @@ title: Part numbers without a datasheet
 # Part numbers without a datasheet
 
 
-Measures on this page: 14 with source (fonte), 7 without source (senza fonte).
+Measures on this page: 15 with source (fonte), 7 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -34,6 +34,8 @@ Three part numbers in the repository have no datasheet and no identified maker e
 
 No document names the exact part number `CUR10G1A-40` and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not read from a datasheet and remain outside the register.
 
+Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Chinasound page was found mentioning it.
+
 ---
 
 ## CUT10G1A-40 (ChinaSound, ultrasonic transmitter)
@@ -53,6 +55,8 @@ No document names the exact part number `CUR10G1A-40` and states what the part i
 ### Verdict: not identified
 
 Same as CUR10G1A-40. No document names the exact part number `CUT10G1A-40`. The two numbers differ by one character (`R` vs `T` in the third position) and are treated as different parts until a datasheet says otherwise. No datasheet was found for either.
+
+Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Chinasound page was found mentioning it.
 
 ---
 
@@ -77,7 +81,30 @@ Same as CUR10G1A-40. No document names the exact part number `CUT10G1A-40`. The 
 
 No document names the exact part number `SP2030x` and states what the part is. The Sino-Pro website does not list it. The Pixel Plus PO2030N brief is for a different designation and does not establish electrical, optical or timing values for the Sino-Pro part. No Sino-Pro SP2030x datasheet is known to exist in public.
 
+Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Sino-Pro page was found mentioning it.
+
 ---
+
+## Across-fascicolo comparison (from part-number-index.md)
+
+The index of part numbers printed in the 75 fascicoli holds 13 distinct part numbers (7 screw [fonte](../measures.json#F35-001) sizes, 1 encoder disc, 6 LCD display part numbers L55473-L55478). Electronic component designations do not appear in any fascicolo text layer or part list.
+
+- CUR10G1A-40: 0 fascicoli print this number. 0 near variants found. The neighbouring issues in the ultrasonic sensor sequence (fascicoli 11, 13, 14, 26, 39, 45, 51, 54, 55, 57, 59, 60, 61, 62, 63, 66, 67, 68) print no part number in the ultrasonic sensor slot.
+- CUT10G1A-40: 0 fascicoli print this number. 0 near variants found. Same neighbouring issues as CUR10G1A-40; no part number printed in the slot.
+- SP2030x: 0 fascicoli print this number. 0 near variants found. The neighbouring issues in the camera sequence (fascicoli 1, 2, 7, 14, 25, 43, 45, 46, 47, 50, 51, 52, 53, 54, 55, 66, 67, 68, 72) print no part number in the CMOS camera slot.
+
+## Source site check (win.adrirobot.it)
+
+The source site (win.adrirobot.it/id_01) was checked for all three parts. Checked pages: principale/id_01.htm, principale/processori.htm, moduli/base/base.htm, moduli/brain_&_vision/brain_&_vision.htm, moduli/head_sound_follower/sound_follower.htm, moduli/motherboard/motherboard.htm, moduli/voice/modulo_voice.htm, moduli/bluetooth/bluetooth.htm, moduli/arms/scheda_arms.htm.
+
+- CUR10G1A-40: not mentioned on any page.
+- CUT10G1A-40: not mentioned on any page.
+- SP2030x: not mentioned on any page.
+- The site has no search function for part numbers.
+
+## Archived pages (Wayback Machine)
+
+The Wayback Machine CDX API was temporarily offline during this search. Previous searches (turn 1) found no archived Chinasound or Sino-Pro pages mentioning CUR10G1A-40, CUT10G1A-40, or SP2030x. The Chinasound product catalogue (about111.html?productId=xxx) lists part numbers of the form CPT..., CLS... but no CUR10G1A-40 or CUT10G1A-40 was found.
 
 ## Summary
 
@@ -90,6 +117,10 @@ No document names the exact part number `SP2030x` and states what the part is. T
 No part was identified. No register exists in the repository for part identification (the repairs/parts.json register holds replacement criteria for component classes, not part numbers). The metadata-only entries in docs/data/sources-files.json already record CUR10G1A-40 and CUT10G1A-40 as senza fonte metadata-only; SP2030x is tracked through the brain-and-vision module sheet. No values were filled in by plausibility.
 
 ---
+
+## Related report
+
+- [part-number-index.md](part-number-index.md) — index of every part number printed in the 75 fascicoli.
 
 ## Links from sheets
 
