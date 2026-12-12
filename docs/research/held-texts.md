@@ -247,3 +247,10 @@ Fascicoli 11, 14 and 23 now have saved scans under sources/scans/<n>/ (per-page 
 Open statements: (a) 0, (b) 0, (c) 32.
 Open names: (a) 0, (b) 0, (c) 25.
 The 18 (a) statements are now confirmed against saved scans of fascicoli 11, 14 and 23. The (c) items are not from a fascicolo at all.
+
+
+## Sheets for the three fascicoli held in copy
+
+- [Fascicolo 15 sheet](../data/fascicoli/15.md)
+- [Fascicolo 28 sheet](../data/fascicoli/28.md)
+- [Fascicolo 29 sheet](../data/fascicoli/29.md)

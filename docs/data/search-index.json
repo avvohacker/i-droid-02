@@ -418,7 +418,7 @@
   {
     "page": "assembly.html",
     "title": "Sequence gaps",
-    "text": "The sequence above covers the 72 hosted fascicoli. The following issues are not hosted (HTTP 404 under every filename pattern tried) and have no derived step; their position and content are unknown and no step has been invented for them. - Fascicolo 15: not hosted. See research/wanted.md and research/coverage.md. - Fascicolo 28: not hosted. See research/wanted.md and research/coverage.md. - Fascicolo 29: not hosted. See research/wanted.md and research/coverage.md. Additional gaps recorded in the assembly index: - Issues 47 and 53 describe their single component in prose; the component is included in the bill of materials but no separate assembly detail is stated. - Issues 54 and 55 are testing or software fascicoli with no component list. - Issues 15, 28 and 29 are excluded from all counts. Every component in every step has no manufacturer part number in the fascicoli; see gaps.md for the full list.",
+    "text": "The sequence above covers the 72 hosted fascicoli. Fascicoli 15, 28 and 29 are held in copy (scanned PDFs + text extracts; see held-texts.md) and now have sheets, but they are not hosted and have no derived step; their position and content in the assembly sequence are unknown and no step has been invented for them. - Fascicolo 15: not hosted. See research/wanted.md and research/coverage.md. - Fascicolo 28: not hosted. See research/wanted.md and research/coverage.md. - Fascicolo 29: not hosted. See research/wanted.md and research/coverage.md. Additional gaps recorded in the assembly index: - Issues 47 and 53 describe their single component in prose; the component is included in the bill of materials but no separate assembly detail is stated. - Issues 54 and 55 are testing or software fascicoli with no component list. - Issues 15, 28 and 29 are excluded from all counts. Every component in every step has no manufacturer part number in the fascicoli; see gaps.md for the full list.",
     "anchor": "sequence-gaps",
     "area": "ricerca",
     "page_title": "Assembly sequence"
@@ -742,6 +742,102 @@
     "anchor": "discrepancies-between-this-table-and-the-rest-of-the-site",
     "area": "dati",
     "page_title": "Coverage"
+  },
+  {
+    "page": "data/fascicoli/15.html",
+    "title": "Fascicolo 15 — SOUND FOLLOWER, 9",
+    "text": "Sheet for a fascicolo that was not hosted at harvest time; held in copy under sources/scans/15/. - Publication date (fascicoli-index.md): 2005-11-30. Source: fascicoli-index.md row 15. - Pages held: 05-16. Source: docs/data/fascicoli/15.json (pages_printed). - Status: held in copy (scanned PDF + text extract). See held-texts.md.",
+    "anchor": "fascicolo-15-sound-follower-9",
+    "area": "dati",
+    "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
+  },
+  {
+    "page": "data/fascicoli/15.html",
+    "title": "Pieces",
+    "text": "| Piece | Page | Source | |---|---|---| | Scheda del modulo Head Controller – Sound Follower | 5 | fascicolo 15, p. 5 (held scan); docs/data/fascicoli/15.json | | Cavi arancio, blu e nero | 5 | fascicolo 15, p. 5 (held scan); docs/data/fascicoli/15.json | | Supporto della scatola-motore | 5 | fascicolo 15, p. 5 (held scan); docs/data/fascicoli/15.json | | Supporto per il modulo Sound Follower (fascicolo 10) | 5 | fascicolo 15, p. 5 (held scan); docs/data/fascicoli/15.json | | Cavetto blu del connettore PULSE della scheda del sensore di sfioramento | 8 | fascicolo 15, p. 8 (held scan); docs/data/fascicoli/15.json | | Cavo del motore di movimento alto/basso | 8 | fascicolo 15, p. 8 (held scan); docs/data/fascicoli/15.json | | Microfoni degli occhi destro e sinistro | 8 | fascicolo 15, p. 8 (held scan); docs/data/fascicoli/15.json | | Circuito per l'encoder del movimento alto/basso | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Led delle orecchie | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Motore di movimento destra/sinistra | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Cavo di alimentazione dal marsupio | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Microfono posteriore | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Encoder di movimento alto/basso | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Encoder di movimento destra/sinistra | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Led orecchio destro | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Led orecchio sinistro | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Cavo da connettore POWER | 9 | fascicolo 15, p. 9 (held scan); docs/data/fascicoli/15.json | | Scatola del motore di movimento destra/sinistra (assemblata in precedenza) | 13 | fascicolo 15, p. 13 (held scan); docs/data/fascicoli/15.json |",
+    "anchor": "pieces",
+    "area": "dati",
+    "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
+  },
+  {
+    "page": "data/fascicoli/15.html",
+    "title": "Date",
+    "text": "Publication date: 2005-11-30. Source: fascicoli-index.md (row 15, date column).",
+    "anchor": "date",
+    "area": "dati",
+    "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
+  },
+  {
+    "page": "data/fascicoli/15.html",
+    "title": "What no source prints",
+    "text": "- No manufacturer part numbers are printed for any piece (all code fields are null). Source: docs/data/fascicoli/15.json. - No measurements are recorded beyond those in the JSON card. Source: docs/data/fascicoli/15.json (measurements).",
+    "anchor": "what-no-source-prints",
+    "area": "dati",
+    "page_title": "Fascicolo 15 — SOUND FOLLOWER, 9"
+  },
+  {
+    "page": "data/fascicoli/28.html",
+    "title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12",
+    "text": "Sheet for a fascicolo that was not hosted at harvest time; held in copy under sources/scans/28/. - Publication date (fascicoli-index.md): 2006-03-01. Source: fascicoli-index.md row 28. - Pages held: 05-16. Source: docs/data/fascicoli/28.json (pages_printed). - Status: held in copy (scanned PDF + text extract). See held-texts.md.",
+    "anchor": "fascicolo-28-motherboard-voice-12",
+    "area": "dati",
+    "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
+  },
+  {
+    "page": "data/fascicoli/28.html",
+    "title": "Pieces",
+    "text": "| Piece | Page | Source | |---|---|---| | Scheda elettronica Motherboard ('madre') | 5 | fascicolo 28, p. 5 (held scan); docs/data/fascicoli/28.json | | Supporto per Motherboard (fascicolo 25) | 5 | fascicolo 28, p. 5 (held scan); docs/data/fascicoli/28.json | | Cavi a sei fili bianchi (fascicolo 26) | 5 | fascicolo 28, p. 5 (held scan); docs/data/fascicoli/28.json | | Cavo a sei fili blu (fascicolo 24) | 5 | fascicolo 28, p. 5 (held scan); docs/data/fascicoli/28.json | | Cavi a tre fili (fascicolo 27) | 5 | fascicolo 28, p. 5 (held scan); docs/data/fascicoli/28.json | | Cavo a sei fili blu per collegamento Motherboard-Bluetooth (fascicolo 24) | 7 | fascicolo 28, p. 7 (held scan); docs/data/fascicoli/28.json | | Cavo di alimentazione a tre fili (guaina nera) | 8 | fascicolo 28, p. 8 (held scan); docs/data/fascicoli/28.json | | Cavo del display a 16 fili | 8 | fascicolo 28, p. 8 (held scan); docs/data/fascicoli/28.json | | Cavo della tastiera a quattro fili | 8 | fascicolo 28, p. 8 (held scan); docs/data/fascicoli/28.json | | Cavo a due fili bianchi (connessione BUS) | 10 | fascicolo 28, p. 10 (held scan); docs/data/fascicoli/28.json | | Cavo a tre fili bianchi (connessione HEAD/VIN) | 10 | fascicolo 28, p. 10 (held scan); docs/data/fascicoli/28.json | | Ruota con numero 1 | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Ruota con numero 2 | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Ruota con numero 3 | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Albero con due ruote dentate (con numero 4) | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Albero con vite senza fine e puleggia | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Ruota con numero 5 | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json | | Ruota con numero 7 | 15 | fascicolo 28, p. 15 (held scan); docs/data/fascicoli/28.json |",
+    "anchor": "pieces",
+    "area": "dati",
+    "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
+  },
+  {
+    "page": "data/fascicoli/28.html",
+    "title": "Date",
+    "text": "Publication date: 2006-03-01. Source: fascicoli-index.md (row 28, date column).",
+    "anchor": "date",
+    "area": "dati",
+    "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
+  },
+  {
+    "page": "data/fascicoli/28.html",
+    "title": "What no source prints",
+    "text": "- No manufacturer part numbers are printed for any piece (all code fields are null). Source: docs/data/fascicoli/28.json. - No measurements are recorded beyond those in the JSON card. Source: docs/data/fascicoli/28.json (measurements).",
+    "anchor": "what-no-source-prints",
+    "area": "dati",
+    "page_title": "Fascicolo 28 — MOTHERBOARD-VOICE, 12"
+  },
+  {
+    "page": "data/fascicoli/29.html",
+    "title": "Fascicolo 29 — RUOTE E ALBERI",
+    "text": "Sheet for a fascicolo that was not hosted at harvest time; held in copy under sources/scans/29/. - Publication date (fascicoli-index.md): 2006-03-08. Source: fascicoli-index.md row 29. - Pages held: 14-16. Source: docs/data/fascicoli/29.json (pages_printed). - Status: held in copy (scanned PDF + text extract). See held-texts.md. - The pages held (14-16) are among the pages we do not hold for this fascicolo (pages 1-13 are missing). This sheet rests on an unheld page. See Fascicle pages we do not hold.",
+    "anchor": "fascicolo-29-ruote-e-alberi",
+    "area": "dati",
+    "page_title": "Fascicolo 29 — RUOTE E ALBERI"
+  },
+  {
+    "page": "data/fascicoli/29.html",
+    "title": "Pieces",
+    "text": "| Piece | Page | Source | |---|---|---| | Ruota con numero 1 (Gear wheel number 1) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Ruota con numero 2 (Gear wheel number 2) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Ruota con numero 3 (Gear wheel number 3) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Albero con due ruote dentate (con numero 4) (Shaft with two gear wheels (number 4)) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Albero con vite senza fine e puleggia (Shaft with worm gear and pulley) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Ruota con numero 5 (Gear wheel number 5) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json | | Ruota con numero 7 (Gear wheel number 7) | 14 | fascicolo 29, p. 14 (held scan); docs/data/fascicoli/29.json |",
+    "anchor": "pieces",
+    "area": "dati",
+    "page_title": "Fascicolo 29 — RUOTE E ALBERI"
+  },
+  {
+    "page": "data/fascicoli/29.html",
+    "title": "Date",
+    "text": "Publication date: 2006-03-08. Source: fascicoli-index.md (row 29, date column).",
+    "anchor": "date",
+    "area": "dati",
+    "page_title": "Fascicolo 29 — RUOTE E ALBERI"
+  },
+  {
+    "page": "data/fascicoli/29.html",
+    "title": "What no source prints",
+    "text": "- No manufacturer part numbers are printed for any piece (all code fields are null). Source: docs/data/fascicoli/29.json. - No measurements are recorded beyond those in the JSON card. Source: docs/data/fascicoli/29.json (measurements).",
+    "anchor": "what-no-source-prints",
+    "area": "dati",
+    "page_title": "Fascicolo 29 — RUOTE E ALBERI"
   },
   {
     "page": "decisions/unsourced-measures.html",
@@ -1674,7 +1770,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 99 | | Sections in the search index | 729 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1693 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 102 | | Sections in the search index | 742 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1697 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -2474,7 +2570,7 @@
   {
     "page": "next-steps.html",
     "title": "For this repository",
-    "text": "1. Obtain or borrow a physical i-Droid 01 unit and record actual hardware measurements. 2. Read beyond the first page of the 72 hosted fascicoli PDFs; the current index is first-page only [23]. 3. Locate or reconstruct a full schematic and bill of materials. 4. Test the community control software [15][16] on a real unit. 5. Document a verified restoration procedure.",
+    "text": "1. Obtain or borrow a physical i-Droid 01 unit and record actual hardware measurements. 2. Read beyond the first page of the 75 fascicoli (72 hosted + 3 held in copy); the current index is first-page only [23]. 3. Locate or reconstruct a full schematic and bill of materials. 4. Test the community control software [15][16] on a real unit. 5. Document a verified restoration procedure.",
     "anchor": "for-this-repository",
     "area": "ricerca",
     "page_title": "Next steps"
@@ -4208,6 +4304,14 @@
     "page_title": "Held texts"
   },
   {
+    "page": "research/held-texts.html",
+    "title": "Sheets for the three fascicoli held in copy",
+    "text": "- Fascicolo 15 sheet - Fascicolo 28 sheet - Fascicolo 29 sheet",
+    "anchor": "sheets-for-the-three-fascicoli-held-in-copy",
+    "area": "ricerca",
+    "page_title": "Held texts"
+  },
+  {
     "page": "research/known-issues.html",
     "title": "Known issues",
     "text": "Measures on this page: 7 with source (fonte), 4 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).",
@@ -5410,7 +5514,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 99. - Sections in the client-side search index: 729. - Internal relative links checked: 1693; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 400; without source (senza fonte): 47. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 102. - Sections in the client-side search index: 742. - Internal relative links checked: 1697; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 400; without source (senza fonte): 47. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

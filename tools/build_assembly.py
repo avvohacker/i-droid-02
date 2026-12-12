@@ -194,7 +194,7 @@ def render():
 
     lines.append("## Sequence gaps")
     lines.append("")
-    lines.append("The sequence above covers the 72 hosted fascicoli. The following issues are not hosted (HTTP 404 under every filename pattern tried) and have no derived step; their position and content are unknown and no step has been invented for them.")
+    lines.append("The sequence above covers the 72 hosted fascicoli. Fascicoli 15, 28 and 29 are held in copy (scanned PDFs + text extracts; see held-texts.md) and now have sheets, but they are not hosted and have no derived step; their position and content in the assembly sequence are unknown and no step has been invented for them.")
     lines.append("")
     for num in (15, 28, 29):
         lines.append(f"- Fascicolo {num:02d}: not hosted. See [research/wanted.md](research/wanted.html) and [research/coverage.md](coverage.html).")
