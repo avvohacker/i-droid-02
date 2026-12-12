@@ -51,4 +51,5 @@ See also [Assembly tests](tests.html) and [Troubleshooting](../troubleshooting.h
 - The "(no phase heading printed)" group contains issues whose first page carries no phase heading; they are listed here in issue order.
 - Issues 15, 28 and 29 were not hosted at harvest time but are now held in copy. Their phase headings are printed on their first pages (15: SOUND FOLLOWER, 9; 28: MOTHERBOARD-VOICE, 12; 29: MOTHERBOARD-VOICE, 13) and they are listed in the phases above. No derived assembly step exists for them, because no step text was extracted. See docs/reports/assembly-sequence-evidence.md.
 - Assembly sequence evidence report: [docs/reports/assembly-sequence-evidence.md](../reports/assembly-sequence-evidence.html).
+- Foreign editions search report: [docs/reports/foreign-editions.md](../reports/foreign-editions.html).
 - Phase names and subjects are short summaries of the first page of each fascicolo; protected text is not reproduced.
