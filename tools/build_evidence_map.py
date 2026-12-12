@@ -119,6 +119,7 @@ def collect():
             if not s.startswith("- "):
                 continue
             stmt = s[2:].strip()
+            stmt = re.sub(r"(?:\.\./)+measures\.json", "measures.json", stmt)
             if re.fullmatch(r"\[[^\]]+\]\([^)]+\)", stmt):
                 continue
             if stmt.startswith("Derived summary"):

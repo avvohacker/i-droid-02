@@ -25,6 +25,21 @@ This page records only what the fascicoli (level L1, source [23]) state about th
 - For rechargeable cells the voltages are lower: about 3.6 V [fonte](../measures.json#F23-004) and 6 V [fonte](../measures.json#F23-005) respectively [23] (fascicolo 23, p. 15).
 - The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V [fonte](../measures.json#F23-002), pin 3 about 7.5 V [fonte](../measures.json#F23-003) (disposable AA cells) [23] (fascicolo 23, p. 16).
 
+## Voltage rails for a substitute (fascicolo 23, level L1)
+
+Values a restorer needs to check a substitute battery pack or power rail.
+
+| Rail | Value | Register entry | Page in fascicolo |
+|---|---|---|---|
+| Three-cell group (disposable AA) | about 4.5 V | F23-002 | fascicolo 23, p. 15 |
+| Five-cell group (disposable AA) | about 7.5 V | F23-003 | fascicolo 23, p. 15 |
+| Three-cell group (rechargeable) | about 3.6 V | F23-004 | fascicolo 23, p. 15 |
+| Five-cell group (rechargeable) | about 6 V | F23-005 | fascicolo 23, p. 15 |
+| Pouch connector pin 2 (disposable) | about 4.5 V | F23-002 | fascicolo 23, p. 16 |
+| Pouch connector pin 3 (disposable) | about 7.5 V | F23-003 | fascicolo 23, p. 16 |
+
+The register also holds supply-voltage ranges for the LM324 and LM339 quad op-amp and comparator families, but no page of this site names them as a component of the robot, so they stay in the register and are not cited here.
+
 ## Switches and charging
 
 - The pouch carries connectors for the battery charger [23] (fascicolo 13, p. 10).

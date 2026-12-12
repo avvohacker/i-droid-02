@@ -33,6 +33,54 @@
       "context": "Operating temperature range",
       "source_key": "MC68HC908AP64",
       "source_page": 298
+    },
+    {
+      "value": "2.7 to 5.5",
+      "unit": "V",
+      "page": 298,
+      "context": "Operating voltage range (VDD)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 298
+    },
+    {
+      "value": "10",
+      "unit": "mA",
+      "page": 299,
+      "context": "VDD supply current, run, typical (8 MHz)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
+    },
+    {
+      "value": "20",
+      "unit": "mA",
+      "page": 299,
+      "context": "VDD supply current, run, max (8 MHz)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
+    },
+    {
+      "value": "2.5",
+      "unit": "mA",
+      "page": 299,
+      "context": "VDD supply current, wait, typical",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
+    },
+    {
+      "value": "10",
+      "unit": "mA",
+      "page": 299,
+      "context": "VDD supply current, wait, max",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
+    },
+    {
+      "value": "42",
+      "unit": "pins",
+      "page": 24,
+      "context": "package pin count (42-pin SDIP)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 24
     }
   ]
 }

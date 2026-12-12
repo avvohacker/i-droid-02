@@ -6,7 +6,7 @@ title: Motherboard
 # Motherboard
 
 
-Measures on this page: 16 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 22 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -24,6 +24,25 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 - Microcontroller: 8-bit, 8 KB [fonte](../../measures.json#F14-001) Flash, 1 KB [fonte](../../measures.json#F14-002) RAM [23] (fascicolo 14, p. 12).
 
+## Electrical characteristics for a substitute (datasheet, level L2)
+
+Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP family, Rev. 3) that a restorer needs to check a substitute microcontroller. The 20 MHz senza fonte clock is a slide value (senza fonte) and is not in the register.
+
+| Parameter | Value | Register entry | Page in held document |
+|---|---|---|---|
+| Supply voltage (operating range) | 2.7 to 5.5 V | MC68HC908AP64-005 | p. 298 |
+| I/O supply voltage (nominal) | 5 V | MC68HC908AP64-001 | p. 299 |
+| On-chip regulator output (VREG) | 2.5 V | MC68HC908AP64-002 | p. 25 |
+| Regulator bypass capacitor | 100 nF | MC68HC908AP64-003 | p. 27 |
+| Supply current, run (8 MHz), typical | 10 mA | MC68HC908AP64-006 | p. 299 |
+| Supply current, run (8 MHz), max | 20 mA | MC68HC908AP64-007 | p. 299 |
+| Supply current, wait, typical | 2.5 mA | MC68HC908AP64-008 | p. 299 |
+| Supply current, wait, max | 10 mA | MC68HC908AP64-009 | p. 299 |
+| Operating temperature range | -40 to +85 C | MC68HC908AP64-004 | p. 298 |
+| Package pin count | 42 pins | MC68HC908AP64-010 | p. 24 |
+| Flash memory | 8 KB Flash | F14-001 | fascicolo 14, p. 12 |
+| RAM | 1 KB RAM | F14-002 | fascicolo 14, p. 12 |
+
 ## Identified components (level L2)
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
@@ -34,6 +53,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 ## Imported values (datasheet sources)
 
 - MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O; on-chip regulator 2.5 V [fonte](../../measures.json#MC68HC908AP64-002) (p. 27); 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass.
+- MC68HC908AP64 datasheet (Rev. 3): operating voltage 2.7 to 5.5 V [fonte](../../measures.json#MC68HC908AP64-005); run current 10 mA [fonte](../../measures.json#MC68HC908AP64-006) typical and 20 mA [fonte](../../measures.json#MC68HC908AP64-007) max at 8 MHz senza fonte; wait current 2.5 mA [fonte](../../measures.json#MC68HC908AP64-008) typical and 10 mA [fonte](../../measures.json#MC68HC908AP64-006) max; operating temperature -40 to +85 C [fonte](../../measures.json#LMX9830-005); 42-pin SDIP package.
 - GDM1602H (scheda GDM1602H, p. 1): supply 4.7-5.5 V [fonte](../../measures.json#GDM1602H-001) (5 V [fonte](../../measures.json#MC68HC908AP64-001) version) or 2.7-5.3 V [fonte](../../measures.json#GDM1602H-006) (3.3 V [fonte](../../measures.json#LMX9830-002) version); supply current 1.5-4 mA [fonte](../../measures.json#GDM1602H-002); module 65.5 x 36.7 mm [fonte](../../measures.json#GDM1602H-003); viewing area 54.0 x 14.4 mm [fonte](../../measures.json#GDM1602H-004); character 2.55 x 4.99 mm [fonte](../../measures.json#GDM1602H-005).
 
 ## Mounting location
