@@ -71,7 +71,7 @@ This report lists, for each of the 75 fascicoli, the page range held in the repo
 | 58 | 14-16 | 3 | |
 | 59 | 14-16 | 3 | |
 | 60 | 14-16 | 3 | |
-| 61 | 13-16 | 4 | |
+| 61 | 14-16 | 4 | |
 | 62 | 14-16 | 3 | |
 | 63 | 14-16 | 3 | |
 | 64 | 14-16 | 3 | |

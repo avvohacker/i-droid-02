@@ -26,6 +26,7 @@ What would settle each gap: a scan of that fascicolo.
 
 ## Notes
 
+- Inference (reports/page-census.html): the pages we do not hold are the front matter of the issue, which the source does not publish, and no assembly step is known to be missing on that account.
 - Held pages are taken from `docs/research/held-texts.md`, which records what the repository actually holds, fascicolo by fascicolo.
 - Fascicolo 29 is kept marked incomplete for retrieval, not for writing: the three held pages carry the text we use.
 - See also [scan-harvest.md](research/scan-harvest.html) for the saved pages and their addresses.
