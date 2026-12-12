@@ -5,7 +5,7 @@ title: Fascicoli index
 
 # Fascicoli index
 
-Seventy-five numbered issues are recorded here, from the register in [fascicoli.json](data/fascicoli.json). Release dates are transcribed from Adriano Gandolfo's presentation page.[^dates] Issues 23, 24, 30 and 31 were not in that page's table as read; their dates were found afterwards on the phase-3 page of the same site and are cited inline. No date has been calculated. Parts are the short English names with the Italian original in parentheses, taken from the [bill of materials](research/bom.html). Filter by text, by phase, or by status; the table itself is complete.
+Seventy-five numbered issues are recorded here, from the register in [fascicoli.json](data/fascicoli.json). The sources disagree on the total number of issues; see the [disagreement register](research/fascicoli.html). Release dates are transcribed from Adriano Gandolfo's presentation page.[^dates] Issues 23, 24, 30 and 31 were not in that page's table as read; their dates were found afterwards on the phase-3 page of the same site and are cited inline. No date has been calculated. Parts are the short English names with the Italian original in parentheses, taken from the [bill of materials](research/bom.html). Filter by text, by phase, or by status; the table itself is complete.
 
 <div class="fascicoli-filter" role="search">
 <label for="fasc-q">Text</label> <input id="fasc-q" type="search" placeholder="Filter issues…">

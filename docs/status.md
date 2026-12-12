@@ -11,7 +11,7 @@ Last updated: 2026-12-12.
 
 - Markdown pages under `docs/`: 98.
 - Sections in the client-side search index: 727.
-- Internal relative links checked: 1687; broken: 0.
+- Internal relative links checked: 1689; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies).
 - Measurements with a numeric value, unit and page: 203.

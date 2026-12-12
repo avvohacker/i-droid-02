@@ -12,6 +12,8 @@ Source marks are generated from the measures register (`measures.json`); a measu
 
 All URLs below were retrieved and read by us on **2026-12-06** unless a different date is stated. Summaries are ours; protected text is not reproduced. Third-party material keeps its own licence. Measures that have no register entry are listed in [unsourced measures](decisions/unsourced-measures.html).
 
+The sources disagree on how many fascicoli there were; the [disagreement register](research/fascicoli.html) records every reading with its source.
+
 Two components of the robot have no held document at all; their slide values are not in the register. See [Components without a held document](components-without-held-document.html).
 
 ## A. Designer and manufacturer (RoboTech srl)
