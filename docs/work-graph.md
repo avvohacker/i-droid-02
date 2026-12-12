@@ -256,12 +256,12 @@ Total purchasable components unlocked by all measures: 0.
 - Purchasable components unlocked:
   - (none declared in the data)
 
-### FIELD-hardware-modules-voice.md-65 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-65 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.)
 
 - Risk: not stated in the corpus
 - Risk band: not stated
 - Gaps closed:
-  - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (hardware/modules/voice.md)
+  - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.) (hardware/modules/voice.md)
 - Purchasable components unlocked:
   - (none declared in the data)
 
@@ -304,7 +304,7 @@ These measures unlock no purchasable component in the current data: the limit is
 | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-head-controller.md-93 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
 | FIELD-hardware-modules-motherboard.md-66 | not stated | Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) |
-| FIELD-hardware-modules-voice.md-65 | not stated | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. |
+| FIELD-hardware-modules-voice.md-65 | not stated | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.) |
 | FIELD-hardware-power.md-54 | not stated | Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) |
 
 ## Gaps nothing closes
@@ -673,7 +673,7 @@ FIELD-hardware-modules-brain-and-vision.md-84 -> Other connections, power supply
 FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mirror: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf; original URL http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) returned HTTP 404 on 2026-12-07); TSOP32238 public (Vishay, https://www.vishay.com/docs/82489/tsop322.pdf). Restoration data: TSAL7600 is a 940 nm GaAlAs IR LED, 100 mA forward current, 5 V reverse, T-1 3/4 package; TSOP32238 is a 38 kHz IR receiver module, 6.0 x 6.95 x 5.6 mm. Status: TSAL7600 obsolete, available substitutes such as TSAL6400; TSOP32238 current. Functional substitute criterion: 940 nm IR emitter with similar radiant intensity and forward current, and a 38 kHz IR receiver module with matching pinout and supply voltage. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-head-controller.md-93 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
 FIELD-hardware-modules-motherboard.md-66 -> Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement) -> (none)
-FIELD-hardware-modules-voice.md-65 -> Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. -> (none)
+FIELD-hardware-modules-voice.md-65 -> Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.) -> (none)
 FIELD-hardware-power.md-54 -> Cell chemistry (alkaline, NiMH, NiCd, LiPo) is not stated in the fascicoli. Level L2 (RoboTech slides [2][3]) gives 8 AAA cells, which disagreed with level L1 on the cell size; the disagreement is resolved in favour of AA by direct owner observation (L0, source [24]). Level L2's value is retained as RoboTech's data. Cell chemistry remains unstated. (ambiguous: classified as needs measurement) -> (none)
 ```
 

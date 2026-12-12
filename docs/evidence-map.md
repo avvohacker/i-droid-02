@@ -75,7 +75,7 @@ Statements that rest on one source only. These are the first to fall if that sou
 | [23] | docs/hardware/modules/voice.md | A biometric password can be configured and activated so that the robot no longer responds to "stranger" users until it is reactivated by the person who configured the password; this process is called speaker verification [23] (fascicolo 14, p. 13). |
 | [23] | docs/hardware/modules/voice.md | Based on a microcontroller specific to voice applications and an external 1 MB [fonte](measures.json#F14-005) Flash memory [23] (fascicolo 14, p. 13). |
 | [23] | docs/hardware/modules/voice.md | Not stated in the fascicoli [23]. |
-| [23] | docs/hardware/modules/voice.md | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. |
+| [23] | docs/hardware/modules/voice.md | Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.) |
 | [23] | docs/hardware/power.md | The final battery compartment holds eight cells [23] (fascicolo 14, p. 14). |
 | [23] | docs/hardware/power.md | Fascicolo 14 states that the compartment "dovrà contenere otto pile di tipo AA" (must contain eight AA cells) [23]. |
 | [23] | docs/hardware/power.md | Fascicolo 13 lists a "Vano definitivo per otto batterie" without stating the cell size [23]. |

@@ -14,6 +14,8 @@ All URLs below were retrieved and read by us on **2026-12-06** unless a differen
 
 The sources disagree on how many fascicoli there were; the [disagreement register](research/fascicoli.html) records every reading with its source.
 
+Pages of some fascicoli are not held; see [Fascicle pages we do not hold](fascicle-pages-not-held.html).
+
 Two components of the robot have no held document at all; their slide values are not in the register. See [Components without a held document](components-without-held-document.html).
 
 ## A. Designer and manufacturer (RoboTech srl)

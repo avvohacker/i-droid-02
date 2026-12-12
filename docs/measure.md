@@ -344,9 +344,9 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-voice.md-65 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+### FIELD-hardware-modules-voice.md-65 - Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.)
 
-- What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23].
+- What to measure: Microphone and speaker connections: the fascicoli name a microphone for the Voice module (issue 27) and a speaker (issue 25), but pinout and signal levels are not stated [23]. (Rests on held pages 12-16 of fascicolo 27 only; pages 1-11 are not held, so the absence claim is unverified there.)
 - Where on the unit: hardware/modules/voice.md
 - Instrument: not documented
 - Unit: not documented
