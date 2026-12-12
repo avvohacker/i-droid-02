@@ -86,3 +86,5 @@ See [Components without a held document](../../components-without-held-document.
 ## Fascicoli in which it appears
 
 09, 14, 17, 25, 26, 33, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 57, 66, 67, 68, 70 (source [23]).
+
+See also: [part-numbers.md](../../reports/part-numbers.html) for the identification report.

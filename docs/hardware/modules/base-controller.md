@@ -60,3 +60,5 @@ See [Components without a held document](../../components-without-held-document.
 ## Fascicoli in which it appears
 
 09, 14 (source [23]).
+
+See also: [part-numbers.md](../../reports/part-numbers.html) for the identification report.

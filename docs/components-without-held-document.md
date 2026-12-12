@@ -17,3 +17,4 @@ This page lists every component of i-Droid 01 for which we do not hold a datashe
 - The ultrasonic pair is used on the Base Controller module (five sensors: two transmitters, three receivers). See [base-controller](hardware/modules/base-controller.html).
 - The camera designation is used on the Brain & Vision module. See [brain-and-vision](hardware/modules/brain-and-vision.html).
 - The PO2030N brief is held and its values are in the register as `PO2030N-001` ... `PO2030N-012`. Those values describe the PO2030N part, not the Sino-Pro part.
+- Full identification report: [part-numbers.md](reports/part-numbers.html).

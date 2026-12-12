@@ -730,7 +730,7 @@
   {
     "page": "components-without-held-document.html",
     "title": "Notes",
-    "text": "- The ultrasonic pair is used on the Base Controller module (five sensors: two transmitters, three receivers). See base-controller. - The camera designation is used on the Brain & Vision module. See brain-and-vision. - The PO2030N brief is held and its values are in the register as PO2030N-001 ... PO2030N-012. Those values describe the PO2030N part, not the Sino-Pro part.",
+    "text": "- The ultrasonic pair is used on the Base Controller module (five sensors: two transmitters, three receivers). See base-controller. - The camera designation is used on the Brain & Vision module. See brain-and-vision. - The PO2030N brief is held and its values are in the register as PO2030N-001 ... PO2030N-012. Those values describe the PO2030N part, not the Sino-Pro part. - Full identification report: part-numbers.md.",
     "anchor": "notes",
     "area": "ricerca",
     "page_title": "Components without a held document"
@@ -1306,7 +1306,7 @@
   {
     "page": "hardware/modules/base-controller.html",
     "title": "Fascicoli in which it appears",
-    "text": "09, 14 (source [23]).",
+    "text": "09, 14 (source [23]). See also: part-numbers.md for the identification report.",
     "anchor": "fascicoli-in-which-it-appears",
     "area": "hardware",
     "page_title": "Base Controller"
@@ -1466,7 +1466,7 @@
   {
     "page": "hardware/modules/brain-and-vision.html",
     "title": "Fascicoli in which it appears",
-    "text": "09, 14, 17, 25, 26, 33, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 57, 66, 67, 68, 70 (source [23]).",
+    "text": "09, 14, 17, 25, 26, 33, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 57, 66, 67, 68, 70 (source [23]). See also: part-numbers.md for the identification report.",
     "anchor": "fascicoli-in-which-it-appears",
     "area": "hardware",
     "page_title": "Brain & Vision"
@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 105 | | Sections in the search index | 773 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1703 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 106 | | Sections in the search index | 788 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1720 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-11 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3478,6 +3478,126 @@
     "anchor": "conclusion-for-fascicolo-29",
     "area": "ricerca",
     "page_title": "Page census of the 75 fascicoli"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Part numbers without a datasheet",
+    "text": "Measures on this page: 14 with source (fonte), 7 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Three part numbers in the repository have no datasheet and no identified maker entry beyond a name and a role: CUR10G1A-40 and CUT10G1A-40 (ChinaSound) and SP2030x (Sino-Pro). This report tries to close each gap from evidence. A part is identified only when a document names the exact part number and states what the part is; a shopping-list entry that shows the number with no specification is not an identification. Two numbers that differ by one character are different parts until a datasheet says otherwise. ---",
+    "anchor": "part-numbers-without-a-datasheet",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "CUR10G1A-40 (ChinaSound, ultrasonic receiver)",
+    "text": "CUR10G1A-40 (ChinaSound, ultrasonic receiver)",
+    "anchor": "cur10g1a-40-chinasound-ultrasonic-receiver",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What our fascicoli say",
+    "text": "- Fascicolo 14, p. 13 (held scan): \"cinque sensori a ultrasuoni (due trasmettitori e tre ricevitori)\" — Base Controller module; obstacle detection. The fascicolo names the function, not the part number. - Fascicolo 11, pp. 14-16: describes the five ultrasonic sensor holes (2 emitters fonte, 3 receivers fonte) in the marsupio upper half. - Fascicolo 63, pp. 14-16: \"Ricevitore a ultrasuoni\" — completes the ultrasonic obstacle-detection system (three receivers, two transmitters). - The part number CUR10G1A-40 does not appear in any fascicolo. It comes from level L2 (RoboTech lecture slides, [2][3]). - Slide values (level L2, not read from a datasheet): 40 kHz senza fonte drive frequency; 9.9 x 6.0 mm size; 260-1000 mm senza fonte range; 55 degree beam.",
+    "anchor": "what-our-fascicoli-say",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What was found and where",
+    "text": "1. Maker's own catalogue: ChinaSound (Changzhou China Sound Electronics, chinasound.com). The product list at chinasound.com shows part numbers of the form CLS50R..., CPT..., CLS40S.... No entry for CUR10G1A-40 or CUT10G1A-40 was found. Address: 96 Changjiang Middle Road, Changzhou, Jiangsu 213022, China; tel +86-519-86182518; market@chinasound.com. 2. Archived distributor pages: procureinc.com lists Chinasound Electronics as a manufacturer and links to datasheets.com for part-number search. No listing for CUR10G1A-40 was found there. 3. Part-number search engines: no result for the exact string CUR10G1A-40 on findchips.com, octopart.com, or datasheetarchive.com. The only hits were unrelated parts (FIDIA CUR10 PLC module, Comchip CURA107-G diode, etc.).",
+    "anchor": "what-was-found-and-where",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Verdict: not identified",
+    "text": "No document names the exact part number CUR10G1A-40 and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not read from a datasheet and remain outside the register. ---",
+    "anchor": "verdict-not-identified",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "CUT10G1A-40 (ChinaSound, ultrasonic transmitter)",
+    "text": "CUT10G1A-40 (ChinaSound, ultrasonic transmitter)",
+    "anchor": "cut10g1a-40-chinasound-ultrasonic-transmitter",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What our fascicoli say",
+    "text": "- Same fascicoli as CUR10G1A-40 above: fascicolo 14, p. 13 (five ultrasonic sensors, two transmitters and three receivers); fascicolo 11, pp. 14-16 (sensor holes); fascicolo 63, pp. 14-16 (completes the system). - The part number CUT10G1A-40 does not appear in any fascicolo. It comes from level L2 (RoboTech lecture slides, [2][3]). - Slide values (level L2, not read from a datasheet): same as CUR10G1A-40 — 40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte range, 55 degree beam.",
+    "anchor": "what-our-fascicoli-say",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What was found and where",
+    "text": "1. Maker's own catalogue: same as CUR10G1A-40 — Chinasound (chinasound.com) does not list CUT10G1A-40. 2. Archived distributor pages: same as CUR10G1A-40 — no listing found. 3. Part-number search engines: no result for the exact string CUT10G1A-40 on findchips.com, octopart.com, or datasheetarchive.com.",
+    "anchor": "what-was-found-and-where",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Verdict: not identified",
+    "text": "Same as CUR10G1A-40. No document names the exact part number CUT10G1A-40. The two numbers differ by one character (R vs T in the third position) and are treated as different parts until a datasheet says otherwise. No datasheet was found for either. ---",
+    "anchor": "verdict-not-identified",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "SP2030x (Sino-Pro, CMOS image sensor)",
+    "text": "SP2030x (Sino-Pro, CMOS image sensor)",
+    "anchor": "sp2030x-sino-pro-cmos-image-sensor",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What our fascicoli say",
+    "text": "- Fascicolo 45, pp. 14-16: \"BRAIN & VISION E CMOS CAMERA - DESCRIZIONE TECNICA\" — describes the Brain & Vision module and the CMOS camera; adds the left-wheel encoder circuit, position LEDs, connection element, screws and grease. - Fascicolo 46, pp. 14-16: \"L'OCCHIO DIGITALE DI I-DROID01\" — 640 x 480 resolution, 5.2 um fonte pixel, 30 fps fonte, 9-bit, RGB 5:6:5. Components listed: \"Obiettivo della CMOS camera\", \"Sensore CMOS\", \"Circuito della telecamera\". - Fascicolo 51, pp. 13-16: \"I CAVI PER LA CMOS CAMERA\" — adds CMOS camera cables, support, hollow cylinder and interface board; documents the Visual C-like Editor programming environment. - The part number SP2030x does not appear in any fascicolo. It comes from level L2 (RoboTech lecture slides, [2][3]): Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). - The fascicolo values (640 x 480, 5.2 um fonte pixel, 30 fps fonte, 9-bit, RGB 5:6:5) are printed on held pages and are recorded in the register for the Pixel Plus PO2030N part, not for the Sino-Pro part.",
+    "anchor": "what-our-fascicoli-say",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "What was found and where",
+    "text": "1. Maker's own catalogue: Sino-Pro Limited (sinoproltd.com) is a camera module supplier (established 2005, Hong Kong). The site lists camera modules, not CMOS sensor chips. No product page for SP2030x was found. Address: 14B Gold Shine Tower, 346 Queen's Road Central, Hong Kong; tel +852 2840-1012; info@sinoproltd.com. 2. Archived distributor pages: no distributor listing for SP2030x was found. 3. Part-number search engines: no result for the exact string SP2030x on findchips.com, octopart.com, or datasheetarchive.com. The only datasheet hits were for unrelated parts: SamHop SP2030 (MOSFET), Sandvik SP2030 (feeder), Dunlop SP2030 (tyre), Stiroplus SP2030 (steam iron). 4. Related but different part: Pixel Plus PO2030N brief (9 pages, mirror at win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf). This brief establishes 640 x 480 pixels fonte, 2.5-2.8 V fonte I/O, 27 MHz fonte master clock, 30 fps fonte, 32 mA fonte active — for the PO2030N designation, not for SP2030x. The two designations differ by more than one character and are treated as different parts. The Pixel Plus brief does not identify the Sino-Pro part.",
+    "anchor": "what-was-found-and-where",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Verdict: not identified",
+    "text": "No document names the exact part number SP2030x and states what the part is. The Sino-Pro website does not list it. The Pixel Plus PO2030N brief is for a different designation and does not establish electrical, optical or timing values for the Sino-Pro part. No Sino-Pro SP2030x datasheet is known to exist in public. ---",
+    "anchor": "verdict-not-identified",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Summary",
+    "text": "| Part | Maker | Verdict | |---|---|---| | CUR10G1A-40 | ChinaSound | not identified | | CUT10G1A-40 | ChinaSound | not identified | | SP2030x | Sino-Pro | not identified | No part was identified. No register exists in the repository for part identification (the repairs/parts.json register holds replacement criteria for component classes, not part numbers). The metadata-only entries in docs/data/sources-files.json already record CUR10G1A-40 and CUT10G1A-40 as senza fonte metadata-only; SP2030x is tracked through the brain-and-vision module sheet. No values were filled in by plausibility. ---",
+    "anchor": "summary",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
+  },
+  {
+    "page": "reports/part-numbers.html",
+    "title": "Links from sheets",
+    "text": "- docs/hardware/modules/base-controller.md (mentions CUR10G1A-40 and CUT10G1A-40) — see part-numbers.md. - docs/hardware/modules/brain-and-vision.md (mentions SP2030x) — see part-numbers.md. - docs/components-without-held-document.md (lists all three) — see part-numbers.md.",
+    "anchor": "links-from-sheets",
+    "area": "ricerca",
+    "page_title": "Part numbers without a datasheet"
   },
   {
     "page": "research/bom-sample.html",
@@ -5762,7 +5882,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 105. - Sections in the client-side search index: 773. - Internal relative links checked: 1703; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 400; without source (senza fonte): 47. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 106. - Sections in the client-side search index: 788. - Internal relative links checked: 1720; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 414; without source (senza fonte): 54. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
