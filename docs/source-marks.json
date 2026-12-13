@@ -1,5 +1,5 @@
 {
-  "fonte": 471,
+  "fonte": 476,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -125,6 +125,10 @@
       "fonte": 0,
       "senza fonte": 14
     },
+    "docs/research/firmware-roadmap.md": {
+      "fonte": 5,
+      "senza fonte": 4
+    },
     "docs/research/gaps/bus-protocol.md": {
       "fonte": 6,
       "senza fonte": 0
@@ -186,6 +190,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 46,
-  "senza fonte": 99
+  "pages_touched": 47,
+  "senza fonte": 103
 }

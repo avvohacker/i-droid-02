@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 117 | | Sections in the search index | 947 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1991 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 118 | | Sections in the search index | 971 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2002 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3514,7 +3514,7 @@
   {
     "page": "reports/numeric-exclusions.html",
     "title": "docs/research/consistency.md",
-    "text": "- line 217: 303 — HTTP status code - line 218: 314 — HTTP status code - line 219: Rev. 1.9 — version number - line 219: 404 — HTTP status code - line 219: 317 — HTTP status code - line 219: 20170807105027 — hash fragment - line 310: Rev. 1.9 — version number - line 310: 404 — HTTP status code - line 310: 20170807105027 — hash fragment - line 311: Rev. 1.9 — version number - line 311: 404 — HTTP status code - line 311: 20170807105027 — hash fragment - line 322: Rev. 1.9 — version number - line 322: 404 — HTTP status code - line 322: 20170807105027 — hash fragment - line 323: Rev. 1.9 — version number - line 323: 404 — HTTP status code - line 323: 20170807105027 — hash fragment - line 349: a0b8464 — hash fragment - line 350: a0b8464 — hash fragment - line 351: a0b8464 — hash fragment - line 352: a0b8464 — hash fragment - line 353: a0b8464 — hash fragment - line 354: a0b8464 — hash fragment - line 377: 200 — HTTP status code - line 378: 200 — HTTP status code - line 379: 200 — HTTP status code - line 380: 200 — HTTP status code - line 381: 200 — HTTP status code - line 382: 404 — HTTP status code - line 383: 200 — HTTP status code - line 384: 200 — HTTP status code - line 385: 200 — HTTP status code - line 386: 200 — HTTP status code - line 387: 200 — HTTP status code - line 424: 065bb4a5bf8c — hash fragment - line 438: Rev. 8 — version number - line 471: bcca518 — hash fragment - line 472: a82d85e — hash fragment - line 473: a82d85e — hash fragment - line 474: a82d85e — hash fragment - line 475: a82d85e — hash fragment - line 476: a82d85e — hash fragment - line 477: a82d85e — hash fragment - line 478: a82d85e — hash fragment - line 479: a82d85e — hash fragment - line 606: Rev. 1.9 — version number - line 606: 404 — HTTP status code - line 606: 20170807105027 — hash fragment - line 607: Rev. 1.9 — version number - line 607: 404 — HTTP status code - line 607: 20170807105027 — hash fragment - line 609: Rev. 1.9 — version number - line 609: 404 — HTTP status code - line 609: 20170807105027 — hash fragment - line 610: 303 — HTTP status code - line 612: Rev. 1.9 — version number - line 612: 404 — HTTP status code - line 612: 20170807105027 — hash fragment",
+    "text": "- line 217: 303 — HTTP status code - line 218: 314 — HTTP status code - line 219: Rev. 1.9 — version number - line 219: 404 — HTTP status code - line 219: 317 — HTTP status code - line 219: 20170807105027 — hash fragment - line 310: Rev. 1.9 — version number - line 310: 404 — HTTP status code - line 310: 20170807105027 — hash fragment - line 311: Rev. 1.9 — version number - line 311: 404 — HTTP status code - line 311: 20170807105027 — hash fragment - line 322: Rev. 1.9 — version number - line 322: 404 — HTTP status code - line 322: 20170807105027 — hash fragment - line 323: Rev. 1.9 — version number - line 323: 404 — HTTP status code - line 323: 20170807105027 — hash fragment - line 349: a0b8464 — hash fragment - line 350: a0b8464 — hash fragment - line 351: a0b8464 — hash fragment - line 352: a0b8464 — hash fragment - line 353: a0b8464 — hash fragment - line 354: a0b8464 — hash fragment - line 377: 200 — HTTP status code - line 378: 200 — HTTP status code - line 379: 200 — HTTP status code - line 380: 200 — HTTP status code - line 381: 200 — HTTP status code - line 382: 404 — HTTP status code - line 383: 200 — HTTP status code - line 384: 200 — HTTP status code - line 385: 200 — HTTP status code - line 386: 200 — HTTP status code - line 387: 200 — HTTP status code - line 428: 065bb4a5bf8c — hash fragment - line 442: Rev. 8 — version number - line 475: bcca518 — hash fragment - line 476: a82d85e — hash fragment - line 477: a82d85e — hash fragment - line 478: a82d85e — hash fragment - line 479: a82d85e — hash fragment - line 480: a82d85e — hash fragment - line 481: a82d85e — hash fragment - line 482: a82d85e — hash fragment - line 483: a82d85e — hash fragment - line 610: Rev. 1.9 — version number - line 610: 404 — HTTP status code - line 610: 20170807105027 — hash fragment - line 611: Rev. 1.9 — version number - line 611: 404 — HTTP status code - line 611: 20170807105027 — hash fragment - line 613: Rev. 1.9 — version number - line 613: 404 — HTTP status code - line 613: 20170807105027 — hash fragment - line 614: 303 — HTTP status code - line 616: Rev. 1.9 — version number - line 616: 404 — HTTP status code - line 616: 20170807105027 — hash fragment",
     "anchor": "docsresearchconsistencymd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
@@ -4418,7 +4418,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 579. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 583. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4466,7 +4466,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 509 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 513 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4894,6 +4894,198 @@
     "anchor": "5-verdict",
     "area": "ricerca",
     "page_title": "Firmware Basis"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Firmware Roadmap",
+    "text": "Measures on this page: 5 with source (fonte), 4 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page turns the smallest path from the firmware architecture page into a week-by-week plan. It keeps to that path: keep the original Brain & Vision module, keep the original motor controllers, write new firmware only for the Motherboard (MC68HC908AP8), and measure the bus protocol before writing communication code. Every item names the file it will touch. Every gate names the measurement or document that opens it, taken from the measurement protocol. Where the held material is silent, the row says not documented. Sources: docs/research/firmware-architecture.md, docs/research/measurement-protocol.md, docs/research/firmware-basis.md, docs/research/hardware-interfaces.md, docs/research/rsc4128-protocol.md.",
+    "anchor": "firmware-roadmap",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "1. Phases",
+    "text": "1. Phases",
+    "anchor": "1-phases",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 0 — What exists today (complete)",
+    "text": "- Delivers: firmware skeleton (memory.h, vectors.c, main.c with Timer 1 heartbeat, i2c, sci, adc, timing), host-side test harness (test_dividers.c), CI job (SDCC compile + host tests), and the research documents. - Must be true before it starts: nothing; this phase is done. - How we know it worked: check_all.sh passes; SDCC compiles the firmware; host tests pass. - Waits on: none.",
+    "anchor": "phase-0-what-exists-today-complete",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 1 — Flash the Motherboard and blink an LED",
+    "text": "- Delivers: the MC68HC908AP8 on the Motherboard runs our firmware. A LED blinks or a serial port sends text. This proves we can get code onto the chip. - Must be true before it starts: access to IRQ1, TxD, RxD and a clock source; a USB-to-serial adapter; VTST supply (8.5 V senza fonte max) or a blank chip; an external 9.8304 MHz senza fonte oscillator (firmware-basis.md, section 3). - How we know it worked: the monitor-mode tool connects at 9600 baud; the chip accepts a flash erase and program command; after reset, the heartbeat LED blinks or text appears on the serial port. - Waits on: Decision 5 (flash or leave original).",
+    "anchor": "phase-1-flash-the-motherboard-and-blink-an-led",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 2 — Scan the I2C bus",
+    "text": "- Delivers: a list of module addresses that respond on the communication bus. This is the first piece of information the firmware needs to speak to any module. - Must be true before it starts: a logic analyser capture of the BUS connector during idle and during a voice command (measurement protocol, section 5). - How we know it worked: the capture shows I2C start conditions, address bytes, and ACK bits. At least one address is identified. - Waits on: Decision 3 (measure bus first).",
+    "anchor": "phase-2-scan-the-i2c-bus",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 3 — Read battery voltage and show it on the display",
+    "text": "- Delivers: the Motherboard reads the battery voltage on both rails through its ADC and shows the value on the 16x2 LCD. This is the first useful firmware behaviour. - Must be true before it starts: the ADC channel connected to each battery rail must be known (from a schematic or from probing); the LCD pinout must be known (GDM1602H, HD44780-compatible, but the pin mapping is not documented). - How we know it worked: the LCD shows a voltage that matches a multimeter reading on the same rail. - Waits on: none (but blocked on a schematic).",
+    "anchor": "phase-3-read-battery-voltage-and-show-it-on-the-display",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 4 — Send one command to one motor controller",
+    "text": "- Delivers: one motor moves under our code. This proves the Motherboard can command another module over the bus. - Must be true before it starts: bus addresses known (Phase 2); the command format used by the motor controller must be known (from a bus capture during a movement command); the motor controller must respond to our command. - How we know it worked: a motor moves when we send a command, and does not move when we do not. - Waits on: Decision 2 (keep or replace motor controller firmware) and Decision 1 (keep or replace the Brain & Vision module).",
+    "anchor": "phase-4-send-one-command-to-one-motor-controller",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 5 — Full movement (wheels, head, arms)",
+    "text": "- Delivers: the robot drives, turns, moves its head, and moves its arms under our code. This is the milestone the user asked for. - Must be true before it starts: all motor control signals known (motor supply voltage, frequency, duty cycle from oscilloscope captures); all motor controller addresses known; the command format for each controller known. - How we know it worked: the robot performs a sequence of movements on command without the original firmware running. - Waits on: Decision 2.",
+    "anchor": "phase-5-full-movement-wheels-head-arms",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 6 — Voice command integration",
+    "text": "- Delivers: a spoken command results in movement. The Voice module recognises the command and the Motherboard (or the Brain & Vision module) turns it into motion. - Must be true before it starts: bus protocol known (Phase 2); the Voice module's function call format known (from a bus capture during a voice command); the Brain & Vision module kept and running its original software (Decision 1). - How we know it worked: speaking \"go forward\" makes the robot drive forward. - Waits on: Decision 1.",
+    "anchor": "phase-6-voice-command-integration",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "2. Work items by phase",
+    "text": "Each item is small enough for one working session. The file it will touch is named.",
+    "anchor": "2-work-items-by-phase",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 1 — Flash the Motherboard",
+    "text": "1. Write the monitor-mode entry procedure in C (clock setup, SCI at 9600 baud). Touches: firmware/monitor.c (new file). 2. Add a serial echo test: receive a byte, send it back. Touches: firmware/sci.c, firmware/sci.h. 3. Add a heartbeat LED blink on a known port pin. Touches: firmware/main.c. 4. Write a Makefile target that produces an S-record file for flashing. Touches: firmware/Makefile. 5. Document the flashing steps in the firmware README. Touches: firmware/README.md.",
+    "anchor": "phase-1-flash-the-motherboard",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 2 — Scan the I2C bus",
+    "text": "1. Build a bus-scan routine that probes addresses 0x00 to 0x7F and reports which ones ACK. Touches: firmware/i2c.c, firmware/i2c.h. 2. Add a serial output of the scan results (address list). Touches: firmware/main.c, firmware/sci.c. 3. Run the scan on the robot and record the results. Touches: docs/research/hardware-interfaces.md (add a results table). 4. Update the I2C driver with the discovered addresses. Touches: firmware/i2c.h.",
+    "anchor": "phase-2-scan-the-i2c-bus",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 3 — Battery voltage on the display",
+    "text": "1. Add an LCD driver (HD44780 4-bit mode). Touches: firmware/lcd.c (new file), firmware/lcd.h (new file). 2. Add an ADC reading routine for the battery rail. Touches: firmware/adc.c, firmware/adc.h. 3. Wire the ADC reading to the LCD display. Touches: firmware/main.c. 4. Add a host-side test for the voltage calculation. Touches: firmware/test/test_voltage.c (new file), firmware/test/Makefile.",
+    "anchor": "phase-3-battery-voltage-on-the-display",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 4 — One motor command",
+    "text": "1. Add a bus command sender (address + data bytes). Touches: firmware/i2c.c, firmware/i2c.h. 2. Add a movement command to the main loop (e.g., \"drive forward\"). Touches: firmware/main.c. 3. Add a host-side test for the command encoding. Touches: firmware/test/test_commands.c (new file), firmware/test/Makefile. 4. Document the command format found. Touches: docs/research/rsc4128-protocol.md or a new bus-protocol-results page.",
+    "anchor": "phase-4-one-motor-command",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 5 — Full movement",
+    "text": "1. Add commands for all motors (wheels, head pan/tilt, arms, sit/stand). Touches: firmware/main.c. 2. Add a command sequence for a full movement (forward, turn, stop). Touches: firmware/main.c. 3. Add host-side tests for each command. Touches: firmware/test/test_commands.c. 4. Document the movement test results. Touches: docs/research/firmware-architecture.md or a new test-results page.",
+    "anchor": "phase-5-full-movement",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Phase 6 — Voice command integration",
+    "text": "1. Add a bus listener for Voice module messages. Touches: firmware/i2c.c, firmware/i2c.h. 2. Map voice commands to movement commands. Touches: firmware/main.c. 3. Test with a spoken command. Touches: no code change; test on hardware. 4. Document the integration. Touches: docs/research/rsc4128-protocol.md.",
+    "anchor": "phase-6-voice-command-integration",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "3. Gates",
+    "text": "Each gate is a measurement or document from the measurement protocol. The phase cannot start until the gate opens. If the gate never opens, the phase is blocked and the fallback is stated. | Phase | Gate (measurement or document) | Source | If the gate never opens | |---|---|---|---| | Phase 1 (flash) | Monitor mode entry: VTST on IRQ1 or blank vector; 9.8304 MHz external clock; 9600 baud on SCI1 | firmware-basis.md, section 3; measurement protocol, section 4 | Cannot flash the chip. Fallback: replace the MC68HC908AP8 with a new chip programmed on a bench, or use a commercial HC08 programmer. | | Phase 2 (bus scan) | Logic analyser capture of the BUS connector during idle and during a voice command | measurement protocol, section 5 | Cannot know module addresses. Fallback: probe each module individually by disconnecting others; if that fails, the bus protocol is unknown and the whole path stalls. | | Phase 3 (battery display) | Schematic or board layout showing which ADC channel reads battery voltage; LCD pinout (GDM1602H) | hardware-interfaces.md, section 1 and 6 | Cannot read battery or drive the LCD. Fallback: use the display as a simple status indicator (on/off) without voltage values. | | Phase 4 (motor command) | Bus capture during a movement command showing address + data bytes; motor controller command format | measurement protocol, section 1 and 5 | Cannot command motors. Fallback: Phase 4 fails; the robot does not move under our code. Take the replacement plan (section 4). | | Phase 5 (full movement) | Oscilloscope capture of each motor supply line (voltage, frequency, duty cycle) | measurement protocol, section 1 | Cannot control all motors. Fallback: partial movement only (e.g., wheels only). | | Phase 6 (voice integration) | Bus capture during a voice command showing the Voice module's message format | measurement protocol, section 3 and 5 | Voice commands do not trigger movement. Fallback: the robot moves only on direct commands from the keypad or over Bluetooth. |",
+    "anchor": "3-gates",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "4. Risk: the whole path fails",
+    "text": "The whole path depends on the original brain (the MC68HC908AP8 on the Motherboard) being reprogrammable in practice. The datasheet says monitor mode exists (firmware-basis.md, section 3), but the board-level access is not documented. The following evidence would tell us the original brain cannot be reprogrammed: 1. The IRQ1 pin cannot be reached. The fascicoli do not state where IRQ1 is on the board (hardware-interfaces.md, section 1). If the pin is not accessible, VTST cannot be applied and monitor mode cannot be entered on a programmed chip. 2. The external clock cannot be injected. The monitor mode needs a 9.8304 MHz senza fonte (or 4.9152 MHz senza fonte) external clock (firmware-basis.md, section 3). If the clock pin is not accessible, the chip cannot enter monitor mode. 3. The reset vector is read-protected. The fascicoli do not state whether the original firmware sets security bits. If security is enabled, the flash cannot be erased or reprogrammed. 4. The monitor-mode tool (SPGMR08) cannot communicate. If the SCI pins (PTB2/TxD, PTB3/RxD) are not connected to an accessible connector, no communication is possible. If any of these four conditions is found, the original brain cannot be reprogrammed in practice. We would then take the replacement plan that Avvohacker already kept as a fallback: - Replace the MC68HC908AP8 with a modern microcontroller that matches the functional substitute criteria from the motherboard module page: 5 V fonte I/O, 8 KB fonte Flash minimum, 1 KB fonte RAM minimum, I2C, SCI, ADC, timers, 42-pin or smaller package. The replacement must also handle the bus voltage discrepancy (7.5 V fonte on the slides vs. 5 V fonte on the MCU, hardware-interfaces.md, section 6). - The replacement loses the original firmware's battery monitoring, display and keypad logic, which must be reimplemented. - The replacement gains a known, documented programming interface, which removes the flashing risk entirely.",
+    "anchor": "4-risk-the-whole-path-fails",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "5. Decisions for Avvohacker",
+    "text": "These are the five decisions from the firmware architecture page. Each is stated in plain words.",
+    "anchor": "5-decisions-for-avvohacker",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Decision 1: Keep or replace the Brain & Vision module",
+    "text": "- Choice: keep the original module, or replace it with a new computer. - Cost: keeping it costs nothing in hardware; replacing it costs a new single-board computer and a new camera interface. - Delay: keeping it lets Phase 6 start as soon as the bus protocol is known; replacing it delays Phase 6 until the new computer is chosen and wired. - Risk: keeping it means trusting a 20-year-old Linux 2.4 system that may fail; replacing it means losing the neural network and emotional system, which no held document describes how to rebuild.",
+    "anchor": "decision-1-keep-or-replace-the-brain-vision-module",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Decision 2: Keep or replace the firmware on the motor controllers",
+    "text": "- Choice: leave the original firmware on the Base, Arms and Head controllers, or replace it with our own. - Cost: leaving it costs nothing; replacing it needs the pinout and motor timing, which are not documented. - Delay: leaving it lets Phase 4 start after the bus scan; replacing it blocks Phase 4 until a schematic is found. - Risk: leaving it means trusting firmware we did not write; replacing it means writing firmware for three modules we cannot fully specify.",
+    "anchor": "decision-2-keep-or-replace-the-firmware-on-the-motor-controllers",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Decision 3: Measure the bus protocol first or write firmware against assumptions",
+    "text": "- Choice: capture the bus with a logic analyser before writing communication code, or guess the protocol and fix later. - Cost: measuring costs a logic analyser (15-80 EUR) and one afternoon. - Delay: measuring adds one phase (Phase 2) before Phase 4; guessing skips Phase 2 but may waste sessions debugging wrong guesses. - Risk: guessing risks a firmware that cannot talk to any module; measuring risks spending money on a tool that may not be needed if the path fails earlier.",
+    "anchor": "decision-3-measure-the-bus-protocol-first-or-write-firmware-against-assumptions",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Decision 4: Use the original Bluetooth programming route or a new one",
+    "text": "- Choice: use the original CD-ROM software and Windows environment, or build a new programming route over Bluetooth. - Cost: the original route needs the original CD-ROMs (not in this repository) and period Windows; a new route needs an undocumented upload protocol. - Delay: the original route can start as soon as the CD-ROMs are found; a new route is blocked on reverse-engineering the protocol. - Risk: the original route depends on software that may not run on modern systems; a new route depends on knowledge we do not have.",
+    "anchor": "decision-4-use-the-original-bluetooth-programming-route-or-a-new-one",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
+  },
+  {
+    "page": "research/firmware-roadmap.html",
+    "title": "Decision 5: Flash the MC68HC908AP8 controllers or leave them original",
+    "text": "- Choice: replace the firmware on the Motherboard (and possibly the motor controllers) with our own, or leave the original firmware in place. - Cost: flashing needs a USB-to-serial adapter, an external oscillator, and a VTST supply (about 30-120 EUR total, firmware-basis.md section 0). - Delay: flashing adds Phase 1 before any other phase; leaving the original firmware means no custom code runs on the Motherboard. - Risk: flashing may fail if the chip is read-protected or the pins are unreachable (section 4); leaving the original firmware means the robot stays as it was and our work produces no running code.",
+    "anchor": "decision-5-flash-the-mc68hc908ap8-controllers-or-leave-them-original",
+    "area": "ricerca",
+    "page_title": "Firmware Roadmap"
   },
   {
     "page": "research/gaps/bus-addresses-timing.html",
@@ -6170,7 +6362,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -7154,7 +7346,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 117. - Sections in the client-side search index: 947. - Internal relative links checked: 1991; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 471; without source (senza fonte): 99. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 118. - Sections in the client-side search index: 971. - Internal relative links checked: 2002; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 103. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
