@@ -40,6 +40,8 @@ def is_prose_or_meta(line):
         return True
     if s.startswith("layout:") or s.startswith("title:"):
         return True
+    if s.startswith("Last updated:"):
+        return True
     return False
 
 
