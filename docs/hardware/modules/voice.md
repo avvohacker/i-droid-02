@@ -48,11 +48,11 @@ RSC-4128 speech-recognition processor (scheda RSC4128, p. 1):
 
 | Parameter | Value | Register entry | Page in held document |
 |---|---|---|---|
-| VDD supply range | 2.4-3.6 V | RSC4128-001 | p. 1 |
-| Typical current at 3 V | 12 mA | RSC4128-002 | p. 1 |
-| Sleep current (max) | 20 uA | RSC4128-003 | p. 1 |
-| System clock (from 3.58 MHz crystal) | 14.32 MHz | RSC4128-004 | p. 38 |
-| Crystal frequency | 3.58 MHz | RSC4128-005 | p. 1 |
+| VDD supply range | 2.4-3.6 V | RSC4128-001 | p. 1  [fonte] |
+| Typical current at 3 V | 12 mA | RSC4128-002 | p. 1  [fonte] |
+| Sleep current (max) | 20 uA | RSC4128-003 | p. 1  [fonte] |
+| System clock (from 3.58 MHz crystal) | 14.32 MHz | RSC4128-004 | p. 38  [fonte] |
+| Crystal frequency | 3.58 MHz | RSC4128-005 | p. 1  [fonte] |
 
 The 8 ohm [fonte](../../measures.json#F25-001) speaker and 0.25 W [fonte](../../measures.json#F25-002) output power are stated in fascicolo 25 (p. 11) and are not in the held document; they stay cited to the fascicolo.
 
