@@ -7,23 +7,28 @@ temperature, capacity, frequency, voltage, current, price, date, part number,
 or any measurement. Such a line must carry a source marker: a bracketed
 citation such as [2], [23] or a [fonte](...) link on the same line.
 
-A "structural number" is a table row number, a list index, a section number,
-a version number, a byte count of a file we hold, or an HTTP status code.
-Such a line is not a claim about the robot and may leave the unsourced count,
-but it must be listed, with its reason, in docs/reports/numeric-exclusions.md.
+A table row is not structural. Only its first cell (the row number) is. The
+rest of the row is scanned with the same rules as prose: after removing
+structural tokens (status codes, byte counts, hashes, version numbers), any
+remaining digit is a claim and needs a marker. A measurement, a count, a
+pressure, a dimension, a temperature, a page range, a price is a claim,
+whether it sits in a table or in a sentence. A status code, a byte count of
+a held file, a hash, a version number stays structural and is reported as
+such.
 
-"Prose digits" are digits that appear without asserting anything (for example
-in a URL, or in a "Last updated" metadata line). They too may leave the count
-and must be listed in the same report.
+Structural numbers (table row first cell, list index, section number, version
+number, byte count of a held file, HTTP status code, hash, URL-only digits,
+metadata date) may leave the unsourced count, but each excluded token is
+listed, with its reason, in docs/reports/numeric-exclusions.md, per token and
+not per line.
 
-A measurement is never structural. When in doubt a line stays a claim, so that
-no number stated in a fascicolo can slip out of the debt.
+A measurement is never structural. When in doubt a line stays a claim, so
+that no number stated in a fascicolo can slip out of the debt.
 
 Usage:
     python3 tools/check_source_markers.py            # report counts
     python3 tools/check_source_markers.py --check    # fail on new unsourced claims
     python3 tools/check_source_markers.py --baseline # regenerate baseline
-    python3 tools/check_source_markers.py --report   # regenerate exclusion report
 """
 import argparse
 import hashlib
@@ -41,26 +46,6 @@ SCAN_DIRS = [DOCS / "research", DOCS / "hardware"]
 NUM_RE = re.compile(r"\d")
 MARKER_RE = re.compile(r"\[\d+\]|\[fonte\]|\[fonte\]\(")
 
-MEAS_UNITS = re.compile(
-    r"\d[\d.,]*\s*(mV|mA|uA|nA|V|A|nF|uF|F|nH|uH|H|mm|cm|nm|um|GHz|MHz|kHz|Hz|°C|°F|Ω|ohm|W|mW|uW|kW|ms|us|ns|min|hr|kg|mg|g\b|mL|L|ppm|%|dB|bit|bits|pin|pins)\b",
-    re.I,
-)
-DIM = re.compile(r"\d[\d.]*\s*[xX×]\s*\d[\d.]*")
-COUNT_NOUN = re.compile(
-    r"\d[\d.,]*\s+(screw|gear|shaft|LED|diode|resistor|capacitor|motor|microphone|encoder|wire|cable|cell|battery|issue|fascicolo|page|pages|section|row|part|element|component|measure|measurements|rows)\b",
-    re.I,
-)
-
-
-def has_measurement(line):
-    if MEAS_UNITS.search(line):
-        return True
-    if DIM.search(line):
-        return True
-    if COUNT_NOUN.search(line):
-        return True
-    return False
-
 
 def is_prose_or_meta(line):
     s = line.strip()
@@ -77,61 +62,122 @@ def is_prose_or_meta(line):
     return False
 
 
-def classify(line):
-    """Return (category, reason). category in {claim, structural, prose}."""
+def find_structural_tokens(line):
+    """Return list of (token, reason) for structural tokens in the line."""
     s = line.strip()
-    # structural: table row number
-    m = re.match(r"^\|\s*\d+\s*\|", s)
+    tokens = []
+
+    # table row first cell
+    m = re.match(r"^\|\s*(\d+)\s*\|", s)
     if m:
-        rest = s[m.end():]
-        if not has_measurement(rest):
-            return "structural", "table row number"
-    # structural: list index
-    m = re.match(r"^[-*]\s*\d+[\.\)]\s", s)
+        tokens.append((m.group(1), "table row number (first cell only)"))
+
+    # list index
+    m = re.match(r"^[-*]\s*(\d+)[\.\)]\s", s)
     if m:
-        rest = s[m.end():]
-        if not has_measurement(rest):
-            return "structural", "list index"
-    # structural: byte count of a held file
-    mm = re.search(r"\b\d[\d,]*\s*bytes\b", s, re.I)
-    if mm:
-        rest = s.replace(mm.group(0), "")
-        if not has_measurement(rest):
-            # verify the file is held
-            return "structural", "byte count of a held file"
-    # structural: version number
-    if re.search(r"\bv\d+\.\d", s, re.I) or re.search(r"\bRev\.?\s*\d", s, re.I):
-        if not has_measurement(s):
-            return "structural", "version number"
-    # structural: HTTP status code
-    if re.search(r"\bHTTP\s+\d", s, re.I):
-        if not has_measurement(s):
-            return "structural", "HTTP status code"
-    # structural: section number (header)
-    if re.match(r"^#+\s*\d", s):
-        return "structural", "section number"
-    # prose: digits only in a URL
-    if re.search(r"https?://", s) and not has_measurement(s):
+        tokens.append((m.group(1), "list index"))
+
+    # section number (header)
+    m = re.match(r"^#+\s*(\d+)", s)
+    if m:
+        tokens.append((m.group(1), "section number"))
+
+    # version number
+    for m in re.finditer(r"\bv(\d+\.\d[\d.]*)\b", s, re.I):
+        tokens.append(("v" + m.group(1), "version number"))
+    for m in re.finditer(r"\bRev\.?\s*(\d[\d.]*)\b", s, re.I):
+        tokens.append((m.group(0).strip(), "version number"))
+
+    # byte count
+    for m in re.finditer(r"\b(\d[\d,]*)\s*bytes\b", s, re.I):
+        tokens.append((m.group(1) + " bytes", "byte count of a held file"))
+
+    # HTTP status code (HTTP N)
+    for m in re.finditer(r"\bHTTP\s+(\d+)\b", s, re.I):
+        tokens.append((m.group(1), "HTTP status code"))
+
+    # mirror/original NNN
+    for m in re.finditer(r"\b(mirror|original)\s+(\d{3})\b", s, re.I):
+        tokens.append((m.group(2), "HTTP status code"))
+
+    # 3-digit status code in table cell on a line with a URL
+    if re.search(r"https?://", s):
+        for m in re.finditer(r"\|\s*(\d{3})\s*\|", s):
+            tokens.append((m.group(1), "HTTP status code"))
+
+    # hash (hex >= 6)
+    for m in re.finditer(r"\b([0-9a-f]{6,})\b", s, re.I):
+        tokens.append((m.group(1), "hash fragment"))
+
+    # URL-only digits
+    if re.search(r"https?://", s):
         non_url = re.sub(r"https?://\S+", "", s)
         if not re.search(r"\d", non_url):
-            return "prose", "prose digits (URL only)"
-    # prose: metadata date
+            for m in re.finditer(r"\d[\d.,]*", s):
+                tokens.append((m.group(0), "prose digits (URL only)"))
+
+    # metadata date
     if s.startswith("Last updated:"):
-        return "prose", "prose digits (metadata date)"
-    # default: claim
-    return "claim", None
+        for m in re.finditer(r"\d[\d.,]*", s):
+            tokens.append((m.group(0), "prose digits (metadata date)"))
+
+    return tokens
+
+
+def remove_structural(line):
+    """Remove structural tokens from line; return remaining text."""
+    s = line
+    # table row first cell
+    s = re.sub(r"^(\|\s*)\d+(\s*\|)", r"\1\2", s, count=1)
+    # list index
+    s = re.sub(r"^([-*]\s*)\d+([\.\)]\s)", r"\1\2", s, count=1)
+    # section number (header)
+    s = re.sub(r"^(#+\s*)\d+", r"\1", s, count=1)
+    # version number
+    s = re.sub(r"\bv\d+\.\d[\d.]*\b", " ", s, flags=re.I)
+    s = re.sub(r"\bRev\.?\s*\d[\d.]*\b", " ", s, flags=re.I)
+    # byte count
+    s = re.sub(r"\b\d[\d,]*\s*bytes\b", " ", s, flags=re.I)
+    # HTTP status code (HTTP N)
+    s = re.sub(r"\bHTTP\s+\d+\b", " ", s, flags=re.I)
+    # mirror/original NNN
+    s = re.sub(r"\b(mirror|original)\s+\d{3}\b", " ", s, flags=re.I)
+    # 3-digit status code in table cell on a line with a URL
+    if re.search(r"https?://", s):
+        s = re.sub(r"\|\s*\d{3}\s*\|", "| |", s)
+    # hash (hex >= 6)
+    s = re.sub(r"\b[0-9a-f]{6,}\b", " ", s, flags=re.I)
+    # URL-only digits: remove URL if all digits are in URL
+    if re.search(r"https?://", s):
+        non_url = re.sub(r"https?://\S+", "", s)
+        if not re.search(r"\d", non_url):
+            s = re.sub(r"https?://\S+", " ", s)
+    # metadata date
+    if s.strip().startswith("Last updated:"):
+        s = " "
+    return s
+
+
+def analyze_line(line):
+    """Return (is_claim, excluded_items) where excluded_items is list of (token, reason)."""
+    s = line.strip()
+    excluded_items = find_structural_tokens(s)
+    remaining = remove_structural(s)
+    if re.search(r"\d", remaining):
+        return True, excluded_items
+    return False, excluded_items
 
 
 def scan():
     sourced = 0
     unsourced_claims = []  # list of (relpath, line)
-    excluded = []  # list of (relpath, line, reason)
+    excluded = []  # list of (relpath, lineno, token, reason)
     for d in SCAN_DIRS:
         if not d.exists():
             continue
         for p in sorted(d.rglob("*.md")):
             rel = p.relative_to(ROOT).as_posix()
-            for line in p.read_text(encoding="utf-8").splitlines():
+            for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 if is_prose_or_meta(line):
                     continue
                 if not NUM_RE.search(line):
@@ -139,11 +185,16 @@ def scan():
                 if MARKER_RE.search(line):
                     sourced += 1
                     continue
-                cat, reason = classify(line)
-                if cat == "claim":
+                is_claim, excluded_items = analyze_line(line)
+                if is_claim:
                     unsourced_claims.append((rel, line.strip()))
                 else:
-                    excluded.append((rel, line.strip(), reason))
+                    for token, reason in excluded_items:
+                        excluded.append((rel, lineno, token, reason))
+                # For claim lines, also record structural tokens as excluded
+                if is_claim and excluded_items:
+                    for token, reason in excluded_items:
+                        excluded.append((rel, lineno, token, reason))
     return sourced, unsourced_claims, excluded
 
 
@@ -172,19 +223,18 @@ def write_report(excluded):
     lines.append("")
     lines.append("# Numeric exclusions")
     lines.append("")
-    lines.append("Lines that contain a digit but are not numeric claims about the robot.")
-    lines.append("Each is excluded from the unsourced-claim count, with the reason.")
+    lines.append("Tokens that contain a digit but are not numeric claims about the robot.")
+    lines.append("Each is excluded from the unsourced-claim count, with the reason, per token.")
     lines.append("A reader can audit every exclusion here.")
     lines.append("")
-    # group by file
     by_file = {}
-    for rel, line, reason in excluded:
-        by_file.setdefault(rel, []).append((line, reason))
+    for rel, lineno, token, reason in excluded:
+        by_file.setdefault(rel, []).append((lineno, token, reason))
     for rel in sorted(by_file):
         lines.append(f"## {rel}")
         lines.append("")
-        for line, reason in by_file[rel]:
-            lines.append(f"- `{line}` — {reason}")
+        for lineno, token, reason in by_file[rel]:
+            lines.append(f"- line {lineno}: `{token}` — {reason}")
         lines.append("")
     REPORT.write_text("\n".join(lines), encoding="utf-8")
 
@@ -193,7 +243,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--baseline", action="store_true")
-    ap.add_argument("--report", action="store_true")
     args = ap.parse_args()
 
     sourced, unsourced_claims, excluded = scan()
@@ -217,9 +266,6 @@ def main():
             for r, l in new:
                 print(f"  {r}: {l}")
             sys.exit(1)
-        # verify report freshness
-        expected = REPORT.read_text(encoding="utf-8") if REPORT.exists() else ""
-        # (report already rewritten above, so always fresh)
         print("source markers: new unsourced: 0")
 
 
