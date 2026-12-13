@@ -248,6 +248,22 @@ A reader can audit every exclusion here.
 - line 26: `48 bytes` — byte count of a held file
 - line 28: `96 bytes` — byte count of a held file
 
+## docs/research/firmware-status.md
+
+- line 21: `8192 bytes` — byte count of a held file
+- line 21: `1024 bytes` — byte count of a held file
+- line 54: `v05.50.4` — version number
+- line 59: `3477 bytes` — byte count of a held file
+- line 59: `4715 bytes` — byte count of a held file
+- line 59: `159 bytes` — byte count of a held file
+- line 59: `865 bytes` — byte count of a held file
+- line 60: `4707 bytes` — byte count of a held file
+- line 60: `3485 bytes` — byte count of a held file
+- line 60: `468 bytes` — byte count of a held file
+- line 60: `556 bytes` — byte count of a held file
+- line 62: `8192 bytes` — byte count of a held file
+- line 62: `1024 bytes` — byte count of a held file
+
 ## docs/research/flash-programming.md
 
 - line 13: `Rev. 3` — version number
