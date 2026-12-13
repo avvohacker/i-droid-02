@@ -109,6 +109,10 @@
       "fonte": 2,
       "senza fonte": 0
     },
+    "docs/research/command-codes.md": {
+      "fonte": 0,
+      "senza fonte": 3
+    },
     "docs/research/components.md": {
       "fonte": 0,
       "senza fonte": 2
@@ -194,6 +198,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 48,
-  "senza fonte": 117
+  "pages_touched": 49,
+  "senza fonte": 120
 }

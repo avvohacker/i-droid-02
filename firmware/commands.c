@@ -1,8 +1,11 @@
 /* commands.c - Command table and dispatcher
  *
- * One entry per documented command. Frame bytes are all unknown (no held
- * document gives byte-level command frames). dispatch() refuses to send
- * any frame whose bytes are not documented.
+ * Frame bytes from docs/research/command-codes.md:
+ *   bluetooth-protocol.html gives the InternalWrite1 chunk format
+ *   (ChunkType 19). i2c-protocol.html gives module addresses and
+ *   register indices. Movement values are the smallest in the documented
+ *   range (our choice, documented in command-codes.md).
+ *   STAND_UP and SIT_DOWN have no register mapping: they stay empty.
  */
 
 #ifndef TEST_BUILD
@@ -15,35 +18,64 @@
  * frame is NULL and frame_len is CMD_FRAME_UNKNOWN when bytes are not
  * documented. Source citation is in the comment above each entry. */
 
+/* Frame bytes from docs/research/command-codes.md.
+ * All filled frames use InternalWrite1 (ChunkType 19): 3 bytes.
+ * byte 0 = 19, byte 1 = (InternalAddress << 5) | RegisterIndex,
+ * byte 2 = RegisterValue1. */
+
+/* GO_FORWARD: Base (addr 2), FWD_REG (reg 1), value 0x01 (slow) */
+static const unsigned char frame_go_forward[] = { 0x13, 0x41, 0x01 };
+
+/* HEAD_PAN_LEFT: Head (addr 1), PAN_REG_LEFT (reg 4), value 1 */
+static const unsigned char frame_head_pan_left[] = { 0x13, 0x24, 0x01 };
+
+/* HEAD_PAN_RIGHT: Head (addr 1), PAN_REG_RIGHT (reg 3), value 1 */
+static const unsigned char frame_head_pan_right[] = { 0x13, 0x23, 0x01 };
+
+/* HEAD_TILT_UP: Head (addr 1), TILT_REG_UP (reg 1), value 1 */
+static const unsigned char frame_head_tilt_up[] = { 0x13, 0x21, 0x01 };
+
+/* HEAD_TILT_DOWN: Head (addr 1), TILT_REG_DOWN (reg 2), value 1 */
+static const unsigned char frame_head_tilt_down[] = { 0x13, 0x22, 0x01 };
+
+/* ARM_MOVE: Arms (addr 4), LEFT_ARM_REG (reg 1), value 0x01 (raise) */
+static const unsigned char frame_arm_move[] = { 0x13, 0x81, 0x01 };
+
 static const struct {
     const char *name;
     const unsigned char *frame;
     unsigned char frame_len;
 } cmd_table[] = {
-    /* "go forward" - measurement-protocol.md, section 3 (example voice command);
-     * wheel motors - fascicolo 14, p. 13 */
-    { "GO_FORWARD", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* GO_FORWARD - i2c-protocol.html FWD_REG + bluetooth-protocol.html
+     * InternalWrite1 chunk format. Value 0x01 = slow forward. */
+    { "GO_FORWARD", frame_go_forward, 3 },
 
-    /* "stand up" - fascicolo 14, p. 13 ("stand up and sit down") */
+    /* "stand up" - fascicolo 14, p. 13. No register mapping in either
+     * source. Frame stays unknown. */
     { "STAND_UP", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
 
-    /* "sit down" - fascicolo 14, p. 13 ("stand up and sit down") */
+    /* "sit down" - fascicolo 14, p. 13. No register mapping. */
     { "SIT_DOWN", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
 
-    /* head pan left - fascicolo 14, p. 12 ("pan (left/right rotation)") */
-    { "HEAD_PAN_LEFT", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* head pan left - i2c-protocol.html PAN_REG_LEFT + bluetooth-protocol
+     * InternalWrite1. Value 1 = one position left. */
+    { "HEAD_PAN_LEFT", frame_head_pan_left, 3 },
 
-    /* head pan right - fascicolo 14, p. 12 */
-    { "HEAD_PAN_RIGHT", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* head pan right - i2c-protocol.html PAN_REG_RIGHT + bluetooth-protocol
+     * InternalWrite1. Value 1 = one position right. */
+    { "HEAD_PAN_RIGHT", frame_head_pan_right, 3 },
 
-    /* head tilt up - fascicolo 14, p. 12 ("tilt (up/down rotation)") */
-    { "HEAD_TILT_UP", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* head tilt up - i2c-protocol.html TILT_REG_UP + bluetooth-protocol
+     * InternalWrite1. Value 1 = one position up. */
+    { "HEAD_TILT_UP", frame_head_tilt_up, 3 },
 
-    /* head tilt down - fascicolo 14, p. 12 */
-    { "HEAD_TILT_DOWN", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* head tilt down - i2c-protocol.html TILT_REG_DOWN + bluetooth-protocol
+     * InternalWrite1. Value 1 = one position down. */
+    { "HEAD_TILT_DOWN", frame_head_tilt_down, 3 },
 
-    /* arm motors - fascicolo 14, p. 13 */
-    { "ARM_MOVE", (const unsigned char *)0, CMD_FRAME_UNKNOWN },
+    /* arm motors - i2c-protocol.html LEFT_ARM_REG + bluetooth-protocol
+     * InternalWrite1. Value 0x01 = raise, no displacement. */
+    { "ARM_MOVE", frame_arm_move, 3 },
 };
 
 #define CMD_TABLE_SIZE (sizeof(cmd_table) / sizeof(cmd_table[0]))

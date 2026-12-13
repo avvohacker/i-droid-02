@@ -3,10 +3,11 @@
  * Commands are taken from the held documents (fascicolo 14, pp. 12-13;
  * measurement-protocol.md, section 3). Each entry cites its source.
  *
- * Frame bytes: all unknown. No held document gives byte-level command frames.
+ * Frame bytes: six of eight commands now have documented frames from
+ * docs/research/command-codes.md (bluetooth-protocol.html chunk format +
+ * i2c-protocol.html register map). STAND_UP and SIT_DOWN remain unknown.
  * Entries with unknown frames carry frame_len == CMD_FRAME_UNKNOWN (0) and
- * a NULL frame pointer, so dispatch() refuses to send them. An undocumented
- * frame can never be sent by accident.
+ * a NULL frame pointer, so dispatch() refuses to send them.
  *
  * Register addresses and bit names: MC68HC908AP Family Data Sheet, Rev. 3.
  */
