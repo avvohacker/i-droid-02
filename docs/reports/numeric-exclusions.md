@@ -1,3 +1,8 @@
+---
+layout: default
+title: Numeric exclusions
+---
+
 # Numeric exclusions
 
 

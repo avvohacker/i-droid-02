@@ -165,6 +165,11 @@ def read_baseline():
 def write_report(excluded):
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     lines = []
+    lines.append("---")
+    lines.append("layout: default")
+    lines.append("title: Numeric exclusions")
+    lines.append("---")
+    lines.append("")
     lines.append("# Numeric exclusions")
     lines.append("")
     lines.append("Lines that contain a digit but are not numeric claims about the robot.")
