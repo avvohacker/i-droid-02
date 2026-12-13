@@ -162,6 +162,26 @@ python3 firmware/tools/flash.py --port /dev/ttyUSB0 --file firmware/firmware.ihx
 5. **Program**: "WRITE 0x0860, N byte(s)" then "Write OK" for each record
 6. **Done**: "SUCCESS: flash complete"
 
+### State of flashing (honest)
+
+Verified: the monitor command bytes (READ $4A, WRITE $49, and four others)
+are quoted from the datasheet, pp. 122-124. The entry sequence (eight security
+bytes then break signal) is documented on p. 119 and p. 125. The baud rate
+(9600) and data format (NRZ, 8N1) are documented on pp. 117 and 120.
+
+Not verified: erasing flash. ERARNGE ($FCE4) exists (p. 129) but the held
+text does not state how to invoke it through monitor mode. The tool refuses
+to erase. Programming via WRITE ($49) is documented as writing a byte to
+memory; whether the monitor ROM handles flash programming timing for flash
+addresses is implied but not explicit (pp. 115, 121-122). Do not flash a
+real chip until this is confirmed.
+
+What a person must not do: do not run the tool with --erase on a real chip.
+Do not assume WRITE programs flash without verifying the monitor ROM handles
+the programming sequence. Do not use the security bytes default ($FF x8)
+on a programmed chip; the correct values are at $FFF6-$FFFD in the existing
+firmware.
+
 ### If the chip does not answer
 
 - Check the serial cable (TxD/RxD may be swapped).

@@ -2,15 +2,15 @@
 """Flash tool for the MC68HC908AP8 via monitor mode.
 
 Reads an Intel HEX file (as produced by SDCC), converts it to monitor-mode
-records, and drives the monitor over a serial line.
+WRITE commands, and programs the chip over a serial line.
 
 Serial settings: 9600 baud, 8 data bits, no parity, 1 stop bit (8N1).
 Source: firmware-basis.md, section 3 (monitor mode baud rate, p. 117).
 
 Flash range: $0860-$285F (8192 bytes). Source: firmware-basis.md, section 1 (p. 19, 30, 42).
 
-Monitor command bytes below are PLACEHOLDERS. They must be verified against
-the datasheet, pages 121-125, before the tool is used on real hardware.
+Monitor command bytes are verified against MC68HC908AP Family Data Sheet, Rev. 3,
+pp. 122-124 (Tables 8-4 through 8-9). See firmware/tools/monitor.md.
 """
 
 import argparse
@@ -28,15 +28,21 @@ FLASH_SIZE = FLASH_END - FLASH_START + 1  # 8192
 # Serial settings from firmware-basis.md (p. 117)
 MONITOR_BAUD = 9600
 
-# Monitor protocol command bytes.
-# UNVERIFIED: check datasheet pp. 121-125 before use on real hardware.
-SYNC_BYTE = 0x55
-SYNC_RESPONSE = 0xAA
-CMD_READ = 0x10
-CMD_WRITE = 0x20
-CMD_ERASE = 0x30
-ACK = 0xAA
-NACK = 0x55
+# Monitor command bytes — verified, datasheet pp. 122-124
+CMD_READ = 0x4A    # p. 122, Table 8-4
+CMD_WRITE = 0x49   # p. 122, Table 8-5
+CMD_IREAD = 0x1A   # p. 123, Table 8-6
+CMD_IWRITE = 0x19  # p. 123, Table 8-7
+CMD_READSP = 0x0C  # p. 124, Table 8-8
+CMD_RUN = 0x28     # p. 124, Table 8-9
+
+# Security bytes: 8 bytes sent at entry. Default $FF for blank (erased) chips.
+# p. 125, section 8.4. User-defined for programmed chips.
+DEFAULT_SECURITY = [0xFF] * 8
+
+# ERASE: not a direct monitor command. ERARNGE routine exists (p. 129) but
+# invoking it through monitor mode is not documented. Tool refuses.
+ERASE_NOT_DOCUMENTED = True
 
 
 # ---------------------------------------------------------------------------
@@ -58,7 +64,6 @@ def parse_hex(content):
         if not line or not line.startswith(":"):
             continue
 
-        # Parse the record
         try:
             byte_count = int(line[1:3], 16)
             address = int(line[3:7], 16)
@@ -68,7 +73,6 @@ def parse_hex(content):
         except (ValueError, IndexError):
             raise ValueError("Malformed Intel HEX record: %s" % line)
 
-        # Verify checksum
         total = byte_count + (address >> 8) + (address & 0xFF) + record_type
         for i in range(0, len(data_hex), 2):
             total += int(data_hex[i:i + 2], 16)
@@ -76,23 +80,21 @@ def parse_hex(content):
         if calc_checksum != checksum:
             raise ValueError("Bad checksum in Intel HEX record: %s" % line)
 
-        if record_type == 0x00:  # Data record
+        if record_type == 0x00:
             data = [int(data_hex[i:i + 2], 16) for i in range(0, len(data_hex), 2)]
             full_address = base_address + address
             records.append((full_address, data))
 
-        elif record_type == 0x01:  # EOF
+        elif record_type == 0x01:
             break
 
-        elif record_type == 0x04:  # Extended linear address
+        elif record_type == 0x04:
             if byte_count == 2:
                 base_address = int(data_hex, 16) << 16
 
-        elif record_type == 0x02:  # Extended segment address
+        elif record_type == 0x02:
             if byte_count == 2:
                 base_address = int(data_hex, 16) << 4
-
-        # Other record types are ignored
 
     return records
 
@@ -110,7 +112,6 @@ def check_records(records):
     """Verify all record addresses are within flash range."""
     for address, data in records:
         check_range(address)
-        # Also check that the data does not extend past flash end
         end_addr = address + len(data) - 1
         if end_addr > FLASH_END:
             raise ValueError(
@@ -123,79 +124,81 @@ def check_records(records):
 # Monitor communication
 # ---------------------------------------------------------------------------
 
-def sync(serial_port):
-    """Establish communication with the monitor. Returns True on success."""
-    print("Sending sync byte 0x%02X..." % SYNC_BYTE)
-    serial_port.write(bytes([SYNC_BYTE]))
+def send_security_bytes(serial_port, security_bytes=None):
+    """Send 8 security bytes at monitor mode entry. p. 125."""
+    if security_bytes is None:
+        security_bytes = DEFAULT_SECURITY
+    if len(security_bytes) != 8:
+        raise ValueError("Security bytes must be exactly 8 bytes")
+    print("Sending 8 security bytes: %s" % _hex_bytes(security_bytes))
+    serial_port.write(bytes(security_bytes))
     serial_port.flush()
-    response = serial_port.read(1)
-    print("  Received: %s" % _hex_bytes(response))
-    if len(response) == 0:
-        print("  ERROR: no response from monitor (timeout)")
-        return False
-    if response[0] != SYNC_RESPONSE:
-        print("  ERROR: unexpected sync response 0x%02X (expected 0x%02X)"
-              % (response[0], SYNC_RESPONSE))
-        return False
-    print("  Sync OK")
-    return True
-
-
-def read_memory(serial_port, address, length):
-    """Read 'length' bytes from 'address'. Returns bytes or None on failure."""
-    print("READ 0x%04X, %d byte(s)" % (address, length))
-    serial_port.write(bytes([CMD_READ, (address >> 8) & 0xFF, address & 0xFF, length]))
-    serial_port.flush()
-    response = serial_port.read(length + 1)  # data + ACK/NACK
-    print("  Sent:     %s" % _hex_bytes([CMD_READ, (address >> 8) & 0xFF, address & 0xFF, length]))
-    print("  Received: %s" % _hex_bytes(response))
-    if len(response) < length + 1:
-        print("  ERROR: short response")
-        return None
-    if response[-1] != ACK:
-        print("  ERROR: NACK (0x%02X)" % response[-1])
-        return None
-    print("  Read OK")
-    return response[:length]
+    # MCU responds with a break signal (10 zero bits) after security bytes.
+    # p. 119. Break is a line condition, not a data byte.
+    # Break is a line condition, not a data byte. No read needed.
+    print("  Security bytes sent (break signal expected from MCU)")
 
 
 def write_memory(serial_port, address, data):
-    """Write data bytes to address. Returns True on success."""
+    """Write data bytes to address using WRITE command ($49). Returns True on success.
+
+    Each byte is echoed back by the monitor for error checking (p. 121).
+    Wait one bit time after each echo before sending next byte (p. 121).
+    """
     print("WRITE 0x%04X, %d byte(s): %s" % (address, len(data), _hex_bytes(data)))
-    cmd = [CMD_WRITE, (address >> 8) & 0xFF, address & 0xFF, len(data)] + list(data)
-    serial_port.write(bytes(cmd))
-    serial_port.flush()
-    response = serial_port.read(1)
-    print("  Sent:     %s" % _hex_bytes(cmd))
-    print("  Received: %s" % _hex_bytes(response))
-    if len(response) == 0:
-        print("  ERROR: no response (timeout)")
-        return False
-    if response[0] != ACK:
-        print("  ERROR: NACK (0x%02X)" % response[0])
-        return False
+    # Command: $49, address high, address low, data byte (one byte at a time per WRITE spec)
+    for i, byte in enumerate(data):
+        addr = address + i
+        cmd = [CMD_WRITE, (addr >> 8) & 0xFF, addr & 0xFF, byte]
+        serial_port.write(bytes(cmd))
+        serial_port.flush()
+        # Read echoes: 4 bytes echoed (command + addr_hi + addr_lo + data)
+        echo = serial_port.read(len(cmd))
+        print("  Sent:     %s" % _hex_bytes(cmd))
+        print("  Echo:     %s" % _hex_bytes(echo))
+        if len(echo) < len(cmd):
+            print("  ERROR: short echo (got %d, expected %d)" % (len(echo), len(cmd)))
+            return False
+        if list(echo) != cmd:
+            print("  ERROR: echo mismatch")
+            return False
     print("  Write OK")
     return True
 
 
-def erase_flash(serial_port, start, end):
-    """Erase flash from start to end (inclusive). Returns True on success."""
-    print("ERASE 0x%04X-0x%04X" % (start, end))
-    cmd = [CMD_ERASE, (start >> 8) & 0xFF, start & 0xFF,
-           (end >> 8) & 0xFF, end & 0xFF]
+def read_memory(serial_port, address):
+    """Read one byte from address using READ command ($4A). Returns byte or None."""
+    print("READ 0x%04X" % address)
+    cmd = [CMD_READ, (address >> 8) & 0xFF, address & 0xFF]
     serial_port.write(bytes(cmd))
     serial_port.flush()
-    response = serial_port.read(1)
+    # Read echoes (3 bytes) + data byte (2 bit delay before data return, p. 121)
+    response = serial_port.read(len(cmd) + 1)
     print("  Sent:     %s" % _hex_bytes(cmd))
     print("  Received: %s" % _hex_bytes(response))
-    if len(response) == 0:
-        print("  ERROR: no response (timeout)")
-        return False
-    if response[0] != ACK:
-        print("  ERROR: NACK (0x%02X)" % response[0])
-        return False
-    print("  Erase OK")
-    return True
+    if len(response) < len(cmd) + 1:
+        print("  ERROR: short response")
+        return None
+    # Verify echoes
+    if list(response[:len(cmd)]) != cmd:
+        print("  ERROR: echo mismatch")
+        return None
+    data = response[len(cmd)]
+    print("  Read OK: 0x%02X" % data)
+    return data
+
+
+def erase_flash(serial_port):
+    """Erase is NOT documented as a direct monitor command.
+
+    ERARNGE routine exists (p. 129) but invoking it through monitor mode
+    is not documented in the held text. Refuse.
+    """
+    print("ERASE: not documented as a direct monitor command.")
+    print("  ERARNGE routine exists at $FCE4 (p. 129) but the monitor-mode")
+    print("  invocation sequence (RAM data block, RUN) is not stated.")
+    print("  See firmware/tools/monitor.md, 'What is NOT documented'.")
+    return False
 
 
 def _hex_bytes(data):
@@ -209,10 +212,11 @@ def _hex_bytes(data):
 # Main flash procedure
 # ---------------------------------------------------------------------------
 
-def flash(records, serial_port, erase=False):
+def flash(records, serial_port, erase=False, security_bytes=None):
     """Flash records to the chip. Returns True on success.
 
-    If erase is True, erases the full flash range first.
+    Erase is refused (not documented). The --erase flag is accepted for
+    compatibility but the tool will not erase.
     """
     # Range check
     try:
@@ -221,16 +225,15 @@ def flash(records, serial_port, erase=False):
         print("RANGE ERROR: %s" % e)
         return False
 
-    # Sync
-    if not sync(serial_port):
-        print("FAILED: could not sync with monitor")
-        return False
+    # Entry: send security bytes (p. 119, 125)
+    print("\n--- ENTRY PHASE ---")
+    send_security_bytes(serial_port, security_bytes)
 
-    # Erase if requested
+    # Erase if requested (refused — not documented)
     if erase:
         print("\n--- ERASE PHASE ---")
-        if not erase_flash(serial_port, FLASH_START, FLASH_END):
-            print("FAILED: erase failed")
+        if not erase_flash(serial_port):
+            print("FAILED: erase not available (not documented)")
             return False
 
     # Program
@@ -257,10 +260,24 @@ def main():
     parser.add_argument("--port", required=True, help="Serial port (e.g. /dev/ttyUSB0)")
     parser.add_argument("--file", required=True, help="Intel HEX file to flash")
     parser.add_argument("--erase", action="store_true",
-                        help="Erase flash before programming (DESTRUCTIVE)")
+                        help="Request erase (refused: not documented)")
     parser.add_argument("--baud", type=int, default=MONITOR_BAUD,
                         help="Baud rate (default: %d)" % MONITOR_BAUD)
+    parser.add_argument("--security", default=None,
+                        help="8 security bytes as hex (default: FF FF FF FF FF FF FF FF)")
     args = parser.parse_args()
+
+    # Parse security bytes
+    security_bytes = None
+    if args.security:
+        try:
+            security_bytes = [int(b, 16) for b in args.security.split()]
+        except ValueError:
+            print("ERROR: invalid security bytes")
+            sys.exit(1)
+        if len(security_bytes) != 8:
+            print("ERROR: need exactly 8 security bytes")
+            sys.exit(1)
 
     # Read HEX file
     try:
@@ -270,7 +287,6 @@ def main():
         print("ERROR: cannot read file %s: %s" % (args.file, e))
         sys.exit(1)
 
-    # Parse
     try:
         records = parse_hex(content)
     except ValueError as e:
@@ -281,7 +297,6 @@ def main():
     for address, data in records:
         print("  0x%04X: %d byte(s)" % (address, len(data)))
 
-    # Open serial port
     try:
         import serial as pyserial
     except ImportError:
@@ -297,12 +312,11 @@ def main():
 
     print("Opened %s at %d baud, 8N1" % (args.port, args.baud))
 
-    # Flash
-    if not args.erase:
-        print("\nNOTE: running without --erase. Flash must be erased first")
-        print("      or the write will fail. Pass --erase to erase+program.\n")
+    if args.erase:
+        print("\nNOTE: --erase requested but erase is not documented.")
+        print("      The tool will refuse to erase. See monitor.md.\n")
 
-    success = flash(records, port, erase=args.erase)
+    success = flash(records, port, erase=args.erase, security_bytes=security_bytes)
 
     port.close()
 
