@@ -278,12 +278,12 @@ Occurrences:
 - `hardware/power.md:25` - `6 V` - - For rechargeable cells the voltages are lower: about 3.6 V [fonte](../measures.json#F23-004) and 6 V [fonte](../measures.json#F23-005) respectively [23] (fascicolo 23, p. 15).
 - `hardware/power.md:26` - `4.5 V` - - The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V [fonte](../measures.json#F23-002), pin 3 about 7.5 V [fonte](../measures.json#F23-003) (disposable AA cells) [23] (fascicolo 23, p. 16).
 - `hardware/power.md:26` - `7.5 V` - - The three-pin connector on the pouch (marsupio), viewed left to right starting from the pin nearest the "ON" marking of the general switch, has: pin 1 ground, pin 2 about 4.5 V [fonte](../measures.json#F23-002), pin 3 about 7.5 V [fonte](../measures.json#F23-003) (disposable AA cells) [23] (fascicolo 23, p. 16).
-- `hardware/power.md:34` - `4.5 V` - | Three-cell group (disposable AA) | about 4.5 V | F23-002 | fascicolo 23, p. 15 |
-- `hardware/power.md:35` - `7.5 V` - | Five-cell group (disposable AA) | about 7.5 V | F23-003 | fascicolo 23, p. 15 |
-- `hardware/power.md:36` - `6 V` - | Three-cell group (rechargeable) | about 3.6 V | F23-004 | fascicolo 23, p. 15 |
-- `hardware/power.md:37` - `6 V` - | Five-cell group (rechargeable) | about 6 V | F23-005 | fascicolo 23, p. 15 |
-- `hardware/power.md:38` - `4.5 V` - | Pouch connector pin 2 (disposable) | about 4.5 V | F23-002 | fascicolo 23, p. 16 |
-- `hardware/power.md:39` - `7.5 V` - | Pouch connector pin 3 (disposable) | about 7.5 V | F23-003 | fascicolo 23, p. 16 |
+- `hardware/power.md:34` - `4.5 V` - | Three-cell group (disposable AA) | about 4.5 V | F23-002 | fascicolo 23, p. 15  [fonte] |
+- `hardware/power.md:35` - `7.5 V` - | Five-cell group (disposable AA) | about 7.5 V | F23-003 | fascicolo 23, p. 15  [fonte] |
+- `hardware/power.md:36` - `6 V` - | Three-cell group (rechargeable) | about 3.6 V | F23-004 | fascicolo 23, p. 15  [fonte] |
+- `hardware/power.md:37` - `6 V` - | Five-cell group (rechargeable) | about 6 V | F23-005 | fascicolo 23, p. 15  [fonte] |
+- `hardware/power.md:38` - `4.5 V` - | Pouch connector pin 2 (disposable) | about 4.5 V | F23-002 | fascicolo 23, p. 16  [fonte] |
+- `hardware/power.md:39` - `7.5 V` - | Pouch connector pin 3 (disposable) | about 7.5 V | F23-003 | fascicolo 23, p. 16  [fonte] |
 - `manual.md:42` - `1.5 V` - - Three 1.5 V [fonte](../measures.json#F06-004) AA cells for the temporary battery box used in the head test; these are not supplied with the kit (L1, fascicolo 06).
 - `manual.md:48` - `4.5 V` - - With disposable AA cells the three-cell group reads about 4.5 V [fonte](../measures.json#F23-002) and the five-cell group about 7.5 V [fonte](../measures.json#F23-003) at the battery compartment plates (L1, fascicolo 23).
 - `manual.md:48` - `7.5 V` - - With disposable AA cells the three-cell group reads about 4.5 V [fonte](../measures.json#F23-002) and the five-cell group about 7.5 V [fonte](../measures.json#F23-003) at the battery compartment plates (L1, fascicolo 23).

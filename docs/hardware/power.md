@@ -31,12 +31,12 @@ Values a restorer needs to check a substitute battery pack or power rail.
 
 | Rail | Value | Register entry | Page in fascicolo |
 |---|---|---|---|
-| Three-cell group (disposable AA) | about 4.5 V | F23-002 | fascicolo 23, p. 15 |
-| Five-cell group (disposable AA) | about 7.5 V | F23-003 | fascicolo 23, p. 15 |
-| Three-cell group (rechargeable) | about 3.6 V | F23-004 | fascicolo 23, p. 15 |
-| Five-cell group (rechargeable) | about 6 V | F23-005 | fascicolo 23, p. 15 |
-| Pouch connector pin 2 (disposable) | about 4.5 V | F23-002 | fascicolo 23, p. 16 |
-| Pouch connector pin 3 (disposable) | about 7.5 V | F23-003 | fascicolo 23, p. 16 |
+| Three-cell group (disposable AA) | about 4.5 V | F23-002 | fascicolo 23, p. 15  [fonte] |
+| Five-cell group (disposable AA) | about 7.5 V | F23-003 | fascicolo 23, p. 15  [fonte] |
+| Three-cell group (rechargeable) | about 3.6 V | F23-004 | fascicolo 23, p. 15  [fonte] |
+| Five-cell group (rechargeable) | about 6 V | F23-005 | fascicolo 23, p. 15  [fonte] |
+| Pouch connector pin 2 (disposable) | about 4.5 V | F23-002 | fascicolo 23, p. 16  [fonte] |
+| Pouch connector pin 3 (disposable) | about 7.5 V | F23-003 | fascicolo 23, p. 16  [fonte] |
 
 The register also holds supply-voltage ranges for the LM324 and LM339 quad op-amp and comparator families, but no page of this site names them as a component of the robot, so they stay in the register and are not cited here.
 
