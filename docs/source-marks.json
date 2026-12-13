@@ -1,5 +1,5 @@
 {
-  "fonte": 427,
+  "fonte": 443,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -84,6 +84,10 @@
     "docs/reports/facts-7408341.md": {
       "fonte": 7,
       "senza fonte": 6
+    },
+    "docs/reports/numeric-exclusions.md": {
+      "fonte": 16,
+      "senza fonte": 8
     },
     "docs/reports/outside-sources.md": {
       "fonte": 0,
@@ -174,6 +178,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 43,
-  "senza fonte": 63
+  "pages_touched": 44,
+  "senza fonte": 71
 }

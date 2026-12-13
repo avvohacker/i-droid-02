@@ -32,6 +32,8 @@ def content_corpus():
             continue
         if path.name == "measure-provenance.md":
             continue
+        if "reports" in path.parts:
+            continue
         try:
             parts.append(path.read_text(encoding="utf-8", errors="ignore"))
         except Exception:

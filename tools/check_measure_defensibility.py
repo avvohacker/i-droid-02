@@ -196,6 +196,8 @@ def main():
                 continue
             if path.name == "measure-provenance.md":
                 continue
+            if "reports" in path.parts:
+                continue
             try:
                 content_corpus_local += path.read_text(encoding="utf-8", errors="ignore") + "\n"
             except Exception:
