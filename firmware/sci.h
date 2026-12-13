@@ -1,0 +1,26 @@
+/* sci.h - SCI1 serial port for MC68HC908AP8
+ *
+ * Register addresses and bit names: MC68HC908AP Family Data Sheet, Rev. 3
+ *   SCI registers at $0013-$0019 (datasheet p. 155).
+ *   PTB2 = TxD, PTB3 = RxD (datasheet p. 21).
+ *
+ * UNMEASURED / UNVERIFIED:
+ *   - The SCBR value for 9600 baud is a placeholder. The exact prescaler
+ *     and divider must be checked against the baud-rate table on datasheet p. 155.
+ *     Bus clock = 8 MHz (datasheet p. 19, 79).
+ *   - Monitor mode uses 9600 baud (datasheet p. 299).
+ *   - Whether the robot uses SCI1 for a direct link to the RSC-4128 or only
+ *     for monitor mode is unknown (measurement-protocol.md, section 3).
+ */
+
+#ifndef SCI_H
+#define SCI_H
+
+#include <mc68hc908apxx.h>
+
+void sci_init(void);
+void sci_putc(unsigned char c);
+unsigned char sci_getc(void);
+unsigned char sci_available(void);
+
+#endif

@@ -1,0 +1,9 @@
+*.rel
+*.lst
+*.rst
+*.sym
+*.asm
+*.ihx
+*.s19
+*.map
+*.mem*.lk

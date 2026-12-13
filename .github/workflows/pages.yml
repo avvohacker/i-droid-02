@@ -223,6 +223,19 @@ jobs:
               sys.exit(1)
           PY
 
+  firmware:
+    name: Firmware build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install SDCC
+        run: sudo apt-get update && sudo apt-get install -y sdcc
+
+      - name: Check firmware builds
+        run: cd firmware && make
+
   build:
     name: Build site
     needs: checks

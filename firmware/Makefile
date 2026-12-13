@@ -1,0 +1,19 @@
+SDCC = sdcc
+CFLAGS = -mhc08 --model-small --code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060
+LDFLAGS = $(CFLAGS)
+
+SRCS = main.c i2c.c sci.c adc.c vectors.c
+OBJS = $(SRCS:.c=.rel)
+
+all: firmware.ihx
+
+firmware.ihx: $(OBJS)
+	$(SDCC) $(LDFLAGS) $(OBJS) -o firmware.ihx
+
+%.rel: %.c
+	$(SDCC) $(CFLAGS) -c $<
+
+clean:
+	rm -f *.rel *.ihx *.s19 *.map *.mem *.rst *.lst *.asm *.sym
+
+.PHONY: all clean
