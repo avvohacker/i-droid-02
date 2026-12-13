@@ -27,10 +27,10 @@ This page gives, for each of the seven electronic modules, the components identi
 
 ## Derived summary (not evidence)
 
-- Derived summary: components identified per module: Brain & Vision 2, Bluetooth 1, Voice 1, Arms controller 2, Base controller 2, Head controller 3, Motherboard 2 (13 component-module pairs in total).
-- Derived summary: components with a public datasheet found: 10 of 13.
-- Derived summary: components with no public datasheet found in this search: 2 (CMOS image sensor designations Sino-Pro SP2030x / Pixel Plus P02030NC; ultrasonic pair CUR10G1A-40 / CUT10G1A-40 by ChinaSound).
-- Derived summary: components explicitly obsolete: 2 (TSAL7600, RSC-4128). The MCUs are legacy devices whose production status was not verified here; the LM35 and TSOP32238 are current parts.
+- Derived summary: components identified per module: Brain & Vision two, Bluetooth one, Voice one, Arms controller two, Base controller two, Head controller three, Motherboard two (thirteen component-module pairs in total).
+- Derived summary: components with a public datasheet found: ten of thirteen.
+- Derived summary: components with no public datasheet found in this search: two (CMOS image sensor designations Sino-Pro SP2030x / Pixel Plus P02030NC; ultrasonic pair CUR10G1A-40 / CUT10G1A-40 by ChinaSound).
+- Derived summary: components explicitly obsolete: two (TSAL7600, RSC-4128). The MCUs are legacy devices whose production status was not verified here; the LM35 and TSOP32238 are current parts.
 
 ## Related pages
 
