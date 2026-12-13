@@ -209,19 +209,19 @@ A reader can audit every exclusion here.
 - line 477: `a82d85e` — hash fragment
 - line 478: `a82d85e` — hash fragment
 - line 479: `a82d85e` — hash fragment
-- line 572: `Rev. 1.9` — version number
-- line 572: `404` — HTTP status code
-- line 572: `20170807105027` — hash fragment
-- line 573: `Rev. 1.9` — version number
-- line 573: `404` — HTTP status code
-- line 573: `20170807105027` — hash fragment
-- line 575: `Rev. 1.9` — version number
-- line 575: `404` — HTTP status code
-- line 575: `20170807105027` — hash fragment
-- line 576: `303` — HTTP status code
-- line 578: `Rev. 1.9` — version number
-- line 578: `404` — HTTP status code
-- line 578: `20170807105027` — hash fragment
+- line 601: `Rev. 1.9` — version number
+- line 601: `404` — HTTP status code
+- line 601: `20170807105027` — hash fragment
+- line 602: `Rev. 1.9` — version number
+- line 602: `404` — HTTP status code
+- line 602: `20170807105027` — hash fragment
+- line 604: `Rev. 1.9` — version number
+- line 604: `404` — HTTP status code
+- line 604: `20170807105027` — hash fragment
+- line 605: `303` — HTTP status code
+- line 607: `Rev. 1.9` — version number
+- line 607: `404` — HTTP status code
+- line 607: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
@@ -460,6 +460,11 @@ A reader can audit every exclusion here.
 - line 51: `19` — table row number (first cell only)
 - line 52: `20` — table row number (first cell only)
 - line 53: `22` — table row number (first cell only)
+
+## docs/research/measurement-protocol.md
+
+- line 13: `Rev. 3` — version number
+- line 15: `Rev. 3` — version number
 
 ## docs/research/open-questions.md
 

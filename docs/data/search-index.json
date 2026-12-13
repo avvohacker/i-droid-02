@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 114 | | Sections in the search index | 878 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1836 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 115 | | Sections in the search index | 935 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1956 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3514,7 +3514,7 @@
   {
     "page": "reports/numeric-exclusions.html",
     "title": "docs/research/consistency.md",
-    "text": "- line 217: 303 — HTTP status code - line 218: 314 — HTTP status code - line 219: Rev. 1.9 — version number - line 219: 404 — HTTP status code - line 219: 317 — HTTP status code - line 219: 20170807105027 — hash fragment - line 310: Rev. 1.9 — version number - line 310: 404 — HTTP status code - line 310: 20170807105027 — hash fragment - line 311: Rev. 1.9 — version number - line 311: 404 — HTTP status code - line 311: 20170807105027 — hash fragment - line 322: Rev. 1.9 — version number - line 322: 404 — HTTP status code - line 322: 20170807105027 — hash fragment - line 323: Rev. 1.9 — version number - line 323: 404 — HTTP status code - line 323: 20170807105027 — hash fragment - line 349: a0b8464 — hash fragment - line 350: a0b8464 — hash fragment - line 351: a0b8464 — hash fragment - line 352: a0b8464 — hash fragment - line 353: a0b8464 — hash fragment - line 354: a0b8464 — hash fragment - line 377: 200 — HTTP status code - line 378: 200 — HTTP status code - line 379: 200 — HTTP status code - line 380: 200 — HTTP status code - line 381: 200 — HTTP status code - line 382: 404 — HTTP status code - line 383: 200 — HTTP status code - line 384: 200 — HTTP status code - line 385: 200 — HTTP status code - line 386: 200 — HTTP status code - line 387: 200 — HTTP status code - line 424: 065bb4a5bf8c — hash fragment - line 438: Rev. 8 — version number - line 471: bcca518 — hash fragment - line 472: a82d85e — hash fragment - line 473: a82d85e — hash fragment - line 474: a82d85e — hash fragment - line 475: a82d85e — hash fragment - line 476: a82d85e — hash fragment - line 477: a82d85e — hash fragment - line 478: a82d85e — hash fragment - line 479: a82d85e — hash fragment - line 572: Rev. 1.9 — version number - line 572: 404 — HTTP status code - line 572: 20170807105027 — hash fragment - line 573: Rev. 1.9 — version number - line 573: 404 — HTTP status code - line 573: 20170807105027 — hash fragment - line 575: Rev. 1.9 — version number - line 575: 404 — HTTP status code - line 575: 20170807105027 — hash fragment - line 576: 303 — HTTP status code - line 578: Rev. 1.9 — version number - line 578: 404 — HTTP status code - line 578: 20170807105027 — hash fragment",
+    "text": "- line 217: 303 — HTTP status code - line 218: 314 — HTTP status code - line 219: Rev. 1.9 — version number - line 219: 404 — HTTP status code - line 219: 317 — HTTP status code - line 219: 20170807105027 — hash fragment - line 310: Rev. 1.9 — version number - line 310: 404 — HTTP status code - line 310: 20170807105027 — hash fragment - line 311: Rev. 1.9 — version number - line 311: 404 — HTTP status code - line 311: 20170807105027 — hash fragment - line 322: Rev. 1.9 — version number - line 322: 404 — HTTP status code - line 322: 20170807105027 — hash fragment - line 323: Rev. 1.9 — version number - line 323: 404 — HTTP status code - line 323: 20170807105027 — hash fragment - line 349: a0b8464 — hash fragment - line 350: a0b8464 — hash fragment - line 351: a0b8464 — hash fragment - line 352: a0b8464 — hash fragment - line 353: a0b8464 — hash fragment - line 354: a0b8464 — hash fragment - line 377: 200 — HTTP status code - line 378: 200 — HTTP status code - line 379: 200 — HTTP status code - line 380: 200 — HTTP status code - line 381: 200 — HTTP status code - line 382: 404 — HTTP status code - line 383: 200 — HTTP status code - line 384: 200 — HTTP status code - line 385: 200 — HTTP status code - line 386: 200 — HTTP status code - line 387: 200 — HTTP status code - line 424: 065bb4a5bf8c — hash fragment - line 438: Rev. 8 — version number - line 471: bcca518 — hash fragment - line 472: a82d85e — hash fragment - line 473: a82d85e — hash fragment - line 474: a82d85e — hash fragment - line 475: a82d85e — hash fragment - line 476: a82d85e — hash fragment - line 477: a82d85e — hash fragment - line 478: a82d85e — hash fragment - line 479: a82d85e — hash fragment - line 601: Rev. 1.9 — version number - line 601: 404 — HTTP status code - line 601: 20170807105027 — hash fragment - line 602: Rev. 1.9 — version number - line 602: 404 — HTTP status code - line 602: 20170807105027 — hash fragment - line 604: Rev. 1.9 — version number - line 604: 404 — HTTP status code - line 604: 20170807105027 — hash fragment - line 605: 303 — HTTP status code - line 607: Rev. 1.9 — version number - line 607: 404 — HTTP status code - line 607: 20170807105027 — hash fragment",
     "anchor": "docsresearchconsistencymd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
@@ -3588,6 +3588,14 @@
     "title": "docs/research/measure-coverage.md",
     "text": "- line 34: 1 — table row number (first cell only) - line 35: 6 — table row number (first cell only) - line 36: 14 — table row number (first cell only) - line 37: 23 — table row number (first cell only) - line 38: 26 — table row number (first cell only) - line 39: 2 — table row number (first cell only) - line 40: 3 — table row number (first cell only) - line 41: 4 — table row number (first cell only) - line 42: 5 — table row number (first cell only) - line 43: 9 — table row number (first cell only) - line 44: 10 — table row number (first cell only) - line 45: 11 — table row number (first cell only) - line 46: 12 — table row number (first cell only) - line 47: 13 — table row number (first cell only) - line 48: 16 — table row number (first cell only) - line 49: 17 — table row number (first cell only) - line 50: 18 — table row number (first cell only) - line 51: 19 — table row number (first cell only) - line 52: 20 — table row number (first cell only) - line 53: 22 — table row number (first cell only)",
     "anchor": "docsresearchmeasure-coveragemd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/measurement-protocol.md",
+    "text": "- line 13: Rev. 3 — version number - line 15: Rev. 3 — version number",
+    "anchor": "docsresearchmeasurement-protocolmd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
   },
@@ -4410,7 +4418,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 545. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 574. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4458,7 +4466,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 475 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 504 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -5552,6 +5560,454 @@
     "page_title": "Measure provenance"
   },
   {
+    "page": "research/measurement-protocol.html",
+    "title": "Measurement Protocol",
+    "text": "Measures on this page: 31 with source (fonte), 20 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page tells a person with the robot on the desk how to take the measurements the firmware needs. Every number stated here is either from the MC68HC908AP Family Data Sheet, Rev. 3 (with a page reference) or marked as a value to be measured. Nothing is a guess. Sources: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as sources/mc68hc908ap64.pdf.",
+    "anchor": "measurement-protocol",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "0. Shopping list and safety",
+    "text": "0. Shopping list and safety",
+    "anchor": "0-shopping-list-and-safety",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What to buy or borrow",
+    "text": "| Item | Minimum spec | Approximate cost | Why it is needed | |---|---|---|---| | Digital multimeter | 3.5 digit, DC voltage, continuity | 15-40 EUR | Battery rails, pouch connector, charger voltage | | Logic analyser | 8 channels, 24 MHz sample rate or higher | 15-80 EUR (USB type) | Bus capture, motor signals, ultrasonic timing | | USB-to-serial adapter | 3.3 V and 5 V logic levels | 5-15 EUR | Monitor mode entry, SCI communication | | Oscilloscope | 2 channels, 20 MHz bandwidth or higher | 100-400 EUR (or borrow) | Motor supply, ultrasonic drive/echo, charger ripple | | External oscillator | 9.8304 MHz crystal or module | 2-10 EUR | Monitor mode entry on a programmed chip | | VTST supply | Adjustable 8.5 V (max) | 5-20 EUR (bench supply or battery stack) | Monitor mode entry on a programmed chip | | Fine probe tips | 0.5 mm or smaller | 5-15 EUR | Probing surface-mount and connector pins | | Anti-static wrist strap | Standard | 5-10 EUR | ESD protection for the CMOS boards |",
+    "anchor": "what-to-buy-or-borrow",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Grounding and power precautions",
+    "text": "1. Power off the robot before connecting any probe. Remove the battery pack from the pouch. 2. Connect the logic analyser ground to the robot ground (pouch connector pin 1) before connecting any signal probe. A ground loop between the analyser and the robot can damage the I/O pins. 3. The MC68HC908AP8 I/O supply is 5 V fonte (datasheet, p. 299). The logic analyser must tolerate 5 V fonte inputs. Check the analyser specification before connecting. 4. The pouch connector carries about 4.5 V fonte on pin 2 and about 7.5 V fonte on pin 3 (disposable AA cells) [23] (fascicolo 23, p. 16). Do not connect a 3.3 V fonte logic analyser to pin 3. 5. Do not apply VTST (up to 8.5 V senza fonte, datasheet p. 299) to any pin other than IRQ1. Applying VTST to a normal I/O pin will destroy it. 6. Do not short the battery rails. The fascicoli describe no overcurrent protection [23] (fascicolo 23, p. 15). 7. Work on an anti-static mat. The boards contain CMOS devices.",
+    "anchor": "grounding-and-power-precautions",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "1. Motor command timing",
+    "text": "1. Motor command timing",
+    "anchor": "1-motor-command-timing",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What question this answers for the firmware",
+    "text": "Which pins on the MC68HC908AP8 drive which motors, and what electrical signal (voltage, pulse width, frequency) does each motor expect. Without this, the firmware cannot command movement.",
+    "anchor": "what-question-this-answers-for-the-firmware",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Probe placement",
+    "text": "Probe the motor supply lines on the Base controller and Head controller boards [23] (fascicolo 14, p. 13). The measurement form (M8, M9, M10) specifies the motor supply line on each controller board. The fascicoli do not name the specific pins; the motor connectors on each board must be identified by inspection.",
+    "anchor": "probe-placement",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum) plus multimeter.",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the oscilloscope ground to the robot ground (pouch connector pin 1). 4. Probe the motor supply line on the Base controller board (M8: wheel motors). 5. Command the robot to drive forward (voice command or remote). Record the waveform. 6. Command the robot to drive backward. Record the waveform. 7. Command the robot to turn. Record the waveform. 8. Repeat for the sit/stand motor (M8: sit/stand motor supply line). 9. Repeat for the head pan and tilt motors (M10: head motor supply lines on the Head controller). 10. Repeat for the arm motors (M9: arm motor supply lines on the Arms controller).",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What the reading means",
+    "text": "- A steady DC voltage on the motor line means the motor is powered continuously (no PWM). Record the voltage. - A pulsed waveform means PWM control. Record the frequency, duty cycle, and peak voltage. - No signal means the motor is off or the pin is not connected to that line.",
+    "anchor": "what-the-reading-means",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Motor | Pin or connector | Voltage (V) | Frequency (Hz) | Duty cycle (%) | Waveform shape | Notes | |---|---|---|---|---|---|---| | Wheel motor (left) | to be measured | | | | | | | Wheel motor (right) | to be measured | | | | | | | Sit/stand motor | to be measured | | | | | | | Head pan motor | to be measured | | | | | | | Head tilt motor | to be measured | | | | | | | Arm motor (left) | to be measured | | | | | | | Arm motor (right) | to be measured | | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Safety note",
+    "text": "Running a motor under load while probing can cause the motor to stall and draw high current. The measurement form (M8) specifies measuring one motor at a time. Do not probe a motor supply line while the motor is mechanically blocked.",
+    "anchor": "safety-note",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "2. Sensor sampling",
+    "text": "2. Sensor sampling",
+    "anchor": "2-sensor-sampling",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What question this answers for the firmware",
+    "text": "How the ultrasonic sensors are driven (transmit pulse) and how the echo is received (timing). How the IR emitter and receiver are used. How the temperature sensor is read.",
+    "anchor": "what-question-this-answers-for-the-firmware",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "2a. Ultrasonic drive and echo",
+    "text": "Probe the ultrasonic transmitter and receiver on the base controller board [23] (fascicolo 14, p. 13). The fascicoli state two transmitters and three receivers, but do not name the pins or describe the drive circuit.",
+    "anchor": "2a-ultrasonic-drive-and-echo",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum) or logic analyser (8 channels senza fonte, 24 MHz fonte).",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the probe ground to the robot ground. 4. Probe the ultrasonic transmitter pin (transmit side). 5. Place an obstacle at a known distance (e.g., 50 cm fonte) in front of the robot. 6. Trigger the sensor (voice command or remote). Record the transmit pulse and the echo return. 7. Repeat for each of the two transmitters. 8. Repeat for each of the three receivers.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What the reading means",
+    "text": "- Transmit pulse: record the frequency (expected 40 kHz senza fonte, a slide value [2] p.7), pulse width, and peak voltage. - Echo return: record the time between transmit and echo (time of flight). Distance = (time of flight x speed of sound) / 2. - No echo: the sensor is not receiving or the obstacle is out of range.",
+    "anchor": "what-the-reading-means",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Sensor | Pin or connector | Transmit frequency (kHz) | Transmit pulse width (us) | Echo return time (us) | Calculated distance (cm) | Notes | |---|---|---|---|---|---|---| | Transmitter 1 | to be measured | | | | | | | Transmitter 2 | to be measured | | | | | | | Receiver 1 | to be measured | | | | | | | Receiver 2 | to be measured | | | | | | | Receiver 3 | to be measured | | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "2b. IR emitter and receiver",
+    "text": "The head controller uses a Vishay TSAL7600 IR emitter and TSOP32238 IR receiver [3] p.10. The TSOP32238 responds to a 38 kHz fonte carrier (datasheet, p. 2). The fascicoli do not state how the IR pair is used (obstacle detection, communication, or other).",
+    "anchor": "2b-ir-emitter-and-receiver",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum).",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the probe ground to the robot ground. 4. Probe the IR emitter pin. Trigger a head movement or voice command. Record the waveform. 5. Probe the IR receiver output pin. Record the waveform.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Signal | Pin or connector | Frequency (kHz) | Pulse width (us) | Voltage (V) | Notes | |---|---|---|---|---|---| | IR emitter drive | to be measured | | | | | | IR receiver output | to be measured | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "2c. Temperature sensor",
+    "text": "The Arms controller manages an LM35 temperature sensor [2] p.8. The LM35 outputs 10 mV fonte per degree C (datasheet, p. 1). The fascicoli do not state which pin or ADC channel reads it.",
+    "anchor": "2c-temperature-sensor",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Multimeter or oscilloscope.",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the probe ground to the robot ground. 4. Probe the temperature sensor output pin. Record the voltage at room temperature. 5. Heat the sensor (warm air or finger). Record the voltage change.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Measurement | Pin or connector | Voltage at room temp (mV) | Voltage change per degree (mV/C) | ADC channel | Notes | |---|---|---|---|---|---| | Temperature sensor output | to be measured | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Safety note",
+    "text": "The ultrasonic sensors operate at 40 kHz senza fonte (a slide value,). The transmit voltage is not stated in the fascicoli. If the transmit voltage exceeds 5 V fonte, a 3.3 V fonte logic analyser input will be damaged. Use an oscilloscope first to check the voltage level before connecting a logic analyser.",
+    "anchor": "safety-note",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "3. Serial link to the RSC-4128",
+    "text": "3. Serial link to the RSC-4128",
+    "anchor": "3-serial-link-to-the-rsc-4128",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What question this answers for the firmware",
+    "text": "How the Motherboard communicates with the RSC-4128 voice module. The fascicoli state that the Voice module's functions are available to the other modules through the communication bus [23] (fascicolo 14, p. 13). No document in the repository states a direct pin-to-pin link between the Motherboard and the RSC-4128.",
+    "anchor": "what-question-this-answers-for-the-firmware",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Probe placement",
+    "text": "Probe the Motherboard rear connector labelled \"Voice\" [23] (fascicolo 28, p. 7-8) and the Voice module board. The RSC-4128 has a UART interface (datasheet, pp. 1, 13). The specific pins on the robot's boards are not stated in any held file.",
+    "anchor": "probe-placement",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Logic analyser (8 channels senza fonte, 24 MHz fonte) or oscilloscope (2 channels senza fonte).",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the probe ground to the robot ground. 4. Probe all pins of the Motherboard \"Voice\" connector. 5. Trigger a voice command. Record which pins toggle. 6. Identify the transmit and receive lines. 7. Measure the baud rate from the bit timing. 8. Check if the bus (I2C) pins also toggle during voice commands.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What the reading means",
+    "text": "- If only I2C pins (SDA, SCL) toggle: the Voice module uses the bus, not a direct serial link. No direct serial link exists. - If a separate TX/RX pair toggles: a direct serial link exists. Record the baud rate and protocol. - If no pins toggle: the voice command is handled entirely on the Voice module and published on the bus.",
+    "anchor": "what-the-reading-means",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Signal | Pin or connector | Baud rate (bps) | Protocol | Voltage (V) | Notes | |---|---|---|---|---|---| | Motherboard Voice connector pin 1 | to be measured | | | | | | Motherboard Voice connector pin 2 | to be measured | | | | | | Motherboard Voice connector pin 3 | to be measured | | | | | | RSC-4128 TX | to be measured | | | | | | RSC-4128 RX | to be measured | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Safety note",
+    "text": "The RSC-4128 supply voltage is 2.4-3.6 V fonte (datasheet, p. 1). The Motherboard I/O is 5 V fonte (datasheet, p. 299). If a direct connection exists, voltage level translation is required. Do not connect 5 V fonte signals to the RSC-4128 pins directly.",
+    "anchor": "safety-note",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "4. Power and reset behaviour",
+    "text": "4. Power and reset behaviour",
+    "anchor": "4-power-and-reset-behaviour",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What question this answers for the firmware",
+    "text": "What voltage rails exist, how the reset circuit works, and what happens when power is applied or removed. The firmware needs to know the reset vector location and the COP timeout.",
+    "anchor": "what-question-this-answers-for-the-firmware",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "4a. Voltage rails",
+    "text": "4a. Voltage rails",
+    "anchor": "4a-voltage-rails",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Multimeter.",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Do not turn the switch ON yet. 3. Measure the pouch connector pins: pin 1 (ground), pin 2 (about 4.5 V fonte), pin 3 (about 7.5 V fonte) [23] (fascicolo 23, p. 16). 4. Turn the general switch to ON. 5. Measure the voltage on the Motherboard. Measure the voltage on each module connector (Arms, Bluetooth, Voice [23] fascicolo 28, p. 7-8). 6. Record the voltage on each rail.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Rail | Connector or test point | Voltage with switch OFF (V) | Voltage with switch ON (V) | Notes | |---|---|---|---|---| | Pouch pin 2 | Pouch connector | 0 | to be measured | about 4.5 V expected | | Pouch pin 3 | Pouch connector | 0 | to be measured | about 7.5 V expected | | Motherboard logic | Motherboard | 0 | to be measured | 5 V expected | | Arms module | Rear connector 1 | 0 | to be measured | | | Bluetooth module | Rear connector 2 | 0 | to be measured | | | Voice module | Rear connector 3 | 0 | to be measured | | | LCD | Front connector LCD | 0 | to be measured | | | Head | Front connector HEAD | 0 | to be measured | | | Bus | Front connector BUS | 0 | to be measured | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "4b. Reset behaviour",
+    "text": "The MC68HC908AP8 has a reset vector at $FFFE-$FFFF (datasheet, p. 29). The COP module generates a reset if the counter overflows (timeout: 2^18-2^4 or 2^13-2^4 ICLK cycles, selectable via COPRS bit, datasheet p. 283). The reset vector must point to valid code or the chip enters monitor mode.",
+    "anchor": "4b-reset-behaviour",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Oscilloscope (1 channel senza fonte) or logic analyser.",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. 3. Probe the RST pin on the MC68HC908AP8 (pin location to be determined from the schematic; not documented in the fascicoli). 4. Turn the general switch to ON. Record the reset pulse width and polarity. 5. Power off. Wait 5 seconds. Power on again. Record whether the reset pulse is identical.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Measurement | Pin | Pulse width (us) | Polarity | Repeatable | Notes | |---|---|---|---|---|---| | Power-on reset | RST pin (to be located) | | | | | | Reset after 5 s power cycle | RST pin (to be located) | | | | |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Safety note",
+    "text": "The RST pin location on the board is not documented in the fascicoli. Do not probe random pins. Identify the RST pin from the schematic or by tracing the reset circuit from the MC68HC908AP8. Applying a probe to a non-reset pin can short the pin and damage the board.",
+    "anchor": "safety-note",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "5. I2C address, speed and transaction lines",
+    "text": "5. I2C address, speed and transaction lines",
+    "anchor": "5-i2c-address-speed-and-transaction-lines",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What question this answers for the firmware",
+    "text": "What I2C addresses each module uses, at what speed the bus runs, and what the transaction format is. The fascicoli call the link a \"communication bus\" [23] (fascicolo 14). Level L2 (RoboTech slides [2][3]) shows it as I2C with lines labelled \"7.5 V fonte I2C BUS\", \"4.5 V fonte\" and \"3 V fonte\" (gap card: bus-protocol). The MMIIC module supports 8 selectable baud rates from 100 kHz senza fonte down to 0.39 kHz senza fonte (datasheet, p. 241), but the actual rate used on the robot is not stated.",
+    "anchor": "what-question-this-answers-for-the-firmware",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Probe placement",
+    "text": "Probe the SDA and SCL lines. On the MC68HC908AP8, SDA is PTB0 and SCL is PTB1 (datasheet, p. 21). The actual connector pins on the Motherboard front panel are labelled \"BUS\" [23] (fascicolo 28, p. 10-11). The connector pinout is not stated in the fascicoli.",
+    "anchor": "probe-placement",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Instrument",
+    "text": "Logic analyser (8 channels senza fonte minimum, 24 MHz fonte sample rate, I2C protocol decoder).",
+    "anchor": "instrument",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Steps",
+    "text": "1. Power off the robot. Remove the battery pack. 2. Reconnect the battery pack. Turn the general switch to ON. 3. Connect the logic analyser ground to the robot ground. 4. Connect SDA and SCL probes to the BUS connector pins. (If the pinout is unknown, probe all pins of the BUS connector and identify SDA/SCL by the I2C waveform.) 5. Capture 10 seconds fonte of bus traffic while the robot is idle. 6. Capture 10 seconds fonte while commanding a voice command (e.g., \"go forward\"). 7. Capture 10 seconds fonte while commanding a movement. 8. Decode the I2C traffic: record all addresses that acknowledge, all data bytes, and the clock frequency.",
+    "anchor": "steps",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "What the reading means",
+    "text": "- An I2C start condition followed by an address byte and an ACK identifies a module on the bus. Record the address. - The clock frequency is the SCL frequency. Common rates: 100 kHz senza fonte, 400 kHz senza fonte (but the MMIIC module is only guaranteed for 100 kHz senza fonte to 10 kHz senza fonte, datasheet p. 241). - If no traffic appears, the bus may be idle or the probe may be on the wrong pins.",
+    "anchor": "what-the-reading-means",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Results table",
+    "text": "| Measurement | Value | Notes | |---|---|---| | SCL frequency (idle) | to be measured | kHz | | SCL frequency (voice command) | to be measured | kHz | | SCL frequency (movement command) | to be measured | kHz | | Module address 1 | to be measured | hex | | Module address 2 | to be measured | hex | | Module address 3 | to be measured | hex | | Module address 4 | to be measured | hex | | Module address 5 | to be measured | hex | | Module address 6 | to be measured | hex | | Module address 7 | to be measured | hex | | Transaction format (master/slave, read/write) | to be measured | describe | | Bus voltage (SDA idle) | to be measured | V | | Bus voltage (SCL idle) | to be measured | V |",
+    "anchor": "results-table",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Safety note",
+    "text": "The bus lines are labelled \"7.5 V fonte I2C BUS\" on the slides [2][3]. If the bus runs at 7.5 V fonte, a 3.3 V fonte or 5 V fonte logic analyser will be damaged. Check the bus voltage with a multimeter before connecting a logic analyser. The MMIIC module on the MC68HC908AP8 is specified for 5 V fonte I/O (datasheet, p. 299), so the bus should not exceed 5 V fonte on the MCU side, but the slides show 7.5 V fonte. The discrepancy is unresolved.",
+    "anchor": "safety-note",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
+    "page": "research/measurement-protocol.html",
+    "title": "Summary of measurements needed",
+    "text": "| Group | Measurement | Instrument | Single document or capture that closes it | |---|---|---|---| | Motor command timing | Motor supply voltage, frequency, duty cycle | Oscilloscope | One oscilloscope capture per motor | | Sensor sampling (ultrasonic) | Transmit frequency, pulse width, echo time | Oscilloscope or logic analyser | One capture per sensor pair | | Sensor sampling (IR) | Emitter drive, receiver output | Oscilloscope | One capture per signal | | Sensor sampling (temperature) | Output voltage at known temperature | Multimeter | One reading per temperature | | Serial link to RSC-4128 | Pin toggles, baud rate, protocol | Logic analyser | One capture of the Voice connector | | Power and reset | Rail voltages, reset pulse | Multimeter + oscilloscope | One reading per rail | | I2C address/speed/transaction | Addresses, clock frequency, format | Logic analyser with I2C decoder | One capture of the BUS connector |",
+    "anchor": "summary-of-measurements-needed",
+    "area": "ricerca",
+    "page_title": "Measurement Protocol"
+  },
+  {
     "page": "research/numeric-audit.html",
     "title": "Numeric audit of `docs/hardware/`",
     "text": "This page records the verification of every numeric claim in docs/hardware/ (module pages and power.md) that attributes a value to an external, downloadable document (fascicolo PDF, RoboTech lecture slide, manufacturer datasheet). It implements the audit requested for the repository.",
@@ -5674,7 +6130,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -6602,7 +7058,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 114. - Sections in the client-side search index: 878. - Internal relative links checked: 1836; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 77. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 115. - Sections in the client-side search index: 935. - Internal relative links checked: 1956; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 458; without source (senza fonte): 97. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

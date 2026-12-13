@@ -1,5 +1,5 @@
 {
-  "fonte": 427,
+  "fonte": 458,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -137,6 +137,10 @@
       "fonte": 7,
       "senza fonte": 4
     },
+    "docs/research/measurement-protocol.md": {
+      "fonte": 31,
+      "senza fonte": 20
+    },
     "docs/research/open-questions.md": {
       "fonte": 1,
       "senza fonte": 0
@@ -178,6 +182,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 44,
-  "senza fonte": 77
+  "pages_touched": 45,
+  "senza fonte": 97
 }
