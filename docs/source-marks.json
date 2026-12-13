@@ -129,6 +129,10 @@
       "fonte": 5,
       "senza fonte": 4
     },
+    "docs/research/flash-programming.md": {
+      "fonte": 0,
+      "senza fonte": 14
+    },
     "docs/research/gaps/bus-protocol.md": {
       "fonte": 6,
       "senza fonte": 0
@@ -190,6 +194,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 47,
-  "senza fonte": 103
+  "pages_touched": 48,
+  "senza fonte": 117
 }
