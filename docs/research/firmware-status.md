@@ -26,6 +26,7 @@ MC68HC908AP8.
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
 | `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all frame bytes unknown. | Yes (test_commands) | never |
 | `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. | Yes (test_sniffer, ring buffer and formatting logic) | never |
+| `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. | Yes (test_console, parser and refusal logic) | never |
 | `timing.h` / `timing.c` | Timer modulo arithmetic for a target frequency. No hardware registers. | Yes (test_dividers, test_scheduler) | never |
 | `flash.h` / `flash.c` | Flash program byte, page erase, mass erase. Sequences from datasheet pp. 43-45. | Yes (test_flash_hw, sequence order and refusal logic) | never |
 | `scheduler.h` / `scheduler.c` | Cooperative tick-driven scheduler. 16-bit tick, no dynamic allocation. | Yes (test_scheduler) | never |
@@ -42,6 +43,7 @@ MC68HC908AP8.
 | test_dividers | 20 | I2C and SCI divider arithmetic; timer modulo for a target frequency. | That the I2C or SCI hardware produces the correct clock on a real chip. |
 | test_commands | 19 | Command dispatch returns refusal for unknown commands and for commands with undocumented frames; no undocumented frame is sent. | That any command works on the real robot bus. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
+| test_console | 28 | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
 | test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |
 | test_scheduler | 22 | Task runs once per period, 16-bit wraparound, overrun detection, zero-period refusal, timer modulo link. | Real-time behaviour on a physical chip. |

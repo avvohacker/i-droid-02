@@ -9,6 +9,11 @@ CFLAGS += -DSNIFFER
 SRCS += sniffer.c
 endif
 
+ifdef CONSOLE
+CFLAGS += -DCONSOLE
+SRCS += console.c
+endif
+
 OBJS = $(SRCS:.c=.rel)
 
 all: firmware.ihx
@@ -24,5 +29,8 @@ clean:
 
 sniffer:
 	$(MAKE) SNIFFER=1
+
+console:
+	$(MAKE) CONSOLE=1
 
 .PHONY: all clean sniffer

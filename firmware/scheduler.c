@@ -46,6 +46,20 @@ unsigned char scheduler_task_overrun(unsigned char index) {
     return tasks[index].overrun;
 }
 
+unsigned char scheduler_task_count(void) {
+    return task_count;
+}
+
+unsigned short scheduler_task_period(unsigned char index) {
+    if (index >= task_count || !tasks) return 0;
+    return tasks[index].period;
+}
+
+unsigned short scheduler_task_last_tick(unsigned char index) {
+    if (index >= task_count || !tasks) return 0;
+    return tasks[index].last_tick;
+}
+
 unsigned short scheduler_timer_modulo(unsigned long bus_clock_hz) {
     /* 1 ms tick = 1000 Hz. Reload value from timing.c. */
     return timer_modulo_for_hz(bus_clock_hz, 1, 1000);

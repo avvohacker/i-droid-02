@@ -1,0 +1,59 @@
+/* console.h - Line-based serial console (MC68HC908AP8)
+ *
+ * Built on the scheduler: console_task() is a periodic task that reads
+ * serial input, parses a line, and runs one of a fixed set of commands.
+ *
+ * Every command that writes or erases flash calls the guarded functions
+ * in flash.c (flash_program_byte, flash_erase_page). The console cannot
+ * bypass those refusals: an out-of-range address or a protected block
+ * returns the same error code the library returns. This matters because
+ * the console is the one path a person on the bench can use to damage the
+ * chip; routing through the guarded library keeps the safety rules in one
+ * place instead of duplicating them.
+ *
+ * Build flag: CONSOLE=1 (like SNIFFER=1). Not included in the default
+ * production image.
+ *
+ * Commands: read, write, erase, heartbeat, adc, sched, help.
+ */
+
+#ifndef CONSOLE_H
+#define CONSOLE_H
+
+#include "flash.h"
+
+/* Command types returned by console_parse */
+typedef enum {
+    CONSOLE_CMD_READ = 0,
+    CONSOLE_CMD_WRITE,
+    CONSOLE_CMD_ERASE,
+    CONSOLE_CMD_HEARTBEAT,
+    CONSOLE_CMD_ADC,
+    CONSOLE_CMD_SCHED,
+    CONSOLE_CMD_HELP,
+    CONSOLE_CMD_UNKNOWN,
+} console_cmd_t;
+
+/* Parse a line into a command and up to two hex/decimal arguments.
+ * Returns CONSOLE_CMD_UNKNOWN for unknown command or wrong arg count.
+ * Sets *arg1 and *arg2 when not NULL. */
+console_cmd_t console_parse(const char *line,
+                            unsigned int *arg1, unsigned int *arg2);
+
+/* Returns 1 if name is a known command. */
+int console_is_known(const char *name);
+
+/* Help text listing all commands. */
+const char *console_help(void);
+
+/* Execute individual commands. Return codes match flash.c where applicable. */
+int console_do_read(unsigned int addr, unsigned char *out);
+int console_do_write(unsigned int addr, unsigned char data);
+int console_do_erase(unsigned int addr);
+int console_do_heartbeat(void);
+int console_do_adc(unsigned char channel, unsigned int *out);
+
+/* Console task body (called by scheduler). */
+void console_task(void);
+
+#endif

@@ -15,6 +15,7 @@ that controls the i-droid-02 robot. It is **untested on hardware**.
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Channel for LM35 unknown. |
 | `commands.h` / `commands.c` | Command table and dispatcher. All frames unknown. |
 | `sniffer.h` / `sniffer.c` | I2C bus sniffer. Included only with `SNIFFER=1`. |
+| `console.h` / `console.c` | Serial console. Included only with `CONSOLE=1`. |
 
 ## Build
 
@@ -110,6 +111,39 @@ Total sniffer cost vs. baseline build: +1450 bytes flash, +301 bytes RAM.
 RAM budget: the MC68HC908AP8 has 1024 bytes of RAM ($0060-$045F).
 The ring buffer uses extended RAM (XSEG) via `__xdata` to avoid
 consuming the limited direct page.
+
+## Console (measurement tool)
+
+A line-based serial console for hand-testing peripherals on the bench.
+Build with `make CONSOLE=1` to include it. It is **not** part of the
+production image.
+
+### Commands
+
+| Command | Example | Result |
+|---------|---------|--------|
+| `read <addr>` | `read 0x0860` | Prints the byte at the address |
+| `write <addr> <data>` | `write 0x0860 0x01` | Programs a byte; refuses out-of-range or protected addresses |
+| `erase <addr>` | `erase 0x0860` | Erases the 512-byte page; refuses if not documented |
+| `heartbeat` | `heartbeat` | Toggles the heartbeat pin |
+| `adc <channel>` | `adc 3` | Reads one ADC channel |
+| `sched` | `sched` | Prints the scheduler table (period, last tick, overrun) |
+| `help` | `help` | Prints the command list |
+
+Unknown commands and wrong argument counts print the command list.
+Every write and erase goes through the guarded functions in `flash.c`.
+
+### Sizes from the SDCC map file (CONSOLE build)
+
+Measured from `firmware.map` (SDCC V05.50.4, flags
+`--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`):
+
+| Resource | Used | Total | Remaining |
+|----------|------|-------|-----------|
+| Flash | 5039 bytes | 8192 bytes | 3153 bytes |
+| RAM | 278 bytes | 1024 bytes | 746 bytes |
+
+Console cost vs. production build: +1562 bytes flash, +119 bytes RAM.
 
 ## Flashing safety
 

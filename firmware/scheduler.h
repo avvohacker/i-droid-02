@@ -44,6 +44,15 @@ void scheduler_tick_advance(unsigned short n);
  * Returns 0 for out-of-range index. */
 unsigned char scheduler_task_overrun(unsigned char index);
 
+/* Number of registered tasks. */
+unsigned char scheduler_task_count(void);
+
+/* Period in ticks for task at index (0 if out of range). */
+unsigned short scheduler_task_period(unsigned char index);
+
+/* Last-run tick for task at index (0 if out of range). */
+unsigned short scheduler_task_last_tick(unsigned char index);
+
 /* Timer reload value for a 1 ms tick, from timing.c.
  * bus_clock_hz: bus clock in Hz. Prescaler is 1. */
 unsigned short scheduler_timer_modulo(unsigned long bus_clock_hz);
