@@ -16,15 +16,19 @@ test_flash_hw: test_flash_hw.c ../flash.c
 test_scheduler: test_scheduler.c ../scheduler.c ../timing.c
 	$(CC) $(CFLAGS) test_scheduler.c ../scheduler.c ../timing.c -o test_scheduler
 
-test: test_dividers test_commands test_sniffer test_flash_hw test_scheduler
+test_boot: test_boot.c ../boot.c
+	$(CC) $(CFLAGS) test_boot.c ../boot.c -o test_boot
+
+test: test_dividers test_commands test_sniffer test_flash_hw test_scheduler test_boot
 	./test_dividers
 	./test_commands
 	./test_sniffer
 	./test_flash_hw
 	./test_scheduler
+	./test_boot
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_commands test_sniffer test_flash_hw test_scheduler
+	rm -f test_dividers test_commands test_sniffer test_flash_hw test_scheduler test_boot
 
 .PHONY: test clean

@@ -191,6 +191,32 @@ firmware.
 - The monitor command bytes are UNVERIFIED placeholders. Verify them
   against the datasheet, pages 121-125, before use on real hardware.
 
+### Boot failure codes
+
+The self-test runs before the scheduler. If a step fails, the code stops and
+blinks the failure number on the heartbeat pin (200 ms on, 200 ms off, N
+blinks, then 1000 ms pause, repeat).
+
+| Code | Step | What to check first |
+|------|------|---------------------|
+| 1 | RAM write/read-back | Power supply, RAM addressing, chip damage |
+| 2 | Flash protection register | FLBPR at $FE09 readable; chip may be locked |
+| 3 | Serial port | Skipped (cannot verify without loopback). SCI registers checked. |
+| 4 | Heartbeat pin | Skipped (cannot verify without measurement). GPIO configured. |
+| 5 | Serial skip | Step 3 was not verifiable; continued anyway |
+| 6 | Heartbeat skip | Step 4 was not verifiable; continued anyway |
+
+Steps 3 and 4 are skipped rather than failed because verifying them requires
+external measurement (serial loopback or voltmeter). A skip does not stop
+execution.
+
+### Firmware size (from SDCC map file)
+
+| Resource | Used | Total | Remaining |
+|----------|------|-------|-----------|
+| Flash (code+const) | 3477 bytes | 8192 bytes | 4715 bytes |
+| RAM (data+stack) | 159 bytes | 1024 bytes | 865 bytes |
+
 ### Flash range
 
 The tool never writes outside $0860-$285F (8192 bytes of user flash).
