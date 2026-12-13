@@ -26,18 +26,23 @@ Verdicts:
 import argparse
 import json
 import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 MEASURES = DOCS / "measures.json"
 SOURCES = ROOT / "sources"
+CACHE_DIR = SOURCES / ".text_cache"
 
 try:
     from pypdf import PdfReader
 except Exception:  # pragma: no cover - pypdf is required at runtime
     PdfReader = None
+
+EXTRACT_TIMEOUT_SECONDS = 60
 
 
 def norm(text):
@@ -86,29 +91,74 @@ def source_path(source_key):
     return None
 
 
-def page_text(path, page_number):
-    if PdfReader is None:
-        raise RuntimeError("pypdf is required to read PDF sources")
-    reader = PdfReader(str(path))
-    if page_number < 1 or page_number > len(reader.pages):
-        return None
+def _cache_key(path):
+    st = path.stat()
+    return f"{path.name}_{st.st_size}_{int(st.st_mtime)}"
+
+
+def _cache_file(path):
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    return CACHE_DIR / (_cache_key(path) + ".json")
+
+
+def _extract_subprocess(path):
+    """Extract text from every page of path using a subprocess with timeout.
+
+    Returns a list of strings (one per page), or [] on timeout/failure.
+    """
+    script = (
+        "import json,sys\n"
+        "from pypdf import PdfReader\n"
+        "r=PdfReader(sys.argv[1])\n"
+        "out=[]\n"
+        "for p in r.pages:\n"
+        "    try: out.append(p.extract_text() or '')\n"
+        "    except: out.append('')\n"
+        "print(json.dumps(out))\n"
+    )
     try:
-        return reader.pages[page_number - 1].extract_text() or ""
+        result = subprocess.run(
+            [sys.executable, "-c", script, str(path)],
+            capture_output=True, text=True, timeout=EXTRACT_TIMEOUT_SECONDS,
+        )
+        if result.returncode == 0:
+            return json.loads(result.stdout)
+    except subprocess.TimeoutExpired:
+        pass
     except Exception:
-        return ""
+        pass
+    return []
 
 
 def all_pages_text(path):
+    """Return list of page texts for path, using disk cache when available."""
     if PdfReader is None:
         raise RuntimeError("pypdf is required to read PDF sources")
-    reader = PdfReader(str(path))
-    out = []
-    for page in reader.pages:
+    path = Path(path)
+    cf = _cache_file(path)
+    if cf.is_file():
         try:
-            out.append(page.extract_text() or "")
+            cached = json.loads(cf.read_text(encoding="utf-8"))
+            if isinstance(cached, list) and len(cached) > 0:
+                return cached
         except Exception:
-            out.append("")
-    return out
+            pass
+    # Extract with timeout
+    pages = _extract_subprocess(path)
+    # Save to cache (only if non-empty)
+    if pages:
+        try:
+            cf.write_text(json.dumps(pages, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
+    return pages
+
+
+def page_text(path, page_number):
+    pages = all_pages_text(path)
+    if page_number < 1 or page_number > len(pages):
+        return None
+    return pages[page_number - 1]
 
 
 def _value_on_page(value, text):
