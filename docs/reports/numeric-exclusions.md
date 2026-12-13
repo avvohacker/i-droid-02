@@ -198,30 +198,30 @@ A reader can audit every exclusion here.
 - line 385: `200` — HTTP status code
 - line 386: `200` — HTTP status code
 - line 387: `200` — HTTP status code
-- line 421: `065bb4a5bf8c` — hash fragment
-- line 435: `Rev. 8` — version number
-- line 468: `bcca518` — hash fragment
-- line 469: `a82d85e` — hash fragment
-- line 470: `a82d85e` — hash fragment
-- line 471: `a82d85e` — hash fragment
+- line 424: `065bb4a5bf8c` — hash fragment
+- line 438: `Rev. 8` — version number
+- line 471: `bcca518` — hash fragment
 - line 472: `a82d85e` — hash fragment
 - line 473: `a82d85e` — hash fragment
 - line 474: `a82d85e` — hash fragment
 - line 475: `a82d85e` — hash fragment
 - line 476: `a82d85e` — hash fragment
-- line 569: `Rev. 1.9` — version number
-- line 569: `404` — HTTP status code
-- line 569: `20170807105027` — hash fragment
-- line 570: `Rev. 1.9` — version number
-- line 570: `404` — HTTP status code
-- line 570: `20170807105027` — hash fragment
+- line 477: `a82d85e` — hash fragment
+- line 478: `a82d85e` — hash fragment
+- line 479: `a82d85e` — hash fragment
 - line 572: `Rev. 1.9` — version number
 - line 572: `404` — HTTP status code
 - line 572: `20170807105027` — hash fragment
-- line 573: `303` — HTTP status code
+- line 573: `Rev. 1.9` — version number
+- line 573: `404` — HTTP status code
+- line 573: `20170807105027` — hash fragment
 - line 575: `Rev. 1.9` — version number
 - line 575: `404` — HTTP status code
 - line 575: `20170807105027` — hash fragment
+- line 576: `303` — HTTP status code
+- line 578: `Rev. 1.9` — version number
+- line 578: `404` — HTTP status code
+- line 578: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
@@ -237,6 +237,16 @@ A reader can audit every exclusion here.
 
 - line 121: `200` — HTTP status code
 - line 136: `200` — HTTP status code
+
+## docs/research/firmware-basis.md
+
+- line 15: `Rev. 3` — version number
+- line 15: `278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2` — hash fragment
+- line 23: `8,192 bytes` — byte count of a held file
+- line 24: `1,024 bytes` — byte count of a held file
+- line 25: `959 bytes` — byte count of a held file
+- line 26: `48 bytes` — byte count of a held file
+- line 28: `96 bytes` — byte count of a held file
 
 ## docs/research/gaps.md
 

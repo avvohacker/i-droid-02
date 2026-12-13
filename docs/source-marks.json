@@ -121,6 +121,10 @@
       "fonte": 0,
       "senza fonte": 3
     },
+    "docs/research/firmware-basis.md": {
+      "fonte": 0,
+      "senza fonte": 14
+    },
     "docs/research/gaps/bus-protocol.md": {
       "fonte": 6,
       "senza fonte": 0
@@ -174,6 +178,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 43,
-  "senza fonte": 63
+  "pages_touched": 44,
+  "senza fonte": 77
 }
