@@ -248,6 +248,14 @@ A reader can audit every exclusion here.
 - line 26: `48 bytes` — byte count of a held file
 - line 28: `96 bytes` — byte count of a held file
 
+## docs/research/flash-programming.md
+
+- line 13: `Rev. 3` — version number
+- line 24: `3` — table row number (first cell only)
+- line 25: `2` — table row number (first cell only)
+- line 26: `1` — table row number (first cell only)
+- line 27: `0` — table row number (first cell only)
+
 ## docs/research/gaps.md
 
 - line 53: `Rev. 8` — version number

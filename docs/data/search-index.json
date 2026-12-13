@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 118 | | Sections in the search index | 971 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2002 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 119 | | Sections in the search index | 983 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2003 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3545,6 +3545,14 @@
   },
   {
     "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/flash-programming.md",
+    "text": "- line 13: Rev. 3 — version number - line 24: 3 — table row number (first cell only) - line 25: 2 — table row number (first cell only) - line 26: 1 — table row number (first cell only) - line 27: 0 — table row number (first cell only)",
+    "anchor": "docsresearchflash-programmingmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
     "title": "docs/research/gaps.md",
     "text": "- line 53: Rev. 8 — version number - line 83: 404 — HTTP status code - line 86: 404 — HTTP status code - line 88: 403 — HTTP status code - line 126: 065bb4a5bf8c — hash fragment - line 130: f095b1fb — hash fragment - line 137: ca915d84 — hash fragment - line 139: 9f76082e — hash fragment - line 144: 307200 — hash fragment - line 163: Rev. 8 — version number - line 193: 307200 — hash fragment",
     "anchor": "docsresearchgapsmd",
@@ -5088,6 +5096,94 @@
     "page_title": "Firmware Roadmap"
   },
   {
+    "page": "research/flash-programming.html",
+    "title": "Flash Programming — MC68HC908AP8",
+    "text": "Measures on this page: 0 with source (fonte), 14 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Source: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as sources/mc68hc908ap64.pdf. All values carry a page number in that document.",
+    "anchor": "flash-programming-mc68hc908ap8",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "1. Flash registers",
+    "text": "1. Flash registers",
+    "anchor": "1-flash-registers",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "FLCR — FLASH Control Register",
+    "text": "Address: $FE08. Page 43, Figure 2-3. | Bit | Name | Function | |-----|------|----------| | 3 | HVEN | High Voltage Enable. 1 = charge pump on and high voltage to array. 0 = off. Can only be set if PGM = 1 or ERASE = 1 and the proper sequence is followed. | | 2 | MASS | Mass Erase Control. 1 = mass erase. 0 = page erase. Only meaningful when ERASE = 1. | | 1 | ERASE | Erase Control. 1 = erase operation selected. Interlocked with PGM: both cannot be 1. | | 0 | PGM | Program Control. 1 = program operation selected. Interlocked with ERASE: both cannot be 1. |",
+    "anchor": "flcr-flash-control-register",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "FLBPR — FLASH Block Protect Register",
+    "text": "Address: $FE09. Page 47, Figure 2-5. BPR[7:1] represent bits [15:9] of a 16-bit start address. Bits [8:0] are 0. BPR0 is used only when BPR[7:0] = $FF (no protection). | BPR[7:0] | Protected range | |----------|-----------------| | $00–$09 | Entire FLASH protected | | $0A–$0B | $0A00–$FFFF | | ... | ... | | $FC–$FE | $FFCF–$FFFF | | $FF | No protection (except $FFCF and $FFD0–$FFFF, always protected) | When protected, HVEN cannot be set in either erase or program operations. (p. 45, section 2.5.6)",
+    "anchor": "flbpr-flash-block-protect-register",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "Flash clock divider",
+    "text": "Not present. The MC68HC908AP8 has no flash clock divider register. Flash timing depends on the bus clock frequency. The datasheet specifies timing in microseconds (tnvs, terase, tpgs, tprog, tnvh, trcv). (pp. 43-45)",
+    "anchor": "flash-clock-divider",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "2. Page erase sequence",
+    "text": "Source: p. 43-44, section 2.5.3. 1. Set ERASE bit, clear MASS bit in FLCR. 2. Write any data to any FLASH location within the page address range. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait terase (20 ms senza fonte). 6. Clear ERASE bit. 7. Wait tnvh (5 µs). 8. Clear HVEN bit. 9. Wait trcv (1 µs) before accessing memory in read mode again. A page is 512 consecutive bytes starting from $X000, $X200, $X400, $X600, $X800, $XA00, $XC00, or $XE00. The 48-byte user interrupt vectors ($FFD0–$FFFF) cannot be erased by page erase; mass erase is required. (p. 43)",
+    "anchor": "2-page-erase-sequence",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "3. Mass erase sequence",
+    "text": "Source: p. 44, section 2.5.4. 1. Set both ERASE and MASS bits in FLCR. 2. Write any data to any FLASH location within the FLASH memory address range. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait tme (200 ms senza fonte). 6. Clear ERASE bit. 7. Wait tnvh1 (100 µs). 8. Clear HVEN bit. 9. Wait trcv (1 µs) before accessing memory in read mode again. NOTE: Due to the relatively long mass erase time, the user should take care to prevent a COP reset while HVEN is set. (p. 44)",
+    "anchor": "3-mass-erase-sequence",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "4. Program (byte) sequence",
+    "text": "Source: p. 44-45, section 2.5.5. Programming is done on a row basis. A row is 64 consecutive bytes starting from $XX00, $XX40, $XX80, or $XXC0. 1. Set PGM bit in FLCR. This configures memory for program operation and enables latching of address and data. 2. Write any data to any FLASH location within the row address range to be programmed. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait tpgs (10 µs). 6. Write data to the FLASH location to be programmed. 7. Wait tprog (20 µs to 40 µs). 8. Repeat steps 6 and 7 until all bytes in the row are programmed. 9. Clear PGM bit. 10. Wait tnvh (5 µs). 11. Clear HVEN bit. 12. Wait trcv (1 µs) before accessing memory in read mode again. Constraint: the time between each FLASH address change (step 6 to step 6), or between the last FLASH address programmed and clearing PGM (step 6 to step 9), must not exceed tprog max. (p. 45)",
+    "anchor": "4-program-byte-sequence",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "5. Timing constraints",
+    "text": "Source: pp. 43-45. | Symbol | Value | Meaning | |--------|-------|---------| | tnvs | 5 µs | Setup time before HVEN | | terase | 20 ms | Page erase time | | tme | 200 ms | Mass erase time | | tpgs | 10 µs | Setup time before first program | | tprog | 20–40 µs | Program time per byte | | tnvh | 5 µs | Hold time after clearing ERASE/PGM before clearing HVEN | | tnvh1 | 100 µs | Hold time for mass erase | | trcv | 1 µs | Recovery time before read access | If these timings are broken, the operation may fail: the FLASH location may not be programmed or erased correctly, or the charge pump may be left in an undefined state. The HVEN bit must be cleared after the operation to disable high voltage. (pp. 43-45)",
+    "anchor": "5-timing-constraints",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "6. Constraints",
+    "text": "- Programming and erasing cannot be performed by code executing from FLASH. The code must run from RAM. (pp. 44-45) - While operations must be performed in the order shown, other unrelated operations may occur between steps. (pp. 44-45) - The mask option register ($FFCF) and the 48-byte user interrupt vectors ($FFD0–$FFFF) are always protected. Mass erase is required to erase them. (p. 45) - If HVEN cannot be set (because the block protect register forbids it), the operation is refused. (p. 45)",
+    "anchor": "6-constraints",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
+    "page": "research/flash-programming.html",
+    "title": "7. Route decision",
+    "text": "We use the monitor mode of the flash tool (firmware/tools/flash.py) rather than an in-chip loader. The monitor mode uses the chip's built-in ROM routines and requires no code in FLASH; the chip enters monitor mode through a reset with a blank vector or VTST on IRQ1. An in-chip loader would need a small program in RAM or FLASH to drive the flash registers directly, which adds complexity and requires the code to run from RAM. The monitor mode route is simpler: the host drives the commands over serial, and the chip's monitor ROM handles the timing. The trade-off is that monitor mode requires hardware access (serial port, external clock, VTST for programmed chips) and the exact command sequence for flash programming via monitor is only partially documented in the held text. An in-chip loader would give full control over the flash registers but would need to be written, tested, and run from RAM, and would still require the same hardware access to load it. Given that the flash register sequences are now documented (pp. 43-45), an in-chip loader is possible but not yet justified: the monitor mode route reaches the same goal with less firmware.",
+    "anchor": "7-route-decision",
+    "area": "ricerca",
+    "page_title": "Flash Programming"
+  },
+  {
     "page": "research/gaps/bus-addresses-timing.html",
     "title": "Gap: bus addresses and timing",
     "text": "Gap: bus addresses and timing",
@@ -6362,7 +6458,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -7346,7 +7442,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 118. - Sections in the client-side search index: 971. - Internal relative links checked: 2002; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 103. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 119. - Sections in the client-side search index: 983. - Internal relative links checked: 2003; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 117. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

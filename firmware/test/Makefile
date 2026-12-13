@@ -10,13 +10,17 @@ test_commands: test_commands.c ../commands.c
 test_sniffer: test_sniffer.c ../sniffer.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c -o test_sniffer
 
-test: test_dividers test_commands test_sniffer
+test_flash_hw: test_flash_hw.c ../flash.c
+	$(CC) $(CFLAGS) test_flash_hw.c ../flash.c -o test_flash_hw
+
+test: test_dividers test_commands test_sniffer test_flash_hw
 	./test_dividers
 	./test_commands
 	./test_sniffer
+	./test_flash_hw
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_commands test_sniffer
+	rm -f test_dividers test_commands test_sniffer test_flash_hw
 
 .PHONY: test clean

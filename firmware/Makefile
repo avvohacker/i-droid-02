@@ -2,7 +2,7 @@ SDCC = sdcc
 CFLAGS = -mhc08 --model-small --code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060
 LDFLAGS = $(CFLAGS)
 
-SRCS = main.c i2c.c sci.c adc.c timing.c commands.c vectors.c
+SRCS = main.c i2c.c sci.c adc.c timing.c commands.c flash.c vectors.c
 
 ifdef SNIFFER
 CFLAGS += -DSNIFFER
