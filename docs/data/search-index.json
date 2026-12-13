@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 111 | | Sections in the search index | 843 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1784 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 112 | | Sections in the search index | 848 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1785 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3416,6 +3416,46 @@
     "page_title": "Foreign editions of the i-Droid 01 manual"
   },
   {
+    "page": "reports/numeric-campaign-close.html",
+    "title": "Numeric campaign close",
+    "text": "Numeric campaign close",
+    "anchor": "numeric-campaign-close",
+    "area": "ricerca",
+    "page_title": "Numeric campaign close"
+  },
+  {
+    "page": "reports/numeric-campaign-close.html",
+    "title": "1. Pages healed, one per turn",
+    "text": "| Page | Reused markers added | What stayed (and why) | |---|---|---| | coherence-audit.md | 98 table rows marked; 8 impossible ranges corrected | 32 (audit counts, line numbers as n/a) | | measure-provenance.md | 194 table rows marked | 33 (register-only measure IDs) | | fascicoli.md | 75 table rows marked | 17 (structural identifiers, audit counts) | | bom.md | prose counts rephrased as words | 73 (structural and derived counts) | | fascicoli-inventory.md | 75 table rows marked | 0 | | head-controller.md | 25 table rows marked | 4 (component names, audit count) | | brain-and-vision.md | 16 table rows marked | 6 (audit count, L2 reference, neural network prose, 2 component names, no datasheet) | | arms-controller.md | 16 table rows marked | 5 (audit count, L2 reference, Rev. 3, 2 component names) | | index.md | 4 derived-summary counts rephrased as words | 16 (part numbers, L2 references) | | motherboard.md | 13 markers (12 table rows + 1 Xiamen Ocular from fascicolo 14) | 3 (audit count, Rev. 3, component name) | | bluetooth.md | 7 table rows marked | 3 (audit count, L2 reference, LMX9830 component name) | | voice.md | 5 table rows marked | 4 (audit count, L2 reference, vocabulary line, RSC-4128 component name) | | power.md | 6 table rows marked | 2 (audit count, LM324/LM339 line) | | base-controller.md | 3 table rows + 1 component heading marked | 3 (audit count, 2 ultrasonic sensor lines) | Pages skipped (not healed): citation-audit.md (109) and site-audit.md (99) are meta pages (audit counts, not fascicolo-sourced). consistency.md (158) and gaps.md (126) are generated files.",
+    "anchor": "1-pages-healed-one-per-turn",
+    "area": "ricerca",
+    "page_title": "Numeric campaign close"
+  },
+  {
+    "page": "reports/numeric-campaign-close.html",
+    "title": "2. Closing number",
+    "text": "| | Count | |---|---| | Start (after table-bug fix, commit 7f9857d) | 1,847 | | End (commit 3d80e3f) | 1,110 | | Healed | 737 | Arithmetic: 1,847 - 1,110 = 737. Each healed claim removed one line from the baseline. The baseline is a list of hashes (one per unsourced claim); regenerating it after each page reduced the count by the number of claims healed on that page.",
+    "anchor": "2-closing-number",
+    "area": "ricerca",
+    "page_title": "Numeric campaign close"
+  },
+  {
+    "page": "reports/numeric-campaign-close.html",
+    "title": "3. What the remaining 1,110 are",
+    "text": "| Category | Count | Example 1 | Example 2 | |---|---|---|---| | Measured values with a unit | 345 | brain-and-vision.md: \"20x20 self-organising map (20 neurons per side)\" | base-controller.md: \"five 40 kHz ultrasonic sensors\" | | Identifiers (part numbers, revision numbers) | 149 | motherboard.md: \"MC68HC908AP family, Rev. 3\" | bluetooth.md: \"LMX9830 Bluetooth serial-port module\" | | Level references (L1, L2) | 58 | arms-controller.md: \"not present in the RoboTech slides (level L2)\" | index.md: \"Brain & Vision \\| Freescale MC9328MXL (i.MXL) \\| L2\" | | Our own audit counts | 22 | hardware.md: \"Measures on this page: 12 with source, 3 without source\" | voice.md: \"Measures on this page: 20 with source, 0 without source\" | | Our own derived counts | 13 | index.md: \"Derived summary: components with no public datasheet: two\" | base-controller.md: \"five is our count of transmitters plus receivers\" | | Status codes and byte sizes | 0 | (none in the unsourced list; all 212 status codes and 3 byte counts are in the excluded list) | | | Other (BOM rows, page numbers, audit-page references) | 523 | bom-sample.md: \"\\| 7 \\| 01 \\| Plastic protection for camera hole...\" | consistency.md: \"\\| Measures in the measurement plan \\| 13 \\|\" | Total: 345 + 149 + 58 + 22 + 13 + 0 + 523 = 1,110.",
+    "anchor": "3-what-the-remaining-1110-are",
+    "area": "ricerca",
+    "page_title": "Numeric campaign close"
+  },
+  {
+    "page": "reports/numeric-campaign-close.html",
+    "title": "4. Proposed total if only measured values with a unit are counted",
+    "text": "**Proposed total: 345.** Rule applied: a claim counts only if it contains a digit immediately followed (with optional whitespace) by a recognized physical unit (mm, cm, V, Hz, kHz, MHz, mA, uA, A, W, °C, g, kg, ms, us, s, min, hour, day, dB, dBm, rpm, bar, psi, Pa, ml, L, inch, ft, lb, oz, deg, degree, etc.). All other claims (identifiers, level references, audit counts, derived counts, BOM rows, page numbers, table row numbers) are not counted. This is a proposal, not a change. The current tool counts all numeric claims. Changing the rule would require modifying check_source_markers.py, which is not done in this turn. Note: 251 of the 345 are in generated files (consistency.md, gaps.md, coherence-audit-full.md, etc.). In non-generated files, the count would be 94.",
+    "anchor": "4-proposed-total-if-only-measured-values-with-a-unit-are-counted",
+    "area": "ricerca",
+    "page_title": "Numeric campaign close"
+  },
+  {
     "page": "reports/numeric-exclusions.html",
     "title": "Numeric exclusions",
     "text": "Tokens that contain a digit but are not numeric claims about the robot. Each is excluded from the unsourced-claim count, with the reason, per token. A reader can audit every exclusion here.",
@@ -4370,7 +4410,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 528. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 529. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4418,7 +4458,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 459 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 5 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 459 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -5394,7 +5434,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -6322,7 +6362,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 111. - Sections in the client-side search index: 843. - Internal relative links checked: 1784; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 63. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 112. - Sections in the client-side search index: 848. - Internal relative links checked: 1785; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 427; without source (senza fonte): 63. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
