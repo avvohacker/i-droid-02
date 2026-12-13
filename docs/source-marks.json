@@ -1,5 +1,5 @@
 {
-  "fonte": 458,
+  "fonte": 471,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -149,6 +149,10 @@
       "fonte": 6,
       "senza fonte": 3
     },
+    "docs/research/rsc4128-protocol.md": {
+      "fonte": 13,
+      "senza fonte": 2
+    },
     "docs/research/software.md": {
       "fonte": 2,
       "senza fonte": 0
@@ -182,6 +186,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 45,
-  "senza fonte": 97
+  "pages_touched": 46,
+  "senza fonte": 99
 }

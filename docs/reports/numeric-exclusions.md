@@ -209,19 +209,19 @@ A reader can audit every exclusion here.
 - line 477: `a82d85e` — hash fragment
 - line 478: `a82d85e` — hash fragment
 - line 479: `a82d85e` — hash fragment
-- line 601: `Rev. 1.9` — version number
-- line 601: `404` — HTTP status code
-- line 601: `20170807105027` — hash fragment
-- line 602: `Rev. 1.9` — version number
-- line 602: `404` — HTTP status code
-- line 602: `20170807105027` — hash fragment
-- line 604: `Rev. 1.9` — version number
-- line 604: `404` — HTTP status code
-- line 604: `20170807105027` — hash fragment
-- line 605: `303` — HTTP status code
+- line 606: `Rev. 1.9` — version number
+- line 606: `404` — HTTP status code
+- line 606: `20170807105027` — hash fragment
 - line 607: `Rev. 1.9` — version number
 - line 607: `404` — HTTP status code
 - line 607: `20170807105027` — hash fragment
+- line 609: `Rev. 1.9` — version number
+- line 609: `404` — HTTP status code
+- line 609: `20170807105027` — hash fragment
+- line 610: `303` — HTTP status code
+- line 612: `Rev. 1.9` — version number
+- line 612: `404` — HTTP status code
+- line 612: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
