@@ -85,8 +85,8 @@ Occurrences:
 - `changelog.md:426` - `20 measures` - - Update measure provenance: add Datasheet esito column and preliminary outcomes for first 20 measures without datasheet
 - `check-report.md:34` - `267 measures` - 10. **Check measures match Markdown tables** - PASS: 267 measures compared, 0 discrepancies
 - `check-report.md:35` - `272 measures` - 11. **Check measures.json is up to date** - PASS: 272 measures current
-- `reports/numeric-exclusions.md:521` - `267 measures` - - `| 10 | `python3 tools/verify_measures.py --check` | PASS | 267 measures compared (30 cited) |` — table row number
-- `reports/numeric-exclusions.md:522` - `272 measures` - - `| 12 | `python3 tools/build_measures_json.py --check` | PASS | 272 measures |` — table row number
+- `reports/numeric-exclusions.md:526` - `267 measures` - - `| 10 | `python3 tools/verify_measures.py --check` | PASS | 267 measures compared (30 cited) |` — table row number
+- `reports/numeric-exclusions.md:527` - `272 measures` - - `| 12 | `python3 tools/build_measures_json.py --check` | PASS | 272 measures |` — table row number
 - `research/gaps.md:58` - `269 measures` - - Measure source pages: all 269 measures carry `source_key` and
 - `research/gaps.md:65` - `172 measures` - 172 measures stay `no-page`, each with a `no_page_reason` on its JSON card:
 - `research/measure-coverage.md:8` - `194 measures` - Coverage of the 194 measures recorded in `docs/data/fascicoli/*.json` against the
