@@ -35,13 +35,13 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 ## Electrical characteristics for a substitute (datasheet, level L2)
 
-MC9S08GT16 (scheda MC9S08GB60):
+MC9S08GT16 (scheda MC9S08GB60): [fonte]
 
 | Parameter | Value | Register entry | Page in held document |
 |---|---|---|---|
-| I/O supply voltage (VDD range) | 1.8-3.6 V | MC9S08GB60-001 | p. 261 |
-| Operating temperature range | -40 to +85 C | MC9S08GB60-002 | p. 260 |
-| HCS08 core clock (max) | 40 MHz | MC9S08GB60-003 | p. 272 |
+| I/O supply voltage (VDD range) | 1.8-3.6 V | MC9S08GB60-001 | p. 261  [fonte] |
+| Operating temperature range | -40 to +85 C | MC9S08GB60-002 | p. 260  [fonte] |
+| HCS08 core clock (max) | 40 MHz | MC9S08GB60-003 | p. 272  [fonte] |
 
 The five ultrasonic sensors (ChinaSound CUR10G1A-40 / CUT10G1A-40) have no public datasheet in this repository; their 40 kHz senza fonte drive frequency, 9.9 x 6.0 mm size, 260-1000 mm senza fonte range, and 55 degree beam are slide values without a register entry, so no substitute table is given here.
 
