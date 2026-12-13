@@ -1,0 +1,102 @@
+---
+layout: default
+title: Firmware status
+---
+
+# Firmware status
+
+This page records the state of the firmware in `firmware/` as it exists in the
+repository. Every claim is taken from files present in the repository. Nothing
+is inferred.
+
+## 1. Files in `firmware/`
+
+One row per source file. "Tested on host" means a host-side test exercises at
+least part of the file's logic. "Run on real hardware" is `never` for every
+row, because no firmware in this repository has been run on a physical
+MC68HC908AP8.
+
+| File | Purpose | Tested on host | Run on real hardware |
+|------|---------|---------------|---------------------|
+| `memory.h` | Memory map: flash 8192 bytes at $0860-$285F, RAM 1024 bytes at $0060-$045F, vectors at real addresses (datasheet pp. 19, 29, 30, 42). | No | never |
+| `vectors.c` | Reset and interrupt vector table. | No | never |
+| `main.c` | Startup: stack setup, RAM clear, heartbeat blink via Timer 1. | No | never |
+| `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC module). Register addresses from datasheet pp. 229, 241. | Arithmetic only (divider calculation in test_dividers) | never |
+| `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
+| `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
+| `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all frame bytes unknown. | Yes (test_commands) | never |
+| `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. | Yes (test_sniffer, ring buffer and formatting logic) | never |
+| `timing.h` / `timing.c` | Timer modulo arithmetic for a target frequency. No hardware registers. | Yes (test_dividers, test_scheduler) | never |
+| `flash.h` / `flash.c` | Flash program byte, page erase, mass erase. Sequences from datasheet pp. 43-45. | Yes (test_flash_hw, sequence order and refusal logic) | never |
+| `scheduler.h` / `scheduler.c` | Cooperative tick-driven scheduler. 16-bit tick, no dynamic allocation. | Yes (test_scheduler) | never |
+| `boot.h` / `boot.c` | Start-up self-test. 4 steps with numbered failure codes, blink pattern. | Yes (test_boot) | never |
+| `Makefile` | Build system. SDCC flags: `--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`. | N/A | never |
+| `tools/flash.py` | Flash tool: Intel HEX to monitor records, 9600 baud 8N1, guarded erase. | Yes (test_flash.py, 30 tests with fake serial) | never |
+| `tools/monitor.md` | Monitor command reference with page citations and "not documented" list. | N/A | never |
+| `tools/requirements.txt` | Dependency pin: pyserial 3.5. | N/A | never |
+
+## 2. Test suites
+
+| Suite | Assertions | What it proves | What it cannot prove |
+|-------|-----------|----------------|---------------------|
+| test_dividers | 20 | I2C and SCI divider arithmetic; timer modulo for a target frequency. | That the I2C or SCI hardware produces the correct clock on a real chip. |
+| test_commands | 19 | Command dispatch returns refusal for unknown commands and for commands with undocumented frames; no undocumented frame is sent. | That any command works on the real robot bus. |
+| test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
+| test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
+| test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |
+| test_scheduler | 22 | Task runs once per period, 16-bit wraparound, overrun detection, zero-period refusal, timer modulo link. | Real-time behaviour on a physical chip. |
+| test_boot | 35 | Step order, failure codes, skip codes, blink pattern table for codes 1-4. | That the self-test detects real hardware faults. |
+
+Total host-side assertions: 176. All pass as of the last run.
+
+## 3. Size budget
+
+Measured from `firmware.map` produced by SDCC (V05.50.4, flags
+`--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`).
+
+| Build | Flash used | Flash left | RAM used | RAM left |
+|-------|-----------|-----------|---------|---------|
+| Production | 3477 bytes | 4715 bytes | 159 bytes | 865 bytes |
+| Sniffer (`SNIFFER=1`) | 4707 bytes | 3485 bytes | 468 bytes | 556 bytes |
+
+Flash limit: 8192 bytes ($0860-$285F). RAM limit: 1024 bytes ($0060-$045F).
+Both builds are far inside both limits.
+
+## 4. Items still marked `not documented` or `unknown`
+
+| Item | Where it is marked | Page or document that would settle it |
+|------|-------------------|--------------------------------------|
+| I2C module addresses on the robot bus | `firmware/i2c.h` line 11, `firmware/i2c.c` line 5 | measurement-protocol.md, section 5 (bus scan) |
+| I2C pull-up resistor values on SDA/SCL | `firmware/i2c.h` line 14 | Measurement on the real board |
+| I2C bus rate register (MMBR) value | `firmware/i2c.c` line 30 (placeholder 0) | Datasheet p. 229, or measurement |
+| SCI baud rate divider (SCP/SCR) | `firmware/sci.c` line 41 (placeholder 0x02) | Datasheet p. 155, or measurement |
+| ADC channel for LM35 temperature sensor | `firmware/adc.h` line 8, `firmware/adc.c` line 4 | fascicolo 14, p. 13, or hardware inspection |
+| ADC clock divider for 8 MHz bus clock | `firmware/adc.h` line 10, `firmware/adc.c` line 5 | Datasheet p. 248 |
+| All 8 command frame bytes | `firmware/commands.h` line 6, `firmware/commands.c` line 3 | No held document gives byte-level frames; measurement-protocol.md section 5 |
+| Erase via monitor mode (ERARNGE invocation) | `firmware/tools/monitor.md` line 54 | Datasheet pp. 115-130 |
+| Security byte values at $FFF6-$FFFD | `firmware/tools/monitor.md` line 56 | User-defined; read from existing firmware |
+| Flash programming via WRITE (timing handled by monitor ROM?) | `docs/research/flash-programming.md` | Datasheet pp. 115, 121-122 |
+| Base controller firmware (replace or speak to?) | `docs/research/firmware-architecture.md` lines 48-50 | No held document states this |
+| Arms controller firmware | `docs/research/firmware-architecture.md` lines 48-50 | No held document states this |
+| Head controller firmware | `docs/research/firmware-architecture.md` lines 48-50 | No held document states this |
+| Bluetooth module interface to the robot | `docs/research/firmware-architecture.md` line 52 | fascicolo 14, p. 13 |
+
+## 5. What a person could do today
+
+With this code, a person could compile the firmware on a PC with SDCC, run all
+host-side tests, and produce an Intel HEX file. They could read the command
+table, the flash programming sequences, and the scheduler logic in source form.
+They could use the flash tool in dry-run mode to parse an HEX file and check
+serial communication with a fake or real adapter. They could not run any of
+this on a real MC68HC908AP8, because no firmware in this repository has ever
+executed on hardware. They could not send a command to the robot, because all
+command frame bytes are unknown. They could not verify that the I2C master,
+the ADC, the serial port, or the flash programming sequences work on the chip,
+because those have never been exercised outside a PC. They could not erase or
+program flash through the monitor tool with confidence, because the erase
+sequence via monitor mode is not documented in the held material. The sniffer
+cannot be confirmed to work as a passive bus listener, because whether the
+MMIIC module can receive without ACKing or clock stretching is not established
+from the held documents. In short: the code compiles, the tests pass, and the
+design is documented step by step, but every hardware interaction remains
+unverified.
