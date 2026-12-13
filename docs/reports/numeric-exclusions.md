@@ -165,44 +165,45 @@ A reader can audit every exclusion here.
 
 ## docs/research/consistency.md
 
-- line 218: `303` — HTTP status code
-- line 219: `314` — HTTP status code
-- line 220: `Rev. 1.9` — version number
-- line 220: `404` — HTTP status code
-- line 220: `317` — HTTP status code
-- line 220: `20170807105027` — hash fragment
+- line 217: `303` — HTTP status code
+- line 218: `314` — HTTP status code
+- line 219: `Rev. 1.9` — version number
+- line 219: `404` — HTTP status code
+- line 219: `317` — HTTP status code
+- line 219: `20170807105027` — hash fragment
+- line 310: `Rev. 1.9` — version number
+- line 310: `404` — HTTP status code
+- line 310: `20170807105027` — hash fragment
 - line 311: `Rev. 1.9` — version number
 - line 311: `404` — HTTP status code
 - line 311: `20170807105027` — hash fragment
-- line 312: `Rev. 1.9` — version number
-- line 312: `404` — HTTP status code
-- line 312: `20170807105027` — hash fragment
+- line 322: `Rev. 1.9` — version number
+- line 322: `404` — HTTP status code
+- line 322: `20170807105027` — hash fragment
 - line 323: `Rev. 1.9` — version number
 - line 323: `404` — HTTP status code
 - line 323: `20170807105027` — hash fragment
-- line 324: `Rev. 1.9` — version number
-- line 324: `404` — HTTP status code
-- line 324: `20170807105027` — hash fragment
+- line 349: `a0b8464` — hash fragment
 - line 350: `a0b8464` — hash fragment
 - line 351: `a0b8464` — hash fragment
 - line 352: `a0b8464` — hash fragment
 - line 353: `a0b8464` — hash fragment
 - line 354: `a0b8464` — hash fragment
-- line 355: `a0b8464` — hash fragment
+- line 377: `200` — HTTP status code
 - line 378: `200` — HTTP status code
 - line 379: `200` — HTTP status code
 - line 380: `200` — HTTP status code
 - line 381: `200` — HTTP status code
-- line 382: `200` — HTTP status code
-- line 383: `404` — HTTP status code
+- line 382: `404` — HTTP status code
+- line 383: `200` — HTTP status code
 - line 384: `200` — HTTP status code
 - line 385: `200` — HTTP status code
 - line 386: `200` — HTTP status code
 - line 387: `200` — HTTP status code
-- line 388: `200` — HTTP status code
-- line 422: `065bb4a5bf8c` — hash fragment
-- line 436: `Rev. 8` — version number
-- line 456: `bcca518` — hash fragment
+- line 421: `065bb4a5bf8c` — hash fragment
+- line 435: `Rev. 8` — version number
+- line 455: `bcca518` — hash fragment
+- line 456: `a82d85e` — hash fragment
 - line 457: `a82d85e` — hash fragment
 - line 458: `a82d85e` — hash fragment
 - line 459: `a82d85e` — hash fragment
@@ -210,28 +211,19 @@ A reader can audit every exclusion here.
 - line 461: `a82d85e` — hash fragment
 - line 462: `a82d85e` — hash fragment
 - line 463: `a82d85e` — hash fragment
-- line 464: `a82d85e` — hash fragment
-- line 467: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 468: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 469: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 470: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 471: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 472: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 473: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 474: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
+- line 556: `Rev. 1.9` — version number
+- line 556: `404` — HTTP status code
+- line 556: `20170807105027` — hash fragment
 - line 557: `Rev. 1.9` — version number
 - line 557: `404` — HTTP status code
 - line 557: `20170807105027` — hash fragment
-- line 558: `Rev. 1.9` — version number
-- line 558: `404` — HTTP status code
-- line 558: `20170807105027` — hash fragment
-- line 560: `Rev. 1.9` — version number
-- line 560: `404` — HTTP status code
-- line 560: `20170807105027` — hash fragment
-- line 561: `303` — HTTP status code
-- line 563: `Rev. 1.9` — version number
-- line 563: `404` — HTTP status code
-- line 563: `20170807105027` — hash fragment
+- line 559: `Rev. 1.9` — version number
+- line 559: `404` — HTTP status code
+- line 559: `20170807105027` — hash fragment
+- line 560: `303` — HTTP status code
+- line 562: `Rev. 1.9` — version number
+- line 562: `404` — HTTP status code
+- line 562: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
@@ -688,37 +680,6 @@ A reader can audit every exclusion here.
 - line 51: `19` — table row number (first cell only)
 - line 52: `20` — table row number (first cell only)
 - line 53: `22` — table row number (first cell only)
-
-## docs/research/measure-provenance.md
-
-- line 48: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 49: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 50: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 51: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 52: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 54: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 55: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 56: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 57: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 58: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 59: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 72: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 73: `1519ba5b42c59bd790b95fee63bcc6972c542d9fe6c62a5bf8686ad8aa686583` — hash fragment
-- line 86: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 87: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 88: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 89: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 90: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 91: `065bb4a5bf8cf48f6890da5b0a59d445a12e152a9c10e2ecc0f6bc7c61819137` — hash fragment
-- line 95: `db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653` — hash fragment
-- line 96: `db74461ab5719e89629385a0e871920745f717fd99e098cdbfc6b2a356af3653` — hash fragment
-- line 123: `ca915d841d432e4828b63aa21326a7c67fecf83e40e6446a52ece6615f0d34f8` — hash fragment
-- line 127: `f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e` — hash fragment
-- line 128: `307200` — hash fragment
-- line 128: `307200` — hash fragment
-- line 128: `307200` — hash fragment
-- line 128: `f94b22033fdfee4c0c892ea6831c19c57328f57ec7c8d630bf0b32ff49a0287e` — hash fragment
-- line 134: `1e54ce18e6c34c5b4a78986f26e245e143748c721009fc9af5953795c30686bc` — hash fragment
 
 ## docs/research/open-questions.md
 
