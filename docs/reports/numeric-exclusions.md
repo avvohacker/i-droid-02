@@ -200,28 +200,28 @@ A reader can audit every exclusion here.
 - line 387: `200` — HTTP status code
 - line 421: `065bb4a5bf8c` — hash fragment
 - line 435: `Rev. 8` — version number
-- line 455: `bcca518` — hash fragment
-- line 456: `a82d85e` — hash fragment
-- line 457: `a82d85e` — hash fragment
-- line 458: `a82d85e` — hash fragment
-- line 459: `a82d85e` — hash fragment
-- line 460: `a82d85e` — hash fragment
-- line 461: `a82d85e` — hash fragment
-- line 462: `a82d85e` — hash fragment
-- line 463: `a82d85e` — hash fragment
-- line 556: `Rev. 1.9` — version number
-- line 556: `404` — HTTP status code
-- line 556: `20170807105027` — hash fragment
-- line 557: `Rev. 1.9` — version number
-- line 557: `404` — HTTP status code
-- line 557: `20170807105027` — hash fragment
-- line 559: `Rev. 1.9` — version number
-- line 559: `404` — HTTP status code
-- line 559: `20170807105027` — hash fragment
-- line 560: `303` — HTTP status code
-- line 562: `Rev. 1.9` — version number
-- line 562: `404` — HTTP status code
-- line 562: `20170807105027` — hash fragment
+- line 468: `bcca518` — hash fragment
+- line 469: `a82d85e` — hash fragment
+- line 470: `a82d85e` — hash fragment
+- line 471: `a82d85e` — hash fragment
+- line 472: `a82d85e` — hash fragment
+- line 473: `a82d85e` — hash fragment
+- line 474: `a82d85e` — hash fragment
+- line 475: `a82d85e` — hash fragment
+- line 476: `a82d85e` — hash fragment
+- line 569: `Rev. 1.9` — version number
+- line 569: `404` — HTTP status code
+- line 569: `20170807105027` — hash fragment
+- line 570: `Rev. 1.9` — version number
+- line 570: `404` — HTTP status code
+- line 570: `20170807105027` — hash fragment
+- line 572: `Rev. 1.9` — version number
+- line 572: `404` — HTTP status code
+- line 572: `20170807105027` — hash fragment
+- line 573: `303` — HTTP status code
+- line 575: `Rev. 1.9` — version number
+- line 575: `404` — HTTP status code
+- line 575: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
