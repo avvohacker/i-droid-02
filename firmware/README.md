@@ -125,3 +125,53 @@ To enter monitor mode (datasheet p. 299):
 3. Use the monitor to erase and reflash.
 
 Always verify the heartbeat LED blinks before trusting new firmware.
+
+## Flashing tool
+
+`firmware/tools/flash.py` drives the monitor mode over a serial line.
+It reads the Intel HEX file SDCC writes, converts it to monitor records,
+and programs the chip.
+
+### Requirements
+
+- Python 3 (standard library only, plus pyserial)
+- Install: `pip install -r firmware/tools/requirements.txt`
+- A USB-to-serial adapter connected to PTB2/TxD and PTB3/RxD
+- 9600 baud, 8N1 (from firmware-basis.md, p. 117)
+
+### How to run
+
+Dry run (no erase, requires pre-erased flash):
+
+```
+python3 firmware/tools/flash.py --port /dev/ttyUSB0 --file firmware/firmware.ihx
+```
+
+Full erase and program (destructive, requires --erase flag):
+
+```
+python3 firmware/tools/flash.py --port /dev/ttyUSB0 --file firmware/firmware.ihx --erase
+```
+
+### What you should see at each stage
+
+1. **Parse**: "Parsed N record(s)" with address and byte count per record.
+2. **Serial open**: "Opened /dev/ttyUSB0 at 9600 baud, 8N1"
+3. **Sync**: "Sending sync byte 0x55..." then "Sync OK"
+4. **Erase** (only with --erase): "ERASE 0x0860-0x285F" then "Erase OK"
+5. **Program**: "WRITE 0x0860, N byte(s)" then "Write OK" for each record
+6. **Done**: "SUCCESS: flash complete"
+
+### If the chip does not answer
+
+- Check the serial cable (TxD/RxD may be swapped).
+- Check the baud rate (must be 9600, from firmware-basis.md p. 117).
+- Check monitor mode entry: VDD on IRQ1, external clock applied.
+- Check VTST (8.5 V max) if reprogramming a programmed chip.
+- The monitor command bytes are UNVERIFIED placeholders. Verify them
+  against the datasheet, pages 121-125, before use on real hardware.
+
+### Flash range
+
+The tool never writes outside $0860-$285F (8192 bytes of user flash).
+Any address outside this range is refused before any serial communication.

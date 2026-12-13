@@ -14,6 +14,7 @@ test: test_dividers test_commands test_sniffer
 	./test_dividers
 	./test_commands
 	./test_sniffer
+	cd .. && python3 test/test_flash.py
 
 clean:
 	rm -f test_dividers test_commands test_sniffer
