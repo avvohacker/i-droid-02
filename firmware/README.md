@@ -13,6 +13,7 @@ that controls the i-droid-02 robot. It is **untested on hardware**.
 | `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC). Unmeasured items documented. |
 | `sci.h` / `sci.c` | SCI1 at 9600 baud (monitor mode). Baud value unknown. |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Channel for LM35 unknown. |
+| `commands.h` / `commands.c` | Command table and dispatcher. All frames unknown. |
 
 ## Build
 
@@ -40,6 +41,29 @@ Flash is 8192 bytes ($0860-$285F). Check the `.s19` or `.ihx` file size.
 wc -c firmware.ihx
 # Must be < 8192 bytes of code.
 ```
+
+## Command layer
+
+`commands.h` / `commands.c` define a table of documented robot commands and a
+dispatcher. Each entry cites its source fascicolo and page. All frame bytes are
+unknown (no held document gives byte-level command frames), so every entry
+carries a zero length and the `CMD_FRAME_UNKNOWN` marker. `command_dispatch()`
+refuses to send any undocumented frame.
+
+### Sizes from the SDCC map file (`firmware.map`)
+
+Measured from the map file produced by `make` (SDCC V05.50.4, flags
+`--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`):
+
+| Component | Area | Bytes |
+|-----------|------|-------|
+| Command table (cmd_table + name strings) | CONST | 135 (0x87) |
+| Dispatcher (command_dispatch) | CSEG | 205 (0xCD) |
+| Supporting code (command_count, str_equal) | CSEG | 75 (0x4B) |
+| Total commands module | CSEG + CONST | 415 (0x1A3) |
+
+All frame bytes are undocumented; no command can be sent until the bus protocol
+is measured (measurement-protocol.md, section 5).
 
 ## Flashing safety
 

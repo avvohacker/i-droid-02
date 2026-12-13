@@ -1,0 +1,69 @@
+/* test_commands.c - Host-side tests for command dispatch
+ *
+ * Compile: gcc -DTEST_BUILD -I.. test_commands.c ../commands.c -o test_commands
+ * Run: ./test_commands
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include "../commands.h"
+
+static int failures = 0;
+
+#define CHECK(name, got, expected) do { \
+    if ((got) != (expected)) { \
+        printf("FAIL: %s: got %d, expected %d\n", (name), (got), (expected)); \
+        failures++; \
+    } else { \
+        printf("PASS: %s = %d\n", (name), (got)); \
+    } \
+} while(0)
+
+int main(void) {
+    unsigned char buf[CMD_MAX_FRAME];
+    unsigned char len;
+    int rc;
+
+    /* Every documented command produces no frame (all unknown). */
+    CHECK("GO_FORWARD", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("STAND_UP", command_dispatch("STAND_UP", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("SIT_DOWN", command_dispatch("SIT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("HEAD_PAN_LEFT", command_dispatch("HEAD_PAN_LEFT", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("HEAD_PAN_RIGHT", command_dispatch("HEAD_PAN_RIGHT", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("HEAD_TILT_UP", command_dispatch("HEAD_TILT_UP", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("HEAD_TILT_DOWN", command_dispatch("HEAD_TILT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("ARM_MOVE", command_dispatch("ARM_MOVE", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+
+    /* Unknown command is refused. */
+    CHECK("unknown cmd", command_dispatch("NONEXISTENT", buf, CMD_MAX_FRAME, &len), CMD_UNKNOWN);
+
+    /* NULL name is refused. */
+    CHECK("NULL name", command_dispatch(NULL, buf, CMD_MAX_FRAME, &len), CMD_UNKNOWN);
+
+    /* NULL buffer is refused. */
+    CHECK("NULL buf", command_dispatch("GO_FORWARD", NULL, CMD_MAX_FRAME, &len), CMD_UNKNOWN);
+
+    /* NULL out_len is refused. */
+    CHECK("NULL out_len", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, NULL), CMD_UNKNOWN);
+
+    /* command_count returns the right number. */
+    CHECK("command_count", command_count(), 8);
+
+    /* Buffer too small: test with a known-frame command (TEST_BUILD only). */
+    rc = command_dispatch("TEST_CMD", buf, 1, &len);
+    CHECK("buf too small", rc, CMD_BUF_SMALL);
+
+    /* Known frame with sufficient buffer succeeds. */
+    rc = command_dispatch("TEST_CMD", buf, CMD_MAX_FRAME, &len);
+    CHECK("known frame ok", rc, CMD_OK);
+    CHECK("known frame len", len, 2);
+    CHECK("known frame byte0", buf[0], 0xAB);
+    CHECK("known frame byte1", buf[1], 0xCD);
+
+    if (failures > 0) {
+        printf("\n%d test(s) FAILED\n", failures);
+        return 1;
+    }
+    printf("\nAll tests passed.\n");
+    return 0;
+}

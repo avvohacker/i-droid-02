@@ -6,4 +6,5 @@
 *.ihx
 *.s19
 *.map
-*.mem*.lk
+*.mem
+*.lk
