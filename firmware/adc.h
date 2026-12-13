@@ -13,9 +13,13 @@
 #ifndef ADC_H
 #define ADC_H
 
+#ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
+#endif
 
+#ifndef TEST_BUILD
 void adc_init(void);
 unsigned int adc_read(unsigned char channel);
+#endif
 
 #endif

@@ -7,6 +7,7 @@
 
 #include "adc.h"
 
+#ifndef TEST_BUILD
 void adc_init(void) {
     /* ADC clock: bus clock / 2 (ADIV=0, ADICLK=0)
      * 8-bit mode (ADMODE=0) for simplicity.
@@ -25,3 +26,4 @@ unsigned int adc_read(unsigned char channel) {
     /* Read 10-bit result (ADRH0 high 2 bits + ADRL0 low 8 bits) */
     return ((unsigned int)(ADRH0 & 0x03) << 8) | ADRL0;
 }
+#endif

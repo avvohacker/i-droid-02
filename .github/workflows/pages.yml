@@ -236,6 +236,9 @@ jobs:
       - name: Check firmware builds
         run: cd firmware && make
 
+      - name: Check firmware tests
+        run: cd firmware/test && make test
+
   build:
     name: Build site
     needs: checks

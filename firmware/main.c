@@ -8,11 +8,15 @@
  * All modules have unmeasured values marked "unknown" or "placeholder".
  */
 
+#ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
+#endif
 #include "i2c.h"
 #include "sci.h"
 #include "adc.h"
+#include "timing.h"
 
+#ifndef TEST_BUILD
 void main(void) {
     /* PTA0 as output (datasheet p. 21: DDRA) */
     DDRA = 0x01;
@@ -23,10 +27,12 @@ void main(void) {
     adc_init();
 
     /* Timer 1: ~1 Hz blink on PTA0 (datasheet p. 135)
-     * Prescaler /64, modulo 0xF424. */
-    T1MODH = 0xF4;
-    T1MODL = 0x24;
-    T1SC = 0x30;   /* TRST=1, PS=100 (/64) */
+     * Prescaler /128, modulo from timing arithmetic.
+     * T1SC PS bits: placeholder (datasheet p. 135 table unverified). */
+    unsigned int mod = timer_modulo_for_hz(8000000UL, 128, 1);
+    T1MODH = (mod >> 8) & 0xFF;
+    T1MODL = mod & 0xFF;
+    T1SC = 0x37;   /* TRST=1, PS=111 (/128) - placeholder */
 
     for(;;) {
         if (T1SC & 0x80) {   /* TOF set */
@@ -35,3 +41,4 @@ void main(void) {
         }
     }
 }
+#endif

@@ -7,6 +7,28 @@
 
 #include "sci.h"
 
+/* Pure arithmetic: compute the ideal divider for 9600 baud SCI.
+ * SCI baud = bus / (16 * (SCR+1) * prescaler), prescaler in {1,3,4,13}.
+ * Returns 0 if the rate cannot be reached exactly within range. */
+unsigned int sci_divider_for_9600baud(unsigned long bus_clock_hz) {
+    unsigned int prescalers[4] = {1, 3, 4, 13};
+    int i;
+    if (bus_clock_hz == 0) return 0;
+    if (bus_clock_hz % 9600UL != 0) return 0;
+    unsigned long ideal = bus_clock_hz / 9600UL;
+    /* ideal must equal 16 * (SCR+1) * prescaler, SCR in 0..31 */
+    for (i = 0; i < 4; i++) {
+        if (ideal % (16UL * prescalers[i]) != 0) continue;
+        unsigned long scr_plus_1 = ideal / (16UL * prescalers[i]);
+        if (scr_plus_1 >= 1 && scr_plus_1 <= 32) {
+            return (unsigned int)ideal;
+        }
+    }
+    return 0;
+}
+
+#ifndef TEST_BUILD
+
 void sci_init(void) {
     /* Enable SCI, 8-bit, no parity (datasheet p. 155) */
     ENSCI = 1;           /* SCC1 bit 6: Enable SCI */
@@ -38,3 +60,5 @@ unsigned char sci_getc(void) {
 unsigned char sci_available(void) {
     return SCRF ? 1 : 0;
 }
+
+#endif /* TEST_BUILD */

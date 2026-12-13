@@ -16,11 +16,19 @@
 #ifndef SCI_H
 #define SCI_H
 
+#ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
+#endif
 
+/* Pure arithmetic: divider for 9600 baud SCI from bus clock.
+ * Returns 0 if the rate cannot be reached exactly. */
+unsigned int sci_divider_for_9600baud(unsigned long bus_clock_hz);
+
+#ifndef TEST_BUILD
 void sci_init(void);
 void sci_putc(unsigned char c);
 unsigned char sci_getc(void);
 unsigned char sci_available(void);
+#endif
 
 #endif

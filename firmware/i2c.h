@@ -17,10 +17,18 @@
 #ifndef I2C_H
 #define I2C_H
 
+#ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
+#endif
 
+/* Pure arithmetic: divider for 100 kHz I2C from bus clock.
+ * Returns 0 if the rate cannot be reached exactly. */
+unsigned int i2c_divider_for_100khz(unsigned long bus_clock_hz);
+
+#ifndef TEST_BUILD
 void i2c_init(void);
 unsigned char i2c_write(unsigned char addr, const unsigned char *data, unsigned char len);
 unsigned char i2c_read(unsigned char addr, unsigned char *data, unsigned char len);
+#endif
 
 #endif
