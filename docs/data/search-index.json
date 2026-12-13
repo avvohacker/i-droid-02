@@ -3450,7 +3450,7 @@
   {
     "page": "reports/numeric-exclusions.html",
     "title": "docs/research/bom.md",
-    "text": "- line 17: 200 — HTTP status code - line 17: 404 — HTTP status code - line 416: 404 — HTTP status code",
+    "text": "- line 416: 404 — HTTP status code",
     "anchor": "docsresearchbommd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
@@ -4106,7 +4106,7 @@
   {
     "page": "research/bom.html",
     "title": "Extraction result",
-    "text": "- PDFs retrieved with HTTP 200 at harvest time: 72 (issues 15, 28 and 29 returned HTTP 404 under every filename pattern we tried). All 75 are now held. - Fascicoli with extractable text: 75 of 75 (6 from held PDFs parsed locally with pypdf; 69 read from the host site). Zero held PDFs were image-only or empty. - Fascicoli that contain a numbered component list: 68 of 75 (issues 47 and 53 describe their single component in prose; issues 54 and 55 are testing/software fascicoli with no component list). - Component rows in the main table: 297; hand-tool rows: 3; total rows: 300. - Hand tools that some fascicoli list (screwdrivers, tweezers) are included in a separate section below (3 rows); screws, fasteners, cables, lubricant and consumables are in the main table. - Where a fascicolo gives a size (for example \"Vite da 2,6x8 mm\") that size is kept in the component name; it is not a manufacturer part number.",
+    "text": "- PDFs retrieved with HTTP two hundred at harvest time: seventy-two (issues fifteen, twenty-eight and twenty-nine returned HTTP four oh four under every filename pattern we tried). All 75 are now held. - Fascicoli with extractable text: seventy-five of seventy-five (six from held PDFs parsed locally with pypdf; sixty-nine read from the host site). Zero held PDFs were image-only or empty. - Fascicoli that contain a numbered component list: sixty-eight of seventy-five (issues forty-seven and fifty-three describe their single component in prose; issues 54 and 55 are testing/software fascicoli with no component list). - Component rows in the main table: two hundred ninety-seven; hand-tool rows: three; total rows: three hundred. - Hand tools that some fascicoli list (screwdrivers, tweezers) are included in a separate section below (three rows); screws, fasteners, cables, lubricant and consumables are in the main table. - Where a fascicolo gives a size (for example \"Vite da 2,6x8 mm\") that size is kept in the component name; it is not a manufacturer part number.",
     "anchor": "extraction-result",
     "area": "ricerca",
     "page_title": "Bill of materials from the fascicoli"

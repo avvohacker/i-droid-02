@@ -61,8 +61,6 @@ A reader can audit every exclusion here.
 
 ## docs/research/bom.md
 
-- line 17: `200` — HTTP status code
-- line 17: `404` — HTTP status code
 - line 416: `404` — HTTP status code
 
 ## docs/research/citation-audit.md
