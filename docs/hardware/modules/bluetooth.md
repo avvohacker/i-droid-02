@@ -48,13 +48,13 @@ LMX9830 Bluetooth serial-port module (scheda LMX9830, p. 3):
 
 | Parameter | Value | Register entry | Page in held document |
 |---|---|---|---|
-| Module dimensions (L x W x H) | 6.1 x 9.1 x 1.2 mm | LMX9830-001 | p. 3 |
-| Radio supply voltage (nominal) | 3.3 V | LMX9830-002 | p. 6 |
-| UART baud rate range | 2.4-921.6 kbps | LMX9830-003 | pp. 1, 13 |
-| Input sensitivity (better than) | -80 dBm | LMX9830-004 | pp. 1-2 |
-| Operating temperature range | -40 to 85 C | LMX9830-005 | p. 23 |
-| Theoretical maximum data rate over RFComm | 704 kbps | LMX9830-006 | p. 1 |
-| Radio band (ISM) | 2.4 GHz | LMX9830-007 | p. 1 |
+| Module dimensions (L x W x H) | 6.1 x 9.1 x 1.2 mm | LMX9830-001 | p. 3  [fonte] |
+| Radio supply voltage (nominal) | 3.3 V | LMX9830-002 | p. 6  [fonte] |
+| UART baud rate range | 2.4-921.6 kbps | LMX9830-003 | pp. 1, 13  [fonte] |
+| Input sensitivity (better than) | -80 dBm | LMX9830-004 | pp. 1-2  [fonte] |
+| Operating temperature range | -40 to 85 C | LMX9830-005 | p. 23  [fonte] |
+| Theoretical maximum data rate over RFComm | 704 kbps | LMX9830-006 | p. 1  [fonte] |
+| Radio band (ISM) | 2.4 GHz | LMX9830-007 | p. 1  [fonte] |
 
 ## Mounting location
 
