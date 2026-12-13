@@ -7,11 +7,15 @@ test_dividers: test_dividers.c ../i2c.c ../sci.c ../timing.c
 test_commands: test_commands.c ../commands.c
 	$(CC) $(CFLAGS) test_commands.c ../commands.c -o test_commands
 
-test: test_dividers test_commands
+test_sniffer: test_sniffer.c ../sniffer.c
+	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c -o test_sniffer
+
+test: test_dividers test_commands test_sniffer
 	./test_dividers
 	./test_commands
+	./test_sniffer
 
 clean:
-	rm -f test_dividers test_commands
+	rm -f test_dividers test_commands test_sniffer
 
 .PHONY: test clean

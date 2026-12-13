@@ -14,6 +14,7 @@ that controls the i-droid-02 robot. It is **untested on hardware**.
 | `sci.h` / `sci.c` | SCI1 at 9600 baud (monitor mode). Baud value unknown. |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Channel for LM35 unknown. |
 | `commands.h` / `commands.c` | Command table and dispatcher. All frames unknown. |
+| `sniffer.h` / `sniffer.c` | I2C bus sniffer. Included only with `SNIFFER=1`. |
 
 ## Build
 
@@ -64,6 +65,51 @@ Measured from the map file produced by `make` (SDCC V05.50.4, flags
 
 All frame bytes are undocumented; no command can be sent until the bus protocol
 is measured (measurement-protocol.md, section 5).
+
+## Sniffer (measurement tool)
+
+The sniffer captures I2C bus traffic into a 16-entry ring buffer in RAM and
+formats each transaction as a readable line (e.g. `W 0x50: 01 02 03`).
+It is **not** part of the normal firmware. Build with `make SNIFFER=1` to
+include it.
+
+### What it can and cannot see
+
+A listener sees bus traffic only if it can follow the bus without disturbing
+it. Whether the MC68HC908AP8 can act as a passive I2C listener (receiving
+without ACKing, without clock stretching) is **not established** from the
+held documents. The MMIIC module is a master/slave controller, but using it
+as a pure sniffer may interfere with the bus. If passive listening is not
+possible on this chip and wiring, the sniffer cannot be used as described.
+This must be verified on the real board.
+
+### How to use it
+
+1. Build the firmware with `make SNIFFER=1`.
+2. Flash the firmware to the MC68HC908AP8.
+3. Connect the serial port (SCI1, 9600 baud) to a PC.
+4. Power on the robot and let it run its normal bus traffic.
+5. Call `sniffer_dump()` (or trigger it via a debug hook) to print the
+   captured transactions over the serial port.
+6. Read the output lines to identify command frames and addresses.
+
+### Sizes from the SDCC map file (SNIFFER build)
+
+Measured from `firmware.map` (SDCC V05.50.4, flags
+`--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`):
+
+| Component | Area | Bytes (sniffer only) |
+|-----------|------|----------------------|
+| Ring buffer (16 entries x 12 bytes) | XSEG | 194 (0xC2) |
+| Sniffer code | CSEG | 1085 (0x43D) |
+| Sniffer constants | CONST | 17 (0x11) |
+| Direct-page data | DSEG | 90 (0x5A) |
+
+Total sniffer cost vs. baseline build: +1450 bytes flash, +301 bytes RAM.
+
+RAM budget: the MC68HC908AP8 has 1024 bytes of RAM ($0060-$045F).
+The ring buffer uses extended RAM (XSEG) via `__xdata` to avoid
+consuming the limited direct page.
 
 ## Flashing safety
 

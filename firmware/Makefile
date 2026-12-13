@@ -3,6 +3,12 @@ CFLAGS = -mhc08 --model-small --code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x
 LDFLAGS = $(CFLAGS)
 
 SRCS = main.c i2c.c sci.c adc.c timing.c commands.c vectors.c
+
+ifdef SNIFFER
+CFLAGS += -DSNIFFER
+SRCS += sniffer.c
+endif
+
 OBJS = $(SRCS:.c=.rel)
 
 all: firmware.ihx
@@ -14,6 +20,9 @@ firmware.ihx: $(OBJS)
 	$(SDCC) $(CFLAGS) -c $<
 
 clean:
-	rm -f *.rel *.ihx *.s19 *.map *.mem *.rst *.lst *.asm *.sym
+	rm -f *.rel *.ihx *.s19 *.map *.mem *.rst *.lst *.asm *.sym *.lk
 
-.PHONY: all clean
+sniffer:
+	$(MAKE) SNIFFER=1
+
+.PHONY: all clean sniffer
