@@ -5,11 +5,6 @@ title: Numeric exclusions
 
 # Numeric exclusions
 
-
-Measures on this page: 16 with source (fonte), 8 without source (senza fonte).
-
-Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
-
 Lines that contain a digit but are not numeric claims about the robot.
 Each is excluded from the unsourced-claim count, with the reason.
 A reader can audit every exclusion here.
@@ -55,12 +50,12 @@ A reader can audit every exclusion here.
 
 ## docs/research/coherence-audit-full.md
 
-- `| 2 | Bluetooth range | 1-100 m [fonte](../measures.json#F40-003) (fascicolo 40, p. 16) | About 30 m [fonte](../measures.json#F14-013) in open field for class 2 devices (bluetooth.md, from fascicolo 14, p. 2) | True contradiction | The two figures are both stated as ranges for the same class 2 link; 30 m [fonte](../measures.json#F14-013) is the practical figure, 1-100 m [fonte](../measures.json#F40-003) is the specification range. Both are retained. |` — table row number
-- `| 6 | Voice vocabulary | About 40 terms, more than 50 combinable commands (fascicolo 14, p. 13; repeated in fascicolo 17, p. 13) | RSC-4128 with 1 MB [fonte](../measures.json#F14-005) Flash, up to 3.5 minutes of speech; no vocabulary size (voice.md) | Complementary data | The hardware page omits the vocabulary and command counts. |` — table row number
-- `| 7 | Voice recording | Maximum 16 seconds [fonte](../measures.json#F43-001) per recorded message (fascicoli 43 and 44, p. 15) | Recording and playback of sound messages; no duration (voice.md) | Complementary data | The hardware page omits the duration limit. |` — table row number
-- `| 10 | Bluetooth class | Class 2, intermediate power class, about 30 m [fonte](../measures.json#F14-013) in open field (fascicolo 14, p. 2) | Same values (bluetooth.md) | Complementary data | Already present; listed for completeness against the radio parameters in row 3. |` — table row number
-- `| 16 | Camera interface | 5:6:5 RGB [fonte](../measures.json#F46-009) output format, 9-bit ADC (fascicolo 46, p. 14) | CMOS camera, part number from level L2 only (brain-and-vision.md) | Complementary data | The hardware page omits the output format. |` — table row number
-- `| 18 | USB transceiver | 12 Mb/s [fonte](../measures.json#F47-009) (fascicolo 47, p. 15) | Not stated (brain-and-vision.md) | Complementary data | The hardware page omits the USB transceiver speed. |` — table row number
+- `| 2 | Bluetooth range | 1-100 m (fascicolo 40, p. 16) | About 30 m in open field for class 2 devices (bluetooth.md, from fascicolo 14, p. 2) | True contradiction | The two figures are both stated as ranges for the same class 2 link; 30 m is the practical figure, 1-100 m is the specification range. Both are retained. |` — table row number
+- `| 6 | Voice vocabulary | About 40 terms, more than 50 combinable commands (fascicolo 14, p. 13; repeated in fascicolo 17, p. 13) | RSC-4128 with 1 MB Flash, up to 3.5 minutes of speech; no vocabulary size (voice.md) | Complementary data | The hardware page omits the vocabulary and command counts. |` — table row number
+- `| 7 | Voice recording | Maximum 16 seconds per recorded message (fascicoli 43 and 44, p. 15) | Recording and playback of sound messages; no duration (voice.md) | Complementary data | The hardware page omits the duration limit. |` — table row number
+- `| 10 | Bluetooth class | Class 2, intermediate power class, about 30 m in open field (fascicolo 14, p. 2) | Same values (bluetooth.md) | Complementary data | Already present; listed for completeness against the radio parameters in row 3. |` — table row number
+- `| 16 | Camera interface | 5:6:5 RGB output format, 9-bit ADC (fascicolo 46, p. 14) | CMOS camera, part number from level L2 only (brain-and-vision.md) | Complementary data | The hardware page omits the output format. |` — table row number
+- `| 18 | USB transceiver | 12 Mb/s (fascicolo 47, p. 15) | Not stated (brain-and-vision.md) | Complementary data | The hardware page omits the USB transceiver speed. |` — table row number
 
 ## docs/research/coherence-audit.md
 
@@ -83,7 +78,7 @@ A reader can audit every exclusion here.
 - `| 29 | bluetooth.md | 11 | Communicates wirelessly with phones/PDAs/PCs | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: "permette al robot di comunicare senza fili con dispositivi quali telefoni cellulari, palmari o personal computer compatibili" |` — table row number
 - `| 30 | bluetooth.md | 12 | Bluetooth 1.2 Core Specification compatible | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: "chip compatibile con le specifiche dette 'Bluetooth 1.2 Core Specification'" |` — table row number
 - `| 31 | bluetooth.md | 13 | Class 2 device, intermediate power class | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: "dispositivo Bluetooth di classe 2, ovvero di classe di potenza intermedia" |` — table row number
-- `| 32 | bluetooth.md | 14 | ~30 m [fonte](../measures.json#F14-013) range in open field (class 2) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: "una trentina di metri" |` — table row number
+- `| 32 | bluetooth.md | 14 | ~30 m range in open field (class 2) | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2: "una trentina di metri" |` — table row number
 - `| 34 | bluetooth.md | 22 | Datasheet public, TI LMX9830, SNOSAU0C | TI LMX9830 | blocked (Mouser timeout/anti-bot; TI 404) | blocked | official TI page HTTP 404; Mouser candidate connection reset (HTTP 000) after 20 s on 2026-12-07; no verified replacement |` — table row number
 - `| 36 | bluetooth.md | 29 | Mounting location not stated | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2 does not state mounting position |` — table row number
 - `| 37 | bluetooth.md | 33 | Power/interface not stated | fascicolo 14 | hosted pp.12-16 | matches | PDF p.2 does not state interface details |` — table row number
@@ -502,11 +497,11 @@ A reader can audit every exclusion here.
 ## docs/research/measure-coverage.md
 
 - `| 6 | 16 | 10-15 secondi | present-different-format | 10-15 seconds |` — table row number
-- `| 26 | 14 | 20 fili [fonte](../measures.json#F26-001) | present-different-format | Twenty-wire cable |` — table row number
-- `| 11 | 14 | 5 fori [fonte](../measures.json#F11-001) | only-in-json | (none) |` — table row number
-- `| 13 | 10 | 12 viti [fonte](../measures.json#F13-001) | only-in-json | (none) |` — table row number
-- `| 17 | 13 | 8 KB [fonte](../measures.json#F14-001) Flash | present-different-format | 8 KB [fonte](../measures.json#F14-001) Flash |` — table row number
-- `| 18 | 14 | 5 elementi [fonte](../measures.json#F18-001) con ruote dentate | only-in-json | (none) |` — table row number
+- `| 26 | 14 | 20 fili | present-different-format | Twenty-wire cable |` — table row number
+- `| 11 | 14 | 5 fori | only-in-json | (none) |` — table row number
+- `| 13 | 10 | 12 viti | only-in-json | (none) |` — table row number
+- `| 17 | 13 | 8 KB Flash | present-different-format | 8 KB Flash |` — table row number
+- `| 18 | 14 | 5 elementi con ruote dentate | only-in-json | (none) |` — table row number
 
 ## docs/research/open-questions.md
 
@@ -578,13 +573,13 @@ A reader can audit every exclusion here.
 - `| 20 | https://avvohacker.github.io/i-droid-02/hardware/modules/base-controller.html | 200 | 9635 | 06f3ff34a1f2974bd06335152d7cb682b9798dd7704f8183e764c26319e2b629 |` — table row number
 - `| 21 | https://avvohacker.github.io/i-droid-02/hardware/modules/bluetooth.html | 200 | 10737 | d2ee4cff26a37d58c633152e41cfe6da3b7d8ab5ff284de55c69d935266492d2 |` — table row number
 - `| 22 | https://avvohacker.github.io/i-droid-02/hardware/modules/brain-and-vision.html | 200 | 12825 | 2e50413d41e4405ce9079f0e3e7650150642aa5fcd2e52993a8303fe2d114968 |` — table row number
-- `| 23 | https://avvohacker.github.io/i-droid-02/hardware/modules/head-controller.html | 200 | 12908 | a5bef1d9555233a59084536f19e7fef692e37d05c015978d0c67142a2b552a1c senza fonte |` — table row number
+- `| 23 | https://avvohacker.github.io/i-droid-02/hardware/modules/head-controller.html | 200 | 12908 | a5bef1d9555233a59084536f19e7fef692e37d05c015978d0c67142a2b552a1c |` — table row number
 - `| 24 | https://avvohacker.github.io/i-droid-02/hardware/modules/index.html | 200 | 8884 | 81b5866fff8a54532c5f192cf4a40cdd30cf03496b0ae76dae0bf480c11a572c |` — table row number
 - `| 25 | https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html | 200 | 9844 | 4c76a8053252624379862e2523129b1fdd204834467ff4d289605f7652479494 |` — table row number
 - `| 26 | https://avvohacker.github.io/i-droid-02/hardware/modules/voice.html | 200 | 9978 | 4b3f11587deff4e2862a297eadb572224287239ea2a78939191ccad55488a864 |` — table row number
 - `| 27 | https://avvohacker.github.io/i-droid-02/hardware/power.html | 200 | 9135 | a649faff841a0c3e84f06b44192be347c526559e740674f6259b8f636ccbd7bb |` — table row number
 - `| 28 | https://avvohacker.github.io/i-droid-02/health.html | 200 | 6650 | 9b216585dbe1b8f2866161e847778d68683b22a95a4ebb0f35460e8380ca84e5 |` — table row number
-- `| 29 | https://avvohacker.github.io/i-droid-02/index.html | 200 | 15895 | 6ad89768bf1fb27297a729a716e4b33e4c4bf3947a3dbcfc72aab9ef52a18c0c senza fonte |` — table row number
+- `| 29 | https://avvohacker.github.io/i-droid-02/index.html | 200 | 15895 | 6ad89768bf1fb27297a729a716e4b33e4c4bf3947a3dbcfc72aab9ef52a18c0c |` — table row number
 - `| 30 | https://avvohacker.github.io/i-droid-02/link-health.html | 200 | 37061 | bc176b207c43499a0f23364f551333257fe017569f4b16134b313d20be354fe8 |` — table row number
 - `| 31 | https://avvohacker.github.io/i-droid-02/manual.html | 200 | 29319 | 6cde97835ca430aa3a725c8f79b3c4770c856aaace680db60e2e6e1a13bcd1e3 |` — table row number
 - `| 32 | https://avvohacker.github.io/i-droid-02/measure.html | 200 | 33795 | 9aed183219e2ebe59f9c6a5dc06d0849b608426974d83d7ae9a9161cdca79490 |` — table row number
@@ -629,8 +624,8 @@ A reader can audit every exclusion here.
 - `| 75 | https://avvohacker.github.io/i-droid-02/research/open-questions.html | 200 | 10823 | b846378c2ffe7dce44ec4ad1e3c18338e2844694fb6c1809977cf177e5487997 |` — table row number
 - `| 76 | https://avvohacker.github.io/i-droid-02/research/overview.html | 200 | 8497 | a193aa14a9275251698c8ac39131411fc8a6d6d45c4ee5ade3ac0f618327ecbb |` — table row number
 - `| 77 | https://avvohacker.github.io/i-droid-02/research/reproducibility.html | 200 | 16682 | 63d5ea68ff46e7d79652e3527de7a7fb55fb0b9d47c9e255c79445c43106b1a2 |` — table row number
-- `| 78 | https://avvohacker.github.io/i-droid-02/research/restoration.html | 200 | 6229 | 46d84cc72735d09820335a1bd5b2b68529702091bbb7f5e862a0dcf1da1ea22c senza fonte |` — table row number
-- `| 79 | https://avvohacker.github.io/i-droid-02/research/scan-harvest.html | 200 | 10826 | 0c50d1d116abc9486ecdb4f93cb5a0a13c85e49c3e157871231e213ecbe8b04c senza fonte |` — table row number
+- `| 78 | https://avvohacker.github.io/i-droid-02/research/restoration.html | 200 | 6229 | 46d84cc72735d09820335a1bd5b2b68529702091bbb7f5e862a0dcf1da1ea22c |` — table row number
+- `| 79 | https://avvohacker.github.io/i-droid-02/research/scan-harvest.html | 200 | 10826 | 0c50d1d116abc9486ecdb4f93cb5a0a13c85e49c3e157871231e213ecbe8b04c |` — table row number
 - `| 80 | https://avvohacker.github.io/i-droid-02/research/site-audit-2026-12-07.html | 200 | 10529 | 12bb7b89b73982402685b422f3c39246d0550f28cda9bce7688fd3a3b869640e |` — table row number
 - `| 81 | https://avvohacker.github.io/i-droid-02/research/software.html | 200 | 7728 | 94eb951318b643714f2c11ee94609716fa5e764901b3c7baa99a52c6549209dc |` — table row number
 - `| 82 | https://avvohacker.github.io/i-droid-02/research/source-drift.html | 200 | 13643 | b84037961813910f88dae377660fa706ba8f64d27184496718d221d971a3a2bc |` — table row number
