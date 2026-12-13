@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 120 | | Sections in the search index | 990 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2004 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 121 | | Sections in the search index | 998 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2005 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3529,6 +3529,14 @@
   },
   {
     "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/external-leads.md",
+    "text": "- line 17: 1 — table row number (first cell only) - line 17: 14,388 bytes — byte count of a held file - line 17: 200 — HTTP status code - line 18: 2 — table row number (first cell only) - line 19: 3 — table row number (first cell only) - line 20: 4 — table row number (first cell only) - line 21: 5 — table row number (first cell only) - line 22: 6 — table row number (first cell only) - line 23: 7 — table row number (first cell only) - line 24: 8 — table row number (first cell only) - line 25: 9 — table row number (first cell only) - line 26: 10 — table row number (first cell only) - line 27: 11 — table row number (first cell only) - line 28: 12 — table row number (first cell only) - line 29: 13 — table row number (first cell only) - line 30: 14 — table row number (first cell only) - line 31: 15 — table row number (first cell only) - line 37: 1 — table row number (first cell only) - line 38: 2 — table row number (first cell only) - line 39: 3 — table row number (first cell only) - line 40: 4 — table row number (first cell only) - line 41: 5 — table row number (first cell only) - line 42: 6 — table row number (first cell only) - line 43: 7 — table row number (first cell only) - line 44: 8 — table row number (first cell only) - line 45: 9 — table row number (first cell only) - line 46: 10 — table row number (first cell only) - line 47: 11 — table row number (first cell only) - line 48: 12 — table row number (first cell only) - line 49: 13 — table row number (first cell only) - line 50: 14 — table row number (first cell only) - line 51: 15 — table row number (first cell only) - line 58: 01 — prose digits (URL only) - line 58: 20 — prose digits (URL only) - line 58: 20 — prose digits (URL only) - line 58: 20 — prose digits (URL only) - line 58: 2 — prose digits (URL only) - line 77: 01 — prose digits (URL only)",
+    "anchor": "docsresearchexternal-leadsmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
     "title": "docs/research/fascicoli.md",
     "text": "- line 121: 200 — HTTP status code - line 136: 200 — HTTP status code",
     "anchor": "docsresearchfascicolimd",
@@ -4582,6 +4590,62 @@
     "anchor": "5-conclusion",
     "area": "ricerca",
     "page_title": "Foreign editions of the i-Droid 01 collection"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "External leads",
+    "text": "This page records public material found outside this repository that may help close gaps in the i-Droid 01 firmware rewrite. Links and descriptions only. Scans of third-party documents are not redistributed here; the repository holds no copy of any external document.",
+    "anchor": "external-leads",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "1. Leads",
+    "text": "| # | URL | What it is | What it might contain | Reachable today? | Cost status | |---|-----|-----------|----------------------|-------------------|-------------| | 1 | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip | ZIP archive (14,388 bytes) hosted on win.adrirobot.it, linked from the \"Protocolli bluetooth e i2c\" page. | The I2C protocol document and the Bluetooth protocol document for the robot. The CD3 page on the same site says the Manuals section \"presents the documentation relative to the I2C protocol, used in data transmission between the various electronic boards of the robot\" and the Bluetooth connections. This is the single most likely source of command codes and wire format. | Yes (HTTP 200, verified 2026-12-13) | Free | | 2 | https://github.com/Palingenesis/I-Droid-01 | GitHub repository by Palingenesis (Tim Jackson, England). Programs written for the I-Droid 01 robot. GPL-3.0 licence. 23 commits. | PC and Android applications that control the robot over Bluetooth. The PC application sends commands to the robot; its source code may contain the command byte table or at least the command names used on the wire. | Yes (public repository) | Free (open source, GPL-3.0) | | 3 | https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 | Instructables article by Palingenesis (2022). \"I-Droid 01 Is Not Dead Yet.\" | States that \"the robot did come with documentation on what commands it will respond to via Bluetooth.\" Links to a YouTube video (https://youtube.com/watch?v=UwblEIpiM28) showing the PC software. May contain screenshots of the command list. | Yes | Free | | 4 | https://web.archive.org/web/2007/http://www.i-droid01.com | Archived version of the official i-droid01.com website on the Wayback Machine. | The official site hosted firmware updates, CD contents, manuals, and a forum. The forum may contain threads about command codes or wire format. The site is no longer live. | Yes (Wayback Machine has captures from 2007) | Free | | 5 | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf | University of Pisa lecture slides (2009) by RoboTech Srl. | Hardware architecture, software architecture, I2C manager, 9 threads, 84 voice commands. No command byte table. Confirms module list and bus speed. | Yes | Free (academic, university-hosted) | | 6 | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf | University of Pisa lecture slides (2008) by RoboTech Srl. | Same as above, earlier version. Hardware and software architecture. No command byte table. | Yes | Free (academic) | | 7 | https://win.adrirobot.it/id_01/CD/CD3/CD3.htm | Page describing the third programming CD-ROM (fascicolo 66). | States that the Manuals section of CD3 contains \"the documentation relative to the I2C protocol, used in data transmission between the various electronic boards of the robot\" and the Bluetooth connections, plus the Java library. | Yes | Free | | 8 | https://win.adrirobot.it/id_01/software/id_01_sofware.htm | Software page on win.adrirobot.it. | Links to firmware update guide, PC Control guide, Mobile Control guide, and the Brain & Vision operating system. Mentions \"Protocolli di comunicazione bluetooth e i2c\" as a ZIP download. | Yes | Free | | 9 | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Software.html | User-contributed page by \"Chiccow\" on win.adrirobot.it. | States that Java programming requires knowledge of the Bluetooth and I2C communication protocols, and links to the protocol ZIP. Also links to firmware update guide. | Yes | Free | | 10 | https://win.adrirobot.it/id_01/istruzioni/Fascicolo_77-pagine_11-16.pdf | Fascicolo 77 (pp. 11-16). Java programming example. | Shows Java code using protocol.connect(), protocol.setup(5000), SerialJavaxCommProvider(portName, 9600). Confirms serial baud rate 9600. No command byte table. | Yes | Free | | 11 | https://www.robotechsrl.com",
+    "anchor": "1-leads",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "2. Verdict per lead",
+    "text": "| # | Can it close a gap? | Verdict | |---|---------------------|---------| | 1 | **Yes, most likely.** The protocol ZIP is the strongest candidate. It was written by the robot's designers or by the publisher and is linked from the page that describes the I2C and Bluetooth protocols. If it contains a command table, it closes the command-frame gap directly. | **Pursue first.** | | 2 | **Maybe.** The PC application sends commands over Bluetooth. If the source code contains a command-name-to-byte mapping, it closes the gap. If the application only uses the Java library (which wraps the protocol), the mapping may be hidden in a compiled JAR. | **Pursue second.** | | 3 | **Unlikely to contain bytes, but useful.** The article says documentation exists but does not reproduce it. The YouTube video may show command names on screen. | **Low priority.** Watch the video for command names. | | 4 | **Maybe.** The official forum may have threads about reverse engineering or command codes. The Wayback Machine captures may include the forum. | **Pursue third.** Search archived forum pages. | | 5 | **No.** Confirms hardware architecture and module list. No command bytes. | **Already absorbed.** | | 6 | **No.** Same as above. | **Already absorbed.** | | 7 | **Indirectly.** Confirms that the I2C protocol document exists on CD3. Points to lead #1. | **Already absorbed.** | | 8 | **Indirectly.** Links to the protocol ZIP and to firmware update guides. | **Already absorbed.** | | 9 | **Indirectly.** Same as above. | **Already absorbed.** | | 10 | **No.** Confirms baud rate 9600. Already known. | **Already absorbed.** | | 11 | **No.** Company profile only. | **Not useful.** | | 12 | **No.** A tool, not data. Could be used for sniffing. | **Useful tool, not a data source.** | | 13 | **Maybe.** May show command names on screen. | **Low priority.** | | 14 | **No.** Unrelated project (iPhone iDroid, not the robot). | **Not useful.** | | 15 | **No.** No protocol details. | **Not useful.** |",
+    "anchor": "2-verdict-per-lead",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "3. Three leads most worth pursuing",
+    "text": "3. Three leads most worth pursuing",
+    "anchor": "3-three-leads-most-worth-pursuing",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "Lead 1: The protocol ZIP on win.adrirobot.it",
+    "text": "**What it is:** A 14,388-byte ZIP file at https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip, linked from the \"Protocolli bluetooth e i2c\" page. The CD3 page on the same site confirms that the I2C protocol document is part of the Manuals section. **What it would take to get it:** Download the ZIP file (free, no login required), extract it, and read the I2C protocol document inside. If the document contains a command table with byte values, the command-frame gap closes. If it contains only a description of the bus format (addresses, speed, frame structure) without specific command bytes, it narrows the gap but does not close it. **Risk:** The document may be in Italian. The repository rules require English for repository content; source quotations in Italian are allowed but must be marked as quotations. The document may be copyright-protected by De Agostini or RoboTech; it must not be redistributed in the repository.",
+    "anchor": "lead-1-the-protocol-zip-on-winadrirobotit",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "Lead 2: The Palingenesis GitHub repository and PC application",
+    "text": "**What it is:** A public GitHub repository (GPL-3.0) at https://github.com/Palingenesis/I-Droid-01 containing PC and Android applications written to control the robot. The author (Tim Jackson, England) also wrote an Instructables article and a blog post. **What it would take to get it:** Clone or browse the repository. Look for command-name-to-byte mappings in the PC application source (likely Java or C++). If the application uses a compiled library, decompile the JAR and search for byte constants. Contact the author (via GitHub or his blog at timsblogplace.blogspot.com) and ask if he has the command table or sniffed the bus. **Risk:** The application may use the Java library provided by De Agostini, which wraps the protocol and hides the bytes. The author may not have the raw command table.",
+    "anchor": "lead-2-the-palingenesis-github-repository-and-pc-application",
+    "area": "ricerca",
+    "page_title": "External leads"
+  },
+  {
+    "page": "research/external-leads.html",
+    "title": "Lead 3: The archived i-droid01.com forum",
+    "text": "**What it is:** The official website (now offline) hosted a forum where users discussed the robot. The Wayback Machine has captures from 2007 onward. **What it would take to get it:** Search the Wayback Machine for forum threads containing keywords like \"I2C\", \"protocol\", \"command\", \"sniff\", or \"byte\". The CDX API can list archived URLs. Forum threads may contain user-contributed reverse engineering or command tables. **Risk:** The forum may not have been fully archived. Search may take time. The forum content is in multiple languages (Italian, English, Dutch, etc.). --- *Scans of third-party documents are not redistributed in this repository. All external material referenced here remains the property of its respective owners. Only links and descriptions are recorded.*",
+    "anchor": "lead-3-the-archived-i-droid01com-forum",
+    "area": "ricerca",
+    "page_title": "External leads"
   },
   {
     "page": "research/fascicoli-inventory.html",
@@ -6514,7 +6578,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page and the firmware status page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page, the firmware status page, and the external leads page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -7498,7 +7562,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 120. - Sections in the client-side search index: 990. - Internal relative links checked: 2004; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 117. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 121. - Sections in the client-side search index: 998. - Internal relative links checked: 2005; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 117. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

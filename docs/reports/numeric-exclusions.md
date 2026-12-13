@@ -233,6 +233,47 @@ A reader can audit every exclusion here.
 - line 55: `7f8959a62dd73a9c36aacf02abcaa4941179767d98e3add832e9fac5a41f2d88` — hash fragment
 - line 65: `200` — HTTP status code
 
+## docs/research/external-leads.md
+
+- line 17: `1` — table row number (first cell only)
+- line 17: `14,388 bytes` — byte count of a held file
+- line 17: `200` — HTTP status code
+- line 18: `2` — table row number (first cell only)
+- line 19: `3` — table row number (first cell only)
+- line 20: `4` — table row number (first cell only)
+- line 21: `5` — table row number (first cell only)
+- line 22: `6` — table row number (first cell only)
+- line 23: `7` — table row number (first cell only)
+- line 24: `8` — table row number (first cell only)
+- line 25: `9` — table row number (first cell only)
+- line 26: `10` — table row number (first cell only)
+- line 27: `11` — table row number (first cell only)
+- line 28: `12` — table row number (first cell only)
+- line 29: `13` — table row number (first cell only)
+- line 30: `14` — table row number (first cell only)
+- line 31: `15` — table row number (first cell only)
+- line 37: `1` — table row number (first cell only)
+- line 38: `2` — table row number (first cell only)
+- line 39: `3` — table row number (first cell only)
+- line 40: `4` — table row number (first cell only)
+- line 41: `5` — table row number (first cell only)
+- line 42: `6` — table row number (first cell only)
+- line 43: `7` — table row number (first cell only)
+- line 44: `8` — table row number (first cell only)
+- line 45: `9` — table row number (first cell only)
+- line 46: `10` — table row number (first cell only)
+- line 47: `11` — table row number (first cell only)
+- line 48: `12` — table row number (first cell only)
+- line 49: `13` — table row number (first cell only)
+- line 50: `14` — table row number (first cell only)
+- line 51: `15` — table row number (first cell only)
+- line 58: `01` — prose digits (URL only)
+- line 58: `20` — prose digits (URL only)
+- line 58: `20` — prose digits (URL only)
+- line 58: `20` — prose digits (URL only)
+- line 58: `2` — prose digits (URL only)
+- line 77: `01` — prose digits (URL only)
+
 ## docs/research/fascicoli.md
 
 - line 121: `200` — HTTP status code
