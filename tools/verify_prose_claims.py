@@ -866,6 +866,11 @@ def classify_claim(sentence, number, unit, canon_unit, raw_text, index):
                 for reg_number, reg_unit, _m in measure_claims(measure):
                     if reg_unit == canon_unit:
                         return "verified", [measure], ""
+    # A hash fragment such as "889 c" inside a sha256 value is not a
+    # temperature claim, even when the sentence names a part that has a
+    # temperature measure in the registry.
+    if canon_unit == "c" and "sha256" in ascii_fold(sentence):
+        return "unregistered", [], ""
     # A contradiction needs the exact part code AND the same quantity
     # family in the sentence. Module names alone never contradict.
     sentence_tokens = tokens_of(sentence)

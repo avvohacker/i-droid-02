@@ -487,8 +487,8 @@ Occurrences:
 - `research/numeric-audit.md:54` - `5 V` - | 14 | arms-controller.md | 5 V I/O (MC68HC908AP8) | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: VDD 3 V or 5 V operation; on-chip regulator  [26] |
 - `research/numeric-audit.md:54` - `3 V` - | 14 | arms-controller.md | 5 V I/O (MC68HC908AP8) | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: VDD 3 V or 5 V operation; on-chip regulator  [26] |
 - `research/numeric-audit.md:54` - `5 V` - | 14 | arms-controller.md | 5 V I/O (MC68HC908AP8) | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: VDD 3 V or 5 V operation; on-chip regulator  [26] |
-- `research/numeric-audit.md:58` - `30 V` - | 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" |
-- `research/numeric-audit.md:58` - `30 V` - | 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" |
+- `research/numeric-audit.md:58` - `30 V` - | 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" | [36]
+- `research/numeric-audit.md:58` - `30 V` - | 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" | [36]
 - `research/numeric-audit.md:64` - `5 V` - | 24 | base-controller.md | MC9S08GT16: 5 V I/O | NXP MC9S08GB/GT | 404 (cited); 200 (mirror) | wrong value | mirror: VDD = 1.8 - 3.6 V. Corrected to "1.8-3.6 V I/O"  [30] |
 - `research/numeric-audit.md:64` - `6 V` - | 24 | base-controller.md | MC9S08GT16: 5 V I/O | NXP MC9S08GB/GT | 404 (cited); 200 (mirror) | wrong value | mirror: VDD = 1.8 - 3.6 V. Corrected to "1.8-3.6 V I/O"  [30] |
 - `research/numeric-audit.md:64` - `6 V` - | 24 | base-controller.md | MC9S08GT16: 5 V I/O | NXP MC9S08GB/GT | 404 (cited); 200 (mirror) | wrong value | mirror: VDD = 1.8 - 3.6 V. Corrected to "1.8-3.6 V I/O"  [30] |

@@ -21,8 +21,8 @@ This page tests the claim in `docs/research/bom.md` that "No part number is give
 |---:|---:|---|---|---|---|---|
 | 7 | 01 | Plastic protection for camera hole in front of head (Protezione in plastica per il foro della telecamera nella parte frontale della testa) | `not checked` | - | - | Custom plastic part moulded for the head; no single manufacturer part number applies. |
 | 14 | 03 | Belt for transmitting movement to the head (Cinghia per la trasmissione del movimento alla testa) | `not checked` | - | - | Generic drive belt; no manufacturer part number stated in the corpus. |
-| 21 | 03 | Motor for head movement (Motore per il movimento della testa) | `not found anywhere` | none identified | - | RoboTech slides list 'Motors and Encoders' without part numbers; no manufacturer PN anywhere in the corpus. |
-| 28 | 04 | Microphone for Sound Follower module (Microfono per modulo Sound Follower) | `not found anywhere` | none identified | - | Slides give a count (3 in head + 1 in voice) but no part number; fascicolo gives only the functional name. |
+| 21 | 03 | Motor for head movement (Motore per il movimento della testa) | `not found anywhere` | none identified | - | RoboTech slides list 'Motors and Encoders' without part numbers; no manufacturer PN anywhere in the corpus. | [2]
+| 28 | 04 | Microphone for Sound Follower module (Microfono per modulo Sound Follower) | `not found anywhere` | none identified | - | Slides give a count (3 in head + 1 in voice) but no part number; fascicolo gives only the functional name. | [2]
 | 35 | 06 | Printed circuit board (Scheda con circuito stampato) | `not checked` | - | - | Custom PCB; not a catalog item with a single manufacturer part number. |
 | 42 | 08 | Second part of motor box (Seconda parte della scatola del motore) | `not checked` | - | - | Custom moulded plastic part; no manufacturer part number. |
 | 49 | 10 | Screw 2x6 mm (Vite da 2x6 mm) | `not checked` | - | - | Generic fastener; size only, no manufacturer part number. |
@@ -30,16 +30,16 @@ This page tests the claim in `docs/research/bom.md` that "No part number is give
 | 63 | 13 | First battery charger connector (Primo connettore per caricabatteria) | `not checked` | - | - | Generic connector; no manufacturer part number stated. |
 | 70 | 13 | 2 screws 2.6x6 mm (2 viti da 2,6x6 mm) | `not checked` | - | - | Generic fastener; size only, no manufacturer part number. |
 | 77 | 16 | Rectangular support (Supporto rettangolare) | `not checked` | - | - | Custom plastic support; no manufacturer part number. |
-| 84 | 18 | Electric motor for left arm (Motore elettrico per braccio sinistro) | `not found anywhere` | none identified | - | RoboTech slides list 'Motors and Encoders' without part numbers; no manufacturer PN anywhere in the corpus. |
+| 84 | 18 | Electric motor for left arm (Motore elettrico per braccio sinistro) | `not found anywhere` | none identified | - | RoboTech slides list 'Motors and Encoders' without part numbers; no manufacturer PN anywhere in the corpus. | [2]
 | 91 | 19 | 5 screws 2.6x8 mm (5 viti da 2,6x8 mm) | `not checked` | - | - | Generic fastener; size only, no manufacturer part number. |
 | 98 | 22 | Shaft with worm screw and pulley (Albero con vite senza fine e puleggia) | `not checked` | - | - | Custom mechanical assembly; no manufacturer part number. |
-| 105 | 23 | Liquid crystal display (Display a cristalli liquidi) | `confirmed` | GDM1602H (Xiamen Ocular Optics) | http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf | RoboTech slides name 'LCD: GDM1602H by Xiamen Ocular Ltd'; product page and datasheet exist (manufacturer catalog + distributor). |
+| 105 | 23 | Liquid crystal display (Display a cristalli liquidi) | `confirmed` | GDM1602H (Xiamen Ocular Optics) | http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf | RoboTech slides name 'LCD: GDM1602H by Xiamen Ocular Ltd'; product page and datasheet exist (manufacturer catalog + distributor). | [2]
 | 112 | 25 | Support for Motherboard, Base module and Brain & Vision (Supporto per la Motherboard, il modulo Base e il Brain & Vision) | `not checked` | - | - | Custom support; no manufacturer part number. |
 | 119 | 26 | Three-wire cable for Motherboard power (Cavo a tre fili per l'alimentazione della Motherboard) | `not checked` | - | - | Generic cable assembly; no manufacturer part number. |
-| 126 | 27 | Microphone for Voice module (Microfono per modulo Voice) | `not found anywhere` | none identified | - | Slides give a count (4 total) but no part number; fascicolo gives only the functional name. |
+| 126 | 27 | Microphone for Voice module (Microfono per modulo Voice) | `not found anywhere` | none identified | - | Slides give a count (4 total) but no part number; fascicolo gives only the functional name. | [2]
 | 133 | 31 | Right half of the pelvis box (Meta destra della scatola del bacino) | `not checked` | - | - | Custom moulded plastic part; no manufacturer part number. |
 | 140 | 34 | Right part of rear wheel support (Parte destra del supporto per la ruota posteriore) | `not checked` | - | - | Custom mechanical part; no manufacturer part number. |
-| 147 | 36 | Optical encoder circuit (Circuito per l'encoder ottico) | `not found anywhere` | none identified | - | RoboTech slides: 'Motors and Encoders' not specified by part number; the fascicolo's board is a custom circuit, not a catalog item. |
+| 147 | 36 | Optical encoder circuit (Circuito per l'encoder ottico) | `not found anywhere` | none identified | - | RoboTech slides: 'Motors and Encoders' not specified by part number; the fascicolo's board is a custom circuit, not a catalog item. | [2]
 | 154 | 37 | Movement shaft with toothed wheel (Albero di movimento con ruota dentata) | `not checked` | - | - | Custom mechanical part; no manufacturer part number. |
 | 161 | 38 | 3 screws 2.6x6 mm (3 viti da 2,6x6 mm) | `not checked` | - | - | Generic fastener; size only, no manufacturer part number. |
 | 168 | 40 | Metal axle (Asse metallico) | `not checked` | - | - | Generic mechanical part; no manufacturer part number. |

@@ -54,10 +54,10 @@ datasheet). It implements the audit requested for the repository.
 | 14 | arms-controller.md | 5 V I/O (MC68HC908AP8) | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: VDD 3 V or 5 V operation; on-chip regulator  [26] |
 | 15 | arms-controller.md | on-chip regulator, 100 nF bypass | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: "VREG requires an external ceramic bypass capacitor of 100 nF"  [26] |
 | 16 | arms-controller.md | crystal oscillator | NXP MC68HC908AP family | 404 (cited); 200 (mirror) | confirmed | mirror: "32-kHz crystal-oscillator with 32 MHz internal PLL"  [26] |
-| 17 | arms-controller.md | LM35: 10 mV/°C | TI LM35 | 200 | confirmed | TI: "Temperature Slope 10 mV/°C" |
-| 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" |
-| 19 | arms-controller.md | LM35: -55 to +150 °C | TI LM35 | 200 | confirmed | TI: "−55° to +150°C" |
-| 20 | arms-controller.md | LM35: under 60 uA drain | TI LM35 | 200 | confirmed | TI: "LM35 device draws only 60 μA" |
+| 17 | arms-controller.md | LM35: 10 mV/°C | TI LM35 | 200 | confirmed | TI: "Temperature Slope 10 mV/°C" | [36]
+| 18 | arms-controller.md | LM35: 4-30 V supply | TI LM35 | 200 | confirmed | TI: "Supply Voltage (+VS) 4 30 V" | [36]
+| 19 | arms-controller.md | LM35: -55 to +150 °C | TI LM35 | 200 | confirmed | TI: "−55° to +150°C" | [36]
+| 20 | arms-controller.md | LM35: under 60 uA drain | TI LM35 | 200 | confirmed | TI: "LM35 device draws only 60 μA" | [36]
 | 21 | base-controller.md | 8-bit MCU, 16 KB Flash, 1 KB RAM | fascicolo 14 | 200 | confirmed | fasc. 14; matches MC9S08GT16 datasheet (16,384 B flash, 1,024 B RAM)  [23] |
 | 22 | base-controller.md | MC9S08GT16, 16 KB flash, 40 MHz | slides [2][3] | 200 | confirmed | slide: "Freescale MC9S08GT16-40Mhz-16KB" |
 | 23 | base-controller.md | MC9S08GT16: HCS08 core, -40 to +85 °C | NXP MC9S08GB/GT | 404 (cited); 200 (mirror) | confirmed | mirror: "Temperature Range = –40 to 85°C"  [30] |

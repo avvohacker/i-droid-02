@@ -160,6 +160,13 @@ Text extraction follow-up (2026-12-06): all 72 PDFs hosted at that time were par
     8 pages, captured 2026-12-08). URL:
     https://www.vishay.com/docs/82489/tsop322.pdf. Source level L2.
 
+36. Texas Instruments, *LM35 Precision Centigrade Temperature Sensors* datasheet,
+    document SNIS159H (August 1999, revised December 2017), saved as
+    `sources/lm35.pdf` (1,416,803 bytes,
+    sha256 889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1,
+    38 pages, captured 2026-12-11). URL:
+    https://www.ti.com/lit/ds/symlink/lm35.pdf. Source level L2.
+
 ## Access note
 
 Some sources are in Italian or Polish; quotations are kept in the original language. We did not reproduce protected text; only short factual summaries and links are given.
