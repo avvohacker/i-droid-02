@@ -24,15 +24,53 @@ int main(void) {
     unsigned char len;
     int rc;
 
-    /* Every documented command produces no frame (all unknown). */
-    CHECK("GO_FORWARD", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    /* Six commands now have documented frames (CMD_OK). */
+    /* STAND_UP and SIT_DOWN remain unknown (CMD_NO_FRAME). */
+    CHECK("GO_FORWARD", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len), CMD_OK);
     CHECK("STAND_UP", command_dispatch("STAND_UP", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
     CHECK("SIT_DOWN", command_dispatch("SIT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("HEAD_PAN_LEFT", command_dispatch("HEAD_PAN_LEFT", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("HEAD_PAN_RIGHT", command_dispatch("HEAD_PAN_RIGHT", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("HEAD_TILT_UP", command_dispatch("HEAD_TILT_UP", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("HEAD_TILT_DOWN", command_dispatch("HEAD_TILT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("ARM_MOVE", command_dispatch("ARM_MOVE", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("HEAD_PAN_LEFT", command_dispatch("HEAD_PAN_LEFT", buf, CMD_MAX_FRAME, &len), CMD_OK);
+    CHECK("HEAD_PAN_RIGHT", command_dispatch("HEAD_PAN_RIGHT", buf, CMD_MAX_FRAME, &len), CMD_OK);
+    CHECK("HEAD_TILT_UP", command_dispatch("HEAD_TILT_UP", buf, CMD_MAX_FRAME, &len), CMD_OK);
+    CHECK("HEAD_TILT_DOWN", command_dispatch("HEAD_TILT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_OK);
+    CHECK("ARM_MOVE", command_dispatch("ARM_MOVE", buf, CMD_MAX_FRAME, &len), CMD_OK);
+
+    /* Verify filled frame bytes. */
+    command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len);
+    CHECK("GO_FORWARD len", len, 3);
+    CHECK("GO_FORWARD byte0", buf[0], 0x13);
+    CHECK("GO_FORWARD byte1", buf[1], 0x41);
+    CHECK("GO_FORWARD byte2", buf[2], 0x01);
+
+    command_dispatch("HEAD_PAN_LEFT", buf, CMD_MAX_FRAME, &len);
+    CHECK("HEAD_PAN_LEFT len", len, 3);
+    CHECK("HEAD_PAN_LEFT byte0", buf[0], 0x13);
+    CHECK("HEAD_PAN_LEFT byte1", buf[1], 0x24);
+    CHECK("HEAD_PAN_LEFT byte2", buf[2], 0x01);
+
+    command_dispatch("HEAD_PAN_RIGHT", buf, CMD_MAX_FRAME, &len);
+    CHECK("HEAD_PAN_RIGHT len", len, 3);
+    CHECK("HEAD_PAN_RIGHT byte0", buf[0], 0x13);
+    CHECK("HEAD_PAN_RIGHT byte1", buf[1], 0x23);
+    CHECK("HEAD_PAN_RIGHT byte2", buf[2], 0x01);
+
+    command_dispatch("HEAD_TILT_UP", buf, CMD_MAX_FRAME, &len);
+    CHECK("HEAD_TILT_UP len", len, 3);
+    CHECK("HEAD_TILT_UP byte0", buf[0], 0x13);
+    CHECK("HEAD_TILT_UP byte1", buf[1], 0x21);
+    CHECK("HEAD_TILT_UP byte2", buf[2], 0x01);
+
+    command_dispatch("HEAD_TILT_DOWN", buf, CMD_MAX_FRAME, &len);
+    CHECK("HEAD_TILT_DOWN len", len, 3);
+    CHECK("HEAD_TILT_DOWN byte0", buf[0], 0x13);
+    CHECK("HEAD_TILT_DOWN byte1", buf[1], 0x22);
+    CHECK("HEAD_TILT_DOWN byte2", buf[2], 0x01);
+
+    command_dispatch("ARM_MOVE", buf, CMD_MAX_FRAME, &len);
+    CHECK("ARM_MOVE len", len, 3);
+    CHECK("ARM_MOVE byte0", buf[0], 0x13);
+    CHECK("ARM_MOVE byte1", buf[1], 0x81);
+    CHECK("ARM_MOVE byte2", buf[2], 0x01);
 
     /* Unknown command is refused. */
     CHECK("unknown cmd", command_dispatch("NONEXISTENT", buf, CMD_MAX_FRAME, &len), CMD_UNKNOWN);

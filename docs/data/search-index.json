@@ -1802,7 +1802,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 121 | | Sections in the search index | 998 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2005 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 122 | | Sections in the search index | 1007 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2006 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3513,6 +3513,14 @@
   },
   {
     "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/command-codes.md",
+    "text": "- line 27: 39,439 bytes — byte count of a held file - line 27: 32,095 bytes — byte count of a held file - line 42: 19 — table row number (first cell only) - line 43: 18 — table row number (first cell only) - line 43: 2 bytes — byte count of a held file - line 44: 17 — table row number (first cell only) - line 44: 3 bytes — byte count of a held file - line 46: 3 bytes — byte count of a held file - line 56: 3 bytes — byte count of a held file - line 94: 01 — prose digits (URL only)",
+    "anchor": "docsresearchcommand-codesmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
     "title": "docs/research/consistency.md",
     "text": "- line 217: 303 — HTTP status code - line 218: 314 — HTTP status code - line 219: Rev. 1.9 — version number - line 219: 404 — HTTP status code - line 219: 317 — HTTP status code - line 219: 20170807105027 — hash fragment - line 310: Rev. 1.9 — version number - line 310: 404 — HTTP status code - line 310: 20170807105027 — hash fragment - line 311: Rev. 1.9 — version number - line 311: 404 — HTTP status code - line 311: 20170807105027 — hash fragment - line 322: Rev. 1.9 — version number - line 322: 404 — HTTP status code - line 322: 20170807105027 — hash fragment - line 323: Rev. 1.9 — version number - line 323: 404 — HTTP status code - line 323: 20170807105027 — hash fragment - line 349: a0b8464 — hash fragment - line 350: a0b8464 — hash fragment - line 351: a0b8464 — hash fragment - line 352: a0b8464 — hash fragment - line 353: a0b8464 — hash fragment - line 354: a0b8464 — hash fragment - line 377: 200 — HTTP status code - line 378: 200 — HTTP status code - line 379: 200 — HTTP status code - line 380: 200 — HTTP status code - line 381: 200 — HTTP status code - line 382: 404 — HTTP status code - line 383: 200 — HTTP status code - line 384: 200 — HTTP status code - line 385: 200 — HTTP status code - line 386: 200 — HTTP status code - line 387: 200 — HTTP status code - line 428: 065bb4a5bf8c — hash fragment - line 442: Rev. 8 — version number - line 475: bcca518 — hash fragment - line 476: a82d85e — hash fragment - line 477: a82d85e — hash fragment - line 478: a82d85e — hash fragment - line 479: a82d85e — hash fragment - line 480: a82d85e — hash fragment - line 481: a82d85e — hash fragment - line 482: a82d85e — hash fragment - line 483: a82d85e — hash fragment - line 610: Rev. 1.9 — version number - line 610: 404 — HTTP status code - line 610: 20170807105027 — hash fragment - line 611: Rev. 1.9 — version number - line 611: 404 — HTTP status code - line 611: 20170807105027 — hash fragment - line 613: Rev. 1.9 — version number - line 613: 404 — HTTP status code - line 613: 20170807105027 — hash fragment - line 614: 303 — HTTP status code - line 616: Rev. 1.9 — version number - line 616: 404 — HTTP status code - line 616: 20170807105027 — hash fragment",
     "anchor": "docsresearchconsistencymd",
@@ -4384,6 +4392,70 @@
     "page_title": "Coherence audit"
   },
   {
+    "page": "research/command-codes.html",
+    "title": "Command codes",
+    "text": "Measures on this page: 0 with source (fonte), 3 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page records what the two reachable, free external sources say about command bytes on the wire for the i-Droid 01 robot. It keeps our own vocabulary separate from the source's vocabulary: source terms are quoted and our terms are given beside them. Facts and short quotations only. No source code was copied into this repository. The protocol ZIP contains HTML documents (not code). The Palingenesis GitHub repository is licensed GPL-3.0 and contains compiled binaries only; no source code was read from it and no code was copied.",
+    "anchor": "command-codes",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "1. Sources examined",
+    "text": "| Source | URL | File read | What it is | |--------|-----|-----------|------------| | Protocol ZIP | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip | i2c-protocol.html (39,439 bytes) and bluetooth-protocol.html (32,095 bytes) | Two HTML documents from the CD3 manuals section. Copyright RoboTech srl. | | Palingenesis repo | https://github.com/Palingenesis/I-Droid-01 | Repository tree (API) | Compiled binaries only: Android_Application/Tims_Android_IDroid01_Controller.apk (about 10.3 MB) and a ClickOnce Windows application under PC_Aplication/. No source code in the tree. GPL-3.0 licence. | The protocol ZIP was downloaded to a temporary location, read, and not stored in this repository. The Palingenesis repository was browsed via the GitHub API. No files from either source were copied into this repository.",
+    "anchor": "1-sources-examined",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "2. Protocol format (from bluetooth-protocol.html)",
+    "text": "The robot communicates over Bluetooth using typed chunks. Each chunk starts with a ChunkType byte. The relevant types for command frames: | ChunkType (decimal) | Source name | Our name | Purpose | |---------------------|-------------|----------|---------| | 19 | InternalWrite1 | Write 1 byte to a module register | Write one byte | | 18 | InternalWrite2 | Write 2 bytes | Write two bytes | | 17 | InternalWrite3 | Write 3 bytes senza fonte | Write three bytes | For InternalWrite1 (ChunkType 19), the frame is 3 bytes: - Byte 0: ChunkType = 19. - Byte 1: bits 0-4 = RegisterIndex (0-31), bits 5-7 = InternalAddress (module). InternalAddress: 0 = Brain, 1 = Head, 2 = Base, 3 = Voice/Motherboard, 4 = Arms, 5 = Hand, 6 = URC. - Byte 2: RegisterValue1 (0-255). The source states: \"l'accesso è limitato ai primi 32 registri con lunghezze di 1, 2 o 3 byte senza fonte senza fonte\" (access is limited to the first 32 registers with lengths of 1, 2, or 3 bytes senza fonte).",
+    "anchor": "2-protocol-format-from-bluetooth-protocolhtml",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "3. Module register map (from i2c-protocol.html)",
+    "text": "The I2C protocol document defines registers for each module. The relevant ones for our eight commands: | Source module name | InternalAddress | Source register name | Register index | Source values | |-------------------|-----------------|---------------------|----------------|---------------| | Head | 1 | PAN_REG_LEFT | 4 | 1-12 (relative positions, tacche) | | Head | 1 | PAN_REG_RIGHT | 3 | 1-12 (relative positions, tacche) | | Head | 1 | TILT_REG_UP | 1 | 1-4 (relative positions, tacche) | | Head | 1 | TILT_REG_DOWN | 2 | 1-4 (relative positions, tacche) | | Base | 2 | FWD_REG | 1 | 0x00=stop, 0x01=slow, 0x02=fast, 0x11=slow 50cm, 0x12=fast 50cm, 0x21-0x24=PID, 0x41-0x44=no PID | | Arms | 4 | LEFT_ARM_REG | 1 | bits 2-0: command 0-4 (0=stop, 1=raise, 2=raise to end, 3=lower, 4=lower to end); bits 6-3: displacement 0-15 | | Arms | 4 | RIGHT_ARM_REG | 2 | Same as LEFT_ARM_REG |",
+    "anchor": "3-module-register-map-from-i2c-protocolhtml",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "4. Command table",
+    "text": "Our eight commands from firmware/commands.c. For each: our command name, the source terms it maps to, the frame bytes the source gives, and our confidence. | Our command | Source module and register | Frame bytes (hex) | Source | Confidence | |-------------|--------------------------|-------------------|--------|------------| | GO_FORWARD | Base, FWD_REG (reg 1), value 0x01 (slow) | 13 41 01 | bluetooth-protocol.html (chunk format) + i2c-protocol.html (FWD_REG values) | Medium. The chunk format and register index come from the source. The value 0x01 (slow forward) is our choice from the documented range. | | STAND_UP | No single register. Whole-body action (arms + base). | (none) | Not in either source. | None. Stays empty. | | SIT_DOWN | No single register. Whole-body action. | (none) | Not in either source. | None. Stays empty. | | HEAD_PAN_LEFT | Head, PAN_REG_LEFT (reg 4), value 1 | 13 24 01 | bluetooth-protocol.html + i2c-protocol.html (PAN_REG_LEFT) | Medium. Register and module from source. Value 1 (one position left) is our choice from the documented range 1-12. | | HEAD_PAN_RIGHT | Head, PAN_REG_RIGHT (reg 3), value 1 | 13 23 01 | bluetooth-protocol.html + i2c-protocol.html (PAN_REG_RIGHT) | Medium. Same as above. | | HEAD_TILT_UP | Head, TILT_REG_UP (reg 1), value 1 | 13 21 01 | bluetooth-protocol.html + i2c-protocol.html (TILT_REG_UP) | Medium. Register and module from source. Value 1 (one position up) is our choice from the documented range 1-4. | | HEAD_TILT_DOWN | Head, TILT_REG_DOWN (reg 2), value 1 | 13 22 01 | bluetooth-protocol.html + i2c-protocol.html (TILT_REG_DOWN) | Medium. Same as above. | | ARM_MOVE | Arms, LEFT_ARM_REG (reg 1), value 0x01 (raise, no displacement) | 13 81 01 | bluetooth-protocol.html + i2c-protocol.html (LEFT_ARM_REG) | Low. Register and module from source. Value 0x01 means command 1 (raise) with displacement 0. Which arm and which movement is our interpretation. | Frame bytes: byte 0 = 19 (InternalWrite1), byte 1 = (InternalAddress << 5) | RegisterIndex, byte 2 = RegisterValue1.",
+    "anchor": "4-command-table",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "5. Palingenesis repository findings",
+    "text": "The repository at https://github.com/Palingenesis/I-Droid-01 contains only compiled binaries. No source code is present in the tree. The repository reports no primary language. The tree contains: - Android_Application/Tims_Android_IDroid01_Controller.apk (about 10.3 MB) - PC_Aplication/setup.exe and .deploy/.manifest files (ClickOnce) - README.md and LICENSE (GPL-3.0) No command byte tables, packet structures, or protocol details could be extracted from this source. The binaries would need to be decompiled to extract further information, which is outside the scope of this document.",
+    "anchor": "5-palingenesis-repository-findings",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "6. Implications for firmware/commands.c",
+    "text": "Six of the eight empty frames can now be filled: - GO_FORWARD: filled with 13 41 01 (Base, FWD_REG, slow forward). - HEAD_PAN_LEFT: filled with 13 24 01 (Head, PAN_REG_LEFT, 1 position). - HEAD_PAN_RIGHT: filled with 13 23 01 (Head, PAN_REG_RIGHT, 1 position). - HEAD_TILT_UP: filled with 13 21 01 (Head, TILT_REG_UP, 1 position). - HEAD_TILT_DOWN: filled with 13 22 01 (Head, TILT_REG_DOWN, 1 position). - ARM_MOVE: filled with 13 81 01 (Arms, LEFT_ARM_REG, raise, no displacement). Two frames stay empty because neither source gives a single register write for these whole-body actions: - STAND_UP: no register mapping in either source. - SIT_DOWN: no register mapping in either source. The filled frames use value 1 (or 0x01) as a representative from the documented range. The source gives the range, not a specific \"command\" value. Our choice of the smallest movement is documented here. The frame format (InternalWrite1, ChunkType 19) comes from bluetooth-protocol.html. The module addresses and register indices come from i2c-protocol.html. The specific movement values are our choices from the documented ranges.",
+    "anchor": "6-implications-for-firmwarecommandsc",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
+    "page": "research/command-codes.html",
+    "title": "7. What we still do not know",
+    "text": "- The source gives value ranges, not specific \"command\" values. We chose 1. - STAND_UP and SIT_DOWN have no register mapping in either source. - The Palingenesis repository contains only binaries; decompilation may reveal more, but that is outside the scope of this document. - The archived i-droid01.com forum (Wayback Machine) has not been searched yet. It may contain additional command mappings.",
+    "anchor": "7-what-we-still-do-not-know",
+    "area": "ricerca",
+    "page_title": "Command codes"
+  },
+  {
     "page": "research/components.html",
     "title": "Components",
     "text": "Measures on this page: 0 with source (fonte), 2 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page lists components we could identify from RoboTech's lecture material [2][3]. It is not a complete bill of materials; the fascicoli themselves are the authoritative source for parts [6][10][11][12][13].",
@@ -4442,7 +4514,7 @@
   {
     "page": "research/consistency.html",
     "title": "Consistency check",
-    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 583. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
+    "text": "Last updated: 2026-12-13. This page is generated by tools/check_consistency.py. It extracts facts that appear in more than one place in the corpus, compares their values, and reports every difference. No fact is invented here; each entry is read from the repository's own pages and data files. Fact families compared: 9. Occurrences scanned: 584. Families compared: - Battery cell size - Fascicoli hosted vs total - Component rows in the bill of materials - Hand-tool rows in the bill of materials - Measures in the measurement plan - Bus voltages - Microphone count - Electronic module count - Datasheet availability Unexplained contradictions: 0. No unexplained contradiction was found among the facts compared.",
     "anchor": "consistency-check",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -4490,7 +4562,7 @@
   {
     "page": "research/consistency.html",
     "title": "Fact families compared",
-    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 513 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 6 |",
+    "text": "| Family | Pattern | Occurrences | | --- | --- | --- | | Battery cell size | 8 (?:AA|AAA) cells | 27 | | Fascicoli hosted vs total | \\d+ (?:of )?\\d+ fascicoli | 1 | | Component rows in the bill of materials | \\d+ component rows | 3 | | Hand-tool rows in the bill of materials | \\d+ hand-tool rows | 2 | | Measures in the measurement plan | \\d+ measures | 13 | | Bus voltages | (?:7\\.5|4\\.5|3(?:\\.0)?|3\\.3|5|1\\.5|1\\.98|6|10|12|30|230) ?V\\b | 513 | | Microphone count | 4 microphones | 18 | | Electronic module count | 7 (?:electronic )?modules | 0 | | Datasheet availability | (?:10|3) (?:with public datasheets|without) | 7 |",
     "anchor": "fact-families-compared",
     "area": "ricerca",
     "page_title": "Consistency check"
@@ -6578,7 +6650,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page, the firmware status page, and the external leads page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page, the firmware status page, the external leads page, and the command codes page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -7562,7 +7634,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 121. - Sections in the client-side search index: 998. - Internal relative links checked: 2005; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 117. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 122. - Sections in the client-side search index: 1007. - Internal relative links checked: 2006; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 120. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
