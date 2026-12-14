@@ -171,34 +171,4 @@ int flash_erase_page(unsigned int address) {
     return FLASH_OK;
 }
 
-int flash_erase_mass(void) {
-    /* Protection: mass erase is not blocked by FLBPR for the whole array,
-     * but the mask option register and vectors are always protected until
-     * mass erase. (p. 45) */
-
-    /* Step 1: Set both ERASE and MASS bits (p. 44, step 1) */
-    write_flcr(FLCR_ERASE | FLCR_MASS);
-
-    /* Step 2: Write any data to any FLASH location (p. 44, step 2) */
-    write_flash(FLASH_START, 0x00);
-
-    /* Step 3: Wait tnvs (5 us) */
-
-    /* Step 4: Set HVEN bit (p. 44, step 4) */
-    write_flcr(FLCR_ERASE | FLCR_MASS | FLCR_HVEN);
-
-    /* Step 5: Wait tme (200 ms) */
-
-    /* Step 6: Clear ERASE bit (p. 44, step 6) */
-    write_flcr(FLCR_MASS | FLCR_HVEN);
-
-    /* Step 7: Wait tnvh1 (100 us) */
-
-    /* Step 8: Clear HVEN bit (p. 44, step 8) */
-    write_flcr(0x00);
-
-    /* Step 9: Wait trcv (1 us) */
-
-    return FLASH_OK;
-}
 
