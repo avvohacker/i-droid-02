@@ -38,23 +38,7 @@ int boot_step_order(int index) {
     return step_order[index];
 }
 
-int boot_step_fail_code(int step) {
-    switch (step) {
-        case BOOT_STEP_RAM:        return BOOT_FAIL_RAM;
-        case BOOT_STEP_FLASH_PROT: return BOOT_FAIL_FLASH_PROT;
-        case BOOT_STEP_SERIAL:     return BOOT_FAIL_SERIAL;
-        case BOOT_STEP_HEARTBEAT:  return BOOT_FAIL_HEARTBEAT;
-        default:                   return 0;
-    }
-}
 
-int boot_step_skip_code(int step) {
-    switch (step) {
-        case BOOT_STEP_SERIAL:     return BOOT_SKIP_SERIAL;
-        case BOOT_STEP_HEARTBEAT:  return BOOT_SKIP_HEARTBEAT;
-        default:                   return 0;
-    }
-}
 
 /* Blink pattern for a failure code N (1-4):
  * N pairs of (on 200ms, off 200ms), then (off 1000ms) pause.

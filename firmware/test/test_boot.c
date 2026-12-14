@@ -26,17 +26,8 @@ int main(void) {
     CHECK("step negative", boot_step_order(-1), -1);
 
     /* Failure codes for each step */
-    CHECK("fail code RAM", boot_step_fail_code(BOOT_STEP_RAM), BOOT_FAIL_RAM);
-    CHECK("fail code flash", boot_step_fail_code(BOOT_STEP_FLASH_PROT), BOOT_FAIL_FLASH_PROT);
-    CHECK("fail code serial", boot_step_fail_code(BOOT_STEP_SERIAL), BOOT_FAIL_SERIAL);
-    CHECK("fail code heartbeat", boot_step_fail_code(BOOT_STEP_HEARTBEAT), BOOT_FAIL_HEARTBEAT);
-    CHECK("fail code invalid", boot_step_fail_code(99), 0);
 
     /* Skip codes */
-    CHECK("skip code serial", boot_step_skip_code(BOOT_STEP_SERIAL), BOOT_SKIP_SERIAL);
-    CHECK("skip code heartbeat", boot_step_skip_code(BOOT_STEP_HEARTBEAT), BOOT_SKIP_HEARTBEAT);
-    CHECK("skip code RAM", boot_step_skip_code(BOOT_STEP_RAM), 0);
-    CHECK("skip code flash", boot_step_skip_code(BOOT_STEP_FLASH_PROT), 0);
 
     /* Blink pattern for code 1: on, off, pause = 3 entries */
     CHECK("blink len 1", boot_blink_len(1), 3);
