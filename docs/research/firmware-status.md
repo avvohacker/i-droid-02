@@ -58,8 +58,10 @@ robot commands, not in the chunk format itself:
   mapping from `i2c-protocol.html` (documented) but the specific register
   indices for movement commands are our mapping from `i2c-protocol.html`
   register names (**guess** for which register does what).
-- STAND_UP and SIT_DOWN have no register mapping in any held document
-  (**unknown**, not a guess).
+- STAND_UP and SIT_DOWN now map to Base `BASE_REG` (register 9), values
+  4 and 8. The register and values come from `i2c-protocol.html`; the
+  mapping to stand up / sit down is our reading of the protocol,
+  corroborated by the PC Control guide. See [command reference](command-reference.html).
 
 ## 1. Files in `firmware/`
 
@@ -76,7 +78,7 @@ MC68HC908AP8.
 | `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC module). Register addresses from datasheet pp. 229, 241. | Arithmetic only (divider calculation in test_dividers) | never |
 | `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
-| `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, 6 of 8 frames filled from protocol documents. | Yes (test_commands) | never |
+| `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all 8 frames filled from protocol documents. | Yes (test_commands) | never |
 | `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). | Yes (test_chunk) | never |
 | `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. | Yes (test_sniffer, ring buffer and formatting logic) | never |
 | `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. | Yes (test_console, parser and refusal logic) | never |
@@ -94,7 +96,7 @@ MC68HC908AP8.
 | Suite | Assertions | What it proves | What it cannot prove |
 |-------|-----------|----------------|---------------------|
 | test_dividers | 20 | I2C and SCI divider arithmetic; timer modulo for a target frequency. | That the I2C or SCI hardware produces the correct clock on a real chip. |
-| test_commands | 19 | Command dispatch returns refusal for unknown commands and for commands with undocumented frames; no undocumented frame is sent. | That any command works on the real robot bus. |
+| test_commands | 19 | Command dispatch returns refusal for unknown commands; no undocumented frame is sent. | That any command works on the real robot bus. |
 | test_chunk | 30+ | Chunk encode/decode round-trips all 30 chunk types; malformed frames (too short, unknown type, bad address, bad register) are rejected. | That chunks travel correctly over a real Bluetooth link. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
 | test_console | 28 | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code. | That serial I/O or peripheral access works on real hardware. |
@@ -128,7 +130,7 @@ Both builds are far inside both limits.
 | SCI baud rate divider (SCP/SCR) | `firmware/sci.c` line 41 (placeholder 0x02) | Datasheet p. 155, or measurement |
 | ADC channel for LM35 temperature sensor | `firmware/adc.h` line 8, `firmware/adc.c` line 4 | fascicolo 14, p. 13, or hardware inspection |
 | ADC clock divider for 8 MHz bus clock | `firmware/adc.h` line 10, `firmware/adc.c` line 5 | Datasheet p. 248 |
-| (no open items for command frame bytes) | All 8 commands now have documented frames from i2c-protocol.html + bluetooth-protocol.html + PC Control guide. | n/a |
+| (no open items for command frame bytes) | All 8 commands now have documented frames from i2c-protocol.html + bluetooth-protocol.html + PC Control guide. See [command reference](command-reference.html). | n/a |
 | Erase via monitor mode (ERARNGE invocation) | `firmware/tools/monitor.md` line 54 | Datasheet pp. 115-130 |
 | Security byte values at $FFF6-$FFFD | `firmware/tools/monitor.md` line 56 | User-defined; read from existing firmware |
 | Flash programming via WRITE (timing handled by monitor ROM?) | `docs/research/flash-programming.md` | Datasheet pp. 115, 121-122 |
@@ -145,8 +147,8 @@ table, the flash programming sequences, and the scheduler logic in source form.
 They could use the flash tool in dry-run mode to parse an HEX file and check
 serial communication with a fake or real adapter. They could not run any of
 this on a real MC68HC908AP8, because no firmware in this repository has ever
-executed on hardware. They could not send a command to the robot, because all
-command frame bytes are unknown. They could not verify that the I2C master,
+executed on hardware. They could not send a command to the robot and confirm it works,
+because no frame in the command table has been tested on real hardware. They could not verify that the I2C master,
 the ADC, the serial port, or the flash programming sequences work on the chip,
 because those have never been exercised outside a PC. They could not erase or
 program flash through the monitor tool with confidence, because the erase

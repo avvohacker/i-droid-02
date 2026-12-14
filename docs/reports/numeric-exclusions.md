@@ -358,19 +358,19 @@ A reader can audit every exclusion here.
 
 - line 24: `2 bytes` — byte count of a held file
 - line 41: `2 bytes` — byte count of a held file
-- line 73: `8192 bytes` — byte count of a held file
-- line 73: `1024 bytes` — byte count of a held file
-- line 110: `v05.50.4` — version number
-- line 115: `3477 bytes` — byte count of a held file
-- line 115: `4715 bytes` — byte count of a held file
-- line 115: `159 bytes` — byte count of a held file
-- line 115: `865 bytes` — byte count of a held file
-- line 116: `4707 bytes` — byte count of a held file
-- line 116: `3485 bytes` — byte count of a held file
-- line 116: `468 bytes` — byte count of a held file
-- line 116: `556 bytes` — byte count of a held file
-- line 118: `8192 bytes` — byte count of a held file
-- line 118: `1024 bytes` — byte count of a held file
+- line 75: `8192 bytes` — byte count of a held file
+- line 75: `1024 bytes` — byte count of a held file
+- line 112: `v05.50.4` — version number
+- line 117: `3477 bytes` — byte count of a held file
+- line 117: `4715 bytes` — byte count of a held file
+- line 117: `159 bytes` — byte count of a held file
+- line 117: `865 bytes` — byte count of a held file
+- line 118: `4707 bytes` — byte count of a held file
+- line 118: `3485 bytes` — byte count of a held file
+- line 118: `468 bytes` — byte count of a held file
+- line 118: `556 bytes` — byte count of a held file
+- line 120: `8192 bytes` — byte count of a held file
+- line 120: `1024 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
 
