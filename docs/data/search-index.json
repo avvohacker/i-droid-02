@@ -1818,7 +1818,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 124 | | Sections in the search index | 1031 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2015 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 125 | | Sections in the search index | 1039 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 2021 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -5480,6 +5480,14 @@
     "page_title": "Firmware status"
   },
   {
+    "page": "research/firmware-status.html",
+    "title": "Related pages",
+    "text": "- Protocol specification — proof level for every protocol element.",
+    "anchor": "related-pages",
+    "area": "ricerca",
+    "page_title": "Firmware status"
+  },
+  {
     "page": "research/flash-programming.html",
     "title": "Flash Programming — MC68HC908AP8",
     "text": "Measures on this page: 0 with source (fonte), 14 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Source: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as sources/mc68hc908ap64.pdf. All values carry a page number in that document.",
@@ -6842,7 +6850,7 @@
   {
     "page": "research/overview.html",
     "title": "Form factor and capabilities",
-    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page, the firmware status page, the external leads page, and the command codes page, and the command reference page, and the Bluetooth chunks page.",
+    "text": "- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold. - 8 actuated degrees of freedom (DOF): 2 base (wheels), 1 trunk (hip), 2 arms fonte (shoulders), 2 head (pan/tilt), 1 hand [2][3]. - 4 non-actuated joints [2]. - 7 encoders [2]. - 4 microphones senza fonte (sound detection and speech recognition) [2][3]. - 1 CMOS camera [2][3]. - 1 touch sensor [2][3]. - 3 ultrasonic sensors [2][3]. - 2 IR sensors (20-60 cm senza fonte range) [2][3]. - 1 temperature sensor [2][3]. - 24 LEDs [2][3]. - 1 universal remote controller [2][3]. - LCD display, 2 rows by 16 columns [2][3]. - 84 speaker-independent voice commands, 1 speaker-dependent biometric password [2][3]. - 220 preloaded phrases and sounds [2][3]. - Up to 10 recordable messages of 16 seconds fonte each [2][3]. - Batteries: 8 cells fonte (level L1 says AA, level L2 says AAA; the disagreement is resolved in favour of AA by direct owner observation, L0, source [24]; level L2's value is retained as RoboTech's data), 1.5 V fonte each (4.5 V fonte electronics, 7.5 V fonte motors), about 4 hours autonomy [2] p.5 [24]. See also the citation audit, the held-texts inventory and the scan harvest of the hardware pages, and the outside-sources report and the numeric-exclusions report and the numeric-campaign-close report and the hardware-interfaces page and the firmware-basis page and the measurement-protocol page and the RSC-4128 protocol page and the firmware architecture page and the firmware roadmap page and the flash programming page, the firmware status page, the external leads page, and the command codes page, and the command reference page, and the Bluetooth chunks page, and the protocol specification page.",
     "anchor": "form-factor-and-capabilities",
     "area": "ricerca",
     "page_title": "Overview"
@@ -6854,6 +6862,62 @@
     "anchor": "what-we-do-not-know-yet",
     "area": "ricerca",
     "page_title": "Overview"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Protocol specification",
+    "text": "Documented rows: 18 Inferred rows: 8 Never tested rows: 1 This page describes the protocol as we know it today. Every row carries a proof level: documentato (a producer or document prints it), inferito (we deduce it from indirect sources), or mai provato (nobody has seen it work on a robot). Every row also carries its source. No frame in this page has been sent to a physical i-Droid 01. The simulator and the control tool have only run on a PC.",
+    "anchor": "protocol-specification",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Frame form",
+    "text": "| Element | Description | Proof level | Source | |---------|-------------|-------------|--------| | Frame form | InternalWrite1 chunk, 3 bytes: [19, (InternalAddress << 5) \\| RegisterIndex, RegisterValue] | documentato | bluetooth-protocol.html [fonte] | | Chunk type | 0x13 (19), InternalWrite1 | documentato | bluetooth-protocol.html [fonte] | | Second byte | (InternalAddress << 5) \\| RegisterIndex | documentato | bluetooth-protocol.html [fonte] |",
+    "anchor": "frame-form",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Internal addresses",
+    "text": "| Value | Module | Proof level | Source | |-------|--------|-------------|--------| | 0 | Brain | documentato | bluetooth-protocol.html [fonte] | | 1 | Head | documentato | bluetooth-protocol.html [fonte] | | 2 | Base | documentato | bluetooth-protocol.html [fonte] | | 3 | Voice/Motherboard | documentato | bluetooth-protocol.html [fonte] | | 4 | Arms | documentato | bluetooth-protocol.html [fonte] | | 5 | Hand | documentato | bluetooth-protocol.html [fonte] | | 6 | URC | documentato | bluetooth-protocol.html [fonte] |",
+    "anchor": "internal-addresses",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Known registers",
+    "text": "| Register | Internal address | Index | Values | Proof level | Source | |----------|------------------|-------|--------|-------------|--------| | PAN_REG_LEFT | 1 (Head) | 4 | 1-12 (relative positions) | documentato | i2c-protocol.html [fonte] | | PAN_REG_RIGHT | 1 (Head) | 3 | 1-12 (relative positions) | documentato | i2c-protocol.html [fonte] | | TILT_REG_UP | 1 (Head) | 1 | 1-4 (relative positions) | documentato | i2c-protocol.html [fonte] | | TILT_REG_DOWN | 1 (Head) | 2 | 1-4 (relative positions) | documentato | i2c-protocol.html [fonte] | | FWD_REG | 2 (Base) | 1 | 0x00=stop, 0x01=slow, 0x02=fast, 0x11=slow 50 cm, 0x12=fast 50 cm, 0x21-0x24=PID, 0x41-0x44=no PID | documentato | i2c-protocol.html [fonte] | | BASE_REG | 2 (Base) | 9 | 4 = Alza (raise), 8 = Abbassa (lower); read-back flags documented | documentato | i2c-protocol.html [fonte] | | LEFT_ARM_REG | 4 (Arms) | 1 | bits 2-0 command 0-4, bits 6-3 displacement 0-15 | documentato | i2c-protocol.html [fonte] | | RIGHT_ARM_REG | 4 (Arms) | 2 | Same as LEFT_ARM_REG | documentato | i2c-protocol.html [fonte] |",
+    "anchor": "known-registers",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Commands",
+    "text": "| Command | Bytes (hex) | Proof level | Source | |---------|-------------|-------------|--------| | GO_FORWARD | 13 41 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (FWD_REG) [fonte] | | STAND_UP | 13 49 04 | inferito | i2c-protocol.html (BASE_REG) + bluetooth-protocol.html + PC Control guide (key 8) [fonte] | | SIT_DOWN | 13 49 08 | inferito | i2c-protocol.html (BASE_REG) + bluetooth-protocol.html + PC Control guide (key 2) [fonte] | | HEAD_PAN_LEFT | 13 24 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (PAN_REG_LEFT) [fonte] | | HEAD_PAN_RIGHT | 13 23 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (PAN_REG_RIGHT) [fonte] | | HEAD_TILT_UP | 13 21 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (TILT_REG_UP) [fonte] | | HEAD_TILT_DOWN | 13 22 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (TILT_REG_DOWN) [fonte] | | ARM_MOVE | 13 81 01 | inferito | bluetooth-protocol.html + i2c-protocol.html (LEFT_ARM_REG) [fonte] |",
+    "anchor": "commands",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Execution on a real robot",
+    "text": "| Element | Description | Proof level | Source | |---------|-------------|-------------|--------| | Any frame above | Sent to and observed on a physical i-Droid 01 | mai provato | docs/research/firmware-status.md [fonte] |",
+    "anchor": "execution-on-a-real-robot",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Related pages",
+    "text": "- Command reference — quick reference for the eight commands. - Command codes — full research notes and citations. - Bluetooth chunks — all 30 chunk types. - Firmware status — what the firmware does and what is not trusted. Facts and short quotations only. No source code was copied. The protocol ZIP contains HTML documents, not code. The Palingenesis GitHub repository is licensed GPL-3.0 and contains compiled binaries only; no source code was read from it and no code was copied.",
+    "anchor": "related-pages",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
   },
   {
     "page": "research/reproducibility.html",
@@ -7826,7 +7890,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 124. - Sections in the client-side search index: 1031. - Internal relative links checked: 2015; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 124. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 125. - Sections in the client-side search index: 1039. - Internal relative links checked: 2021; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 124. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

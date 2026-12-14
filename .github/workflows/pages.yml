@@ -97,6 +97,9 @@ jobs:
       - name: Check ctl tool tests
         run: python3 -m unittest tools.test_ctl
 
+      - name: Check protocol docs
+        run: python3 tools/check_protocol_docs.py
+
       - name: Check footnotes against their sources
         run: python3 tools/check_footnotes.py --check
 

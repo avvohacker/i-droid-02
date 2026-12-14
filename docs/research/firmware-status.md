@@ -173,3 +173,7 @@ MMIIC module can receive without ACKing or clock stretching is not established
 from the held documents. In short: the code compiles, the tests pass, and the
 design is documented step by step, but every hardware interaction remains
 unverified.
+
+## Related pages
+
+- [Protocol specification](protocol-spec.html) — proof level for every protocol element.
