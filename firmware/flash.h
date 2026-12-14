@@ -31,8 +31,6 @@ int flash_erase_page(unsigned int address);
 
 /* Mass erase entire flash. Returns FLASH_OK or error code.
  * Sequence: p. 44, section 2.5.4. */
-int flash_erase_mass(void);
-
 /* Check if an address is within flash range. */
 int flash_in_range(unsigned int address);
 
