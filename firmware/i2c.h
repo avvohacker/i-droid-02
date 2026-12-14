@@ -26,8 +26,6 @@
  * Returns 0 if the rate cannot be reached exactly. */
 #ifndef TEST_BUILD
 void i2c_init(void);
-unsigned char i2c_write(unsigned char addr, const unsigned char *data, unsigned char len);
-unsigned char i2c_read(unsigned char addr, unsigned char *data, unsigned char len);
 #endif
 
 #endif
