@@ -39,8 +39,8 @@ int main(void) {
     CHECK("i2c 0Hz", i2c_divider_for_100khz(0UL), 0);
 
     /* SCI divider for 9600 baud (datasheet p. 155) */
-    /* 8 MHz: 8000000/9600 = 833.33 -> not integer */
-    CHECK("sci 8MHz", sci_divider_for_9600baud(8000000UL), 0);
+    /* 8 MHz: no exact divider; nearest is 832 (9615 baud, +0.16%). */
+    CHECK("sci 8MHz", sci_divider_for_9600baud(8000000UL), 832);
     /* 2.4576 MHz: 2457600/9600 = 256 -> valid (16*16*1) */
     CHECK("sci 2.4576MHz", sci_divider_for_9600baud(2457600UL), 256);
     /* 9.8304 MHz: 9830400/9600 = 1024 -> valid (16*16*4) */

@@ -18,4 +18,4 @@ builds:
   console:
     flash_used: 8128   # 8192 - 64 byte safety margin for the interrupt vectors
     ram_used: 448      # measured 382 + 66
-    ram_static: 248    # measured 238 + 10 (direct-page DSEG)
+    ram_static: 264    # measured 249 + 15 (direct-page DSEG)

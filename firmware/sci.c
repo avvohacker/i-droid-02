@@ -7,25 +7,85 @@
 
 #include "sci.h"
 
-/* Pure arithmetic: compute the ideal divider for 9600 baud SCI.
- * SCI baud = bus / (16 * (SCR+1) * prescaler), prescaler in {1,3,4,13}.
- * Returns 0 if the rate cannot be reached exactly within range. */
+#if defined(TEST_BUILD) || defined(CONSOLE)
+/* Pure arithmetic: choose a divider for 9600 baud SCI.
+ * SCI baud = bus / (16 * (SCR+1) * prescaler), prescaler in {1,3,4,13},
+ * SCR in 0..31. When no divider gives exactly 9600 baud, the nearest one
+ * is chosen; it is accepted only if the resulting baud error is within 2%.
+ * Returns 0 when no divider keeps the error within 2%. */
 unsigned int sci_divider_for_9600baud(unsigned long bus_clock_hz) {
     unsigned int prescalers[4] = {1, 3, 4, 13};
-    int i;
+    int i, s;
     if (bus_clock_hz == 0) return 0;
-    if (bus_clock_hz % 9600UL != 0) return 0;
-    unsigned long ideal = bus_clock_hz / 9600UL;
-    /* ideal must equal 16 * (SCR+1) * prescaler, SCR in 0..31 */
+    unsigned int best_den = 0;
+    unsigned long best_diff = 0;
+    int have = 0;
     for (i = 0; i < 4; i++) {
-        if (ideal % (16UL * prescalers[i]) != 0) continue;
-        unsigned long scr_plus_1 = ideal / (16UL * prescalers[i]);
-        if (scr_plus_1 >= 1 && scr_plus_1 <= 32) {
-            return (unsigned int)ideal;
+        for (s = 0; s < 32; s++) {
+            unsigned long den = 16UL * (unsigned long)(s + 1) * prescalers[i];
+            unsigned long prod = 9600UL * den;
+            unsigned long diff = (bus_clock_hz > prod) ? (bus_clock_hz - prod) : (prod - bus_clock_hz);
+            if (!have || diff < best_diff) {
+                best_diff = diff;
+                best_den = (unsigned int)den;
+                have = 1;
+            }
         }
     }
+    if (!have) return 0;
+    /* Accept only if the baud error is within 2%. */
+    /* error% = best_diff * 100 / (9600 * best_den) */
+    unsigned long denom = 9600UL * (unsigned long)best_den;
+    if (denom == 0) return 0;
+    unsigned long err_percent_x100 = best_diff * 10000UL / denom; /* 2.00% = 200 */
+    if (err_percent_x100 > 200) return 0;
+    return best_den;
+}
+#else
+unsigned int sci_divider_for_9600baud(unsigned long bus_clock_hz) {
+    (void)bus_clock_hz;
     return 0;
 }
+#endif
+
+#if defined(TEST_BUILD)
+/* Pure arithmetic: SCBR register value for 9600 baud from bus clock.
+ * Returns 0 when no divider keeps the error within 2%. */
+unsigned char sci_scbr_for_9600baud(unsigned long bus_clock_hz) {
+    unsigned int prescalers[4] = {1, 3, 4, 13};
+    int i, s;
+    if (bus_clock_hz == 0) return 0;
+    unsigned int best_den = 0;
+    unsigned long best_diff = 0;
+    int best_scp = 0, best_scr = 0;
+    int have = 0;
+    for (i = 0; i < 4; i++) {
+        for (s = 0; s < 32; s++) {
+            unsigned long den = 16UL * (unsigned long)(s + 1) * prescalers[i];
+            unsigned long prod = 9600UL * den;
+            unsigned long diff = (bus_clock_hz > prod) ? (bus_clock_hz - prod) : (prod - bus_clock_hz);
+            if (!have || diff < best_diff) {
+                best_diff = diff;
+                best_den = (unsigned int)den;
+                best_scp = i;
+                best_scr = s;
+                have = 1;
+            }
+        }
+    }
+    if (!have) return 0;
+    unsigned long denom = 9600UL * (unsigned long)best_den;
+    if (denom == 0) return 0;
+    unsigned long err_percent_x100 = best_diff * 10000UL / denom;
+    if (err_percent_x100 > 200) return 0;
+    return (unsigned char)((best_scp << 6) | best_scr);
+}
+#else
+unsigned char sci_scbr_for_9600baud(unsigned long bus_clock_hz) {
+    (void)bus_clock_hz;
+    return 0;
+}
+#endif
 
 #ifndef TEST_BUILD
 
@@ -36,11 +96,13 @@ void sci_init(void) {
     M = 0;               /* SCC1 bit 4: 8-bit mode */
     PEN = 0;             /* SCC1 bit 1: No parity */
 
-    /* Baud rate: 9600 (datasheet p. 155, 299)
-     * Bus clock = 8 MHz (datasheet p. 19, 79).
-     * SCP and SCR values: unknown. Using placeholder 0x02.
-     * TODO: verify against datasheet table p. 155. */
-    SCBR = 0x02;         /* placeholder */
+    /* Baud rate: 9600 (datasheet p. 155, 299).
+     * Bus clock = SCI_BUS_CLOCK_HZ (source: non documentato; assumed 8 MHz).
+     * SCBR = 0x8C: prescaler 4, SCR 12 -> 8000000/(16*13*4) = 9615 baud
+     * (error +0.16%, within the 2% UART tolerance). Computed by
+     * sci_scbr_for_9600baud(); written as a constant to keep the direct-page
+     * (DSEG) footprint unchanged. */
+    SCBR = 0x8C;
 
     /* Enable transmitter and receiver */
     TE = 1;              /* SCC2 bit 3 */

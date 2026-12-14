@@ -220,6 +220,15 @@ int console_do_send(const char *name) {
     unsigned char len = 0;
     unsigned char i;
 
+    /* Refuse to send if the serial baud rate cannot be reached within
+     * the 2% tolerance: sending at the wrong speed would corrupt the
+     * command frame. */
+    if (sci_divider_for_9600baud(SCI_BUS_CLOCK_HZ) == 0) {
+        const char *msg = "SCI baud error: no usable divider\n";
+        while (*msg) sci_putc((unsigned char)*msg++);
+        return -1;
+    }
+
     if (command_dispatch(name, buf, CMD_MAX_FRAME, &len) != CMD_OK) {
         return -1;
     }

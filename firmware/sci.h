@@ -20,9 +20,20 @@
 #include <mc68hc908apxx.h>
 #endif
 
+/* Bus clock used by the firmware. Source: not documented ("non documentato") in
+ * the available sources; 8 MHz is the maximum bus clock of the MC68HC908AP8
+ * (datasheet p. 19, 79) and is the value assumed by the existing code. The
+ * actual oscillator/crystal on the robot is not documented. */
+#define SCI_BUS_CLOCK_HZ 8000000UL
+
 /* Pure arithmetic: divider for 9600 baud SCI from bus clock.
- * Returns 0 if the rate cannot be reached exactly. */
+ * Returns the nearest valid divider when the baud error is within 2%;
+ * returns 0 when no divider keeps the error within 2%. */
 unsigned int sci_divider_for_9600baud(unsigned long bus_clock_hz);
+
+/* Pure arithmetic: SCBR register value for 9600 baud from bus clock.
+ * Returns 0 when no divider keeps the error within 2%. */
+unsigned char sci_scbr_for_9600baud(unsigned long bus_clock_hz);
 
 #ifndef TEST_BUILD
 void sci_init(void);
