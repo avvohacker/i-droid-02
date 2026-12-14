@@ -90,6 +90,7 @@ MC68HC908AP8.
 | `boot.h` / `boot.c` | Start-up self-test. 4 steps with numbered failure codes, blink pattern. | Yes (test_boot) | never |
 | `Makefile` | Build system. SDCC flags: `--code-loc 0x0860 --stack-loc 0x0460 --data-loc 0x0060`. | N/A | never |
 | `tools/flash.py` | Flash tool: Intel HEX to monitor records, 9600 baud 8N1, guarded erase. | Yes (test_flash.py, 30 tests with fake serial) | never |
+| `tools/ctl.py` | PC control tool: command name -> 3 frame bytes -> serial port at 9600 baud 8N1; reads response and reassembles frames with the rx state machine. `--list`, `--dry-run`, `--sim`. | Yes (test_ctl.py, 14 tests with fake serial) | never |
 | `tools/monitor.md` | Monitor command reference with page citations and "not documented" list. | N/A | never |
 | `tools/requirements.txt` | Dependency pin: pyserial 3.5. | N/A | never |
 
@@ -105,6 +106,7 @@ MC68HC908AP8.
 | test_roundtrip | 90 | Round-trip on the PC: name -> encoder bytes -> receive state machine one byte at a time -> same name, for all eight commands; two frames back to back in one buffer; stray byte between two frames. | That the same path works over a real bus and on the real robot. |
 | test_console | 28+ | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code; console send by name produces the exact three bytes for all eight robot commands on a fake SCI. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
+| test_ctl.py | 14 | ctl tool encodes commands to 3 bytes, rejects unknown names without writing, reassembles split responses; CLI dry-run/list/unknown. | That the tool works against a real robot or serial adapter. |
 | test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |
 | test_scheduler | 22 | Task runs once per period, 16-bit wraparound, overrun detection, zero-period refusal, timer modulo link. | Real-time behaviour on a physical chip. |
 | test_boot | 35 | Step order, failure codes, skip codes, blink pattern table for codes 1-4. | That the self-test detects real hardware faults. |
@@ -156,6 +158,10 @@ because no frame in the command table has been tested on real hardware.
 The PC simulator (firmware/tools/sim.c) applies encoded frames to the known
 registers in memory and prints the result; it has not been checked against a
 real robot.
+The control tool (tools/ctl.py) sends the eight commands by name over a
+serial port at 9600 baud and reassembles the response with the rx state
+machine; it can also run against the PC simulator with --sim. It has not
+been checked against a real robot.
 The console can now send the eight commands by name, but only the host-side
 test path has been exercised; the serial console has never run on the robot. They could not verify that the I2C master,
 the ADC, the serial port, or the flash programming sequences work on the chip,

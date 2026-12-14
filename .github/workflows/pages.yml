@@ -94,6 +94,9 @@ jobs:
       - name: Check source files verifier test
         run: python3 -m unittest tools.test_source_files
 
+      - name: Check ctl tool tests
+        run: python3 -m unittest tools.test_ctl
+
       - name: Check footnotes against their sources
         run: python3 tools/check_footnotes.py --check
 
@@ -240,7 +243,12 @@ jobs:
         run: cd firmware/test && make test
 
       - name: Check simulator builds
-        run: cd firmware/tools && gcc -DTEST_BUILD -I.. sim.c ../rx.c ../commands.c -o /tmp/sim && printf '13 41 01\n' | /tmp/sim
+        run: |
+          cd firmware/tools && gcc -DTEST_BUILD -I.. sim.c ../rx.c ../commands.c -o /tmp/sim && printf '13 41 01\n' | /tmp/sim
+          cd ../..
+          for c in GO_FORWARD STAND_UP SIT_DOWN HEAD_PAN_LEFT HEAD_PAN_RIGHT HEAD_TILT_UP HEAD_TILT_DOWN ARM_MOVE; do
+            python3 tools/ctl.py "$c" --sim || exit 1
+          done
 
   build:
     name: Build site

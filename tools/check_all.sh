@@ -164,6 +164,25 @@ if [[ $FAIL -eq 1 ]]; then
   exit 1
 fi
 
+# ---- SIM: exercise every command through the PC simulator ----
+echo
+echo "=== SIM: testing commands through the simulator ==="
+SIM_FAIL=0
+for cmd in GO_FORWARD STAND_UP SIT_DOWN HEAD_PAN_LEFT HEAD_PAN_RIGHT HEAD_TILT_UP HEAD_TILT_DOWN ARM_MOVE; do
+  printf "%-16s " "$cmd"
+  if python3 tools/ctl.py "$cmd" --sim >"$TMPDIR/sim_$cmd.out" 2>&1; then
+    echo "PASS"
+  else
+    echo "FAIL"
+    cat "$TMPDIR/sim_$cmd.out"
+    SIM_FAIL=1
+    break
+  fi
+done
+if [[ $SIM_FAIL -eq 1 ]]; then
+  exit 1
+fi
+
 # ---- optional: wait for the GitHub Actions run of the current HEAD commit ----
 if [[ $DEPLOY -eq 1 ]]; then
   echo

@@ -29,6 +29,34 @@ write. This layout comes from `bluetooth-protocol.html` (chunk format) and
 | `HEAD_TILT_DOWN` | `13 22 01` | 19 (`InternalWrite1`) | 1 (Head) | 2 (`TILT_REG_DOWN`) | `0x01` (one position down) | `bluetooth-protocol.html` + `i2c-protocol.html` (`TILT_REG_DOWN`) |
 | `ARM_MOVE` | `13 81 01` | 19 (`InternalWrite1`) | 4 (Arms) | 1 (`LEFT_ARM_REG`) | `0x01` (raise, no displacement) | `bluetooth-protocol.html` + `i2c-protocol.html` (`LEFT_ARM_REG`) |
 
+## Using tools/ctl.py
+
+`tools/ctl.py` sends one of the eight commands by name to the robot over a
+serial port at 9600 baud, 8N1. It encodes the name with the same table as
+`firmware/commands.c` and reassembles the reply with the same state machine
+as `firmware/rx.c`.
+
+```sh
+# List commands with their three bytes
+python3 tools/ctl.py --list
+
+# Print the bytes without opening a port
+python3 tools/ctl.py GO_FORWARD --dry-run
+
+# Send to a real robot
+python3 tools/ctl.py GO_FORWARD --port /dev/ttyUSB0
+
+# Try on the PC against the simulator
+python3 tools/ctl.py GO_FORWARD --sim
+```
+
+Options: `--port` (serial device), `--list`, `--dry-run`, `--sim`,
+`--baud` (default 9600). An unknown command name is rejected with a clear
+message and nothing is sent.
+
+Nothing in this table has been sent to a real robot. The tool and the
+simulator have only been exercised on a PC.
+
 ## Honest caveats
 
 - The base register values 4 (Alza / raise) and 8 (Abbassa / lower) come
