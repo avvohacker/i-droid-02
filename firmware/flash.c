@@ -16,34 +16,7 @@
 #define FLCR_ERASE 0x02
 #define FLCR_PGM   0x01
 
-/* --- Pure sequencing tables (testable on host) --- */
 
-static const int prog_seq[PROG_SEQ_LEN] = {
-    PROG_STEP_SET_PGM,
-    PROG_STEP_DUMMY_WRITE,
-    PROG_STEP_SET_HVEN,
-    PROG_STEP_DATA_WRITE,
-    PROG_STEP_CLEAR_PGM,
-    PROG_STEP_CLEAR_HVEN,
-};
-
-static const int erase_seq[ERASE_SEQ_LEN] = {
-    ERASE_STEP_SET_ERASE,
-    ERASE_STEP_DUMMY_WRITE,
-    ERASE_STEP_SET_HVEN,
-    ERASE_STEP_CLEAR_ERASE,
-    ERASE_STEP_CLEAR_HVEN,
-};
-
-int flash_prog_seq_step(int index) {
-    if (index < 0 || index >= PROG_SEQ_LEN) return -1;
-    return prog_seq[index];
-}
-
-int flash_erase_seq_step(int index) {
-    if (index < 0 || index >= ERASE_SEQ_LEN) return -1;
-    return erase_seq[index];
-}
 
 /* --- Range and protection checks --- */
 
@@ -170,5 +143,4 @@ int flash_erase_page(unsigned int address) {
 
     return FLASH_OK;
 }
-
 
