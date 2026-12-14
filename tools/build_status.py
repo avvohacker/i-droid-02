@@ -69,7 +69,8 @@ def audit_links():
     # links makes the totals move whenever a quoted page changes. The
     # front-matter validator skips it for the same reason.
     mds = [p for p in sorted(DOCS.rglob("*.md"))
-           if p.as_posix() != "docs/research/consistency.md"]
+           if p.relative_to(DOCS).as_posix() not in ("research/consistency.md",
+                                                     "research/size-budget.md")]
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     checked = 0
     broken = 0

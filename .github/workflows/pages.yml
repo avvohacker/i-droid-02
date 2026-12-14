@@ -188,7 +188,7 @@ jobs:
           for path in sorted(root.rglob("*.md")):
               if ".git" in path.parts:
                   continue
-              if path.as_posix() in ("docs/research/consistency.md", "docs/gaps.md", "docs/assembly.md", "docs/measure.md", "docs/manual.md", "docs/research/manual-review.md"):
+              if path.as_posix() in ("docs/research/consistency.md", "docs/gaps.md", "docs/assembly.md", "docs/measure.md", "docs/manual.md", "docs/research/manual-review.md", "docs/research/size-budget.md"):
                   continue
               text = path.read_text(encoding="utf-8")
               for line_number, line in enumerate(text.splitlines(), 1):
@@ -247,6 +247,9 @@ jobs:
 
       - name: Check firmware integration test
         run: cd firmware/test && ./test_integration
+
+      - name: Check firmware size budget
+        run: python3 tools/check_size.py --check
 
       - name: Check simulator builds
         run: |

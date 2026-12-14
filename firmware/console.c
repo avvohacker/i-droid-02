@@ -1,5 +1,13 @@
 /* console.c - Line-based serial console (MC68HC908AP8) */
 
+#ifndef TEST_BUILD
+#define CONSOLE_XDATA __xdata
+#define CONSOLE_REENTRANT __reentrant
+#else
+#define CONSOLE_XDATA
+#define CONSOLE_REENTRANT
+#endif
+
 #include "console.h"
 #include "scheduler.h"
 #include "chunk.h"
@@ -54,8 +62,8 @@ static int parse_number(const char *s, unsigned int *out) {
 /* --- Parser --- */
 
 console_cmd_t console_parse(const char *line, unsigned int *arg1,
-                           unsigned int *arg2) {
-    char cmd[16];
+                           unsigned int *arg2) CONSOLE_REENTRANT {
+    static CONSOLE_XDATA char cmd[16];
     int ci = 0;
     const char *p = line;
     unsigned int a1 = 0, a2 = 0;
@@ -193,7 +201,7 @@ int console_do_read(unsigned int addr, unsigned char *out) {
     return 0;
 }
 
-int console_do_write(unsigned int addr, unsigned char data) {
+int console_do_write(unsigned int addr, unsigned char data) CONSOLE_REENTRANT {
     /* Goes through the guarded flash function. */
     return flash_program_byte(addr, data);
 }
@@ -224,7 +232,7 @@ int console_do_adc(unsigned char channel, unsigned int *out) {
 }
 
 int console_do_send(const char *name) {
-    unsigned char buf[CMD_MAX_FRAME];
+    static CONSOLE_XDATA unsigned char buf[CMD_MAX_FRAME];
     unsigned char len = 0;
     unsigned char i;
 
@@ -244,14 +252,14 @@ int console_do_send(const char *name) {
 /* --- Decode received frame --- */
 
 int console_decode_frame(const unsigned char *data, unsigned char data_len,
-                        char *buf, unsigned char buf_size) {
+                        char *buf, unsigned char buf_size) CONSOLE_REENTRANT {
     return chunk_decode_format(data, data_len, buf, buf_size);
 }
 
 /* --- Console task --- */
 
 #ifndef TEST_BUILD
-static char line_buf[64];
+static __xdata char line_buf[64];
 static unsigned char line_pos = 0;
 
 void console_task(void) {

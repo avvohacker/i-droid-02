@@ -123,6 +123,7 @@ GENERATED = {
     "docs/research/measure-coverage.md",
     "docs/research/numeric-audit.md",
     "docs/research/numeric-consistency.md",
+    "docs/research/size-budget.md",
     "docs/reports/numeric-exclusions.md",
     "docs/research/site-audit-2026-12-07.md",
     "docs/sitemap.xml",

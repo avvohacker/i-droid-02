@@ -21,6 +21,12 @@
 #ifndef CONSOLE_H
 #define CONSOLE_H
 
+#ifndef TEST_BUILD
+#define CONSOLE_REENTRANT __reentrant
+#else
+#define CONSOLE_REENTRANT
+#endif
+
 #include "flash.h"
 #include "chunk.h"
 
@@ -41,7 +47,7 @@ typedef enum {
  * Returns CONSOLE_CMD_UNKNOWN for unknown command or wrong arg count.
  * Sets *arg1 and *arg2 when not NULL. */
 console_cmd_t console_parse(const char *line,
-                            unsigned int *arg1, unsigned int *arg2);
+                            unsigned int *arg1, unsigned int *arg2) CONSOLE_REENTRANT;
 
 /* Returns 1 if name is a known command. */
 int console_is_known(const char *name);
@@ -51,7 +57,7 @@ const char *console_help(void);
 
 /* Execute individual commands. Return codes match flash.c where applicable. */
 int console_do_read(unsigned int addr, unsigned char *out);
-int console_do_write(unsigned int addr, unsigned char data);
+int console_do_write(unsigned int addr, unsigned char data) CONSOLE_REENTRANT;
 int console_do_erase(unsigned int addr);
 int console_do_heartbeat(void);
 int console_do_adc(unsigned char channel, unsigned int *out);
@@ -69,6 +75,6 @@ void console_task(void);
  * On failure prints "malformed: <reason> raw=...".
  * Returns number of characters written. */
 int console_decode_frame(const unsigned char *data, unsigned char data_len,
-                        char *buf, unsigned char buf_size);
+                        char *buf, unsigned char buf_size) CONSOLE_REENTRANT;
 
 #endif

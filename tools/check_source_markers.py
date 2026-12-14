@@ -177,6 +177,8 @@ def scan():
             continue
         for p in sorted(d.rglob("*.md")):
             rel = p.relative_to(ROOT).as_posix()
+            if rel == "docs/research/size-budget.md":
+                continue
             for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 if is_prose_or_meta(line):
                     continue

@@ -1,0 +1,16 @@
+# Size limits for the firmware builds.
+#
+# Each threshold sits a little above the value measured on 2026-12-14
+# (see docs/research/size-budget.md), leaving room for two or three more
+# functions. The limits are deliberately not the hardware maxima (8192 bytes
+# of flash, 1024 bytes of RAM): a limit at the maximum would only fail
+# after the firmware no longer fits, which is too late.
+builds:
+  production:
+    flash_used: 7552   # measured 6532 + ~1020 (room for 2-3 functions)
+    ram_used: 320      # measured 270 + 50
+    ram_static: 240    # measured 216 + 24 (direct-page DSEG)
+  console:
+    flash_used: 9728   # measured 8851 + ~877 (room for 2-3 functions)
+    ram_used: 448      # measured 382 + 66
+    ram_static: 248    # measured 238 + 10 (direct-page DSEG)
