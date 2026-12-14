@@ -20,7 +20,9 @@ PAGE = ROOT / "docs" / "research" / "protocol-spec.md"
 COMMANDS_C = ROOT / "firmware" / "commands.c"
 CHUNK_H = ROOT / "firmware" / "chunk.h"
 
-LABELS = {"documentato", "inferito", "mai provato"}
+LABELS = {"documentato", "inferito", "mai provato",
+          "osservato sull'hardware", "dedotto dal codice esistente",
+          "non documentato"}
 
 
 def parse_chunk_defines(text):
@@ -76,6 +78,23 @@ def parse_page_commands(page_text):
         commands[name] = frame
         order.append(name)
     return commands, order, duplicate
+
+
+def parse_chunk_headings(page_text):
+    headings = {}
+    order = []
+    for line in page_text.splitlines():
+        m = re.match(r"^###\s+(\d+)\s+([A-Za-z][A-Za-z0-9_]*)\s*$", line.strip())
+        if not m:
+            continue
+        number = int(m.group(1))
+        name = m.group(2)
+        if number in headings:
+            headings[number].append(name)
+        else:
+            headings[number] = [name]
+        order.append(number)
+    return headings, order
 
 
 def check_labels(page_text, page_path):
@@ -143,6 +162,51 @@ def run_checks():
                 % (page_path, name, len(fw_frame), len(page_frame))
             )
 
+    # New rule: every non-internal chunk type (all chunk types except the six
+    # internal read/write types handled by firmware/chunk.c) must be documented
+    # in protocol-spec.md with a '### <number> <Name>' heading.
+    all_defines = parse_chunk_defines(CHUNK_H.read_text(encoding="utf-8"))
+    chunk_type_names = {
+        "CHUNK_PING", "CHUNK_PONG", "CHUNK_SETUP", "CHUNK_DISCONNECT",
+        "CHUNK_VIDEO_CONFIG", "CHUNK_VIDEO_START", "CHUNK_VIDEO_STOP",
+        "CHUNK_VIDEO_BLOCK", "CHUNK_INTERNAL_WRITE3", "CHUNK_INTERNAL_WRITE2",
+        "CHUNK_INTERNAL_WRITE1", "CHUNK_INTERNAL_WRITE_ERR",
+        "CHUNK_INTERNAL_WRITE_OK", "CHUNK_INTERNAL_READ3",
+        "CHUNK_INTERNAL_READ2", "CHUNK_INTERNAL_READ1",
+        "CHUNK_INTERNAL_READ_ERR", "CHUNK_INTERNAL_DATA1",
+        "CHUNK_INTERNAL_DATA2", "CHUNK_INTERNAL_DATA3", "CHUNK_BUS_TRANSFER",
+        "CHUNK_BUS_RESULT", "CHUNK_BUS_PAUSE", "CHUNK_FILE_OPEN",
+        "CHUNK_FILE_RESULT", "CHUNK_FILE_WRITE", "CHUNK_FILE_READ",
+        "CHUNK_FILE_DATA", "CHUNK_DIR_NEXT", "CHUNK_DIR_ENTRY",
+    }
+    defines = {k: v for k, v in all_defines.items() if k in chunk_type_names}
+    internal_types = {
+        defines.get("CHUNK_INTERNAL_WRITE3"),
+        defines.get("CHUNK_INTERNAL_WRITE2"),
+        defines.get("CHUNK_INTERNAL_WRITE1"),
+        defines.get("CHUNK_INTERNAL_READ3"),
+        defines.get("CHUNK_INTERNAL_READ2"),
+        defines.get("CHUNK_INTERNAL_READ1"),
+    }
+    internal_types.discard(None)
+    non_internal_numbers = set(defines.values()) - internal_types
+
+    headings, _ = parse_chunk_headings(page_text)
+    heading_numbers = set(headings)
+    for number in sorted(non_internal_numbers - heading_numbers):
+        errors.append(
+            "%s: missing chunk structure heading for type %d" % (page_path, number)
+        )
+    for number in sorted(heading_numbers - non_internal_numbers):
+        errors.append(
+            "%s: unexpected chunk structure heading for type %d" % (page_path, number)
+        )
+    for number, names in headings.items():
+        if len(names) > 1:
+            errors.append(
+                "%s: duplicate chunk structure heading for type %d" % (page_path, number)
+            )
+
     errors.extend(check_labels(page_text, page_path))
     return errors
 
@@ -157,7 +221,7 @@ def main():
         for error in errors:
             print(error, file=sys.stderr)
         sys.exit(1)
-    print("protocol docs: OK (8 commands match firmware; all rows labelled)")
+    print("protocol docs: OK (8 commands match firmware; all 24 non-internal chunk types documented; all rows labelled)")
     return 0
 
 

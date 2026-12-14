@@ -1818,7 +1818,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 126 | | Sections in the search index | 1041 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1063 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 126 | | Sections in the search index | 1068 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1064 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3586,7 +3586,7 @@
   {
     "page": "reports/numeric-exclusions.html",
     "title": "docs/research/firmware-status.md",
-    "text": "- line 24: 2 bytes — byte count of a held file - line 41: 2 bytes — byte count of a held file - line 75: 8192 bytes — byte count of a held file - line 75: 1024 bytes — byte count of a held file - line 109: 3 bytes — byte count of a held file - line 118: v05.50.4 — version number - line 123: 3477 bytes — byte count of a held file - line 123: 4715 bytes — byte count of a held file - line 123: 159 bytes — byte count of a held file - line 123: 865 bytes — byte count of a held file - line 124: 4707 bytes — byte count of a held file - line 124: 3485 bytes — byte count of a held file - line 124: 468 bytes — byte count of a held file - line 124: 556 bytes — byte count of a held file - line 126: 8192 bytes — byte count of a held file - line 126: 1024 bytes — byte count of a held file",
+    "text": "- line 24: 2 bytes — byte count of a held file - line 41: 2 bytes — byte count of a held file - line 75: 1 — table row number (first cell only) - line 76: 2 — table row number (first cell only) - line 77: 3 — table row number (first cell only) - line 78: 4 — table row number (first cell only) - line 79: 10 — table row number (first cell only) - line 80: 11 — table row number (first cell only) - line 81: 12 — table row number (first cell only) - line 82: 13 — table row number (first cell only) - line 83: 20 — table row number (first cell only) - line 84: 21 — table row number (first cell only) - line 85: 30 — table row number (first cell only) - line 86: 31 — table row number (first cell only) - line 87: 32 — table row number (first cell only) - line 88: 33 — table row number (first cell only) - line 89: 35 — table row number (first cell only) - line 90: 36 — table row number (first cell only) - line 91: 37 — table row number (first cell only) - line 92: 40 — table row number (first cell only) - line 93: 42 — table row number (first cell only) - line 94: 43 — table row number (first cell only) - line 95: 44 — table row number (first cell only) - line 96: 45 — table row number (first cell only) - line 97: 46 — table row number (first cell only) - line 98: 47 — table row number (first cell only) - line 109: 8192 bytes — byte count of a held file - line 109: 1024 bytes — byte count of a held file - line 143: 3 bytes — byte count of a held file - line 152: v05.50.4 — version number - line 157: 3477 bytes — byte count of a held file - line 157: 4715 bytes — byte count of a held file - line 157: 159 bytes — byte count of a held file - line 157: 865 bytes — byte count of a held file - line 158: 4707 bytes — byte count of a held file - line 158: 3485 bytes — byte count of a held file - line 158: 468 bytes — byte count of a held file - line 158: 556 bytes — byte count of a held file - line 160: 8192 bytes — byte count of a held file - line 160: 1024 bytes — byte count of a held file",
     "anchor": "docsresearchfirmware-statusmd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
@@ -3660,6 +3660,14 @@
     "title": "docs/research/open-questions.md",
     "text": "- line 24: 404 — HTTP status code",
     "anchor": "docsresearchopen-questionsmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/protocol-spec.md",
+    "text": "- line 101: 1 bytes — byte count of a held file - line 110: 1 bytes — byte count of a held file - line 120: 1 bytes — byte count of a held file - line 129: 1 bytes — byte count of a held file - line 140: 1 bytes — byte count of a held file - line 150: 3 bytes — byte count of a held file - line 159: 1 bytes — byte count of a held file - line 168: 1 bytes — byte count of a held file - line 177: 1 bytes — byte count of a held file - line 186: 1 bytes — byte count of a held file - line 195: 1 bytes — byte count of a held file - line 204: 2 bytes — byte count of a held file - line 214: 3 bytes — byte count of a held file - line 225: 1 bytes — byte count of a held file - line 237: 1 bytes — byte count of a held file - line 247: 1 bytes — byte count of a held file - line 257: 2 bytes — byte count of a held file - line 268: 1 bytes — byte count of a held file - line 278: 1 bytes — byte count of a held file - line 290: 1 bytes — byte count of a held file - line 301: 2 bytes — byte count of a held file - line 313: 1 bytes — byte count of a held file - line 322: 2 bytes — byte count of a held file - line 333: 1 bytes — byte count of a held file",
+    "anchor": "docsresearchprotocol-specmd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
   },
@@ -5434,8 +5442,16 @@
   {
     "page": "research/firmware-status.html",
     "title": "0. What a reader should not trust yet",
-    "text": "Some chunk types have a documented layout in bluetooth-protocol.html. Others are our guess. The table below marks each guess explicitly. | Chunk type | Layout documented? | Notes | |------------|-------------------|-------| | 1 Ping | yes | single byte | | 2 Pong | yes | single byte | | 3 Setup | yes | CapabilityMask + MaxSpeed | | 4 Disconnect | yes | single byte | | 10 VideoConfig | yes | FrameSize + PixelFormat + FrameRate | | 11 VideoStart | yes | BlockSize (2 bytes) | | 12 VideoStop | yes | single byte | | 13 VideoBlock | yes | variable data | | 17 InternalWrite3 | yes | addr/reg + 3 values | | 18 InternalWrite2 | yes | addr/reg + 2 values | | 19 InternalWrite1 | yes | addr/reg + 1 value | | 20 InternalWriteErr | yes | single byte | | 21 InternalWriteOk | yes | single byte | | 27 InternalRead3 | yes | addr/reg | | 28 InternalRead2 | yes | addr/reg | | 29 InternalRead1 | yes | addr/reg | | 30 InternalReadErr | yes | single byte | | 31 InternalData1 | yes | 1 value | | 32 InternalData2 | yes | 2 values | | 33 InternalData3 | yes | 3 values | | 35 BusTransfer | yes | variable | | 36 BusResult | yes | variable | | 37 BusPause | yes | duration (2 bytes) | | 40 FileOpen | yes | flags + path | | 42 FileResult | yes | token + result | | 43 FileWrite | yes | token + length + data | | 44 FileRead | yes | token + length | | 45 FileData | yes | token + length + data | | 46 DirNext | yes | token | | 47 DirEntry | yes | token + name | All 30 chunk types have a documented layout in bluetooth-protocol.html. Our guesses (marked \"guess\" below) are in the mapping from chunk fields to robot commands, not in the chunk format itself: - GO_FORWARD value 0x01 = \"slow forward\" (our choice of smallest value in the documented range; **guess**). - HEAD_PAN_LEFT value 1 = \"one position left\" (our choice; **guess**). - All six filled command frames use InternalWrite1 with the module/register mapping from i2c-protocol.html (documented) but the specific register indices for movement commands are our mapping from i2c-protocol.html register names (**guess** for which register does what). - STAND_UP and SIT_DOWN now map to Base BASE_REG (register 9), values 4 and 8. The register and values come from i2c-protocol.html; the mapping to stand up / sit down is our reading of the protocol, corroborated by the PC Control guide. See command reference.",
+    "text": "Some chunk types have a documented layout in bluetooth-protocol.html. Others are our guess. The table below marks each guess explicitly. | Chunk type | Layout documented? | Notes | |------------|-------------------|-------| | 1 Ping | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 2 Pong | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 3 Setup | no | CapabilityMask + MaxSpeed (not documented beyond the type byte; see protocol-spec.md) | | 4 Disconnect | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 10 VideoConfig | no | FrameSize + PixelFormat + FrameRate (not documented beyond the type byte; see protocol-spec.md) | | 11 VideoStart | no | BlockSize (2 bytes) (not documented beyond the type byte; see protocol-spec.md) | | 12 VideoStop | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 13 VideoBlock | no | variable data (not documented beyond the type byte; see protocol-spec.md) | | 17 InternalWrite3 | yes | addr/reg + 3 values | | 18 InternalWrite2 | yes | addr/reg + 2 values | | 19 InternalWrite1 | yes | addr/reg + 1 value | | 20 InternalWriteErr | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 21 InternalWriteOk | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 27 InternalRead3 | yes | addr/reg | | 28 InternalRead2 | yes | addr/reg | | 29 InternalRead1 | yes | addr/reg | | 30 InternalReadErr | no | single byte (not documented beyond the type byte; see protocol-spec.md) | | 31 InternalData1 | no | 1 value (not documented beyond the type byte; see protocol-spec.md) | | 32 InternalData2 | no | 2 values (not documented beyond the type byte; see protocol-spec.md) | | 33 InternalData3 | no | 3 values (not documented beyond the type byte; see protocol-spec.md) | | 35 BusTransfer | no | variable (not documented beyond the type byte; see protocol-spec.md) | | 36 BusResult | no | variable (not documented beyond the type byte; see protocol-spec.md) | | 37 BusPause | no | duration (2 bytes) (not documented beyond the type byte; see protocol-spec.md) | | 40 FileOpen | no | flags + path (not documented beyond the type byte; see protocol-spec.md) | | 42 FileResult | no | token + result (not documented beyond the type byte; see protocol-spec.md) | | 43 FileWrite | no | token + length + data (not documented beyond the type byte; see protocol-spec.md) | | 44 FileRead | no | token + length (not documented beyond the type byte; see protocol-spec.md) | | 45 FileData | no | token + length + data (not documented beyond the type byte; see protocol-spec.md) | | 46 DirNext | no | token (not documented beyond the type byte; see protocol-spec.md) | | 47 DirEntry | no | token + name (not documented beyond the type byte; see protocol-spec.md) | 6 of the 30 chunk types have a documented byte-level layout in this repository (the internal read/write family: 17, 18, 19, 27, 28, 29). The other 24 do not: the firmware only recognises their type byte and uses the default minimum length of 1. Their frame bytes come from bluetooth-protocol.html but are not broken down into fixed, variable, and unknown fields in the firmware code. See Protocol specification. Our guesses (marked \"guess\" below) are in the mapping from chunk fields to robot commands, not in the chunk format itself: - GO_FORWARD value 0x01 = \"slow forward\" (our choice of smallest value in the documented range; **guess**). - HEAD_PAN_LEFT value 1 = \"one position left\" (our choice; **guess**). - All six filled command frames use InternalWrite1 with the module/register mapping from i2c-protocol.html (documented) but the specific register indices for movement commands are our mapping from i2c-protocol.html register names (**guess** for which register does what). - STAND_UP and SIT_DOWN now map to Base BASE_REG (register 9), values 4 and 8. The register and values come from i2c-protocol.html; the mapping to s",
     "anchor": "0-what-a-reader-should-not-trust-yet",
+    "area": "ricerca",
+    "page_title": "Firmware status"
+  },
+  {
+    "page": "research/firmware-status.html",
+    "title": "0.1 Undocumented chunk types (24)",
+    "text": "| Chunk type | Reason (one line) | |------------|-------------------| | 1 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). | | 2 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). | | 3 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). | | 4 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). | | 10 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). | | 11 | Video chunk; min_len is 3 in chunk.c but no field extraction beyond the type byte. | | 12 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). | | 13 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). | | 20 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). | | 21 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). | | 30 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). | | 31 | Internal data chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. | | 32 | Internal data chunk; min_len is 3 in chunk.c but no field extraction beyond the type byte. | | 33 | Internal data chunk; firmware only recognises the type byte (min_len defaults to 1). | | 35 | Bus chunk; firmware only recognises the type byte (min_len defaults to 1). | | 36 | Bus chunk; firmware only recognises the type byte (min_len defaults to 1). | | 37 | Bus chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. | | 40 | File chunk; firmware only recognises the type byte (min_len defaults to 1). | | 42 | File chunk; firmware only recognises the type byte (min_len defaults to 1). | | 43 | File chunk; firmware only recognises the type byte (min_len defaults to 1). | | 44 | File chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. | | 45 | File chunk; firmware only recognises the type byte (min_len defaults to 1). | | 46 | File chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. | | 47 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |",
+    "anchor": "01-undocumented-chunk-types-24",
     "area": "ricerca",
     "page_title": "Firmware status"
   },
@@ -6866,7 +6882,7 @@
   {
     "page": "research/protocol-spec.html",
     "title": "Protocol specification",
-    "text": "Documented rows: 18 Inferred rows: 8 Never tested rows: 1 This page describes the protocol as we know it today. Every row carries a proof level: documentato (a producer or document prints it), inferito (we deduce it from indirect sources), or mai provato (nobody has seen it work on a robot). Every row also carries its source. No frame in this page has been sent to a physical i-Droid 01. The simulator and the control tool have only run on a PC.",
+    "text": "Documented rows: 88 Inferred rows: 8 Never tested rows: 1 Not documented rows: 3 Deduced from code rows: 24 This page describes the protocol as we know it today. Every row carries a proof level: documentato (a producer or document prints it), inferito (we deduce it from indirect sources), or mai provato (nobody has seen it work on a robot). Every row also carries its source. No frame in this page has been sent to a physical i-Droid 01. The simulator and the control tool have only run on a PC.",
     "anchor": "protocol-specification",
     "area": "ricerca",
     "page_title": "Protocol specification"
@@ -6908,6 +6924,206 @@
     "title": "Execution on a real robot",
     "text": "| Element | Description | Proof level | Source | |---------|-------------|-------------|--------| | Any frame above | Sent to and observed on a physical i-Droid 01 | mai provato | docs/research/firmware-status.md [fonte] |",
     "anchor": "execution-on-a-real-robot",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "Chunk structures (non-internal types)",
+    "text": "The six internal read/write chunk types (17, 18, 19, 27, 28, 29) are covered by the frame form and internal address sections above. The other 24 chunk types are listed here. For each one the table gives the byte structure that follows from the bytes we hold: which bytes are fixed, which are variable, and which are not known. Every field carries a proof level: osservato sull'hardware (seen working on a robot), dedotto dal codice esistente (deduced from code in this repository), or non documentato (no evidence). No field in this section has been observed on hardware. The frame layouts come from bluetooth-chunks.md, which quotes bluetooth-protocol.html. Where that document fixes a byte, the proof level is documentato (a document prints it) and the source is cited. Where the firmware code in firmware/chunk.c and firmware/chunk.h defines a value (type byte, minimum length), the proof level is dedotto dal codice esistente. Where neither the document nor the code fixes a byte or a bit, the proof level is non documentato.",
+    "anchor": "chunk-structures-non-internal-types",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "1 Ping",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 1 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "1-ping",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "2 Pong",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 2 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "2-pong",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "3 Setup",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 3 | documentato | bluetooth-chunks.md [fonte] | | 1 | CapabilityMask | variable (bits 0,1,3,6 defined; bits 2,4,5,7 not defined) | non documentato | bluetooth-chunks.md [fonte] (only bits 0,1,3,6 defined) | | 2 | MaxSpeed | variable: 0-255, multiples of 9600 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "3-setup",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "4 Disconnect",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 4 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "4-disconnect",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "10 VideoConfig",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 10 | documentato | bluetooth-chunks.md [fonte] | | 1 | FrameSize | variable: 0-255, multiples of 8x6 | documentato | bluetooth-chunks.md [fonte] | | 2 | SmoothResize (bit 7) + PixelFormat (bits 0-6) | variable (SmoothResize 0/1; PixelFormat 0 = RGB565 documented) | documentato | bluetooth-chunks.md [fonte] | | 3 | FrameRate | variable: 0 = auto | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "10-videoconfig",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "11 VideoStart",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 11 | documentato | bluetooth-chunks.md [fonte] | | 1 | BlockSize low byte | variable: 0-65535 (little-endian) | documentato | bluetooth-chunks.md [fonte] | | 2 | BlockSize high byte | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 3 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "11-videostart",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "12 VideoStop",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 12 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "12-videostop",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "13 VideoBlock",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 13 | documentato | bluetooth-chunks.md [fonte] | | 1..N | VideoData | variable length, content not specified | non documentato | bluetooth-chunks.md [fonte] (length unspecified) | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "13-videoblock",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "20 InternalWriteErr",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 20 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "20-internalwriteerr",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "21 InternalWriteOk",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 21 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "21-internalwriteok",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "30 InternalReadErr",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 30 | documentato | bluetooth-chunks.md [fonte] | | (frame end) | No further bytes | fixed length 1 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "30-internalreaderr",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "31 InternalData1",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 31 | documentato | bluetooth-chunks.md [fonte] | | 1 | value1 | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 2 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "31-internaldata1",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "32 InternalData2",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 32 | documentato | bluetooth-chunks.md [fonte] | | 1 | value1 | variable | documentato | bluetooth-chunks.md [fonte] | | 2 | value2 | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 3 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "32-internaldata2",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "33 InternalData3",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 33 | documentato | bluetooth-chunks.md [fonte] | | 1 | value1 | variable | documentato | bluetooth-chunks.md [fonte] | | 2 | value2 | variable | documentato | bluetooth-chunks.md [fonte] | | 3 | value3 | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "33-internaldata3",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "35 BusTransfer",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 35 | documentato | bluetooth-chunks.md [fonte] | | 1 | MsgNum | variable: 1-254 messages | documentato | bluetooth-chunks.md [fonte] | | 2.. | Per message: SlaveAddr (7 bits) + Flag (bit 7: 0 = write, 1 = read) | variable | documentato | bluetooth-chunks.md [fonte] | | | Length (1-255) | variable | documentato | bluetooth-chunks.md [fonte] | | | Data (if write) | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "35-bustransfer",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "36 BusResult",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 36 | documentato | bluetooth-chunks.md [fonte] | | 1 | MsgNum | variable: 0-254 read messages, or 255 = error | documentato | bluetooth-chunks.md [fonte] | | 2.. | Per read message: Length (1-255) + Data | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "36-busresult",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "37 BusPause",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 37 | documentato | bluetooth-chunks.md [fonte] | | 1 | Duration low byte | variable: 0-65535 ms (little-endian) | documentato | bluetooth-chunks.md [fonte] | | 2 | Duration high byte | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 2 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "37-buspause",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "40 FileOpen",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 40 | documentato | bluetooth-chunks.md [fonte] | | 1 | Flags | variable: 1=Read, 2=Write, 16=Enum Dir, 33=Process Read, 34=Process Write, 64=Asynchronous; other bits | non documentato | bluetooth-chunks.md [fonte] (only listed values) | | 2 | NameLength | variable: 0-255 | documentato | bluetooth-chunks.md [fonte] | | 3.. | PathName | variable length | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "40-fileopen",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "42 FileResult",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 42 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 0 = none (open failed), 1-255 = file token | documentato | bluetooth-chunks.md [fonte] | | 2 | Result | variable: 0=Ok,1=Read Error,2=Write Error,3=Open Error,4=Close Error,5=Token Error,255=End of File/Dir | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "42-fileresult",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "43 FileWrite",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 43 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | 2 | Length low byte | variable (little-endian) | documentato | bluetooth-chunks.md [fonte] | | 3 | Length high byte | variable | documentato | bluetooth-chunks.md [fonte] | | 4.. | Data | variable length | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "43-filewrite",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "44 FileRead",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 44 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | 2 | Length low byte | variable (little-endian) | documentato | bluetooth-chunks.md [fonte] | | 3 | Length high byte | variable | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 2 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "44-fileread",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "45 FileData",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 45 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | 2 | Length low byte | variable (little-endian) | documentato | bluetooth-chunks.md [fonte] | | 3 | Length high byte | variable | documentato | bluetooth-chunks.md [fonte] | | 4.. | Data | variable length | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "45-filedata",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "46 DirNext",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 46 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 2 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "46-dirnext",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "47 DirEntry",
+    "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 47 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | 2 | NameLength | variable: 0-255 | documentato | bluetooth-chunks.md [fonte] | | 3.. | EntryName | variable length | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
+    "anchor": "47-direntry",
     "area": "ricerca",
     "page_title": "Protocol specification"
   },
@@ -7906,7 +8122,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 126. - Sections in the client-side search index: 1041. - Internal relative links checked: 1063; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 124. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 126. - Sections in the client-side search index: 1068. - Internal relative links checked: 1064; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 124. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

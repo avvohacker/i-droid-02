@@ -358,20 +358,44 @@ A reader can audit every exclusion here.
 
 - line 24: `2 bytes` — byte count of a held file
 - line 41: `2 bytes` — byte count of a held file
-- line 75: `8192 bytes` — byte count of a held file
-- line 75: `1024 bytes` — byte count of a held file
-- line 109: `3 bytes` — byte count of a held file
-- line 118: `v05.50.4` — version number
-- line 123: `3477 bytes` — byte count of a held file
-- line 123: `4715 bytes` — byte count of a held file
-- line 123: `159 bytes` — byte count of a held file
-- line 123: `865 bytes` — byte count of a held file
-- line 124: `4707 bytes` — byte count of a held file
-- line 124: `3485 bytes` — byte count of a held file
-- line 124: `468 bytes` — byte count of a held file
-- line 124: `556 bytes` — byte count of a held file
-- line 126: `8192 bytes` — byte count of a held file
-- line 126: `1024 bytes` — byte count of a held file
+- line 75: `1` — table row number (first cell only)
+- line 76: `2` — table row number (first cell only)
+- line 77: `3` — table row number (first cell only)
+- line 78: `4` — table row number (first cell only)
+- line 79: `10` — table row number (first cell only)
+- line 80: `11` — table row number (first cell only)
+- line 81: `12` — table row number (first cell only)
+- line 82: `13` — table row number (first cell only)
+- line 83: `20` — table row number (first cell only)
+- line 84: `21` — table row number (first cell only)
+- line 85: `30` — table row number (first cell only)
+- line 86: `31` — table row number (first cell only)
+- line 87: `32` — table row number (first cell only)
+- line 88: `33` — table row number (first cell only)
+- line 89: `35` — table row number (first cell only)
+- line 90: `36` — table row number (first cell only)
+- line 91: `37` — table row number (first cell only)
+- line 92: `40` — table row number (first cell only)
+- line 93: `42` — table row number (first cell only)
+- line 94: `43` — table row number (first cell only)
+- line 95: `44` — table row number (first cell only)
+- line 96: `45` — table row number (first cell only)
+- line 97: `46` — table row number (first cell only)
+- line 98: `47` — table row number (first cell only)
+- line 109: `8192 bytes` — byte count of a held file
+- line 109: `1024 bytes` — byte count of a held file
+- line 143: `3 bytes` — byte count of a held file
+- line 152: `v05.50.4` — version number
+- line 157: `3477 bytes` — byte count of a held file
+- line 157: `4715 bytes` — byte count of a held file
+- line 157: `159 bytes` — byte count of a held file
+- line 157: `865 bytes` — byte count of a held file
+- line 158: `4707 bytes` — byte count of a held file
+- line 158: `3485 bytes` — byte count of a held file
+- line 158: `468 bytes` — byte count of a held file
+- line 158: `556 bytes` — byte count of a held file
+- line 160: `8192 bytes` — byte count of a held file
+- line 160: `1024 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
 
@@ -602,6 +626,33 @@ A reader can audit every exclusion here.
 ## docs/research/open-questions.md
 
 - line 24: `404` — HTTP status code
+
+## docs/research/protocol-spec.md
+
+- line 101: `1 bytes` — byte count of a held file
+- line 110: `1 bytes` — byte count of a held file
+- line 120: `1 bytes` — byte count of a held file
+- line 129: `1 bytes` — byte count of a held file
+- line 140: `1 bytes` — byte count of a held file
+- line 150: `3 bytes` — byte count of a held file
+- line 159: `1 bytes` — byte count of a held file
+- line 168: `1 bytes` — byte count of a held file
+- line 177: `1 bytes` — byte count of a held file
+- line 186: `1 bytes` — byte count of a held file
+- line 195: `1 bytes` — byte count of a held file
+- line 204: `2 bytes` — byte count of a held file
+- line 214: `3 bytes` — byte count of a held file
+- line 225: `1 bytes` — byte count of a held file
+- line 237: `1 bytes` — byte count of a held file
+- line 247: `1 bytes` — byte count of a held file
+- line 257: `2 bytes` — byte count of a held file
+- line 268: `1 bytes` — byte count of a held file
+- line 278: `1 bytes` — byte count of a held file
+- line 290: `1 bytes` — byte count of a held file
+- line 301: `2 bytes` — byte count of a held file
+- line 313: `1 bytes` — byte count of a held file
+- line 322: `2 bytes` — byte count of a held file
+- line 333: `1 bytes` — byte count of a held file
 
 ## docs/research/reproducibility.md
 

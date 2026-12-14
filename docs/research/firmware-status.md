@@ -16,38 +16,43 @@ Others are our guess. The table below marks each guess explicitly.
 
 | Chunk type | Layout documented? | Notes |
 |------------|-------------------|-------|
-| 1 Ping | yes | single byte |
-| 2 Pong | yes | single byte |
-| 3 Setup | yes | CapabilityMask + MaxSpeed |
-| 4 Disconnect | yes | single byte |
-| 10 VideoConfig | yes | FrameSize + PixelFormat + FrameRate |
-| 11 VideoStart | yes | BlockSize (2 bytes) |
-| 12 VideoStop | yes | single byte |
-| 13 VideoBlock | yes | variable data |
+| 1 Ping | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 2 Pong | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 3 Setup | no | CapabilityMask + MaxSpeed (not documented beyond the type byte; see protocol-spec.md) |
+| 4 Disconnect | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 10 VideoConfig | no | FrameSize + PixelFormat + FrameRate (not documented beyond the type byte; see protocol-spec.md) |
+| 11 VideoStart | no | BlockSize (2 bytes) (not documented beyond the type byte; see protocol-spec.md) |
+| 12 VideoStop | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 13 VideoBlock | no | variable data (not documented beyond the type byte; see protocol-spec.md) |
 | 17 InternalWrite3 | yes | addr/reg + 3 values |
 | 18 InternalWrite2 | yes | addr/reg + 2 values |
 | 19 InternalWrite1 | yes | addr/reg + 1 value |
-| 20 InternalWriteErr | yes | single byte |
-| 21 InternalWriteOk | yes | single byte |
+| 20 InternalWriteErr | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 21 InternalWriteOk | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
 | 27 InternalRead3 | yes | addr/reg |
 | 28 InternalRead2 | yes | addr/reg |
 | 29 InternalRead1 | yes | addr/reg |
-| 30 InternalReadErr | yes | single byte |
-| 31 InternalData1 | yes | 1 value |
-| 32 InternalData2 | yes | 2 values |
-| 33 InternalData3 | yes | 3 values |
-| 35 BusTransfer | yes | variable |
-| 36 BusResult | yes | variable |
-| 37 BusPause | yes | duration (2 bytes) |
-| 40 FileOpen | yes | flags + path |
-| 42 FileResult | yes | token + result |
-| 43 FileWrite | yes | token + length + data |
-| 44 FileRead | yes | token + length |
-| 45 FileData | yes | token + length + data |
-| 46 DirNext | yes | token |
-| 47 DirEntry | yes | token + name |
+| 30 InternalReadErr | no | single byte (not documented beyond the type byte; see protocol-spec.md) |
+| 31 InternalData1 | no | 1 value (not documented beyond the type byte; see protocol-spec.md) |
+| 32 InternalData2 | no | 2 values (not documented beyond the type byte; see protocol-spec.md) |
+| 33 InternalData3 | no | 3 values (not documented beyond the type byte; see protocol-spec.md) |
+| 35 BusTransfer | no | variable (not documented beyond the type byte; see protocol-spec.md) |
+| 36 BusResult | no | variable (not documented beyond the type byte; see protocol-spec.md) |
+| 37 BusPause | no | duration (2 bytes) (not documented beyond the type byte; see protocol-spec.md) |
+| 40 FileOpen | no | flags + path (not documented beyond the type byte; see protocol-spec.md) |
+| 42 FileResult | no | token + result (not documented beyond the type byte; see protocol-spec.md) |
+| 43 FileWrite | no | token + length + data (not documented beyond the type byte; see protocol-spec.md) |
+| 44 FileRead | no | token + length (not documented beyond the type byte; see protocol-spec.md) |
+| 45 FileData | no | token + length + data (not documented beyond the type byte; see protocol-spec.md) |
+| 46 DirNext | no | token (not documented beyond the type byte; see protocol-spec.md) |
+| 47 DirEntry | no | token + name (not documented beyond the type byte; see protocol-spec.md) |
 
-All 30 chunk types have a documented layout in `bluetooth-protocol.html`.
+6 of the 30 chunk types have a documented byte-level layout in this
+repository (the internal read/write family: 17, 18, 19, 27, 28, 29).
+The other 24 do not: the firmware only recognises their type byte and
+uses the default minimum length of 1. Their frame bytes come from
+`bluetooth-protocol.html` but are not broken down into fixed, variable,
+and unknown fields in the firmware code. See [Protocol specification](protocol-spec.html).
 Our guesses (marked "guess" below) are in the mapping from chunk fields to
 robot commands, not in the chunk format itself:
 
@@ -62,6 +67,35 @@ robot commands, not in the chunk format itself:
   4 and 8. The register and values come from `i2c-protocol.html`; the
   mapping to stand up / sit down is our reading of the protocol,
   corroborated by the PC Control guide. See [command reference](command-reference.html).
+
+## 0.1 Undocumented chunk types (24)
+
+| Chunk type | Reason (one line) |
+|------------|-------------------|
+| 1 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 2 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 3 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 4 | Control chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 10 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 11 | Video chunk; min_len is 3 in chunk.c but no field extraction beyond the type byte. |
+| 12 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 13 | Video chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 20 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 21 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 30 | Internal status chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 31 | Internal data chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. |
+| 32 | Internal data chunk; min_len is 3 in chunk.c but no field extraction beyond the type byte. |
+| 33 | Internal data chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 35 | Bus chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 36 | Bus chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 37 | Bus chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. |
+| 40 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 42 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 43 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 44 | File chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. |
+| 45 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |
+| 46 | File chunk; min_len is 2 in chunk.c but no field extraction beyond the type byte. |
+| 47 | File chunk; firmware only recognises the type byte (min_len defaults to 1). |
 
 ## 1. Files in `firmware/`
 
