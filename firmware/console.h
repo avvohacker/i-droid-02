@@ -14,7 +14,8 @@
  * Build flag: CONSOLE=1 (like SNIFFER=1). Not included in the default
  * production image.
  *
- * Commands: read, write, erase, heartbeat, adc, sched, help.
+ * Commands: read, write, erase, heartbeat, adc, sched, help,
+ * and the eight robot command names (GO_FORWARD, STAND_UP, etc.).
  */
 
 #ifndef CONSOLE_H
@@ -32,6 +33,7 @@ typedef enum {
     CONSOLE_CMD_ADC,
     CONSOLE_CMD_SCHED,
     CONSOLE_CMD_HELP,
+    CONSOLE_CMD_SEND,
     CONSOLE_CMD_UNKNOWN,
 } console_cmd_t;
 
@@ -53,6 +55,11 @@ int console_do_write(unsigned int addr, unsigned char data);
 int console_do_erase(unsigned int addr);
 int console_do_heartbeat(void);
 int console_do_adc(unsigned char channel, unsigned int *out);
+
+/* Send a robot command by name: build the frame via the chunk encoder
+ * and write each byte to the SCI port. Returns 0 on success,
+ * -1 if the name is unknown. */
+int console_do_send(const char *name);
 
 /* Console task body (called by scheduler). */
 void console_task(void);

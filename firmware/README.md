@@ -46,11 +46,11 @@ wc -c firmware.ihx
 
 ## Command layer
 
-`commands.h` / `commands.c` define a table of documented robot commands and a
-dispatcher. Each entry cites its source fascicolo and page. All frame bytes are
-unknown (no held document gives byte-level command frames), so every entry
-carries a zero length and the `CMD_FRAME_UNKNOWN` marker. `command_dispatch()`
-refuses to send any undocumented frame.
+`commands.h` / `commands.c` define a table of eight documented robot commands
+and a dispatcher. Each entry cites its source. All eight frames are now
+filled: `GO_FORWARD`, `STAND_UP`, `SIT_DOWN`, `HEAD_PAN_LEFT`,
+`HEAD_PAN_RIGHT`, `HEAD_TILT_UP`, `HEAD_TILT_DOWN`, and `ARM_MOVE`.
+`command_dispatch()` builds each frame through the chunk encoder.
 
 ### Sizes from the SDCC map file (`firmware.map`)
 
@@ -64,8 +64,8 @@ Measured from the map file produced by `make` (SDCC V05.50.4, flags
 | Supporting code (command_count, str_equal) | CSEG | 75 (0x4B) |
 | Total commands module | CSEG + CONST | 415 (0x1A3) |
 
-All frame bytes are undocumented; no command can be sent until the bus protocol
-is measured (measurement-protocol.md, section 5).
+All eight command frames are now documented. See docs/research/command-codes.md
+and docs/research/command-reference.md.
 
 ## Sniffer (measurement tool)
 
@@ -129,7 +129,16 @@ production image.
 | `adc <channel>` | `adc 3` | Reads one ADC channel |
 | `sched` | `sched` | Prints the scheduler table (period, last tick, overrun) |
 | `help` | `help` | Prints the command list |
+| `GO_FORWARD` | `GO_FORWARD` | Sends the slow-forward frame (3 bytes) |
+| `STAND_UP` | `STAND_UP` | Sends the stand-up frame (3 bytes) |
+| `SIT_DOWN` | `SIT_DOWN` | Sends the sit-down frame (3 bytes) |
+| `HEAD_PAN_LEFT` | `HEAD_PAN_LEFT` | Sends the head-pan-left frame (3 bytes) |
+| `HEAD_PAN_RIGHT` | `HEAD_PAN_RIGHT` | Sends the head-pan-right frame (3 bytes) |
+| `HEAD_TILT_UP` | `HEAD_TILT_UP` | Sends the head-tilt-up frame (3 bytes) |
+| `HEAD_TILT_DOWN` | `HEAD_TILT_DOWN` | Sends the head-tilt-down frame (3 bytes) |
+| `ARM_MOVE` | `ARM_MOVE` | Sends the arm-move frame (3 bytes) |
 
+Robot command names are case-sensitive. Unknown names print a refusal.
 Unknown commands and wrong argument counts print the command list.
 Every write and erase goes through the guarded functions in `flash.c`.
 

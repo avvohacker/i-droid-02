@@ -22,8 +22,8 @@ test_scheduler: test_scheduler.c ../scheduler.c ../timing.c
 test_boot: test_boot.c ../boot.c
 	$(CC) $(CFLAGS) test_boot.c ../boot.c -o test_boot
 
-test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c
-	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c -o test_console
+test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c
+	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c -o test_console
 
 test: test_dividers test_commands test_chunk test_sniffer test_flash_hw test_scheduler test_boot test_console
 	./test_dividers

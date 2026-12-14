@@ -5,6 +5,7 @@
 #include <string.h>
 #include "../console.h"
 #include "../flash.h"
+#include "../sci.h"
 
 static int failures = 0;
 
@@ -87,6 +88,58 @@ int main(void) {
         CHECK("console malformed ok", n > 0, 1);
         CHECK("console malformed text", (strstr(dbuf, "malformed") != NULL) ? 1 : 0, 1);
     }
+
+    /* Send command by name: each of the eight produces exact three bytes. */
+    {
+        struct { const char *name; unsigned char b0, b1, b2; } cases[] = {
+            { "GO_FORWARD",     0x13, 0x41, 0x01 },
+            { "STAND_UP",       0x13, 0x49, 0x04 },
+            { "SIT_DOWN",       0x13, 0x49, 0x08 },
+            { "HEAD_PAN_LEFT",  0x13, 0x24, 0x01 },
+            { "HEAD_PAN_RIGHT", 0x13, 0x23, 0x01 },
+            { "HEAD_TILT_UP",   0x13, 0x21, 0x01 },
+            { "HEAD_TILT_DOWN", 0x13, 0x22, 0x01 },
+            { "ARM_MOVE",       0x13, 0x81, 0x01 },
+        };
+        int ci;
+        for (ci = 0; ci < 8; ci++) {
+            char label[64];
+            int rc;
+            sci_fake_reset();
+            rc = console_do_send(cases[ci].name);
+            snprintf(label, sizeof(label), "send %s rc", cases[ci].name);
+            CHECK(label, rc, 0);
+            snprintf(label, sizeof(label), "send %s count", cases[ci].name);
+            CHECK(label, (int)sci_fake_count(), 3);
+            snprintf(label, sizeof(label), "send %s byte0", cases[ci].name);
+            CHECK(label, sci_fake_byte(0), cases[ci].b0);
+            snprintf(label, sizeof(label), "send %s byte1", cases[ci].name);
+            CHECK(label, sci_fake_byte(1), cases[ci].b1);
+            snprintf(label, sizeof(label), "send %s byte2", cases[ci].name);
+            CHECK(label, sci_fake_byte(2), cases[ci].b2);
+        }
+    }
+
+    /* Unknown name is refused. */
+    CHECK("send unknown", console_do_send("FOO"), -1);
+
+    /* Parser: empty line rejected. */
+    CHECK("parse empty", console_parse("", &a1, &a2), CONSOLE_CMD_UNKNOWN);
+
+    /* Parser: lowercase name rejected (case-sensitive). */
+    CHECK("parse lowercase", console_parse("go_forward", &a1, &a2), CONSOLE_CMD_UNKNOWN);
+
+    /* Parser: line too long does not crash and is rejected. */
+    {
+        char longline[256];
+        memset(longline, 'A', 255);
+        longline[255] = '\0';
+        CHECK("parse too long", console_parse(longline, &a1, &a2), CONSOLE_CMD_UNKNOWN);
+    }
+
+    /* Parser: command names parse as CONSOLE_CMD_SEND. */
+    CHECK("parse GO_FORWARD", console_parse("GO_FORWARD", &a1, &a2), CONSOLE_CMD_SEND);
+    CHECK("parse STAND_UP", console_parse("STAND_UP", &a1, &a2), CONSOLE_CMD_SEND);
 
     if (failures > 0) {
         printf("\n%d test(s) FAILED\n", failures);

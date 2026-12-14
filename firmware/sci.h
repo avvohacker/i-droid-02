@@ -29,6 +29,11 @@ void sci_init(void);
 void sci_putc(unsigned char c);
 unsigned char sci_getc(void);
 unsigned char sci_available(void);
+#else
+void sci_putc(unsigned char c);
+void sci_fake_reset(void);
+unsigned int sci_fake_count(void);
+unsigned char sci_fake_byte(unsigned int i);
 #endif
 
 #endif

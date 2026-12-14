@@ -3,6 +3,8 @@
 #include "console.h"
 #include "scheduler.h"
 #include "chunk.h"
+#include "commands.h"
+#include "sci.h"
 
 #ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
@@ -124,6 +126,18 @@ console_cmd_t console_parse(const char *line, unsigned int *arg1,
         if (nargs != 0) return CONSOLE_CMD_UNKNOWN;
         return CONSOLE_CMD_HELP;
     }
+    /* Robot commands by name: GO_FORWARD, STAND_UP, etc. */
+    if (str_equal(cmd, "GO_FORWARD") ||
+        str_equal(cmd, "STAND_UP") ||
+        str_equal(cmd, "SIT_DOWN") ||
+        str_equal(cmd, "HEAD_PAN_LEFT") ||
+        str_equal(cmd, "HEAD_PAN_RIGHT") ||
+        str_equal(cmd, "HEAD_TILT_UP") ||
+        str_equal(cmd, "HEAD_TILT_DOWN") ||
+        str_equal(cmd, "ARM_MOVE")) {
+        if (nargs != 0) return CONSOLE_CMD_UNKNOWN;
+        return CONSOLE_CMD_SEND;
+    }
     return CONSOLE_CMD_UNKNOWN;
 }
 
@@ -135,6 +149,14 @@ int console_is_known(const char *name) {
     if (str_equal(name, "adc")) return 1;
     if (str_equal(name, "sched")) return 1;
     if (str_equal(name, "help")) return 1;
+    if (str_equal(name, "GO_FORWARD")) return 1;
+    if (str_equal(name, "STAND_UP")) return 1;
+    if (str_equal(name, "SIT_DOWN")) return 1;
+    if (str_equal(name, "HEAD_PAN_LEFT")) return 1;
+    if (str_equal(name, "HEAD_PAN_RIGHT")) return 1;
+    if (str_equal(name, "HEAD_TILT_UP")) return 1;
+    if (str_equal(name, "HEAD_TILT_DOWN")) return 1;
+    if (str_equal(name, "ARM_MOVE")) return 1;
     return 0;
 }
 
@@ -146,7 +168,16 @@ const char *console_help(void) {
            "  heartbeat            Toggle heartbeat pin\n"
            "  adc <channel>        Read ADC channel\n"
            "  sched                Print scheduler table\n"
-           "  help                 This list\n";
+           "  help                 This list\n"
+           "Robot commands (send frame by name):\n"
+           "  GO_FORWARD\n"
+           "  STAND_UP\n"
+           "  SIT_DOWN\n"
+           "  HEAD_PAN_LEFT\n"
+           "  HEAD_PAN_RIGHT\n"
+           "  HEAD_TILT_UP\n"
+           "  HEAD_TILT_DOWN\n"
+           "  ARM_MOVE\n";
 }
 
 /* --- Command implementations --- */
@@ -188,6 +219,24 @@ int console_do_adc(unsigned char channel, unsigned int *out) {
 #else
     if (out) *out = 0;
 #endif
+    return 0;
+}
+
+int console_do_send(const char *name) {
+    unsigned char buf[CMD_MAX_FRAME];
+    unsigned char len = 0;
+    unsigned char i;
+
+    if (command_dispatch(name, buf, CMD_MAX_FRAME, &len) != CMD_OK) {
+        return -1;
+    }
+
+    /* Write each byte to the SCI port. sci_putc waits for the
+     * transmit buffer to be empty, so timing between bytes is
+     * respected by the hardware. */
+    for (i = 0; i < len; i++) {
+        sci_putc(buf[i]);
+    }
     return 0;
 }
 

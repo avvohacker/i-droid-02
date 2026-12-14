@@ -61,4 +61,29 @@ unsigned char sci_available(void) {
     return SCRF ? 1 : 0;
 }
 
+#endif /* !TEST_BUILD */
+
+#ifdef TEST_BUILD
+/* Fake SCI for host-side tests. Captures bytes written via sci_putc. */
+static unsigned char fake_sci_buf[256];
+static unsigned int fake_sci_pos = 0;
+
+void sci_putc(unsigned char c) {
+    if (fake_sci_pos < 256) {
+        fake_sci_buf[fake_sci_pos++] = c;
+    }
+}
+
+void sci_fake_reset(void) {
+    fake_sci_pos = 0;
+}
+
+unsigned int sci_fake_count(void) {
+    return fake_sci_pos;
+}
+
+unsigned char sci_fake_byte(unsigned int i) {
+    if (i < fake_sci_pos) return fake_sci_buf[i];
+    return 0;
+}
 #endif /* TEST_BUILD */

@@ -99,7 +99,7 @@ MC68HC908AP8.
 | test_commands | 19 | Command dispatch returns refusal for unknown commands; no undocumented frame is sent. | That any command works on the real robot bus. |
 | test_chunk | 30+ | Chunk encode/decode round-trips all 30 chunk types; malformed frames (too short, unknown type, bad address, bad register) are rejected. | That chunks travel correctly over a real Bluetooth link. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
-| test_console | 28 | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code. | That serial I/O or peripheral access works on real hardware. |
+| test_console | 28+ | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code; console send by name produces the exact three bytes for all eight robot commands on a fake SCI. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
 | test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |
 | test_scheduler | 22 | Task runs once per period, 16-bit wraparound, overrun detection, zero-period refusal, timer modulo link. | Real-time behaviour on a physical chip. |
@@ -148,7 +148,9 @@ They could use the flash tool in dry-run mode to parse an HEX file and check
 serial communication with a fake or real adapter. They could not run any of
 this on a real MC68HC908AP8, because no firmware in this repository has ever
 executed on hardware. They could not send a command to the robot and confirm it works,
-because no frame in the command table has been tested on real hardware. They could not verify that the I2C master,
+because no frame in the command table has been tested on real hardware.
+The console can now send the eight commands by name, but only the host-side
+test path has been exercised; the serial console has never run on the robot. They could not verify that the I2C master,
 the ADC, the serial port, or the flash programming sequences work on the chip,
 because those have never been exercised outside a PC. They could not erase or
 program flash through the monitor tool with confidence, because the erase
