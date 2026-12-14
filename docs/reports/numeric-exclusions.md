@@ -216,14 +216,15 @@ A reader can audit every exclusion here.
 
 - line 27: `39,439 bytes` — byte count of a held file
 - line 27: `32,095 bytes` — byte count of a held file
-- line 42: `19` — table row number (first cell only)
-- line 43: `18` — table row number (first cell only)
-- line 43: `2 bytes` — byte count of a held file
-- line 44: `17` — table row number (first cell only)
-- line 44: `3 bytes` — byte count of a held file
-- line 46: `3 bytes` — byte count of a held file
-- line 56: `3 bytes` — byte count of a held file
-- line 94: `01` — prose digits (URL only)
+- line 28: `v1.5` — version number
+- line 43: `19` — table row number (first cell only)
+- line 44: `18` — table row number (first cell only)
+- line 44: `2 bytes` — byte count of a held file
+- line 45: `17` — table row number (first cell only)
+- line 45: `3 bytes` — byte count of a held file
+- line 47: `3 bytes` — byte count of a held file
+- line 57: `3 bytes` — byte count of a held file
+- line 96: `01` — prose digits (URL only)
 
 ## docs/research/consistency.md
 

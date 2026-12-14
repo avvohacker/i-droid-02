@@ -25,6 +25,7 @@ binaries only; no source code was read from it and no code was copied.
 | Source | URL | File read | What it is |
 |--------|-----|-----------|------------|
 | Protocol ZIP | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip | `i2c-protocol.html` (39,439 bytes) and `bluetooth-protocol.html` (32,095 bytes) | Two HTML documents from the CD3 manuals section. Copyright RoboTech srl. |
+| PC Control guide | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf | `Guida_PC_Control 1.5.pdf` | User manual for the PC Control software (v1.5). Documents the numeric-keypad mapping for stand up (key 8) and sit down (key 2). |
 | Palingenesis repo | https://github.com/Palingenesis/I-Droid-01 | Repository tree (API) | Compiled binaries only: `Android_Application/Tims_Android_IDroid01_Controller.apk` (about 10.3 MB) and a ClickOnce Windows application under `PC_Aplication/`. No source code in the tree. GPL-3.0 licence. |
 
 The protocol ZIP was downloaded to a temporary location, read, and not
@@ -67,6 +68,7 @@ relevant ones for our eight commands:
 | Head | 1 | `TILT_REG_UP` | 1 | 1-4 (relative positions, tacche) |
 | Head | 1 | `TILT_REG_DOWN` | 2 | 1-4 (relative positions, tacche) |
 | Base | 2 | `FWD_REG` | 1 | 0x00=stop, 0x01=slow, 0x02=fast, 0x11=slow 50cm, 0x12=fast 50cm, 0x21-0x24=PID, 0x41-0x44=no PID |
+| Base | 2 | `BASE_REG` | 9 | 4 = Alza (raise/stand up), 8 = Abbassa (lower/sit down). Read-back: 0x80=stall error, 0x60=hip auto-cal error, 0x40=calibrating, 0x20=alignment error, bit 4=motor moving/stopped, bits 0-3=position high/low (4/8). |
 | Arms | 4 | `LEFT_ARM_REG` | 1 | bits 2-0: command 0-4 (0=stop, 1=raise, 2=raise to end, 3=lower, 4=lower to end); bits 6-3: displacement 0-15 |
 | Arms | 4 | `RIGHT_ARM_REG` | 2 | Same as LEFT_ARM_REG |
 
@@ -79,8 +81,8 @@ confidence.
 | Our command | Source module and register | Frame bytes (hex) | Source | Confidence |
 |-------------|--------------------------|-------------------|--------|------------|
 | `GO_FORWARD` | Base, `FWD_REG` (reg 1), value 0x01 (slow) | `13 41 01` | bluetooth-protocol.html (chunk format) + i2c-protocol.html (`FWD_REG` values) | Medium. The chunk format and register index come from the source. The value 0x01 (slow forward) is our choice from the documented range. |
-| `STAND_UP` | No single register. Whole-body action (arms + base). | (none) | Not in either source. | None. Stays empty. |
-| `SIT_DOWN` | No single register. Whole-body action. | (none) | Not in either source. | None. Stays empty. |
+| `STAND_UP` | Base, `BASE_REG` (reg 9), value 4 (Alza/raise) | `13 49 04` | i2c-protocol.html (`BASE_REG`: 4 = Alza) + bluetooth-protocol.html (chunk format) + PC Control guide (key 8 = "Il robot si alza") | Medium. Register index and module from i2c-protocol.html. Value 4 (Alza) from the documented register values. The PC Control guide confirms key 8 triggers stand up. |
+| `SIT_DOWN` | Base, `BASE_REG` (reg 9), value 8 (Abbassa/lower) | `13 49 08` | i2c-protocol.html (`BASE_REG`: 8 = Abbassa) + bluetooth-protocol.html (chunk format) + PC Control guide (key 2 = "Il robot si siede") | Medium. Register index and module from i2c-protocol.html. Value 8 (Abbassa) from the documented register values. The PC Control guide confirms key 2 triggers sit down. |
 | `HEAD_PAN_LEFT` | Head, `PAN_REG_LEFT` (reg 4), value 1 | `13 24 01` | bluetooth-protocol.html + i2c-protocol.html (`PAN_REG_LEFT`) | Medium. Register and module from source. Value 1 (one position left) is our choice from the documented range 1-12. |
 | `HEAD_PAN_RIGHT` | Head, `PAN_REG_RIGHT` (reg 3), value 1 | `13 23 01` | bluetooth-protocol.html + i2c-protocol.html (`PAN_REG_RIGHT`) | Medium. Same as above. |
 | `HEAD_TILT_UP` | Head, `TILT_REG_UP` (reg 1), value 1 | `13 21 01` | bluetooth-protocol.html + i2c-protocol.html (`TILT_REG_UP`) | Medium. Register and module from source. Value 1 (one position up) is our choice from the documented range 1-4. |
@@ -114,11 +116,11 @@ Six of the eight empty frames can now be filled:
 - `HEAD_TILT_DOWN`: filled with `13 22 01` (Head, TILT_REG_DOWN, 1 position).
 - `ARM_MOVE`: filled with `13 81 01` (Arms, LEFT_ARM_REG, raise, no displacement).
 
-Two frames stay empty because neither source gives a single register write
-for these whole-body actions:
-
-- `STAND_UP`: no register mapping in either source.
-- `SIT_DOWN`: no register mapping in either source.
+All eight frames are now filled. STAND_UP and SIT_DOWN were resolved
+by re-reading i2c-protocol.html: the Base module `BASE_REG` (register 9)
+has value 4 = Alza (raise/stand up) and value 8 = Abbassa
+(lower/sit down). The PC Control guide (key 8 = "Il robot si alza",
+key 2 = "Il robot si siede") confirms the user-facing mapping.
 
 The filled frames use value 1 (or 0x01) as a representative from the
 documented range. The source gives the range, not a specific "command"
@@ -132,8 +134,10 @@ from the documented ranges.
 ## 7. What we still do not know
 
 - The source gives value ranges, not specific "command" values. We chose 1.
-- `STAND_UP` and `SIT_DOWN` have no register mapping in either source.
 - The Palingenesis repository contains only binaries; decompilation may
   reveal more, but that is outside the scope of this document.
-- The archived i-droid01.com forum (Wayback Machine) has not been searched
-  yet. It may contain additional command mappings.
+- The archived i-droid01.com forum (Wayback Machine) was searched: the
+  i-d01.deagostini.it/forum (Snitz Forums) threads for the I-Droid 01
+  section were browsed. No additional command byte mappings for STAND_UP
+  or SIT_DOWN were found beyond those in i2c-protocol.html and the PC
+  Control guide.

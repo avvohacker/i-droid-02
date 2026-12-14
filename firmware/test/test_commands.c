@@ -24,11 +24,10 @@ int main(void) {
     unsigned char len;
     int rc;
 
-    /* Six commands now have documented frames (CMD_OK). */
-    /* STAND_UP and SIT_DOWN remain unknown (CMD_NO_FRAME). */
+    /* All eight commands now have documented frames (CMD_OK). */
     CHECK("GO_FORWARD", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len), CMD_OK);
-    CHECK("STAND_UP", command_dispatch("STAND_UP", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
-    CHECK("SIT_DOWN", command_dispatch("SIT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_NO_FRAME);
+    CHECK("STAND_UP", command_dispatch("STAND_UP", buf, CMD_MAX_FRAME, &len), CMD_OK);
+    CHECK("SIT_DOWN", command_dispatch("SIT_DOWN", buf, CMD_MAX_FRAME, &len), CMD_OK);
     CHECK("HEAD_PAN_LEFT", command_dispatch("HEAD_PAN_LEFT", buf, CMD_MAX_FRAME, &len), CMD_OK);
     CHECK("HEAD_PAN_RIGHT", command_dispatch("HEAD_PAN_RIGHT", buf, CMD_MAX_FRAME, &len), CMD_OK);
     CHECK("HEAD_TILT_UP", command_dispatch("HEAD_TILT_UP", buf, CMD_MAX_FRAME, &len), CMD_OK);
@@ -71,6 +70,18 @@ int main(void) {
     CHECK("ARM_MOVE byte0", buf[0], 0x13);
     CHECK("ARM_MOVE byte1", buf[1], 0x81);
     CHECK("ARM_MOVE byte2", buf[2], 0x01);
+
+    command_dispatch("STAND_UP", buf, CMD_MAX_FRAME, &len);
+    CHECK("STAND_UP len", len, 3);
+    CHECK("STAND_UP byte0", buf[0], 0x13);
+    CHECK("STAND_UP byte1", buf[1], 0x49);
+    CHECK("STAND_UP byte2", buf[2], 0x04);
+
+    command_dispatch("SIT_DOWN", buf, CMD_MAX_FRAME, &len);
+    CHECK("SIT_DOWN len", len, 3);
+    CHECK("SIT_DOWN byte0", buf[0], 0x13);
+    CHECK("SIT_DOWN byte1", buf[1], 0x49);
+    CHECK("SIT_DOWN byte2", buf[2], 0x08);
 
     /* Unknown command is refused. */
     CHECK("unknown cmd", command_dispatch("NONEXISTENT", buf, CMD_MAX_FRAME, &len), CMD_UNKNOWN);

@@ -9,7 +9,7 @@
  *   (ChunkType 19). i2c-protocol.html gives module addresses and
  *   register indices. Movement values are the smallest in the documented
  *   range (our choice, documented in command-codes.md).
- *   STAND_UP and SIT_DOWN have no register mapping: they stay empty.
+ *   All eight commands now have documented frames.
  */
 
 #ifndef TEST_BUILD
@@ -33,12 +33,15 @@ static const struct {
      * Base (addr 2), FWD_REG (reg 1), value 0x01. */
     { "GO_FORWARD", CHUNK_INTERNAL_WRITE1, 2, 1, 0x01 },
 
-    /* "stand up" - fascicolo 14, p. 13. No register mapping in either
-     * source. Frame stays unknown. */
-    { "STAND_UP", 0, 0, 0, 0 },
+    /* STAND_UP - i2c-protocol.html BASE_REG (reg 9) value 4 = Alza
+     * (raise). Base (addr 2), BASE_REG (reg 9), value 4.
+     * PC Control guide: key 8 = "Il robot si alza". */
+    { "STAND_UP", CHUNK_INTERNAL_WRITE1, 2, 9, 0x04 },
 
-    /* "sit down" - fascicolo 14, p. 13. No register mapping. */
-    { "SIT_DOWN", 0, 0, 0, 0 },
+    /* SIT_DOWN - i2c-protocol.html BASE_REG (reg 9) value 8 = Abbassa
+     * (lower). Base (addr 2), BASE_REG (reg 9), value 8.
+     * PC Control guide: key 2 = "Il robot si siede". */
+    { "SIT_DOWN", CHUNK_INTERNAL_WRITE1, 2, 9, 0x08 },
 
     /* head pan left - i2c-protocol.html PAN_REG_LEFT + bluetooth-protocol
      * InternalWrite1. Value 1 = one position left.

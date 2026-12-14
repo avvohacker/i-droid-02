@@ -3,11 +3,11 @@
  * Commands are taken from the held documents (fascicolo 14, pp. 12-13;
  * measurement-protocol.md, section 3). Each entry cites its source.
  *
- * Frame bytes: six of eight commands now have documented frames from
+ * Frame bytes: all eight commands now have documented frames from
  * docs/research/command-codes.md (bluetooth-protocol.html chunk format +
- * i2c-protocol.html register map). STAND_UP and SIT_DOWN remain unknown.
- * Entries with unknown frames carry chunk_type == 0, so dispatch() refuses
- * to send them.
+ * i2c-protocol.html register map). STAND_UP and SIT_DOWN map to the
+ * Base module BASE_REG (register 9): value 4 = Alza, value 8 = Abbassa.
+ * (No entries remain undocumented.)
  *
  * Register addresses and bit names: MC68HC908AP Family Data Sheet, Rev. 3.
  */

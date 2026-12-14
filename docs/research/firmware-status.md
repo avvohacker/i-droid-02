@@ -128,7 +128,7 @@ Both builds are far inside both limits.
 | SCI baud rate divider (SCP/SCR) | `firmware/sci.c` line 41 (placeholder 0x02) | Datasheet p. 155, or measurement |
 | ADC channel for LM35 temperature sensor | `firmware/adc.h` line 8, `firmware/adc.c` line 4 | fascicolo 14, p. 13, or hardware inspection |
 | ADC clock divider for 8 MHz bus clock | `firmware/adc.h` line 10, `firmware/adc.c` line 5 | Datasheet p. 248 |
-| All 8 command frame bytes | `firmware/commands.h` line 6, `firmware/commands.c` line 3 | No held document gives byte-level frames; measurement-protocol.md section 5 |
+| (no open items for command frame bytes) | All 8 commands now have documented frames from i2c-protocol.html + bluetooth-protocol.html + PC Control guide. | n/a |
 | Erase via monitor mode (ERARNGE invocation) | `firmware/tools/monitor.md` line 54 | Datasheet pp. 115-130 |
 | Security byte values at $FFF6-$FFFD | `firmware/tools/monitor.md` line 56 | User-defined; read from existing firmware |
 | Flash programming via WRITE (timing handled by monitor ROM?) | `docs/research/flash-programming.md` | Datasheet pp. 115, 121-122 |
