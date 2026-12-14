@@ -47,6 +47,5 @@ int boot_blink_len(int code);
 /* Duration in ms at position pos in blink pattern for code. */
 
 /* Run the self-test. Returns 0 on success, 1-4 on failure. */
-int boot_selftest(void);
 
 #endif
