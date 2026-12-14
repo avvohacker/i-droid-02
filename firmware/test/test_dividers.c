@@ -22,23 +22,6 @@ static int failures = 0;
 } while(0)
 
 int main(void) {
-    /* I2C divider for 100 kHz (datasheet p. 229, 241) */
-    /* 8 MHz bus clock (datasheet p. 19, 79) (assumed; see
-     * docs/research/firmware-status.md section 4.2): 8000000/100000 = 80 */
-    CHECK("i2c 8MHz", i2c_divider_for_100khz(8000000UL), 80);
-    /* 2.4576 MHz bus clock (monitor mode, p. 117): 2457600/100000 = 24.576 -> not integer */
-    CHECK("i2c 2.4576MHz", i2c_divider_for_100khz(2457600UL), 0);
-    /* 9.8304 MHz crystal (p. 117): 9830400/100000 = 98.304 -> not integer */
-    CHECK("i2c 9.8304MHz", i2c_divider_for_100khz(9830400UL), 0);
-    /* 4.9152 MHz crystal (p. 117): 4915200/100000 = 49.152 -> not integer */
-    CHECK("i2c 4.9152MHz", i2c_divider_for_100khz(4915200UL), 0);
-    /* 32.768 kHz crystal (p. 117): too slow */
-    CHECK("i2c 32.768kHz", i2c_divider_for_100khz(32768UL), 0);
-    /* 32 kHz crystal (p. 19): too slow */
-    CHECK("i2c 32kHz", i2c_divider_for_100khz(32000UL), 0);
-    /* zero clock: error */
-    CHECK("i2c 0Hz", i2c_divider_for_100khz(0UL), 0);
-
     /* SCI divider for 9600 baud (datasheet p. 155) */
     /* 8 MHz assumed: nearest divider 832. Actual baud = fBUS / 1024,
      * not 9615; fBUS is not verified (see firmware/sci.c and

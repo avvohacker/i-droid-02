@@ -24,8 +24,6 @@
 
 /* Pure arithmetic: divider for 100 kHz I2C from bus clock.
  * Returns 0 if the rate cannot be reached exactly. */
-unsigned int i2c_divider_for_100khz(unsigned long bus_clock_hz);
-
 #ifndef TEST_BUILD
 void i2c_init(void);
 unsigned char i2c_write(unsigned char addr, const unsigned char *data, unsigned char len);

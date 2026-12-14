@@ -11,13 +11,6 @@
 /* Pure arithmetic: compute the ideal divider for 100 kHz I2C.
  * Returns 0 if the rate cannot be reached exactly within range.
  * Datasheet: MMIIC has 8 selectable rates (p. 241); exact table unverified. */
-unsigned int i2c_divider_for_100khz(unsigned long bus_clock_hz) {
-    if (bus_clock_hz == 0) return 0;
-    if (bus_clock_hz % 100000UL != 0) return 0;
-    unsigned long div = bus_clock_hz / 100000UL;
-    if (div == 0 || div > 255) return 0;
-    return (unsigned int)div;
-}
 
 #ifndef TEST_BUILD
 
