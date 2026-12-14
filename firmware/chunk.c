@@ -369,7 +369,8 @@ static int chunk_rx_core(rx_state_t *rx, unsigned char byte) {
         return 0;
     }
 
-    if (chunk_type_known(byte) && (rx->expected - rx->len >= 2)) {
+    if (chunk_type_known(byte) && (rx->expected - rx->len >= 2) &&
+        (chunk_min_len(byte) >= 2)) {
         rx->type = byte;
         rx->buf[0] = byte;
         rx->len = 1;

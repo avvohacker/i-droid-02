@@ -79,8 +79,9 @@ MC68HC908AP8.
 | `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
 | `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all 8 frames filled from protocol documents. | Yes (test_commands) | never |
-| `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). Also hosts the incremental receive state machine (`rx_*`). | Yes (test_chunk, test_rx) | never |
-| `rx.h` / `rx.c` | Incremental receive state machine: assembles chunk frames byte by byte; drops unknown first bytes; abandons partial frames. | Yes (test_rx) | never |
+| `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). Also hosts the incremental receive state machine (`rx_*`). | Yes (test_chunk, test_rx, test_roundtrip) | never |
+| `rx.h` / `rx.c` | Incremental receive state machine: assembles chunk frames byte by byte; drops unknown first bytes; abandons partial frames. | Yes (test_rx, test_roundtrip) | never |
+| `tools/sim.c` | PC simulator for the robot: keeps register state, receives frames, applies writes, prints address/register/value/action. | Yes (compiles and runs on host) | never |
 | `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. Receive path now uses the shared `rx` state machine. | Yes (test_sniffer, ring buffer and formatting logic; rx state machine via test_rx) | never |
 | `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. Receive path now uses the shared `rx` state machine. | Yes (test_console, parser and refusal logic; rx state machine via test_rx) | never |
 | `timing.h` / `timing.c` | Timer modulo arithmetic for a target frequency. No hardware registers. | Yes (test_dividers, test_scheduler) | never |
@@ -101,13 +102,14 @@ MC68HC908AP8.
 | test_chunk | 30+ | Chunk encode/decode round-trips all 30 chunk types; malformed frames (too short, unknown type, bad address, bad register) are rejected. | That chunks travel correctly over a real Bluetooth link. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
 | test_rx | 35+ | Receive state machine: single-byte delivery, two-then-one, one-then-two, garbage byte, cut-off frame, back-to-back frames, partial leftover. | That byte delivery over a real bus matches these timings. |
+| test_roundtrip | 90 | Round-trip on the PC: name -> encoder bytes -> receive state machine one byte at a time -> same name, for all eight commands; two frames back to back in one buffer; stray byte between two frames. | That the same path works over a real bus and on the real robot. |
 | test_console | 28+ | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code; console send by name produces the exact three bytes for all eight robot commands on a fake SCI. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
 | test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |
 | test_scheduler | 22 | Task runs once per period, 16-bit wraparound, overrun detection, zero-period refusal, timer modulo link. | Real-time behaviour on a physical chip. |
 | test_boot | 35 | Step order, failure codes, skip codes, blink pattern table for codes 1-4. | That the self-test detects real hardware faults. |
 
-Total host-side assertions: 176. All pass as of the last run.
+Total host-side assertions: 266. All pass as of the last run.
 
 ## 3. Size budget
 
@@ -151,6 +153,9 @@ serial communication with a fake or real adapter. They could not run any of
 this on a real MC68HC908AP8, because no firmware in this repository has ever
 executed on hardware. They could not send a command to the robot and confirm it works,
 because no frame in the command table has been tested on real hardware.
+The PC simulator (firmware/tools/sim.c) applies encoded frames to the known
+registers in memory and prints the result; it has not been checked against a
+real robot.
 The console can now send the eight commands by name, but only the host-side
 test path has been exercised; the serial console has never run on the robot. They could not verify that the I2C master,
 the ADC, the serial port, or the flash programming sequences work on the chip,

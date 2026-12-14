@@ -360,17 +360,17 @@ A reader can audit every exclusion here.
 - line 41: `2 bytes` — byte count of a held file
 - line 75: `8192 bytes` — byte count of a held file
 - line 75: `1024 bytes` — byte count of a held file
-- line 114: `v05.50.4` — version number
-- line 119: `3477 bytes` — byte count of a held file
-- line 119: `4715 bytes` — byte count of a held file
-- line 119: `159 bytes` — byte count of a held file
-- line 119: `865 bytes` — byte count of a held file
-- line 120: `4707 bytes` — byte count of a held file
-- line 120: `3485 bytes` — byte count of a held file
-- line 120: `468 bytes` — byte count of a held file
-- line 120: `556 bytes` — byte count of a held file
-- line 122: `8192 bytes` — byte count of a held file
-- line 122: `1024 bytes` — byte count of a held file
+- line 116: `v05.50.4` — version number
+- line 121: `3477 bytes` — byte count of a held file
+- line 121: `4715 bytes` — byte count of a held file
+- line 121: `159 bytes` — byte count of a held file
+- line 121: `865 bytes` — byte count of a held file
+- line 122: `4707 bytes` — byte count of a held file
+- line 122: `3485 bytes` — byte count of a held file
+- line 122: `468 bytes` — byte count of a held file
+- line 122: `556 bytes` — byte count of a held file
+- line 124: `8192 bytes` — byte count of a held file
+- line 124: `1024 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
 
