@@ -54,7 +54,9 @@ unsigned short scheduler_task_period(unsigned char index);
 unsigned short scheduler_task_last_tick(unsigned char index);
 
 /* Timer reload value for a 1 ms tick, from timing.c.
- * bus_clock_hz: bus clock in Hz. Prescaler is 1. */
+ * bus_clock_hz: bus clock in Hz. Prescaler is 1.
+ * The 1 ms tick assumes fBUS (see docs/research/firmware-status.md
+ * section 4.2). */
 unsigned short scheduler_timer_modulo(unsigned long bus_clock_hz);
 
 #endif

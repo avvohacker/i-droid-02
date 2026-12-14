@@ -1,7 +1,8 @@
 /* main.c - MC68HC908AP8 firmware skeleton
  *
  * Heartbeat: Timer 1 toggles PTA0 at ~1 Hz (datasheet p. 135).
- * Bus clock = 8 MHz (datasheet p. 19, 79).
+ * Bus clock = 8 MHz (datasheet p. 19, 79) (assumed; see
+ * docs/research/firmware-status.md section 4.2).
  * Timer 1 prescaler = 64, modulo = 62500 (0xF424).
  *
  * Modules included: I2C master, SCI1, ADC (see respective .c files).

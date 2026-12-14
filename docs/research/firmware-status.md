@@ -114,8 +114,8 @@ MC68HC908AP8.
 | `memory.h` | Memory map: flash 8192 bytes at $0860-$285F, RAM 1024 bytes at $0060-$045F, vectors at real addresses (datasheet pp. 19, 29, 30, 42). | No | never |
 | `vectors.c` | Reset and interrupt vector table. | No | never |
 | `main.c` | Startup: stack setup, RAM clear, heartbeat blink via Timer 1. | No | never |
-| `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC module). Register addresses from datasheet pp. 229, 241. | Arithmetic only (divider calculation in test_dividers) | never |
-| `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
+| `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC module). Register addresses from datasheet pp. 229, 241. Assumed values (see section 4.2). | Arithmetic only (divider calculation in test_dividers) | never |
+| `sci.h` / `sci.c` | SCI1 serial port at 9600 baud (target; actual fBUS/1024). Register addresses from datasheet p. 155. Assumed values (see section 4.2). | No | never |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
 | `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all 8 frames filled from protocol documents. | Yes (test_commands) | never |
 | `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). Also hosts the incremental receive state machine (`rx_*`). | Yes (test_chunk, test_rx, test_roundtrip) | never |
@@ -237,6 +237,29 @@ claim was wrong. Until fBUS is measured, no baud value can be stated.
 
 The firmware module table entry "`sci.h` / `sci.c` | SCI1 serial port
 at 9600 baud" is design intent, not a verified measurement.
+
+## 4.2 Numbers that depend on the bus clock (fBUS)
+
+Every value below is computed from a frequency. The frequency it depends on
+is `SCI_BUS_CLOCK_HZ` (8,000,000 Hz), which is not set by the firmware and
+is not measured on the robot (see section 4.1). None of these values is
+verified until fBUS is measured. The numbers themselves are not changed
+here; only their status is declared.
+
+| Declared value | What is needed to verify it | Status |
+|---|---|---|
+| 8,000,000 Hz bus clock (`SCI_BUS_CLOCK_HZ`, `firmware/sci.h`) | Measure MOR at $FFCF and the oscillator on OSC1/OSC2, or measure fBUS on a pin | Assumed |
+| 9600 baud target for SCI1 (SCBR = 0x8C; actual fBUS / 1024) (`firmware/sci.c` `sci_init`) | Measure fBUS, then recompute SCBR with the formula on p. 177-178 | Assumed |
+| 100 kHz target for I2C (MMFDR = 0x00 placeholder) (`firmware/i2c.c` `i2c_init`) | Measure fBUS and the MMIIC table on p. 241 | Assumed (placeholder) |
+| ADC clock = fBUS / 2 (ADCLK = 0x00) (`firmware/adc.c` `adc_init`) | Measure fBUS and the ADC clock table on p. 248 | Assumed (placeholder) |
+| Timer 1 heartbeat ~1 Hz: prescaler /128, modulo 62500 (0xF424) (`firmware/main.c`) | Measure fBUS; the modulo is `timer_modulo_for_hz(fBUS, 128, 1)` | Assumed |
+| Scheduler 1 ms tick: modulo fBUS / 1000, prescaler 1 (`firmware/scheduler.c` `scheduler_timer_modulo`) | Measure fBUS; the modulo is `timer_modulo_for_hz(fBUS, 1, 1000)` | Assumed |
+| `sci_divider_for_9600baud(8,000,000)` returns 832 (`firmware/test/test_dividers.c`) | Measure fBUS; the function is arithmetic only | Assumed |
+| `i2c_divider_for_100khz(8,000,000)` returns 80 (`firmware/test/test_dividers.c`) | Measure fBUS; the function is arithmetic only | Assumed |
+| `timer_modulo_for_hz(8,000,000, 128, 1)` returns 62500 (`firmware/test/test_dividers.c`) | Measure fBUS; the function is arithmetic only | Assumed |
+| 9600 baud on SCI1 in monitor mode (external clock 9.8304 MHz or 4.9152 MHz) (`docs/research/firmware-basis.md` p. 117) | Datasheet specification; no firmware code involved | Written by datasheet (p. 117) |
+
+Counts: 10 values depend on a frequency. 0 are measured. 1 is specified by the datasheet (monitor mode, external clock). 9 are assumed, because they depend on the unverified fBUS.
 
 ## 5. What a person could do today
 

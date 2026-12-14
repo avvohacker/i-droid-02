@@ -26,7 +26,8 @@ void i2c_init(void) {
     MMEN = 1;            /* MMCR1 bit 7: Module Enable */
 
     /* Set frequency divider for ~100 kHz (datasheet p. 241).
-     * Bus clock = 8 MHz (datasheet p. 19, 79).
+     * Bus clock = 8 MHz (datasheet p. 19, 79) (assumed; see
+     * docs/research/firmware-status.md section 4.2).
      * MMBR = unknown; using 0 (lowest divider) as placeholder.
      * TODO: verify against datasheet table p. 241. */
     MMFDR = 0x00;        /* placeholder: MMBR2=0, MMBR1=0, MMBR0=0 */

@@ -11,6 +11,7 @@
 void adc_init(void) {
     /* ADC clock: bus clock / 2 (ADIV=0, ADICLK=0)
      * 8-bit mode (ADMODE=0) for simplicity.
+     * Bus clock assumed (see docs/research/firmware-status.md section 4.2).
      * Datasheet p. 248. */
     ADCLK = 0x00;        /* placeholder: verify against datasheet p. 248 */
     ADCO = 0;            /* single conversion mode */

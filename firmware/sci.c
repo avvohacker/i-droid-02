@@ -105,7 +105,8 @@ void sci_init(void) {
      * set by this firmware (no CGM/CONFIG write); it depends on the
      * oscillator/crystal mounted and the MOR value ($FFCF), so the real
      * baud cannot be computed from the repository. Written as a constant
-     * to keep the direct-page (DSEG) footprint unchanged. */
+     * to keep the direct-page (DSEG) footprint unchanged.
+     * Assumed value: see docs/research/firmware-status.md section 4.2. */
     SCBR = 0x8C;
 
     /* Enable transmitter and receiver */

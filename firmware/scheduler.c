@@ -61,6 +61,7 @@ unsigned short scheduler_task_last_tick(unsigned char index) {
 }
 
 unsigned short scheduler_timer_modulo(unsigned long bus_clock_hz) {
-    /* 1 ms tick = 1000 Hz. Reload value from timing.c. */
+    /* 1 ms tick = 1000 Hz. Reload value from timing.c.
+     * Assumes fBUS (see docs/research/firmware-status.md section 4.2). */
     return timer_modulo_for_hz(bus_clock_hz, 1, 1000);
 }

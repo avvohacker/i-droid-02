@@ -23,7 +23,8 @@
 /* Bus clock used by the firmware. Source: not documented ("non documentato") in
  * the available sources; 8 MHz is the maximum bus clock of the MC68HC908AP8
  * (datasheet p. 19, 79) and is the value assumed by the existing code. The
- * actual oscillator/crystal on the robot is not documented. */
+ * actual oscillator/crystal on the robot is not documented.
+ * Assumed value: see docs/research/firmware-status.md section 4.2. */
 #define SCI_BUS_CLOCK_HZ 8000000UL
 
 /* Pure arithmetic: divider for 9600 baud SCI from bus clock.

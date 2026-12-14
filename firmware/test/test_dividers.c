@@ -23,7 +23,8 @@ static int failures = 0;
 
 int main(void) {
     /* I2C divider for 100 kHz (datasheet p. 229, 241) */
-    /* 8 MHz bus clock (datasheet p. 19, 79): 8000000/100000 = 80 */
+    /* 8 MHz bus clock (datasheet p. 19, 79) (assumed; see
+     * docs/research/firmware-status.md section 4.2): 8000000/100000 = 80 */
     CHECK("i2c 8MHz", i2c_divider_for_100khz(8000000UL), 80);
     /* 2.4576 MHz bus clock (monitor mode, p. 117): 2457600/100000 = 24.576 -> not integer */
     CHECK("i2c 2.4576MHz", i2c_divider_for_100khz(2457600UL), 0);
@@ -40,7 +41,8 @@ int main(void) {
 
     /* SCI divider for 9600 baud (datasheet p. 155) */
     /* 8 MHz assumed: nearest divider 832. Actual baud = fBUS / 1024,
-     * not 9615; fBUS is not verified (see firmware/sci.c). */
+     * not 9615; fBUS is not verified (see firmware/sci.c and
+     * docs/research/firmware-status.md section 4.2). */
     CHECK("sci 8MHz", sci_divider_for_9600baud(8000000UL), 832);
     /* 2.4576 MHz: 2457600/9600 = 256 -> valid (16*16*1) */
     CHECK("sci 2.4576MHz", sci_divider_for_9600baud(2457600UL), 256);
@@ -56,7 +58,8 @@ int main(void) {
     CHECK("sci 0Hz", sci_divider_for_9600baud(0UL), 0);
 
     /* Timer modulo for 1 Hz (datasheet p. 135) */
-    /* 8 MHz, prescaler 128: 8000000/128 = 62500 */
+    /* 8 MHz, prescaler 128: 8000000/128 = 62500 (assumed; see
+     * docs/research/firmware-status.md section 4.2) */
     CHECK("timer 8MHz /128", timer_modulo_for_hz(8000000UL, 128, 1), 62500);
     /* 2.4576 MHz, prescaler 128: 2457600/128 = 19200 */
     CHECK("timer 2.4576MHz /128", timer_modulo_for_hz(2457600UL, 128, 1), 19200);

@@ -7,7 +7,8 @@
  * UNMEASURED / UNVERIFIED:
  *   - Which ADC channel reads the LM35 temperature sensor is unknown.
  *     The Arms controller manages the LM35 (fascicolo 8). The pin is not stated.
- *   - ADC clock divider for 8 MHz bus clock unknown.
+ *   - ADC clock divider for 8 MHz bus clock unknown (assumed; see
+ *     docs/research/firmware-status.md section 4.2).
  */
 
 #ifndef ADC_H

@@ -7,7 +7,8 @@
  * UNMEASURED / UNVERIFIED:
  *   - The MMIIC frequency divider value for 100 kHz (MMFDR) is set to a
  *     placeholder. The exact value must be checked against the baud-rate
- *     table on datasheet p. 241. The bus clock is 8 MHz (datasheet p. 19, 79).
+ *     table on datasheet p. 241. The bus clock is 8 MHz (datasheet p. 19, 79)
+ *     (assumed; see docs/research/firmware-status.md section 4.2).
  *   - The I2C addresses of every module on the robot bus are unknown.
  *     They must be discovered with a bus scan (measurement-protocol.md, section 5).
  *   - The bus voltage (5 V vs 7.5 V) is unresolved (slides [2][3]).
