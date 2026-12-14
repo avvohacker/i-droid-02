@@ -43,10 +43,8 @@ int boot_step_order(int index);
 int boot_blink_len(int code);
 
 /* State (0=off, 1=on) at position pos in blink pattern for code. */
-int boot_blink_state(int code, int pos);
 
 /* Duration in ms at position pos in blink pattern for code. */
-int boot_blink_ms(int code, int pos);
 
 /* Run the self-test. Returns 0 on success, 1-4 on failure. */
 int boot_selftest(void);
