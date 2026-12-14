@@ -95,8 +95,6 @@ int main(void) {
     /* NULL out_len is refused. */
     CHECK("NULL out_len", command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, NULL), CMD_UNKNOWN);
 
-    /* command_count returns the right number. */
-    CHECK("command_count", command_count(), 8);
 
     /* Buffer too small: use a real command with small buffer. */
     rc = command_dispatch("GO_FORWARD", buf, 1, &len);

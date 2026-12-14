@@ -71,10 +71,6 @@ static const struct {
 
 #define CMD_TABLE_SIZE (sizeof(cmd_table) / sizeof(cmd_table[0]))
 
-unsigned char command_count(void) {
-    return (unsigned char)CMD_TABLE_SIZE;
-}
-
 /* Manual string comparison (no library dependency). */
 static unsigned char str_equal(const char *a, const char *b) {
     while (*a && *b) {

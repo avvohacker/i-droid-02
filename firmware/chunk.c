@@ -189,10 +189,6 @@ int chunk_decode_format(const unsigned char *buf, unsigned char buf_len,
     return pos;
 }
 
-unsigned char chunk_type_count(void) {
-    return 30;
-}
-
 int chunk_type_known(unsigned char t) {
     return (int)type_known(t);
 }
