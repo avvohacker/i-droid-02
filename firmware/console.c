@@ -170,23 +170,7 @@ int console_is_known(const char *name) {
 }
 
 const char *console_help(void) {
-    return "Commands:\n"
-           "  read <addr>          Read byte from flash\n"
-           "  write <addr> <data>  Program byte to flash\n"
-           "  erase <addr>         Erase 512-byte page\n"
-           "  heartbeat            Toggle heartbeat pin\n"
-           "  adc <channel>        Read ADC channel\n"
-           "  sched                Print scheduler table\n"
-           "  help                 This list\n"
-           "Robot commands (send frame by name):\n"
-           "  GO_FORWARD\n"
-           "  STAND_UP\n"
-           "  SIT_DOWN\n"
-           "  HEAD_PAN_LEFT\n"
-           "  HEAD_PAN_RIGHT\n"
-           "  HEAD_TILT_UP\n"
-           "  HEAD_TILT_DOWN\n"
-           "  ARM_MOVE\n";
+    return "cmds: read write erase heartbeat adc sched help; robot: GO_FORWARD STAND_UP SIT_DOWN HEAD_PAN_LEFT HEAD_PAN_RIGHT HEAD_TILT_UP HEAD_TILT_DOWN ARM_MOVE\n";
 }
 
 /* --- Command implementations --- */
