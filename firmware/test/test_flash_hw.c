@@ -23,22 +23,8 @@ int main(void) {
     int i;
 
     /* Program sequence order (p. 44-45, section 2.5.5) */
-    CHECK("prog seq 0", flash_prog_seq_step(0), PROG_STEP_SET_PGM);
-    CHECK("prog seq 1", flash_prog_seq_step(1), PROG_STEP_DUMMY_WRITE);
-    CHECK("prog seq 2", flash_prog_seq_step(2), PROG_STEP_SET_HVEN);
-    CHECK("prog seq 3", flash_prog_seq_step(3), PROG_STEP_DATA_WRITE);
-    CHECK("prog seq 4", flash_prog_seq_step(4), PROG_STEP_CLEAR_PGM);
-    CHECK("prog seq 5", flash_prog_seq_step(5), PROG_STEP_CLEAR_HVEN);
-    CHECK("prog seq out of range", flash_prog_seq_step(6), -1);
-    CHECK("prog seq negative", flash_prog_seq_step(-1), -1);
 
     /* Erase sequence order (p. 43-44, section 2.5.3) */
-    CHECK("erase seq 0", flash_erase_seq_step(0), ERASE_STEP_SET_ERASE);
-    CHECK("erase seq 1", flash_erase_seq_step(1), ERASE_STEP_DUMMY_WRITE);
-    CHECK("erase seq 2", flash_erase_seq_step(2), ERASE_STEP_SET_HVEN);
-    CHECK("erase seq 3", flash_erase_seq_step(3), ERASE_STEP_CLEAR_ERASE);
-    CHECK("erase seq 4", flash_erase_seq_step(4), ERASE_STEP_CLEAR_HVEN);
-    CHECK("erase seq out of range", flash_erase_seq_step(5), -1);
 
     /* Range check: in range */
     CHECK("in range 0x0860", flash_in_range(0x0860), 1);

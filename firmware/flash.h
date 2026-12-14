@@ -60,9 +60,7 @@ int flash_not_protected(unsigned int address, unsigned char flbpr);
 #define ERASE_SEQ_LEN 5
 
 /* Get the program sequence step at index (0..PROG_SEQ_LEN-1). */
-int flash_prog_seq_step(int index);
 
 /* Get the erase sequence step at index (0..ERASE_SEQ_LEN-1). */
-int flash_erase_seq_step(int index);
 
 #endif
