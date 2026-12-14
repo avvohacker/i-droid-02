@@ -26,24 +26,4 @@
 
 /* --- Pure logic tables (testable on host) --- */
 
-static const int step_order[BOOT_STEP_COUNT] = {
-    BOOT_STEP_RAM,
-    BOOT_STEP_FLASH_PROT,
-    BOOT_STEP_SERIAL,
-    BOOT_STEP_HEARTBEAT,
-};
-
-int boot_step_order(int index) {
-    if (index < 0 || index >= BOOT_STEP_COUNT) return -1;
-    return step_order[index];
-}
-
-/* Blink pattern for a failure code N (1-4):
- * N pairs of (on 200ms, off 200ms), then (off 1000ms) pause.
- * Total entries: 2*N + 1. */
-int boot_blink_len(int code) {
-    if (code < 1 || code > 4) return 0;
-    return 2 * code + 1;
-}
-
 

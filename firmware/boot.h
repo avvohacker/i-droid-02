@@ -32,7 +32,6 @@
 #define BOOT_SKIP_HEARTBEAT  6
 
 /* Step order: step ID at index (0..BOOT_STEP_COUNT-1) */
-int boot_step_order(int index);
 
 /* Failure code for a step ID (0 if none) */
 
@@ -40,7 +39,6 @@ int boot_step_order(int index);
 
 /* Blink pattern for a failure code.
  * Returns number of entries (state+duration pairs). */
-int boot_blink_len(int code);
 
 /* State (0=off, 1=on) at position pos in blink pattern for code. */
 
