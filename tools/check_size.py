@@ -79,11 +79,16 @@ def load_config():
     # so this check does not depend on PyYAML being installed.
     builds = {}
     current = None
+    caps = {"flash_capacity": FLASH_SIZE, "ram_capacity": RAM_SIZE}
     for raw in CONFIG.read_text(encoding="utf-8").splitlines():
         line = raw.split("#", 1)[0].rstrip()
         if not line.strip():
             continue
         if line.startswith("builds:"):
+            continue
+        m = re.match(r"^(\w+):\s*(\d+)\s*$", line)
+        if m and m.group(1) in ("flash_capacity", "ram_capacity"):
+            caps[m.group(1)] = int(m.group(2))
             continue
         m = re.match(r"^  (\w+):\s*$", line)
         if m:
@@ -93,7 +98,7 @@ def load_config():
         m = re.match(r"^    (\w+):\s*(\d+)\s*$", line)
         if m and current is not None:
             builds[current][m.group(1)] = int(m.group(2))
-    return builds
+    return builds, caps
 
 
 def build_and_measure():
@@ -147,8 +152,22 @@ def render(results, limits):
     return "\n".join(lines)
 
 
-def check_thresholds(results, limits):
+def check_thresholds(results, limits, caps):
     failed = False
+    flash_cap = caps.get("flash_capacity", FLASH_SIZE)
+    ram_cap = caps.get("ram_capacity", RAM_SIZE)
+    # Validate that every configured threshold is physically possible.
+    for name in ("production", "console"):
+        lim = limits.get(name, {})
+        for metric in ("flash_used", "ram_used", "ram_static"):
+            thr = lim.get(metric)
+            if thr is None:
+                continue
+            cap = flash_cap if metric == "flash_used" else ram_cap
+            if thr > cap:
+                print(f"FAIL: {name} {metric} threshold {thr} exceeds "
+                      f"hardware capacity {cap}", file=sys.stderr)
+                failed = True
     for name in ("production", "console"):
         r = results[name]
         lim = limits.get(name, {})
@@ -157,8 +176,6 @@ def check_thresholds(results, limits):
             thr = lim.get(metric)
             if thr is None:
                 continue
-            # Hardware maxima for the two totals.
-            hw = FLASH_SIZE if metric == "flash_used" else RAM_SIZE
             if used > thr:
                 over = used - thr
                 pct = (over / thr * 100.0) if thr else 0.0
@@ -174,9 +191,10 @@ def main():
                         help="fail if the budget is exceeded or the generated file is stale")
     args = parser.parse_args()
 
-    limits = load_config()
+    builds, caps = load_config()
+    limits = builds
     results = build_and_measure()
-    thr_failed = check_thresholds(results, limits)
+    thr_failed = check_thresholds(results, limits, caps)
 
     content = render(results, limits)
 

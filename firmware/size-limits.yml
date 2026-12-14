@@ -1,5 +1,10 @@
 # Size limits for the firmware builds.
 #
+# Hardware maxima: these are the physical sizes of the chip and must never be
+# exceeded by any threshold below.
+flash_capacity: 8192
+ram_capacity: 1024
+#
 # Each threshold sits a little above the value measured on 2026-12-14
 # (see docs/research/size-budget.md), leaving room for two or three more
 # functions. The limits are deliberately not the hardware maxima (8192 bytes
@@ -11,6 +16,6 @@ builds:
     ram_used: 320      # measured 270 + 50
     ram_static: 240    # measured 216 + 24 (direct-page DSEG)
   console:
-    flash_used: 9728   # measured 8851 + ~877 (room for 2-3 functions)
+    flash_used: 8128   # 8192 - 64 byte safety margin for the interrupt vectors
     ram_used: 448      # measured 382 + 66
     ram_static: 248    # measured 238 + 10 (direct-page DSEG)
