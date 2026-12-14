@@ -97,6 +97,10 @@
       "fonte": 15,
       "senza fonte": 7
     },
+    "docs/research/bluetooth-chunks.md": {
+      "fonte": 0,
+      "senza fonte": 4
+    },
     "docs/research/bom.md": {
       "fonte": 0,
       "senza fonte": 1
@@ -198,6 +202,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 49,
-  "senza fonte": 120
+  "pages_touched": 50,
+  "senza fonte": 124
 }

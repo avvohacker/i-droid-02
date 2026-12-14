@@ -19,6 +19,57 @@ A reader can audit every exclusion here.
 - line 51: `200` — HTTP status code
 - line 51: `01010919900` — hash fragment
 
+## docs/research/bluetooth-chunks.md
+
+- line 22: `32,095 bytes` — byte count of a held file
+- line 46: `0` — table row number (first cell only)
+- line 47: `1` — table row number (first cell only)
+- line 48: `3` — table row number (first cell only)
+- line 49: `6` — table row number (first cell only)
+- line 52: `921600` — hash fragment
+- line 62: `3` — table row number (first cell only)
+- line 69: `3 bytes` — byte count of a held file
+- line 78: `19` — table row number (first cell only)
+- line 78: `3 bytes` — byte count of a held file
+- line 78: `3 bytes` — byte count of a held file
+- line 79: `18` — table row number (first cell only)
+- line 79: `4 bytes` — byte count of a held file
+- line 80: `17` — table row number (first cell only)
+- line 80: `5 bytes` — byte count of a held file
+- line 83: `29` — table row number (first cell only)
+- line 83: `3 bytes` — byte count of a held file
+- line 83: `2 bytes` — byte count of a held file
+- line 84: `28` — table row number (first cell only)
+- line 84: `2 bytes` — byte count of a held file
+- line 85: `27` — table row number (first cell only)
+- line 85: `2 bytes` — byte count of a held file
+- line 87: `31` — table row number (first cell only)
+- line 87: `2 bytes` — byte count of a held file
+- line 88: `32` — table row number (first cell only)
+- line 88: `3 bytes` — byte count of a held file
+- line 89: `33` — table row number (first cell only)
+- line 89: `4 bytes` — byte count of a held file
+- line 95: `10` — table row number (first cell only)
+- line 96: `11` — table row number (first cell only)
+- line 98: `13` — table row number (first cell only)
+- line 104: `35` — table row number (first cell only)
+- line 105: `36` — table row number (first cell only)
+- line 106: `37` — table row number (first cell only)
+- line 112: `40` — table row number (first cell only)
+- line 113: `42` — table row number (first cell only)
+- line 114: `43` — table row number (first cell only)
+- line 115: `44` — table row number (first cell only)
+- line 116: `45` — table row number (first cell only)
+- line 117: `46` — table row number (first cell only)
+- line 118: `47` — table row number (first cell only)
+- line 124: `0` — table row number (first cell only)
+- line 125: `1` — table row number (first cell only)
+- line 126: `2` — table row number (first cell only)
+- line 127: `3` — table row number (first cell only)
+- line 128: `4` — table row number (first cell only)
+- line 129: `5` — table row number (first cell only)
+- line 130: `6` — table row number (first cell only)
+
 ## docs/research/bom-sample.md
 
 - line 22: `7` — table row number (first cell only)
@@ -306,17 +357,17 @@ A reader can audit every exclusion here.
 
 - line 21: `8192 bytes` — byte count of a held file
 - line 21: `1024 bytes` — byte count of a held file
-- line 56: `v05.50.4` — version number
-- line 61: `3477 bytes` — byte count of a held file
-- line 61: `4715 bytes` — byte count of a held file
-- line 61: `159 bytes` — byte count of a held file
-- line 61: `865 bytes` — byte count of a held file
-- line 62: `4707 bytes` — byte count of a held file
-- line 62: `3485 bytes` — byte count of a held file
-- line 62: `468 bytes` — byte count of a held file
-- line 62: `556 bytes` — byte count of a held file
-- line 64: `8192 bytes` — byte count of a held file
-- line 64: `1024 bytes` — byte count of a held file
+- line 58: `v05.50.4` — version number
+- line 63: `3477 bytes` — byte count of a held file
+- line 63: `4715 bytes` — byte count of a held file
+- line 63: `159 bytes` — byte count of a held file
+- line 63: `865 bytes` — byte count of a held file
+- line 64: `4707 bytes` — byte count of a held file
+- line 64: `3485 bytes` — byte count of a held file
+- line 64: `468 bytes` — byte count of a held file
+- line 64: `556 bytes` — byte count of a held file
+- line 66: `8192 bytes` — byte count of a held file
+- line 66: `1024 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
 

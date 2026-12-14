@@ -24,7 +24,8 @@ MC68HC908AP8.
 | `i2c.h` / `i2c.c` | I2C master at 100 kHz (MMIIC module). Register addresses from datasheet pp. 229, 241. | Arithmetic only (divider calculation in test_dividers) | never |
 | `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
-| `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all frame bytes unknown. | Yes (test_commands) | never |
+| `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, 6 of 8 frames filled from protocol documents. | Yes (test_commands) | never |
+| `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). | Yes (test_chunk) | never |
 | `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. | Yes (test_sniffer, ring buffer and formatting logic) | never |
 | `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. | Yes (test_console, parser and refusal logic) | never |
 | `timing.h` / `timing.c` | Timer modulo arithmetic for a target frequency. No hardware registers. | Yes (test_dividers, test_scheduler) | never |
@@ -42,6 +43,7 @@ MC68HC908AP8.
 |-------|-----------|----------------|---------------------|
 | test_dividers | 20 | I2C and SCI divider arithmetic; timer modulo for a target frequency. | That the I2C or SCI hardware produces the correct clock on a real chip. |
 | test_commands | 19 | Command dispatch returns refusal for unknown commands and for commands with undocumented frames; no undocumented frame is sent. | That any command works on the real robot bus. |
+| test_chunk | 30+ | Chunk encode/decode round-trips all 30 chunk types; malformed frames (too short, unknown type, bad address, bad register) are rejected. | That chunks travel correctly over a real Bluetooth link. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
 | test_console | 28 | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
