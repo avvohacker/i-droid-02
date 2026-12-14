@@ -150,24 +150,6 @@ console_cmd_t console_parse(const char *line, unsigned int *arg1,
     return CONSOLE_CMD_UNKNOWN;
 }
 
-int console_is_known(const char *name) {
-    if (str_equal(name, "read")) return 1;
-    if (str_equal(name, "write")) return 1;
-    if (str_equal(name, "erase")) return 1;
-    if (str_equal(name, "heartbeat")) return 1;
-    if (str_equal(name, "adc")) return 1;
-    if (str_equal(name, "sched")) return 1;
-    if (str_equal(name, "help")) return 1;
-    if (str_equal(name, "GO_FORWARD")) return 1;
-    if (str_equal(name, "STAND_UP")) return 1;
-    if (str_equal(name, "SIT_DOWN")) return 1;
-    if (str_equal(name, "HEAD_PAN_LEFT")) return 1;
-    if (str_equal(name, "HEAD_PAN_RIGHT")) return 1;
-    if (str_equal(name, "HEAD_TILT_UP")) return 1;
-    if (str_equal(name, "HEAD_TILT_DOWN")) return 1;
-    if (str_equal(name, "ARM_MOVE")) return 1;
-    return 0;
-}
 
 const char *console_help(void) {
     return "cmds: read write erase heartbeat adc sched help; robot: GO_FORWARD STAND_UP SIT_DOWN HEAD_PAN_LEFT HEAD_PAN_RIGHT HEAD_TILT_UP HEAD_TILT_DOWN ARM_MOVE\n";

@@ -49,9 +49,6 @@ typedef enum {
 console_cmd_t console_parse(const char *line,
                             unsigned int *arg1, unsigned int *arg2) CONSOLE_REENTRANT;
 
-/* Returns 1 if name is a known command. */
-int console_is_known(const char *name);
-
 /* Help text listing all commands. */
 const char *console_help(void);
 
