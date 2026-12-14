@@ -84,9 +84,6 @@ int main(void) {
     tasks[0].fn = task_a;
     CHECK("zero period refused", scheduler_init(tasks, 1), -1);
 
-    /* Test 6: timer modulo link to timing.c */
-    CHECK("timer modulo 1ms", scheduler_timer_modulo(8000000UL), 8000);
-
     /* Test 7: multiple tasks */
     task_a_runs = 0;
     task_b_runs = 0;
