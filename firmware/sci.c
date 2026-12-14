@@ -96,12 +96,16 @@ void sci_init(void) {
     M = 0;               /* SCC1 bit 4: 8-bit mode */
     PEN = 0;             /* SCC1 bit 1: No parity */
 
-    /* Baud rate: 9600 (datasheet p. 155, 299).
-     * Bus clock = SCI_BUS_CLOCK_HZ (source: non documentato; assumed 8 MHz).
-     * SCBR = 0x8C: prescaler 4, SCR 12 -> 8000000/(16*13*4) = 9615 baud
-     * (error +0.16%, within the 2% UART tolerance). Computed by
-     * sci_scbr_for_9600baud(); written as a constant to keep the direct-page
-     * (DSEG) footprint unchanged. */
+    /* Baud rate: target 9600 (datasheet p. 155, 299).
+     * Bus clock = SCI_BUS_CLOCK_HZ (source: non documentato; not verified).
+     * SCBR = 0x8C. With the manual formula (p. 177-178:
+     * baud = SCI clock / (64 x PD x BD)) and PD=1, BD=16 (SCP=00,
+     * SCR=100 in 0x8C), the actual baud is fBUS / 1024. The 9615 baud
+     * claim that used a divisor of 16 was wrong. The real fBUS is not
+     * set by this firmware (no CGM/CONFIG write); it depends on the
+     * oscillator/crystal mounted and the MOR value ($FFCF), so the real
+     * baud cannot be computed from the repository. Written as a constant
+     * to keep the direct-page (DSEG) footprint unchanged. */
     SCBR = 0x8C;
 
     /* Enable transmitter and receiver */

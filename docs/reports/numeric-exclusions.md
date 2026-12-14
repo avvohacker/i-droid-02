@@ -396,7 +396,6 @@ A reader can audit every exclusion here.
 - line 163: `556 bytes` — byte count of a held file
 - line 165: `8192 bytes` — byte count of a held file
 - line 165: `1024 bytes` — byte count of a held file
-- line 191: `Rev. 3` — version number
 
 ## docs/research/flash-programming.md
 

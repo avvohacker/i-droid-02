@@ -39,7 +39,8 @@ int main(void) {
     CHECK("i2c 0Hz", i2c_divider_for_100khz(0UL), 0);
 
     /* SCI divider for 9600 baud (datasheet p. 155) */
-    /* 8 MHz: no exact divider; nearest is 832 (9615 baud, +0.16%). */
+    /* 8 MHz assumed: nearest divider 832. Actual baud = fBUS / 1024,
+     * not 9615; fBUS is not verified (see firmware/sci.c). */
     CHECK("sci 8MHz", sci_divider_for_9600baud(8000000UL), 832);
     /* 2.4576 MHz: 2457600/9600 = 256 -> valid (16*16*1) */
     CHECK("sci 2.4576MHz", sci_divider_for_9600baud(2457600UL), 256);
