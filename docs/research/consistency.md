@@ -73,7 +73,7 @@ Occurrences:
 
 ### Measures in the measurement plan
 
-Values found: 10 measures, 14 measures, 172 measures, 194 measures, 20 measures, 24 measures, 267 measures, 269 measures, 272 measures, 32 measures.
+Values found: 10 measures, 14 measures, 172 measures, 194 measures, 20 measures, 24 measures, 267 measures, 269 measures, 272 measures, 282 measures, 287 measures, 32 measures.
 
 Reason: Single value (14 measures, M1 to M14); no differing occurrence.
 
@@ -90,8 +90,8 @@ Occurrences:
 - `research/measure-coverage.md:8` - `194 measures` - Coverage of the 194 measures recorded in `docs/data/fascicoli/*.json` against the
 - `research/measure-coverage.md:25` - `20 measures` - Classification of 20 measures chosen from different fascicoli, searched across
 - `research/measure-provenance.md:212` - `32 measures` - The following 32 measures exist in the register (`docs/measures.json`) but are
-- `research/reproducibility.md:40` - `267 measures` - | 10 | `python3 tools/verify_measures.py --check` | PASS | 267 measures compared (30 cited) |
-- `research/reproducibility.md:42` - `272 measures` - | 12 | `python3 tools/build_measures_json.py --check` | PASS | 272 measures |
+- `research/reproducibility.md:40` - `282 measures` - | 10 | `python3 tools/verify_measures.py --check` | PASS | 282 measures compared (30 cited tokens) |
+- `research/reproducibility.md:42` - `287 measures` - | 12 | `python3 tools/build_measures_json.py --check` | PASS | 287 measures |
 
 ### Bus voltages
 

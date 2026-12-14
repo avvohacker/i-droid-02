@@ -1,8 +1,5 @@
 # Python dependencies for tools/ and CI checks.
-# Exact versions only: regenerate with pip freeze in the virtual environment
-# documented in docs/start-here.md, then re-run tools/check_all.sh.
+# Exact versions pinned to those installed in the environment.
 PyYAML==6.0.4
-pypdf==7.3.1
+pypdf==7.3.0
 cryptography==51.0.1
-cffi==2.1.1
-pycparser==3.12

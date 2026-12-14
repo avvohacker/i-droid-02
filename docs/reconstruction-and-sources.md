@@ -58,6 +58,6 @@ This corpus holds 75 of the 75 numbered fascicoli 1–75 (75-issues reading) (is
 
 [^s4]: Solarbotics MiniRobot mirror, “I-Droid 01” (De Agostini presentation text), http://minirobot.solarbotics.net/deagostini.htm (accessed 2026-12-10).
 
-[^s5]: This corpus, fascicoli register (`docs/data/fascicoli.json`, 75 rows, issues 15, 28 and 29 not available) and assembly index, https://avvohacker.github.io/i-droid-02/ (accessed 2026-12-10).
+[^s5]: This corpus, fascicoli register (`docs/data/fascicoli.json`, 75 rows, issues 15, 28 and 29 now held and read) and assembly index, https://avvohacker.github.io/i-droid-02/ (accessed 2026-12-10).
 
 All 15 footnotes of the edition (home 3, technical sheet 2, assembly phases 4, fascicoli index 1, this page 5) were re-checked on 2026-12-10 against the saved sheets and the live URLs: every URL in them returned HTTP 200, and `python3 tools/check_footnotes.py --check` now guards the same property on every commit.

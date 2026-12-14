@@ -28,7 +28,7 @@ All Python checks were run with `bash tools/check_all.sh` (which parses the work
 
 | # | Command (exact) | Result | Number printed |
 |---|---|---|---|
-| 1 | `python3 tools/build_search_index.py --check` | PASS | 642 sections |
+| 1 | `python3 tools/build_search_index.py --check` | PASS | 1041 sections |
 | 2 | `python3 tools/build_source_marks.py --check` | PASS | n/a |
 | 3 | `python3 -m unittest tools.test_source_marks` | PASS | n/a |
 | 4 | `python3 tools/build_status.py --check` | PASS | n/a |
@@ -37,9 +37,9 @@ All Python checks were run with `bash tools/check_all.sh` (which parses the work
 | 7 | `python3 tools/audit_gaps.py --check` | PASS | n/a |
 | 8 | `python3 tools/check_consistency.py --check` | PASS | n/a |
 | 9 | `python3 tools/check_citations.py --check` | PASS | n/a |
-| 10 | `python3 tools/verify_measures.py --check` | PASS | 267 measures compared (30 cited) |
+| 10 | `python3 tools/verify_measures.py --check` | PASS | 282 measures compared (30 cited tokens) |
 | 11 | `python3 tools/verify_measure_pages.py --check` | PASS | 0 page mismatches |
-| 12 | `python3 tools/build_measures_json.py --check` | PASS | 272 measures |
+| 12 | `python3 tools/build_measures_json.py --check` | PASS | 287 measures |
 | 13 | `python3 tools/record_source_files.py --check` | PASS | n/a |
 | 14 | `python3 tools/verify_source_files.py --check` | PASS | n/a |
 | 15 | `python3 -m unittest tools.test_source_files` | PASS | n/a |
@@ -51,7 +51,7 @@ All Python checks were run with `bash tools/check_all.sh` (which parses the work
 | 21 | `python3 tools/build_measurements.py --check` | PASS | n/a |
 | 22 | `python3 tools/build_measurement_form.py --check` | PASS | n/a |
 | 23 | `python3 tools/build_bench_sheet.py --check` | PASS | 715 lines |
-| 24 | `python3 tools/build_work_graph.py --check` | PASS | 681 lines |
+| 24 | `python3 tools/build_work_graph.py --check` | PASS | 680 lines |
 | 25 | `python3 tools/check_measure_links.py --check` | PASS | 0 links |
 | 26 | `python3 tools/check_measure_values.py --check` | PASS | 0 entries |
 | 27 | `python3 tools/check_manual.py` | PASS | n/a |
@@ -61,7 +61,7 @@ All Python checks were run with `bash tools/check_all.sh` (which parses the work
 | 31 | `python3 tools/build_health.py --check` | PASS | n/a |
 | 32 | Markdown front matter and links (inline Python) | PASS | n/a |
 | 33 | `python3 tools/check_contrast.py --check --css _site/assets/main.css` | FAIL | colour not found (no `_site` from Jekyll) |
-| 34 | `python3 tools/build_sitemap.py --check` | PASS | 91 urls |
+| 34 | `python3 tools/build_sitemap.py --check` | PASS | 127 urls |
 | 35 | `test -s docs/llms.txt && test -s docs/robots.txt` | PASS | n/a |
 | 36 | `test -s _site/assets/print.css && grep -R "print.css" _site --include='*.html'` | FAIL | no `_site` from Jekyll |
 
