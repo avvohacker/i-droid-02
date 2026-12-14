@@ -20,7 +20,6 @@
 
 #ifndef TEST_BUILD
 void adc_init(void);
-unsigned int adc_read(unsigned char channel);
 #endif
 
 #endif
