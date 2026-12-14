@@ -261,7 +261,42 @@ void console_task(void) {
     (void)line_pos;
 }
 #else
+static char line_buf[64];
+static unsigned char line_pos = 0;
+
+static void console_dispatch_line(void) {
+    console_cmd_t cmd;
+    unsigned int a1 = 0, a2 = 0;
+    line_buf[line_pos] = '\0';
+    cmd = console_parse(line_buf, &a1, &a2);
+    if (cmd == CONSOLE_CMD_READ) {
+        unsigned char v = 0;
+        console_do_read(a1, &v);
+    } else if (cmd == CONSOLE_CMD_WRITE) {
+        console_do_write(a1, (unsigned char)a2);
+    } else if (cmd == CONSOLE_CMD_ERASE) {
+        console_do_erase(a1);
+    } else if (cmd == CONSOLE_CMD_HEARTBEAT) {
+        console_do_heartbeat();
+    } else if (cmd == CONSOLE_CMD_ADC) {
+        unsigned int out = 0;
+        console_do_adc((unsigned char)a1, &out);
+    } else if (cmd == CONSOLE_CMD_SEND) {
+        console_do_send(line_buf);
+    }
+    line_pos = 0;
+}
+
 void console_task(void) {
-    /* No-op on host */
+    while (sci_available()) {
+        unsigned char c = sci_getc();
+        if (c == '\n' || c == '\r') {
+            if (line_pos > 0) {
+                console_dispatch_line();
+            }
+        } else if (line_pos < 63) {
+            line_buf[line_pos++] = (char)c;
+        }
+    }
 }
 #endif

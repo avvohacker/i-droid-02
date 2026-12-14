@@ -245,6 +245,9 @@ jobs:
       - name: Check firmware tests
         run: cd firmware/test && make test
 
+      - name: Check firmware integration test
+        run: cd firmware/test && ./test_integration
+
       - name: Check simulator builds
         run: |
           cd firmware/tools && gcc -DTEST_BUILD -I.. sim.c ../rx.c ../commands.c -o /tmp/sim && printf '13 41 01\n' | /tmp/sim

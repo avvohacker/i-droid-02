@@ -31,7 +31,10 @@ test_boot: test_boot.c ../boot.c
 test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c
 	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c -o test_console
 
-test: test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console
+test_integration: test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c
+	$(CC) $(CFLAGS) test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c -o test_integration
+
+test: test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
 	./test_dividers
 	./test_commands
 	./test_chunk
@@ -42,9 +45,10 @@ test: test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip
 	./test_scheduler
 	./test_boot
 	./test_console
+	./test_integration
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console
+	rm -f test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
 
 .PHONY: test clean

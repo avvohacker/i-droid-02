@@ -64,9 +64,16 @@ unsigned char sci_available(void) {
 #endif /* !TEST_BUILD */
 
 #ifdef TEST_BUILD
-/* Fake SCI for host-side tests. Captures bytes written via sci_putc. */
+/* Fake SCI for host-side tests. Captures bytes written via sci_putc into
+ * fake_sci_buf, and serves bytes pushed via sci_fake_input_push* through
+ * sci_getc (a FIFO read queue). */
 static unsigned char fake_sci_buf[256];
 static unsigned int fake_sci_pos = 0;
+
+static unsigned char fake_sci_in[256];
+static unsigned int fake_sci_in_head = 0;
+static unsigned int fake_sci_in_tail = 0;
+static unsigned int fake_sci_in_count = 0;
 
 void sci_putc(unsigned char c) {
     if (fake_sci_pos < 256) {
@@ -74,8 +81,25 @@ void sci_putc(unsigned char c) {
     }
 }
 
+unsigned char sci_getc(void) {
+    unsigned char c = 0;
+    if (fake_sci_in_count > 0) {
+        c = fake_sci_in[fake_sci_in_tail];
+        fake_sci_in_tail = (fake_sci_in_tail + 1) % 256;
+        fake_sci_in_count--;
+    }
+    return c;
+}
+
+unsigned char sci_available(void) {
+    return (fake_sci_in_count > 0) ? 1 : 0;
+}
+
 void sci_fake_reset(void) {
     fake_sci_pos = 0;
+    fake_sci_in_head = 0;
+    fake_sci_in_tail = 0;
+    fake_sci_in_count = 0;
 }
 
 unsigned int sci_fake_count(void) {
@@ -85,5 +109,25 @@ unsigned int sci_fake_count(void) {
 unsigned char sci_fake_byte(unsigned int i) {
     if (i < fake_sci_pos) return fake_sci_buf[i];
     return 0;
+}
+
+void sci_fake_input_push(unsigned char c) {
+    if (fake_sci_in_count < 256) {
+        fake_sci_in[fake_sci_in_head] = c;
+        fake_sci_in_head = (fake_sci_in_head + 1) % 256;
+        fake_sci_in_count++;
+    }
+}
+
+void sci_fake_input_push_str(const char *s) {
+    if (!s) return;
+    while (*s) {
+        sci_fake_input_push((unsigned char)*s);
+        s++;
+    }
+}
+
+unsigned int sci_fake_input_available(void) {
+    return fake_sci_in_count;
 }
 #endif /* TEST_BUILD */
