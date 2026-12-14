@@ -39,8 +39,6 @@ typedef struct {
 
 /* Reset the state machine to idle. */
 void rx_init(rx_state_t *rx);
-void rx_reset(rx_state_t *rx);
-
 /* Feed one byte. Returns 1 if a complete frame was produced, else 0. */
 int rx_feed_byte(rx_state_t *rx, unsigned char byte);
 
@@ -56,22 +54,18 @@ typedef rx_state_t receive_state_t;
 typedef rx_state_t stream_state_t;
 typedef rx_state_t frame_rx_state_t;
 #define recv_init rx_init
-#define recv_reset rx_reset
 #define recv_feed_byte rx_feed_byte
 #define recv_feed rx_feed
 #define recv_leftover rx_leftover
 #define receive_init rx_init
-#define receive_reset rx_reset
 #define receive_feed_byte rx_feed_byte
 #define receive_feed rx_feed
 #define receive_leftover rx_leftover
 #define stream_init rx_init
-#define stream_reset rx_reset
 #define stream_feed_byte rx_feed_byte
 #define stream_feed rx_feed
 #define stream_leftover rx_leftover
 #define frame_rx_init rx_init
-#define frame_rx_reset rx_reset
 #define frame_rx_feed_byte rx_feed_byte
 #define frame_rx_feed rx_feed
 #define frame_rx_leftover rx_leftover
