@@ -21,3 +21,77 @@ RAM) are compared against the limits in `firmware/size-limits.yml`.
 - **console**: flash 8818/8128, RAM 394/448, static RAM 249/264.
 
 All rights reserved.
+
+## Consumption map (console build, measured)
+
+The console build exceeds its flash threshold by 690 bytes
+(8818 used vs 8128 allowed). Breakdown by module (code in CSEG +
+constants in CONST). Bytes are taken from the linker map, not estimated.
+
+| Module     | Code (CSEG) | Const (CONST) | Total | Share |
+|------------|------------:|--------------:|------:|------:|
+| chunk      | 2595 | 148 | 2743 | 31.1% |
+| console    | 1378 | 324 | 1702 | 19.3% |
+| commands   |  512 | 143 |  655 |  7.4% |
+| sci        |  507 |   0 |  507 |  5.7% |
+| scheduler  |  404 |   0 |  404 |  4.6% |
+| vectors    |  387 |   0 |  387 |  4.4% |
+| boot       |  366 |   8 |  374 |  4.2% |
+| flash      |  356 |  22 |  378 |  4.3% |
+| _mullong   |  293 |   0 |  293 |  3.3% |
+| i2c        |  284 |   0 |  284 |  3.2% |
+| _modulong  |  219 |   0 |  219 |  2.5% |
+| _divulong  |  189 |   0 |  189 |  2.1% |
+| timing     |  183 |   0 |  183 |  2.1% |
+| _moduint   |  131 |   0 |  131 |  1.5% |
+| _divuint   |   95 |   0 |   95 |  1.1% |
+| _modsint   |   89 |   0 |   89 |  1.0% |
+| main       |   56 |   0 |   56 |  0.6% |
+| _mulint    |   45 |   0 |   45 |  0.5% |
+| adc        |   30 |   0 |   30 |  0.3% |
+| _startup   |    2 |   0 |    2 |  0.0% |
+| (startup)  |    0 |   0 |   47 |  0.5% |  (HOME+GSINIT+GSFINAL)
+| **Total**  | **8126** | **645** | **8818** | 100% |
+
+By kind: code 8126 bytes (92.2%), string literals 567 bytes (6.4%),
+constant tables 78 bytes (0.9%), startup glue 47 bytes (0.5%).
+
+### Top 5 heaviest functions
+
+| Function                    | Module | Bytes | Role |
+|-----------------------------|--------|------:|------|
+| `_chunk_decode_format`      | chunk  | 1168  | Formats a received chunk as human-readable text |
+| `_chunk_decode`             | chunk  |  855  | Decodes a chunk frame |
+| `_console_parse`            | console|  845  | Parses a console command line |
+| `_sci_divider_for_9600baud` | sci    |  468  | Computes an SCI divider for 9600 baud |
+| `_command_dispatch`         | commands| 437  | Dispatches a named command to a chunk frame |
+
+### Candidate cuts (measured, not estimated)
+
+Each row was measured by rebuilding the console variant with the cut applied
+and reading `flash_used` from the linker map. Savings are from the 8818-byte
+baseline. Cuts are not applied; the choice belongs to the maintainer.
+Combining cuts may not add up exactly (shared strings and helpers).
+
+| # | Cut | Bytes saved | Functional loss | Observable change |
+|---|-----|------------:|-----------------|:-----------------:|
+| 1 | Remove `console_is_known` (dead code, tests only) | 334 | Loses the known-command query API | None |
+| 2 | Remove `i2c_divider_for_100khz` (dead code, tests only) | 129 | Loses the I2C divider helper | None |
+| 3 | Remove `chunk_decode_format` and its strings | 1239 | Loses debug display of decoded frames; breaks host tests | Debug output only |
+| 4 | Empty the help string in `console_help` | 151 | `help` prints nothing | Debug output only |
+| 5 | Make `console_parse` a no-op | 842 | Whole serial command interface stops responding | Console dead |
+| 6 | Remove the boot module | 594 | Loses boot self-test and blink patterns | Boot behaviour |
+| 7 | Remove the baud feasibility check in `console_do_send` | 541 | Loses the baud-error guard and message | Safety on unverified clock |
+| 8 | Remove the flash module | 383 | Loses console read/write/erase of flash | Flash commands |
+
+Ordered by measured bytes saved relative to functional damage: dead-code cuts
+first (infinite ratio), then debug-output cuts, then capability cuts.
+
+### Notes
+
+- No cut is applied. Thresholds in `firmware/size-limits.yml` are untouched.
+- The clock on the target is unverified; the baud guard (cut 7) is the only
+  runtime check against an unsuitable bus clock, so removing it shifts risk to
+  the maintainer's measurement.
+- To close the 690-byte gap with cuts alone, combine cuts 1+2+3 (1702 bytes)
+  or 3 alone (1239 bytes) plus one small cut.
