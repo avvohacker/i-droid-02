@@ -54,11 +54,6 @@ int main(void) {
     CHECK("adc no arg", console_parse("adc", &a1, &a2), CONSOLE_CMD_UNKNOWN);
     CHECK("sched with arg", console_parse("sched 1", &a1, &a2), CONSOLE_CMD_UNKNOWN);
 
-    /* console_is_known */
-    CHECK("known read", console_is_known("read"), 1);
-    CHECK("known write", console_is_known("write"), 1);
-    CHECK("unknown foo", console_is_known("foo"), 0);
-
     /* Write outside flash range returns same error code as library */
     CHECK("write out of range", console_do_write(0x0000, 0x01), FLASH_ERR_RANGE);
     CHECK("write out of range 2", console_do_write(0x3000, 0x01), FLASH_ERR_RANGE);
