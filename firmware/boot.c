@@ -38,8 +38,6 @@ int boot_step_order(int index) {
     return step_order[index];
 }
 
-
-
 /* Blink pattern for a failure code N (1-4):
  * N pairs of (on 200ms, off 200ms), then (off 1000ms) pause.
  * Total entries: 2*N + 1. */
@@ -48,20 +46,7 @@ int boot_blink_len(int code) {
     return 2 * code + 1;
 }
 
-int boot_blink_state(int code, int pos) {
-    int len = boot_blink_len(code);
-    if (pos < 0 || pos >= len) return 0;
-    if (pos == len - 1) return 0; /* pause: off */
-    if (pos % 2 == 0) return 1;   /* even: on */
-    return 0;                      /* odd: off */
-}
 
-int boot_blink_ms(int code, int pos) {
-    int len = boot_blink_len(code);
-    if (pos < 0 || pos >= len) return 0;
-    if (pos == len - 1) return BLINK_PAUSE_MS; /* pause */
-    return BLINK_ON_MS; /* on or off beat */
-}
 
 /* --- Hardware functions (guarded) --- */
 

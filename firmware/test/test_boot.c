@@ -31,20 +31,9 @@ int main(void) {
 
     /* Blink pattern for code 1: on, off, pause = 3 entries */
     CHECK("blink len 1", boot_blink_len(1), 3);
-    CHECK("blink state 1[0]", boot_blink_state(1, 0), 1);
-    CHECK("blink state 1[1]", boot_blink_state(1, 1), 0);
-    CHECK("blink state 1[2]", boot_blink_state(1, 2), 0);
-    CHECK("blink ms 1[0]", boot_blink_ms(1, 0), 200);
-    CHECK("blink ms 1[1]", boot_blink_ms(1, 1), 200);
-    CHECK("blink ms 1[2]", boot_blink_ms(1, 2), 1000);
 
     /* Blink pattern for code 2: on,off,on,off,pause = 5 entries */
     CHECK("blink len 2", boot_blink_len(2), 5);
-    CHECK("blink state 2[0]", boot_blink_state(2, 0), 1);
-    CHECK("blink state 2[1]", boot_blink_state(2, 1), 0);
-    CHECK("blink state 2[2]", boot_blink_state(2, 2), 1);
-    CHECK("blink state 2[3]", boot_blink_state(2, 3), 0);
-    CHECK("blink state 2[4]", boot_blink_state(2, 4), 0);
 
     /* Blink pattern for code 4: 9 entries */
     CHECK("blink len 4", boot_blink_len(4), 9);
@@ -54,8 +43,6 @@ int main(void) {
     CHECK("blink len 5", boot_blink_len(5), 0);
 
     /* Out of range position */
-    CHECK("blink state oor", boot_blink_state(1, 5), 0);
-    CHECK("blink ms oor", boot_blink_ms(1, 5), 0);
 
     /* Self-test returns OK in TEST_BUILD */
     CHECK("selftest ok", boot_selftest(), BOOT_OK);
