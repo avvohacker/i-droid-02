@@ -74,10 +74,8 @@ int main(void) {
     /* Run 5 ticks: task runs once */
     scheduler_tick_advance(5);
     CHECK("ran once", task_a_runs, 1);
-    CHECK("no overrun yet", scheduler_task_overrun(0), 0);
     /* Simulate missed ticks: advance 12 (more than 2*5=10) */
     scheduler_tick_advance(12);
-    CHECK("overrun detected", scheduler_task_overrun(0), 1);
     /* Task should still run */
     CHECK("task ran despite overrun", task_a_runs, 2);
 

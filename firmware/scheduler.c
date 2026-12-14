@@ -41,11 +41,6 @@ void scheduler_tick_advance(unsigned short n) {
     }
 }
 
-unsigned char scheduler_task_overrun(unsigned char index) {
-    if (index >= task_count || !tasks) return 0;
-    return tasks[index].overrun;
-}
-
 unsigned char scheduler_task_count(void) {
     return task_count;
 }
