@@ -79,9 +79,10 @@ MC68HC908AP8.
 | `sci.h` / `sci.c` | SCI1 serial port at 9600 baud. Register addresses from datasheet p. 155. | No | never |
 | `adc.h` / `adc.c` | One ADC read (10-bit, 8 channels). Register addresses from datasheet p. 248. | No | never |
 | `commands.h` / `commands.c` | Command table and dispatcher. 8 documented commands, all 8 frames filled from protocol documents. | Yes (test_commands) | never |
-| `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). | Yes (test_chunk) | never |
-| `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. | Yes (test_sniffer, ring buffer and formatting logic) | never |
-| `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. | Yes (test_console, parser and refusal logic) | never |
+| `chunk.h` / `chunk.c` | Chunk encoder/decoder: internal write/read chunks (types 17-19, 27-29). Also hosts the incremental receive state machine (`rx_*`). | Yes (test_chunk, test_rx) | never |
+| `rx.h` / `rx.c` | Incremental receive state machine: assembles chunk frames byte by byte; drops unknown first bytes; abandons partial frames. | Yes (test_rx) | never |
+| `sniffer.h` / `sniffer.c` | I2C bus sniffer. 16-entry ring buffer in extended RAM. Included only with `SNIFFER=1`. Receive path now uses the shared `rx` state machine. | Yes (test_sniffer, ring buffer and formatting logic; rx state machine via test_rx) | never |
+| `console.h` / `console.c` | Serial console. Line-based, 7 commands. Included only with `CONSOLE=1`. Writes go through flash.c. Receive path now uses the shared `rx` state machine. | Yes (test_console, parser and refusal logic; rx state machine via test_rx) | never |
 | `timing.h` / `timing.c` | Timer modulo arithmetic for a target frequency. No hardware registers. | Yes (test_dividers, test_scheduler) | never |
 | `flash.h` / `flash.c` | Flash program byte, page erase, mass erase. Sequences from datasheet pp. 43-45. | Yes (test_flash_hw, sequence order and refusal logic) | never |
 | `scheduler.h` / `scheduler.c` | Cooperative tick-driven scheduler. 16-bit tick, no dynamic allocation. | Yes (test_scheduler) | never |
@@ -99,6 +100,7 @@ MC68HC908AP8.
 | test_commands | 19 | Command dispatch returns refusal for unknown commands; no undocumented frame is sent. | That any command works on the real robot bus. |
 | test_chunk | 30+ | Chunk encode/decode round-trips all 30 chunk types; malformed frames (too short, unknown type, bad address, bad register) are rejected. | That chunks travel correctly over a real Bluetooth link. |
 | test_sniffer | 15 (10 integer + 5 string) | Ring buffer push/get, wraparound, full-buffer overwrite, and line formatting (W/R, partial, no-data). | That the MMIIC module can capture bus traffic on real hardware. |
+| test_rx | 35+ | Receive state machine: single-byte delivery, two-then-one, one-then-two, garbage byte, cut-off frame, back-to-back frames, partial leftover. | That byte delivery over a real bus matches these timings. |
 | test_console | 28+ | Parser accepts documented commands with args; rejects unknown and wrong arg counts; write/erase outside flash range returns library error code; console send by name produces the exact three bytes for all eight robot commands on a fake SCI. | That serial I/O or peripheral access works on real hardware. |
 | test_flash.py | 30 | Flash tool parses Intel HEX, checks echo, refuses erase, handles serial errors. | That WRITE programs flash on a real chip. |
 | test_flash_hw | 35 | Flash sequence step order, out-of-range refusal, protection refusal, blink pattern not applicable. | That flash operations work on a real chip. |

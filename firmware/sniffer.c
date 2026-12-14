@@ -5,6 +5,7 @@
 #endif
 #include "sniffer.h"
 #include "chunk.h"
+#include "rx.h"
 
 static const char hex_chars[] = "0123456789ABCDEF";
 
@@ -114,9 +115,11 @@ int sniffer_decode_frame(const unsigned char *data, unsigned char data_len,
 #endif
 
 static SNIFFER_XDATA sniffer_ring_t sniff_ring;
+static SNIFFER_XDATA rx_state_t sniff_rx;
 
 void sniffer_init(void) {
     sniffer_ring_init(&sniff_ring);
+    rx_init(&sniff_rx);
     /* TODO: configure MMIIC in slave/listen mode.
      * Whether the MC68HC908AP8 can listen without ACKing or clock-stretching
      * is not established from the held documents. This is a placeholder. */

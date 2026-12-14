@@ -8,6 +8,7 @@
 #include <mc68hc908apxx.h>
 #endif
 #include "chunk.h"
+#include "rx.h"
 
 /* Check if a chunk type is defined by the source. */
 static unsigned char type_known(unsigned char t) {
@@ -192,6 +193,14 @@ unsigned char chunk_type_count(void) {
     return 30;
 }
 
+int chunk_type_known(unsigned char t) {
+    return (int)type_known(t);
+}
+
+unsigned char chunk_min_len(unsigned char t) {
+    return min_len(t);
+}
+
 int chunk_encode(unsigned char chunk_type,
                  unsigned char internal_addr,
                  unsigned char register_index,
@@ -327,4 +336,126 @@ int chunk_decode(const unsigned char *buf,
     }
 
     return CHUNK_OK;
+}
+/* --- Incremental receive state machine (shared with rx.c) --- */
+
+static int chunk_rx_core(rx_state_t *rx, unsigned char byte) {
+    unsigned char i;
+
+    if (rx->state == 0) {
+        if (!chunk_type_known(byte)) {
+            return 0;
+        }
+        rx->type = byte;
+        rx->buf[0] = byte;
+        rx->len = 1;
+        rx->expected = chunk_min_len(byte);
+        if (rx->expected < 1) {
+            rx->expected = 1;
+        }
+        if (rx->len >= rx->expected) {
+            if (rx->out_count < RX_MAX_FRAMES) {
+                for (i = 0; i < rx->len; i++) {
+                    rx->out_frames[rx->out_count][i] = rx->buf[i];
+                }
+                rx->out_lens[rx->out_count] = rx->len;
+                rx->out_count++;
+            }
+            rx->state = 0;
+            rx->len = 0;
+            return 1;
+        }
+        rx->state = 1;
+        return 0;
+    }
+
+    if (chunk_type_known(byte) && (rx->expected - rx->len >= 2)) {
+        rx->type = byte;
+        rx->buf[0] = byte;
+        rx->len = 1;
+        rx->expected = chunk_min_len(byte);
+        if (rx->expected < 1) {
+            rx->expected = 1;
+        }
+        if (rx->len >= rx->expected) {
+            if (rx->out_count < RX_MAX_FRAMES) {
+                for (i = 0; i < rx->len; i++) {
+                    rx->out_frames[rx->out_count][i] = rx->buf[i];
+                }
+                rx->out_lens[rx->out_count] = rx->len;
+                rx->out_count++;
+            }
+            rx->state = 0;
+            rx->len = 0;
+            return 1;
+        }
+        rx->state = 1;
+        return 0;
+    }
+
+    if (rx->len < RX_MAX_FRAME) {
+        rx->buf[rx->len++] = byte;
+    }
+    if (rx->len >= rx->expected) {
+        if (rx->out_count < RX_MAX_FRAMES) {
+            for (i = 0; i < rx->len; i++) {
+                rx->out_frames[rx->out_count][i] = rx->buf[i];
+            }
+            rx->out_lens[rx->out_count] = rx->len;
+            rx->out_count++;
+        }
+        rx->state = 0;
+        rx->len = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void rx_init(rx_state_t *rx) {
+    unsigned char i, j;
+    if (!rx) return;
+    rx->state = 0;
+    rx->type = 0;
+    rx->len = 0;
+    rx->expected = 0;
+    rx->out_count = 0;
+    rx->leftover = 0;
+    for (i = 0; i < RX_MAX_FRAME; i++) {
+        rx->buf[i] = 0;
+    }
+    for (i = 0; i < RX_MAX_FRAMES; i++) {
+        rx->out_lens[i] = 0;
+        for (j = 0; j < RX_MAX_FRAME; j++) {
+            rx->out_frames[i][j] = 0;
+        }
+    }
+}
+
+void rx_reset(rx_state_t *rx) {
+    rx_init(rx);
+}
+
+int rx_feed_byte(rx_state_t *rx, unsigned char byte) {
+    int rc;
+    if (!rx) return 0;
+    rx->out_count = 0;
+    rc = chunk_rx_core(rx, byte);
+    rx->leftover = (rx->state == 1) ? rx->len : 0;
+    return rc;
+}
+
+int rx_feed(rx_state_t *rx, const unsigned char *data, unsigned char data_len) {
+    unsigned char i;
+    if (!rx || !data) return 0;
+    rx->out_count = 0;
+    for (i = 0; i < data_len; i++) {
+        chunk_rx_core(rx, data[i]);
+    }
+    rx->leftover = (rx->state == 1) ? rx->len : 0;
+    return (int)rx->out_count;
+}
+
+unsigned char rx_leftover(const rx_state_t *rx) {
+    if (!rx) return 0;
+    return (rx->state == 1) ? rx->len : 0;
 }

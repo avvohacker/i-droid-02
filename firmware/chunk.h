@@ -106,4 +106,10 @@ int chunk_decode_format(const unsigned char *buf, unsigned char buf_len,
 /* Number of chunk types defined by the source. */
 unsigned char chunk_type_count(void);
 
+/* Returns 1 if the chunk type is defined by the source. */
+int chunk_type_known(unsigned char t);
+
+/* Minimum frame length (in bytes) for a chunk type. */
+unsigned char chunk_min_len(unsigned char t);
+
 #endif

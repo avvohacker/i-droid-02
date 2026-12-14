@@ -13,6 +13,9 @@ test_chunk: test_chunk.c ../chunk.c
 test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
+test_rx: test_rx.c ../rx.c
+	$(CC) $(CFLAGS) test_rx.c ../rx.c -o test_rx
+
 test_flash_hw: test_flash_hw.c ../flash.c
 	$(CC) $(CFLAGS) test_flash_hw.c ../flash.c -o test_flash_hw
 
@@ -25,11 +28,12 @@ test_boot: test_boot.c ../boot.c
 test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c
 	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c ../sci.c ../commands.c -o test_console
 
-test: test_dividers test_commands test_chunk test_sniffer test_flash_hw test_scheduler test_boot test_console
+test: test_dividers test_commands test_chunk test_sniffer test_rx test_flash_hw test_scheduler test_boot test_console
 	./test_dividers
 	./test_commands
 	./test_chunk
 	./test_sniffer
+	./test_rx
 	./test_flash_hw
 	./test_scheduler
 	./test_boot
@@ -37,6 +41,6 @@ test: test_dividers test_commands test_chunk test_sniffer test_flash_hw test_sch
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_commands test_chunk test_sniffer test_flash_hw test_scheduler test_boot test_console
+	rm -f test_dividers test_commands test_chunk test_sniffer test_rx test_flash_hw test_scheduler test_boot test_console
 
 .PHONY: test clean

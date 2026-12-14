@@ -3,6 +3,7 @@
 #include "console.h"
 #include "scheduler.h"
 #include "chunk.h"
+#include "rx.h"
 #include "commands.h"
 #include "sci.h"
 
