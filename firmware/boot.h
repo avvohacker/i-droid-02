@@ -35,10 +35,8 @@
 int boot_step_order(int index);
 
 /* Failure code for a step ID (0 if none) */
-int boot_step_fail_code(int step);
 
 /* Skip code for a step ID (0 if none) */
-int boot_step_skip_code(int step);
 
 /* Blink pattern for a failure code.
  * Returns number of entries (state+duration pairs). */
