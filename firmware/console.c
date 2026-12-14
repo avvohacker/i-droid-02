@@ -226,11 +226,6 @@ int console_do_send(const char *name) {
 
 /* --- Decode received frame --- */
 
-int console_decode_frame(const unsigned char *data, unsigned char data_len,
-                        char *buf, unsigned char buf_size) CONSOLE_REENTRANT {
-    return chunk_decode_format(data, data_len, buf, buf_size);
-}
-
 /* --- Console task --- */
 
 #ifndef TEST_BUILD

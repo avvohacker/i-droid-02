@@ -71,7 +71,4 @@ void console_task(void);
  * Uses chunk_decode. On success prints fields + raw bytes.
  * On failure prints "malformed: <reason> raw=...".
  * Returns number of characters written. */
-int console_decode_frame(const unsigned char *data, unsigned char data_len,
-                        char *buf, unsigned char buf_size) CONSOLE_REENTRANT;
-
 #endif
