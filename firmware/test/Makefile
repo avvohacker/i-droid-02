@@ -4,14 +4,14 @@ CFLAGS = -DTEST_BUILD -Wall -Wextra -I..
 test_dividers: test_dividers.c ../i2c.c ../sci.c ../timing.c
 	$(CC) $(CFLAGS) test_dividers.c ../i2c.c ../sci.c ../timing.c -o test_dividers
 
-test_commands: test_commands.c ../commands.c
-	$(CC) $(CFLAGS) test_commands.c ../commands.c -o test_commands
+test_commands: test_commands.c ../commands.c ../chunk.c
+	$(CC) $(CFLAGS) test_commands.c ../commands.c ../chunk.c -o test_commands
 
 test_chunk: test_chunk.c ../chunk.c
 	$(CC) $(CFLAGS) test_chunk.c ../chunk.c -o test_chunk
 
-test_sniffer: test_sniffer.c ../sniffer.c
-	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c -o test_sniffer
+test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
+	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
 test_flash_hw: test_flash_hw.c ../flash.c
 	$(CC) $(CFLAGS) test_flash_hw.c ../flash.c -o test_flash_hw
@@ -22,8 +22,8 @@ test_scheduler: test_scheduler.c ../scheduler.c ../timing.c
 test_boot: test_boot.c ../boot.c
 	$(CC) $(CFLAGS) test_boot.c ../boot.c -o test_boot
 
-test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c
-	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c -o test_console
+test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c
+	$(CC) $(CFLAGS) test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c ../chunk.c -o test_console
 
 test: test_dividers test_commands test_chunk test_sniffer test_flash_hw test_scheduler test_boot test_console
 	./test_dividers
