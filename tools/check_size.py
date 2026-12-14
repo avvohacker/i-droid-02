@@ -178,6 +178,34 @@ Combining cuts may not add up exactly (shared strings and helpers).
 Ordered by measured bytes saved relative to functional damage: dead-code cuts
 first (infinite ratio), then debug-output cuts, then capability cuts.
 
+### Proof of the safe cuts (trial branch `trial/size-cuts`)
+
+Two cuts were declared as having no observable change. They were tried on a
+separate trial branch, one commit per cut, without touching `main` or the
+budget thresholds:
+
+- Commit `ea84089` — remove `console_is_known` (334 bytes).
+- Commit `8345c8f` — remove `i2c_divider_for_100khz` (129 bytes).
+
+For each cut:
+
+- The removed function had no caller in `firmware/*.c` except the host
+  tests; only those test assertions were dropped (test update, not a
+  behaviour change).
+- Full suite (`check_all.sh`) ran: 44 of 49 checks passed, the single
+  failure is the pre-existing firmware size budget check (unchanged).
+- Host tests (`make test`, `test_integration`) passed.
+- Byte-for-byte comparison: the PC simulator (`firmware/tools/sim.c`) was
+  rebuilt from the same sources and fed the same recorded frame set before
+  and after the cut. Output was identical (diff empty). Frame set used
+  (10 frames): the eight command frames `13 41 01`, `13 49 04`,
+  `13 49 08`, `13 24 01`, `13 23 01`, `13 21 01`, `13 22 01`,
+  `13 81 01`, plus `01` and `02`.
+
+Result: both cuts pass the byte-for-byte comparison. Combined saving:
+463 bytes. The remaining gap after both cuts: 227 bytes
+(8352 used vs 8128 allowed).
+
 ### Notes
 
 - No cut is applied. Thresholds in `firmware/size-limits.yml` are untouched.
