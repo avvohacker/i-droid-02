@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../console.h"
+#include "../chunk.h"
 #include "../flash.h"
 #include "../sci.h"
 
@@ -71,7 +72,7 @@ int main(void) {
     {
         unsigned char data[3] = { 0x13, 0x41, 0x01 };
         char dbuf[64];
-        int n = console_decode_frame(data, 3, dbuf, 64);
+        int n = chunk_decode_format(data, 3, dbuf, 64);
         CHECK("console decode ok", n > 0, 1);
     }
 
@@ -79,7 +80,7 @@ int main(void) {
     {
         unsigned char bad[1] = { 0x13 };
         char dbuf[64];
-        int n = console_decode_frame(bad, 1, dbuf, 64);
+        int n = chunk_decode_format(bad, 1, dbuf, 64);
         CHECK("console malformed ok", n > 0, 1);
         CHECK("console malformed text", (strstr(dbuf, "malformed") != NULL) ? 1 : 0, 1);
     }
