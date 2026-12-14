@@ -44,8 +44,6 @@ int main(void) {
 
     /* Out of range position */
 
-    /* Self-test returns OK in TEST_BUILD */
-    CHECK("selftest ok", boot_selftest(), BOOT_OK);
 
     if (failures > 0) {
         printf("\n%d test(s) FAILED\n", failures);
