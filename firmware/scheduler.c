@@ -41,10 +41,6 @@ void scheduler_tick_advance(unsigned short n) {
     }
 }
 
-unsigned char scheduler_task_count(void) {
-    return task_count;
-}
-
 unsigned short scheduler_task_period(unsigned char index) {
     if (index >= task_count || !tasks) return 0;
     return tasks[index].period;

@@ -40,9 +40,6 @@ void scheduler_tick(void);
  * Used for sleep/power management and for testing overrun detection. */
 void scheduler_tick_advance(unsigned short n);
 
-/* Number of registered tasks. */
-unsigned char scheduler_task_count(void);
-
 /* Period in ticks for task at index (0 if out of range). */
 unsigned short scheduler_task_period(unsigned char index);
 
