@@ -4,6 +4,9 @@ CFLAGS = -DTEST_BUILD -Wall -Wextra -I..
 test_dividers: test_dividers.c ../i2c.c ../sci.c ../timing.c
 	$(CC) $(CFLAGS) test_dividers.c ../i2c.c ../sci.c ../timing.c -o test_dividers
 
+test_timing: test_timing.c ../sci.c ../timing.c
+	$(CC) $(CFLAGS) test_timing.c ../sci.c ../timing.c -o test_timing
+
 test_commands: test_commands.c ../commands.c ../chunk.c
 	$(CC) $(CFLAGS) test_commands.c ../commands.c ../chunk.c -o test_commands
 
@@ -34,8 +37,9 @@ test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c 
 test_integration: test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c
 	$(CC) $(CFLAGS) test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c -o test_integration
 
-test: test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
+test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
 	./test_dividers
+	./test_timing
 	./test_commands
 	./test_chunk
 	./test_sniffer
@@ -49,6 +53,6 @@ test: test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
+	rm -f test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
 
 .PHONY: test clean
