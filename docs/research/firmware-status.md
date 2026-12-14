@@ -5,6 +5,11 @@ title: Firmware status
 
 # Firmware status
 
+
+Measures on this page: 0 with source (fonte), 1 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page records the state of the firmware in `firmware/` as it exists in the
 repository. Every claim is taken from files present in the repository. Nothing
 is inferred.
@@ -167,7 +172,7 @@ Both builds are far inside both limits.
 | I2C module addresses on the robot bus | `firmware/i2c.h` line 11, `firmware/i2c.c` line 5 | measurement-protocol.md, section 5 (bus scan) |
 | I2C pull-up resistor values on SDA/SCL | `firmware/i2c.h` line 14 | Measurement on the real board |
 | I2C bus rate register (MMBR) value | `firmware/i2c.c` line 30 (placeholder 0) | Datasheet p. 229, or measurement |
-| SCI baud rate divider (SCP/SCR) | `firmware/sci.c` line 41 (placeholder 0x02) | Datasheet p. 155, or measurement |
+| SCI baud rate divider (SCP/SCR) | `firmware/sci.c` sci_init (SCBR = 0x8C); `firmware/sci.c` sci_scbr_for_9600baud comment | Settled by calculation in section 4.1 (datasheet pp. 177-178): 7812.5 baud at assumed 8 MHz, not 9615. Clock unverified. |
 | ADC channel for LM35 temperature sensor | `firmware/adc.h` line 8, `firmware/adc.c` line 4 | fascicolo 14, p. 13, or hardware inspection |
 | ADC clock divider for 8 MHz bus clock | `firmware/adc.h` line 10, `firmware/adc.c` line 5 | Datasheet p. 248 |
 | (no open items for command frame bytes) | All 8 commands now have documented frames from i2c-protocol.html + bluetooth-protocol.html + PC Control guide. See [command reference](command-reference.html). | n/a |
@@ -178,6 +183,40 @@ Both builds are far inside both limits.
 | Arms controller firmware | `docs/research/firmware-architecture.md` lines 48-50 | No held document states this |
 | Head controller firmware | `docs/research/firmware-architecture.md` lines 48-50 | No held document states this |
 | Bluetooth module interface to the robot | `docs/research/firmware-architecture.md` line 52 | fascicolo 14, p. 13 |
+
+## 4.1 SCI baud rate from the datasheet formula
+
+The firmware writes `SCBR = 0x8C` in `sci_init` (`firmware/sci.c`) and its
+comment claims 9615 baud. The datasheet formula (MC68HC908AP Family Data
+Sheet, Rev. 3, p. 177-178, section 11.8.7) is:
+
+    SCI baud rate = SCI clock source / (64 x PD x BD)
+
+where PD is the prescaler divisor selected by SCP1:SCP0 (Table 11-6:
+00 -> 1, 01 -> 3, 10 -> 4, 11 -> 13) and BD is the baud rate divisor
+selected by SCR2:SCR0 (Table 11-7: 000 -> 1, 001 -> 2, 010 -> 4,
+011 -> 8, 100 -> 16, 101 -> 32, 110 -> 64, 111 -> 128). The register
+layout is on p. 155: bits 7-6 unimplemented (read 0), bits 5-4 SCP,
+bit 3 reserved, bits 2-0 SCR.
+
+Values for the byte written by the firmware:
+
+- SCBR written: 0x8C (binary 1000 1100).
+- Effective SCP (bits 5-4): 00 -> PD = 1.
+- Effective SCR (bits 2-0): 100 -> BD = 16.
+- SCI clock source assumed by the firmware: fBUS = 8,000,000 Hz
+  (`SCI_BUS_CLOCK_HZ` in `firmware/sci.h`; not documented, assumed maximum).
+
+Substitution:
+
+    8,000,000 / (64 x 1 x 16) = 8,000,000 / 1024 = 7812.5 baud
+
+The firmware comment's value of 9615 baud comes from using a divisor of 16
+instead of 64 and an SCR of 12, which is not a valid 3-bit value. The
+division by 64 in the manual's formula is the step the firmware's
+arithmetic skips (`sci_scbr_for_9600baud` uses `16 * (SCR+1) *
+prescaler`). The document is wrong about the baud; the clock assumption
+(8 MHz senza fonte) is unverified but is not contradicted by this calculation.
 
 ## 5. What a person could do today
 

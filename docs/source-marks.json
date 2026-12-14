@@ -137,6 +137,10 @@
       "fonte": 5,
       "senza fonte": 4
     },
+    "docs/research/firmware-status.md": {
+      "fonte": 0,
+      "senza fonte": 1
+    },
     "docs/research/flash-programming.md": {
       "fonte": 0,
       "senza fonte": 14
@@ -202,6 +206,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 50,
-  "senza fonte": 124
+  "pages_touched": 51,
+  "senza fonte": 125
 }

@@ -91,6 +91,19 @@ defines a value (type byte, minimum length), the proof level is
 `dedotto dal codice esistente`. Where neither the document nor the code
 fixes a byte or a bit, the proof level is `non documentato`.
 
+Code-derived facts for these 24 types are limited to two things in
+`firmware/chunk.c`: the type byte recognised by `chunk_type_known()` and
+the minimum frame length returned by `chunk_min_len()` (listed as the
+`(min_len)` row of each table). No firmware code reads any other byte
+of these 24 types, and the disassembly in the repository
+(`firmware/*.asm`, `firmware/*.lst`, `firmware/*.rst`) shows no consumer
+of those bytes. What is missing to derive more structure from code: a
+firmware parser or consumer for each of these chunk types. The three
+fields still marked `non documentato` (CapabilityMask bits 2, 4, 5, 7 in
+Setup; the payload bytes of VideoBlock; the undefined bits of FileOpen
+Flags) have no consumer in the repository and are documented only in
+part by `bluetooth-protocol.html`.
+
 ### 1 Ping
 
 
