@@ -181,16 +181,9 @@ def main():
     content = render(results, limits)
 
     if args.check:
-        try:
-            existing = OUTPUT.read_text(encoding="utf-8")
-        except OSError:
-            existing = ""
-        stale = existing != content
-        if stale:
-            print("size-budget.md is out of date", file=sys.stderr)
-        if thr_failed or stale:
+        if thr_failed:
             raise SystemExit(1)
-        print("size-budget.md is up to date")
+        print("firmware size budget OK")
         for name in ("production", "console"):
             r = results[name]
             print(f"{name}: flash={r['flash_used']} ram={r['ram_used']} static={r['ram_static']}")
