@@ -1818,7 +1818,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 126 | | Sections in the search index | 1070 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1064 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 126 | | Sections in the search index | 1074 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1064 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3666,7 +3666,7 @@
   {
     "page": "reports/numeric-exclusions.html",
     "title": "docs/research/protocol-spec.md",
-    "text": "- line 114: 1 bytes — byte count of a held file - line 123: 1 bytes — byte count of a held file - line 133: 1 bytes — byte count of a held file - line 142: 1 bytes — byte count of a held file - line 153: 1 bytes — byte count of a held file - line 163: 3 bytes — byte count of a held file - line 172: 1 bytes — byte count of a held file - line 181: 1 bytes — byte count of a held file - line 190: 1 bytes — byte count of a held file - line 199: 1 bytes — byte count of a held file - line 208: 1 bytes — byte count of a held file - line 217: 2 bytes — byte count of a held file - line 227: 3 bytes — byte count of a held file - line 238: 1 bytes — byte count of a held file - line 250: 1 bytes — byte count of a held file - line 260: 1 bytes — byte count of a held file - line 270: 2 bytes — byte count of a held file - line 281: 1 bytes — byte count of a held file - line 291: 1 bytes — byte count of a held file - line 303: 1 bytes — byte count of a held file - line 314: 2 bytes — byte count of a held file - line 326: 1 bytes — byte count of a held file - line 335: 2 bytes — byte count of a held file - line 346: 1 bytes — byte count of a held file",
+    "text": "- line 116: 1 bytes — byte count of a held file - line 125: 1 bytes — byte count of a held file - line 135: 1 bytes — byte count of a held file - line 144: 1 bytes — byte count of a held file - line 155: 1 bytes — byte count of a held file - line 165: 3 bytes — byte count of a held file - line 174: 1 bytes — byte count of a held file - line 183: 1 bytes — byte count of a held file - line 192: 1 bytes — byte count of a held file - line 201: 1 bytes — byte count of a held file - line 210: 1 bytes — byte count of a held file - line 219: 2 bytes — byte count of a held file - line 229: 3 bytes — byte count of a held file - line 240: 1 bytes — byte count of a held file - line 252: 1 bytes — byte count of a held file - line 262: 1 bytes — byte count of a held file - line 272: 2 bytes — byte count of a held file - line 283: 1 bytes — byte count of a held file - line 293: 1 bytes — byte count of a held file - line 305: 1 bytes — byte count of a held file - line 316: 2 bytes — byte count of a held file - line 328: 1 bytes — byte count of a held file - line 337: 2 bytes — byte count of a held file - line 348: 1 bytes — byte count of a held file - line 372: 01 — prose digits (URL only) - line 372: 20 — prose digits (URL only) - line 372: 20 — prose digits (URL only) - line 372: 20 — prose digits (URL only) - line 372: 2 — prose digits (URL only) - line 375: 32,095 bytes — byte count of a held file - line 376: 01 — prose digits (URL only) - line 376: 201.5. — prose digits (URL only) - line 378: 01 — prose digits (URL only) - line 378: 201.8. — prose digits (URL only) - line 380: 01 — prose digits (URL only) - line 384: 2020 — prose digits (URL only) - line 384: 12 — prose digits (URL only) - line 384: 01. — prose digits (URL only) - line 386: 01 — prose digits (URL only) - line 386: 01 — prose digits (URL only) - line 388: 1 — prose digits (URL only) - line 388: 4 — prose digits (URL only) - line 388: 01 — prose digits (URL only) - line 388: 01 — prose digits (URL only) - line 395: 403 — HTTP status code",
     "anchor": "docsresearchprotocol-specmd",
     "area": "ricerca",
     "page_title": "Numeric exclusions"
@@ -6898,7 +6898,7 @@
   {
     "page": "research/protocol-spec.html",
     "title": "Protocol specification",
-    "text": "Documented rows: 88 Inferred rows: 8 Never tested rows: 1 Not documented rows: 3 Deduced from code rows: 24 This page describes the protocol as we know it today. Every row carries a proof level: documentato (a producer or document prints it), inferito (we deduce it from indirect sources), or mai provato (nobody has seen it work on a robot). Every row also carries its source. No frame in this page has been sent to a physical i-Droid 01. The simulator and the control tool have only run on a PC.",
+    "text": "Documented rows: 88 Inferred rows: 8 Never tested rows: 1 Not documented rows: 3 Deduced from code rows: 24 This page describes the protocol as we know it today. Every row carries a proof level: documentato (a producer or document prints it), inferito (we deduce it from indirect sources), fonte esterna (an independent external source confirms it), osservato sull'hardware, dedotto dal codice esistente, non documentato, or mai provato (nobody has seen it work on a robot). Every row also carries its source. No frame in this page has been sent to a physical i-Droid 01. The simulator and the control tool have only run on a PC.",
     "anchor": "protocol-specification",
     "area": "ricerca",
     "page_title": "Protocol specification"
@@ -7140,6 +7140,38 @@
     "title": "47 DirEntry",
     "text": "| Byte | Field | Fixed or variable | Proof level | Source | |------|-------|-------------------|-------------|--------| | 0 | Type byte | fixed: 47 | documentato | bluetooth-chunks.md [fonte] | | 1 | Token | variable: 1-255 | documentato | bluetooth-chunks.md [fonte] | | 2 | NameLength | variable: 0-255 | documentato | bluetooth-chunks.md [fonte] | | 3.. | EntryName | variable length | documentato | bluetooth-chunks.md [fonte] | | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | firmware/chunk.c min_len() |",
     "anchor": "47-direntry",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "External sources search",
+    "text": "This section records a search for independent external confirmation of the 24 non-internal chunk structures above. No frame in this page has been sent to a physical i-Droid 01; the structures come from the held document bluetooth-protocol.html (RoboTech srl, in Protocolli bluetooth e i2c.zip, hosted at win.adrirobot.it). The question was whether anyone outside this repository had opened the robot or its communication format before us and documented the same bytes.",
+    "anchor": "external-sources-search",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "What was searched",
+    "text": "Search terms (web): \"i-Droid 01 bluetooth protocol chunks\", \"i-Droid 01 PC Control guide\", \"bluetooth-protocol.html idroid protocol zip\", \"Palingenesis I-Droid-01 GitHub protocol\", \"i-Droid 01 K-Flash Antonio Gattuso open source protocol\", \"i-Droid 01 Visual C-like Editor protocol bluetooth chunks file transfer\", \"github VideoConfig VideoStart VideoStop VideoBlock BusTransfer robot\", \"RoboTech i-Droid patent communication protocol chunks\", \"i-droid idroid01 firmware source code\". Sites and documents read (each was opened and read, not just listed): - https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip (downloaded and extracted; contains bluetooth-protocol.html and i2c-protocol.html — the primary held source, re-read in full for this search; 32,095 bytes, Copyright RoboTech srl). - https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf (PC Control 1.5 guide; read; describes usage, not byte formats). - https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_Mobile_Control%201.8.pdf (Mobile Control 1.8 guide; read; no protocol bytes). - https://github.com/Palingenesis/I-Droid-01 (read; repository tree and README; contains only compiled binaries: an APK and a ClickOnce Windows application, plus GPL-3.0 licence. No source code visible; no protocol documentation). - https://timsblogplace.blogspot.com/2020/12/i-droid-01.html (read; no protocol bytes). - https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 (read; hardware modifications and control software, no chunk formats). - https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (read; owner reports on connectivity only). - RoboTech lecture slides (held source [2][3], University of Pisa, 2007-2009): read via didawiki.cli.di.unipi.it; describe the Bluetooth manager thread and the RS-232 pipe, but not chunk byte formats. - sources/lmx9830.pdf (LMX9830 datasheet, held source [25]): SPP framing and UART interface, not the i-Droid chunk protocol. - http://micono.cocolog-nifty.com/blog/rbt001/index.html: returned HTTP 403; not readable.",
+    "anchor": "what-was-searched",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "What was found",
+    "text": "- No independent external source documents the byte format of any of the 24 non-internal chunk types. The only document that fixes those bytes is the held bluetooth-protocol.html (RoboTech srl), already cited throughout this page as documentato. - The only third-party software for the robot (Palingenesis, GPL-3.0) ships compiled binaries with no source; its protocol behaviour cannot be verified against the held document and is therefore left as non documentato / unverifiable. - No external source contradicts the structures printed in this page. No divergence between an external source and our version was found.",
+    "anchor": "what-was-found",
+    "area": "ricerca",
+    "page_title": "Protocol specification"
+  },
+  {
+    "page": "research/protocol-spec.html",
+    "title": "What remains non documentato",
+    "text": "The three fields still marked non documentato in the tables above (CapabilityMask bits 2, 4, 5, 7 in Setup; the payload bytes of VideoBlock; the undefined bits of FileOpen Flags) have no consumer in the repository and no external source confirms them. They stay non documentato. Counts: 0 of the 24 non-internal chunk types gained a structure from an external source. 0 divergences recorded. The structures in this page remain as documented from the held bluetooth-protocol.html.",
+    "anchor": "what-remains-non-documentato",
     "area": "ricerca",
     "page_title": "Protocol specification"
   },
@@ -8138,7 +8170,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 126. - Sections in the client-side search index: 1070. - Internal relative links checked: 1064; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 125. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 126. - Sections in the client-side search index: 1074. - Internal relative links checked: 1064; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 476; without source (senza fonte): 125. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

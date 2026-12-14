@@ -22,7 +22,7 @@ CHUNK_H = ROOT / "firmware" / "chunk.h"
 
 LABELS = {"documentato", "inferito", "mai provato",
           "osservato sull'hardware", "dedotto dal codice esistente",
-          "non documentato"}
+          "non documentato", "fonte esterna"}
 
 
 def parse_chunk_defines(text):

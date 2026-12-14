@@ -629,30 +629,51 @@ A reader can audit every exclusion here.
 
 ## docs/research/protocol-spec.md
 
-- line 114: `1 bytes` — byte count of a held file
-- line 123: `1 bytes` — byte count of a held file
-- line 133: `1 bytes` — byte count of a held file
-- line 142: `1 bytes` — byte count of a held file
-- line 153: `1 bytes` — byte count of a held file
-- line 163: `3 bytes` — byte count of a held file
-- line 172: `1 bytes` — byte count of a held file
-- line 181: `1 bytes` — byte count of a held file
-- line 190: `1 bytes` — byte count of a held file
-- line 199: `1 bytes` — byte count of a held file
-- line 208: `1 bytes` — byte count of a held file
-- line 217: `2 bytes` — byte count of a held file
-- line 227: `3 bytes` — byte count of a held file
-- line 238: `1 bytes` — byte count of a held file
-- line 250: `1 bytes` — byte count of a held file
-- line 260: `1 bytes` — byte count of a held file
-- line 270: `2 bytes` — byte count of a held file
-- line 281: `1 bytes` — byte count of a held file
-- line 291: `1 bytes` — byte count of a held file
-- line 303: `1 bytes` — byte count of a held file
-- line 314: `2 bytes` — byte count of a held file
-- line 326: `1 bytes` — byte count of a held file
-- line 335: `2 bytes` — byte count of a held file
-- line 346: `1 bytes` — byte count of a held file
+- line 116: `1 bytes` — byte count of a held file
+- line 125: `1 bytes` — byte count of a held file
+- line 135: `1 bytes` — byte count of a held file
+- line 144: `1 bytes` — byte count of a held file
+- line 155: `1 bytes` — byte count of a held file
+- line 165: `3 bytes` — byte count of a held file
+- line 174: `1 bytes` — byte count of a held file
+- line 183: `1 bytes` — byte count of a held file
+- line 192: `1 bytes` — byte count of a held file
+- line 201: `1 bytes` — byte count of a held file
+- line 210: `1 bytes` — byte count of a held file
+- line 219: `2 bytes` — byte count of a held file
+- line 229: `3 bytes` — byte count of a held file
+- line 240: `1 bytes` — byte count of a held file
+- line 252: `1 bytes` — byte count of a held file
+- line 262: `1 bytes` — byte count of a held file
+- line 272: `2 bytes` — byte count of a held file
+- line 283: `1 bytes` — byte count of a held file
+- line 293: `1 bytes` — byte count of a held file
+- line 305: `1 bytes` — byte count of a held file
+- line 316: `2 bytes` — byte count of a held file
+- line 328: `1 bytes` — byte count of a held file
+- line 337: `2 bytes` — byte count of a held file
+- line 348: `1 bytes` — byte count of a held file
+- line 372: `01` — prose digits (URL only)
+- line 372: `20` — prose digits (URL only)
+- line 372: `20` — prose digits (URL only)
+- line 372: `20` — prose digits (URL only)
+- line 372: `2` — prose digits (URL only)
+- line 375: `32,095 bytes` — byte count of a held file
+- line 376: `01` — prose digits (URL only)
+- line 376: `201.5.` — prose digits (URL only)
+- line 378: `01` — prose digits (URL only)
+- line 378: `201.8.` — prose digits (URL only)
+- line 380: `01` — prose digits (URL only)
+- line 384: `2020` — prose digits (URL only)
+- line 384: `12` — prose digits (URL only)
+- line 384: `01.` — prose digits (URL only)
+- line 386: `01` — prose digits (URL only)
+- line 386: `01` — prose digits (URL only)
+- line 388: `1` — prose digits (URL only)
+- line 388: `4` — prose digits (URL only)
+- line 388: `01` — prose digits (URL only)
+- line 388: `01` — prose digits (URL only)
+- line 395: `403` — HTTP status code
 
 ## docs/research/reproducibility.md
 

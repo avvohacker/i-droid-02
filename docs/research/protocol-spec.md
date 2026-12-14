@@ -13,7 +13,9 @@ Deduced from code rows: 24
 
 This page describes the protocol as we know it today. Every row carries
 a proof level: `documentato` (a producer or document prints it),
-`inferito` (we deduce it from indirect sources), or `mai provato`
+`inferito` (we deduce it from indirect sources), `fonte esterna` (an
+independent external source confirms it), `osservato sull'hardware`,
+`dedotto dal codice esistente`, `non documentato`, or `mai provato`
 (nobody has seen it work on a robot). Every row also carries its source.
 
 No frame in this page has been sent to a physical i-Droid 01. The
@@ -344,6 +346,78 @@ part by `bluetooth-protocol.html`.
 | 2 | NameLength | variable: 0-255 | documentato | `bluetooth-chunks.md` [fonte] |
 | 3.. | EntryName | variable length | documentato | `bluetooth-chunks.md` [fonte] |
 | (min_len) | Minimum frame length handled by firmware/chunk.c | fixed: 1 bytes | dedotto dal codice esistente | `firmware/chunk.c` min_len() |
+
+## External sources search
+
+This section records a search for independent external confirmation of the
+24 non-internal chunk structures above. No frame in this page has been
+sent to a physical i-Droid 01; the structures come from the held document
+`bluetooth-protocol.html` (RoboTech srl, in `Protocolli bluetooth e i2c.zip`,
+hosted at win.adrirobot.it). The question was whether anyone outside this
+repository had opened the robot or its communication format before us and
+documented the same bytes.
+
+### What was searched
+
+Search terms (web): "i-Droid 01 bluetooth protocol chunks", "i-Droid 01 PC
+Control guide", "bluetooth-protocol.html idroid protocol zip",
+"Palingenesis I-Droid-01 GitHub protocol", "i-Droid 01 K-Flash Antonio
+Gattuso open source protocol", "i-Droid 01 Visual C-like Editor protocol
+bluetooth chunks file transfer", "github VideoConfig VideoStart VideoStop
+VideoBlock BusTransfer robot", "RoboTech i-Droid patent communication
+protocol chunks", "i-droid idroid01 firmware source code".
+
+Sites and documents read (each was opened and read, not just listed):
+
+- `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip`
+  (downloaded and extracted; contains `bluetooth-protocol.html` and
+  `i2c-protocol.html` — the primary held source, re-read in full for this
+  search; 32,095 bytes, Copyright RoboTech srl).
+- `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf`
+  (PC Control 1.5 guide; read; describes usage, not byte formats).
+- `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_Mobile_Control%201.8.pdf`
+  (Mobile Control 1.8 guide; read; no protocol bytes).
+- `https://github.com/Palingenesis/I-Droid-01` (read; repository tree and
+  README; contains only compiled binaries: an APK and a ClickOnce Windows
+  application, plus GPL-3.0 licence. No source code visible; no protocol
+  documentation).
+- `https://timsblogplace.blogspot.com/2020/12/i-droid-01.html` (read; no
+  protocol bytes).
+- `https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01`
+  (read; hardware modifications and control software, no chunk formats).
+- `https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/`
+  (read; owner reports on connectivity only).
+- RoboTech lecture slides (held source [2][3], University of Pisa, 2007-2009):
+  read via `didawiki.cli.di.unipi.it`; describe the Bluetooth manager thread
+  and the RS-232 pipe, but not chunk byte formats.
+- `sources/lmx9830.pdf` (LMX9830 datasheet, held source [25]): SPP framing
+  and UART interface, not the i-Droid chunk protocol.
+- `http://micono.cocolog-nifty.com/blog/rbt001/index.html`: returned HTTP 403;
+  not readable.
+
+### What was found
+
+- No independent external source documents the byte format of any of the 24
+  non-internal chunk types. The only document that fixes those bytes is the
+  held `bluetooth-protocol.html` (RoboTech srl), already cited throughout
+  this page as `documentato`.
+- The only third-party software for the robot (Palingenesis, GPL-3.0) ships
+  compiled binaries with no source; its protocol behaviour cannot be verified
+  against the held document and is therefore left as `non documentato` /
+  unverifiable.
+- No external source contradicts the structures printed in this page. No
+  divergence between an external source and our version was found.
+
+### What remains non documentato
+
+The three fields still marked `non documentato` in the tables above
+(CapabilityMask bits 2, 4, 5, 7 in Setup; the payload bytes of VideoBlock;
+the undefined bits of FileOpen Flags) have no consumer in the repository
+and no external source confirms them. They stay `non documentato`.
+
+Counts: 0 of the 24 non-internal chunk types gained a structure from an
+external source. 0 divergences recorded. The structures in this page remain
+as documented from the held `bluetooth-protocol.html`.
 
 ## Related pages
 
