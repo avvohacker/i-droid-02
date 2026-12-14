@@ -432,10 +432,6 @@ void rx_init(rx_state_t *rx) {
     }
 }
 
-void rx_reset(rx_state_t *rx) {
-    rx_init(rx);
-}
-
 int rx_feed_byte(rx_state_t *rx, unsigned char byte) {
     int rc;
     if (!rx) return 0;
