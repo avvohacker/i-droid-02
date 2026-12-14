@@ -38,6 +38,5 @@ int command_dispatch(const char *name, unsigned char *buf,
                      unsigned char buf_size, unsigned char *out_len);
 
 /* Number of documented commands in the table. */
-unsigned char command_count(void);
 
 #endif

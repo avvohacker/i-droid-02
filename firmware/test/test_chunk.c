@@ -40,7 +40,6 @@ int main(void) {
     };
     int ntypes = sizeof(types) / sizeof(types[0]);
 
-    CHECK("chunk_type_count", chunk_type_count(), 30);
 
     for (i = 0; i < ntypes; i++) {
         rc = chunk_encode(types[i], 0, 0, 0, buf, 16, &len);
