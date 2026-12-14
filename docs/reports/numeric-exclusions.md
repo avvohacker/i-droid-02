@@ -355,19 +355,21 @@ A reader can audit every exclusion here.
 
 ## docs/research/firmware-status.md
 
-- line 21: `8192 bytes` — byte count of a held file
-- line 21: `1024 bytes` — byte count of a held file
-- line 58: `v05.50.4` — version number
-- line 63: `3477 bytes` — byte count of a held file
-- line 63: `4715 bytes` — byte count of a held file
-- line 63: `159 bytes` — byte count of a held file
-- line 63: `865 bytes` — byte count of a held file
-- line 64: `4707 bytes` — byte count of a held file
-- line 64: `3485 bytes` — byte count of a held file
-- line 64: `468 bytes` — byte count of a held file
-- line 64: `556 bytes` — byte count of a held file
-- line 66: `8192 bytes` — byte count of a held file
-- line 66: `1024 bytes` — byte count of a held file
+- line 24: `2 bytes` — byte count of a held file
+- line 41: `2 bytes` — byte count of a held file
+- line 73: `8192 bytes` — byte count of a held file
+- line 73: `1024 bytes` — byte count of a held file
+- line 110: `v05.50.4` — version number
+- line 115: `3477 bytes` — byte count of a held file
+- line 115: `4715 bytes` — byte count of a held file
+- line 115: `159 bytes` — byte count of a held file
+- line 115: `865 bytes` — byte count of a held file
+- line 116: `4707 bytes` — byte count of a held file
+- line 116: `3485 bytes` — byte count of a held file
+- line 116: `468 bytes` — byte count of a held file
+- line 116: `556 bytes` — byte count of a held file
+- line 118: `8192 bytes` — byte count of a held file
+- line 118: `1024 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
 

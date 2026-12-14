@@ -34,6 +34,13 @@ unsigned char sniffer_ring_empty(const sniffer_ring_t *ring);
 int sniffer_ring_get(const sniffer_ring_t *ring, unsigned char index, sniffer_entry_t *out);
 int sniffer_format(const sniffer_entry_t *entry, char *buf, unsigned char buf_size);
 
+/* Decode a frame's data bytes and format as human-readable text.
+ * Uses chunk_decode. On success prints fields + raw bytes.
+ * On failure prints "malformed: <reason> raw=...".
+ * Returns number of characters written. */
+int sniffer_decode_frame(const unsigned char *data, unsigned char data_len,
+                        char *buf, unsigned char buf_size);
+
 #ifndef TEST_BUILD
 #ifdef SNIFFER
 void sniffer_init(void);

@@ -96,6 +96,13 @@ int chunk_decode(const unsigned char *buf,
                  unsigned char *register_index,
                  unsigned char *value);
 
+/* Decode bytes and format as human-readable text.
+ * On success: "type=N addr=N reg=N value=N raw=XX XX ..."
+ * On failure: "malformed: <reason> raw=XX XX ..."
+ * Returns number of characters written (excluding null terminator). */
+int chunk_decode_format(const unsigned char *buf, unsigned char buf_len,
+                       char *out, unsigned char out_size);
+
 /* Number of chunk types defined by the source. */
 unsigned char chunk_type_count(void);
 

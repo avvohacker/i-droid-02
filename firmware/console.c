@@ -2,6 +2,7 @@
 
 #include "console.h"
 #include "scheduler.h"
+#include "chunk.h"
 
 #ifndef TEST_BUILD
 #include <mc68hc908apxx.h>
@@ -188,6 +189,13 @@ int console_do_adc(unsigned char channel, unsigned int *out) {
     if (out) *out = 0;
 #endif
     return 0;
+}
+
+/* --- Decode received frame --- */
+
+int console_decode_frame(const unsigned char *data, unsigned char data_len,
+                        char *buf, unsigned char buf_size) {
+    return chunk_decode_format(data, data_len, buf, buf_size);
 }
 
 /* --- Console task --- */

@@ -4,6 +4,7 @@
 #include <mc68hc908apxx.h>
 #endif
 #include "sniffer.h"
+#include "chunk.h"
 
 static const char hex_chars[] = "0123456789ABCDEF";
 
@@ -90,6 +91,13 @@ int sniffer_format(const sniffer_entry_t *entry, char *buf, unsigned char buf_si
 
     buf[pos] = '\0';
     return pos;
+}
+
+/* --- Decode received frame --- */
+
+int sniffer_decode_frame(const unsigned char *data, unsigned char data_len,
+                        char *buf, unsigned char buf_size) {
+    return chunk_decode_format(data, data_len, buf, buf_size);
 }
 
 /* --- Hardware: only when SNIFFER defined and not TEST_BUILD --- */

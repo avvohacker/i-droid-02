@@ -87,16 +87,33 @@ int main(void) {
     /* command_count returns the right number. */
     CHECK("command_count", command_count(), 8);
 
-    /* Buffer too small: test with a known-frame command (TEST_BUILD only). */
-    rc = command_dispatch("TEST_CMD", buf, 1, &len);
+    /* Buffer too small: use a real command with small buffer. */
+    rc = command_dispatch("GO_FORWARD", buf, 1, &len);
     CHECK("buf too small", rc, CMD_BUF_SMALL);
 
-    /* Known frame with sufficient buffer succeeds. */
-    rc = command_dispatch("TEST_CMD", buf, CMD_MAX_FRAME, &len);
-    CHECK("known frame ok", rc, CMD_OK);
-    CHECK("known frame len", len, 2);
-    CHECK("known frame byte0", buf[0], 0xAB);
-    CHECK("known frame byte1", buf[1], 0xCD);
+    /* --- Round-trip: decoded frame from the wire has same fields. --- */
+    {
+        unsigned char ct, addr, reg, val;
+        int drc;
+        command_dispatch("GO_FORWARD", buf, CMD_MAX_FRAME, &len);
+        drc = chunk_decode(buf, len, &ct, &addr, &reg, &val);
+        CHECK("round-trip decode rc", drc, CHUNK_OK);
+        CHECK("round-trip type", ct, CHUNK_INTERNAL_WRITE1);
+        CHECK("round-trip addr", addr, 2);
+        CHECK("round-trip reg", reg, 1);
+        CHECK("round-trip value", val, 0x01);
+    }
+
+    /* --- Malformed input on the receive path. --- */
+    {
+        unsigned char short_buf[2];
+        unsigned char ct, addr, reg, val;
+        int drc;
+        short_buf[0] = CHUNK_INTERNAL_WRITE1;
+        short_buf[1] = (1 << 5) | 3;
+        drc = chunk_decode(short_buf, 2, &ct, &addr, &reg, &val);
+        CHECK("malformed short rejected", drc, CHUNK_TOO_SHORT);
+    }
 
     if (failures > 0) {
         printf("\n%d test(s) FAILED\n", failures);

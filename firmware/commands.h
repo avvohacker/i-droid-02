@@ -6,14 +6,16 @@
  * Frame bytes: six of eight commands now have documented frames from
  * docs/research/command-codes.md (bluetooth-protocol.html chunk format +
  * i2c-protocol.html register map). STAND_UP and SIT_DOWN remain unknown.
- * Entries with unknown frames carry frame_len == CMD_FRAME_UNKNOWN (0) and
- * a NULL frame pointer, so dispatch() refuses to send them.
+ * Entries with unknown frames carry chunk_type == 0, so dispatch() refuses
+ * to send them.
  *
  * Register addresses and bit names: MC68HC908AP Family Data Sheet, Rev. 3.
  */
 
 #ifndef COMMANDS_H
 #define COMMANDS_H
+
+#include "chunk.h"
 
 /* Marker: frame bytes not documented. */
 #define CMD_FRAME_UNKNOWN  0
@@ -27,7 +29,7 @@
 /* Maximum frame size for any command. */
 #define CMD_MAX_FRAME 8
 
-/* Dispatch: look up name, copy its frame into buf.
+/* Dispatch: look up name, encode its chunk into buf.
  * Returns CMD_OK on success (*out_len set to frame length).
  * Returns CMD_UNKNOWN if name is not in the table or is NULL.
  * Returns CMD_NO_FRAME if the command is known but undocumented.

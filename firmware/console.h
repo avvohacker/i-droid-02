@@ -21,6 +21,7 @@
 #define CONSOLE_H
 
 #include "flash.h"
+#include "chunk.h"
 
 /* Command types returned by console_parse */
 typedef enum {
@@ -55,5 +56,12 @@ int console_do_adc(unsigned char channel, unsigned int *out);
 
 /* Console task body (called by scheduler). */
 void console_task(void);
+
+/* Decode a frame's bytes and format as human-readable text.
+ * Uses chunk_decode. On success prints fields + raw bytes.
+ * On failure prints "malformed: <reason> raw=...".
+ * Returns number of characters written. */
+int console_decode_frame(const unsigned char *data, unsigned char data_len,
+                        char *buf, unsigned char buf_size);
 
 #endif

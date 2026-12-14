@@ -81,6 +81,23 @@ int main(void) {
     sniffer_ring_get(&ring, 0, &e);
     CHECK("partial flag", e.complete, 0);
 
+    /* Receive path: decode a valid frame. */
+    {
+        unsigned char data[3] = { 0x13, 0x41, 0x01 };
+        char dbuf[64];
+        int n = sniffer_decode_frame(data, 3, dbuf, 64);
+        CHECK("decode frame ok", n > 0, 1);
+    }
+
+    /* Receive path: malformed input produces "malformed" text. */
+    {
+        unsigned char bad[2] = { 0x13, 0x41 };
+        char dbuf[64];
+        int n = sniffer_decode_frame(bad, 2, dbuf, 64);
+        CHECK("malformed decode ok", n > 0, 1);
+        CHECK("malformed text", (strstr(dbuf, "malformed") != NULL) ? 1 : 0, 1);
+    }
+
     /* Text output for a given transaction is exactly expected. */
     e.addr = 0x50;
     e.rw = 0;

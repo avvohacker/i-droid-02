@@ -9,6 +9,58 @@ This page records the state of the firmware in `firmware/` as it exists in the
 repository. Every claim is taken from files present in the repository. Nothing
 is inferred.
 
+## 0. What a reader should not trust yet
+
+Some chunk types have a documented layout in `bluetooth-protocol.html`.
+Others are our guess. The table below marks each guess explicitly.
+
+| Chunk type | Layout documented? | Notes |
+|------------|-------------------|-------|
+| 1 Ping | yes | single byte |
+| 2 Pong | yes | single byte |
+| 3 Setup | yes | CapabilityMask + MaxSpeed |
+| 4 Disconnect | yes | single byte |
+| 10 VideoConfig | yes | FrameSize + PixelFormat + FrameRate |
+| 11 VideoStart | yes | BlockSize (2 bytes) |
+| 12 VideoStop | yes | single byte |
+| 13 VideoBlock | yes | variable data |
+| 17 InternalWrite3 | yes | addr/reg + 3 values |
+| 18 InternalWrite2 | yes | addr/reg + 2 values |
+| 19 InternalWrite1 | yes | addr/reg + 1 value |
+| 20 InternalWriteErr | yes | single byte |
+| 21 InternalWriteOk | yes | single byte |
+| 27 InternalRead3 | yes | addr/reg |
+| 28 InternalRead2 | yes | addr/reg |
+| 29 InternalRead1 | yes | addr/reg |
+| 30 InternalReadErr | yes | single byte |
+| 31 InternalData1 | yes | 1 value |
+| 32 InternalData2 | yes | 2 values |
+| 33 InternalData3 | yes | 3 values |
+| 35 BusTransfer | yes | variable |
+| 36 BusResult | yes | variable |
+| 37 BusPause | yes | duration (2 bytes) |
+| 40 FileOpen | yes | flags + path |
+| 42 FileResult | yes | token + result |
+| 43 FileWrite | yes | token + length + data |
+| 44 FileRead | yes | token + length |
+| 45 FileData | yes | token + length + data |
+| 46 DirNext | yes | token |
+| 47 DirEntry | yes | token + name |
+
+All 30 chunk types have a documented layout in `bluetooth-protocol.html`.
+Our guesses (marked "guess" below) are in the mapping from chunk fields to
+robot commands, not in the chunk format itself:
+
+- GO_FORWARD value 0x01 = "slow forward" (our choice of smallest value in
+  the documented range; **guess**).
+- HEAD_PAN_LEFT value 1 = "one position left" (our choice; **guess**).
+- All six filled command frames use InternalWrite1 with the module/register
+  mapping from `i2c-protocol.html` (documented) but the specific register
+  indices for movement commands are our mapping from `i2c-protocol.html`
+  register names (**guess** for which register does what).
+- STAND_UP and SIT_DOWN have no register mapping in any held document
+  (**unknown**, not a guess).
+
 ## 1. Files in `firmware/`
 
 One row per source file. "Tested on host" means a host-side test exercises at

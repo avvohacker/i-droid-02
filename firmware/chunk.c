@@ -88,6 +88,106 @@ static unsigned char is_internal(unsigned char t) {
     }
 }
 
+/* --- Human-readable formatting --- */
+
+static const char *chunk_error_name(int rc) {
+    switch (rc) {
+        case CHUNK_TOO_SHORT:    return "frame too short";
+        case CHUNK_UNKNOWN_TYPE:  return "unknown chunk type";
+        case CHUNK_BAD_ADDR:     return "internal address out of range";
+        case CHUNK_BAD_REG:      return "register index out of range";
+        default:                 return "malformed";
+    }
+}
+
+int chunk_decode_format(const unsigned char *buf, unsigned char buf_len,
+                       char *out, unsigned char out_size) {
+    unsigned char ct = 0, addr = 0, reg = 0, val = 0;
+    int rc;
+    int pos = 0;
+    unsigned char i;
+
+    if (out == 0 || out_size == 0) return 0;
+
+    rc = chunk_decode(buf, buf_len, &ct, &addr, &reg, &val);
+
+    if (rc == CHUNK_OK) {
+        const char *prefix;
+        char tmp[4];
+        int n;
+        /* type= */
+        prefix = "type=";
+        while (*prefix && pos < (int)out_size - 1) out[pos++] = *prefix++;
+        n = ct;
+        tmp[0] = (char)('0' + (n / 100) % 10);
+        tmp[1] = (char)('0' + (n / 10) % 10);
+        tmp[2] = (char)('0' + n % 10);
+        tmp[3] = '\0';
+        i = 0;
+        if (tmp[0] == '0' && tmp[1] != '\0') i = 1;
+        if (i < 2 && tmp[i] == '0' && tmp[i+1] != '\0') i = 2;
+        while (i < 3 && pos < (int)out_size - 1) out[pos++] = tmp[i++];
+
+        /* addr= */
+        prefix = " addr=";
+        while (*prefix && pos < (int)out_size - 1) out[pos++] = *prefix++;
+        n = addr;
+        tmp[0] = (char)('0' + (n / 100) % 10);
+        tmp[1] = (char)('0' + (n / 10) % 10);
+        tmp[2] = (char)('0' + n % 10);
+        i = 0;
+        if (tmp[0] == '0' && tmp[1] != '\0') i = 1;
+        if (i < 2 && tmp[i] == '0' && tmp[i+1] != '\0') i = 2;
+        while (i < 3 && pos < (int)out_size - 1) out[pos++] = tmp[i++];
+
+        /* reg= */
+        prefix = " reg=";
+        while (*prefix && pos < (int)out_size - 1) out[pos++] = *prefix++;
+        n = reg;
+        tmp[0] = (char)('0' + (n / 100) % 10);
+        tmp[1] = (char)('0' + (n / 10) % 10);
+        tmp[2] = (char)('0' + n % 10);
+        i = 0;
+        if (tmp[0] == '0' && tmp[1] != '\0') i = 1;
+        if (i < 2 && tmp[i] == '0' && tmp[i+1] != '\0') i = 2;
+        while (i < 3 && pos < (int)out_size - 1) out[pos++] = tmp[i++];
+
+        /* value= */
+        prefix = " value=";
+        while (*prefix && pos < (int)out_size - 1) out[pos++] = *prefix++;
+        n = val;
+        tmp[0] = (char)('0' + (n / 100) % 10);
+        tmp[1] = (char)('0' + (n / 10) % 10);
+        tmp[2] = (char)('0' + n % 10);
+        i = 0;
+        if (tmp[0] == '0' && tmp[1] != '\0') i = 1;
+        if (i < 2 && tmp[i] == '0' && tmp[i+1] != '\0') i = 2;
+        while (i < 3 && pos < (int)out_size - 1) out[pos++] = tmp[i++];
+    } else {
+        const char *prefix = "malformed: ";
+        const char *reason = chunk_error_name(rc);
+        while (*prefix && pos < (int)out_size - 1) out[pos++] = *prefix++;
+        while (*reason && pos < (int)out_size - 1) out[pos++] = *reason++;
+    }
+
+    /* Append raw bytes. */
+    {
+        const char *raw_prefix = " raw=";
+        while (*raw_prefix && pos < (int)out_size - 1) out[pos++] = *raw_prefix++;
+        for (i = 0; i < buf_len && pos < (int)out_size - 4; i++) {
+            unsigned char b = buf[i];
+            unsigned char hi = (b >> 4) & 0x0F;
+            unsigned char lo = b & 0x0F;
+            out[pos++] = (char)(hi < 10 ? '0' + hi : 'A' + hi - 10);
+            out[pos++] = (char)(lo < 10 ? '0' + lo : 'A' + lo - 10);
+            if (i < buf_len - 1) out[pos++] = ' ';
+        }
+    }
+
+    out[pos] = '\0';
+    return pos;
+}
+
 unsigned char chunk_type_count(void) {
     return 30;
 }
