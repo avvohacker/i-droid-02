@@ -85,7 +85,9 @@ UNVERIFIABLE_BASELINE_SET = {
 
 # Constants whose value is derived from a formula or from other constants in the
 # code, not taken from a document. Counted in their own "Derivable" category.
-DERIVED = set()
+DERIVED = {
+    ("firmware/chunk.h", "CHUNK_REG_MAX"),
+}
 
 # Convenience constants: not counted in the census.
 CONVENIENCE = {
@@ -237,6 +239,64 @@ def write_baseline(unverifiable):
     BASELINE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+
+def extract_citation(line):
+    """Return (doc, section, quote) from a sourced constant comment, or None."""
+    m = re.search(r"/\*\s*(.*?)\s*\*/", line)
+    if not m:
+        return None
+    body = m.group(1)
+    m = re.match(r"^(.+?)\s+§(\S+?):\s*(.*)$", body)
+    if not m:
+        return None
+    return m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+
+
+def resolve_doc(token):
+    path = ROOT / token
+    if path.is_file():
+        return path
+    matches = [p for p in ROOT.rglob(token) if p.is_file()]
+    return matches[0] if matches else None
+
+
+def section_text(text, section):
+    """Return the text of the given section, or None if the heading is absent."""
+    heading_re = re.compile(r"^#{1,6}\s+" + re.escape(section) + r"\b", re.MULTILINE)
+    m = heading_re.search(text)
+    if not m:
+        return None
+    start = m.start()
+    # find the next heading after this one
+    rest = text[m.end():]
+    next_m = re.search(r"^#{1,6}\s+\d", rest, re.MULTILINE)
+    if next_m:
+        end = m.end() + next_m.start()
+    else:
+        end = len(text)
+    return text[start:end]
+
+
+def verify_sourced_citation(rel, name, line):
+    errors = []
+    citation = extract_citation(line)
+    if citation is None:
+        return errors  # legacy citation, not machine-checked
+    doc_token, section, quote = citation
+    path = resolve_doc(doc_token)
+    if path is None:
+        errors.append(f"{rel}: {name}: source document not found: {doc_token}")
+        return errors
+    text = path.read_text(encoding="utf-8")
+    sec = section_text(text, section)
+    if sec is None:
+        errors.append(f"{rel}: {name}: section {section} not found in {doc_token}")
+        return errors
+    if quote not in sec:
+        errors.append(f"{rel}: {name}: quoted text not found in {doc_token} section {section}")
+    return errors
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -249,12 +309,14 @@ def main():
     unverifiable = []
     derived_list = []
     new_constants = []
+    sourced_lines = {}
     for rel, name, value, line in constants:
         cat = classify(rel, name, value)
         if cat == "convenience":
             convenience.append((rel, name))
         elif cat == "sourced":
             sourced.append((rel, name))
+            sourced_lines[(rel, name)] = line
         elif cat == "unverifiable":
             unverifiable.append((rel, name))
         elif cat == "derived":
@@ -291,6 +353,14 @@ def main():
             for rel, name in new_constants:
                 print(f"  {rel}: {name}")
             sys.exit(1)
+        citation_errors = []
+        for rel, name in sourced:
+            citation_errors.extend(verify_sourced_citation(rel, name, sourced_lines[(rel, name)]))
+        if citation_errors:
+            print("firmware constants: FAIL - bad source citations:")
+            for err in citation_errors:
+                print(f"  {err}")
+            sys.exit(1)
         print("firmware constants: OK - no new unverifiable constants")
         sys.exit(0)
 
@@ -299,6 +369,13 @@ def main():
         print("WARNING: unclassified constants present:")
         for rel, name in new_constants:
             print(f"  {rel}: {name}")
+    citation_errors = []
+    for rel, name in sourced:
+        citation_errors.extend(verify_sourced_citation(rel, name, sourced_lines[(rel, name)]))
+    if citation_errors:
+        print("WARNING: bad source citations:")
+        for err in citation_errors:
+            print(f"  {err}")
 
 
 if __name__ == "__main__":

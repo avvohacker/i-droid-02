@@ -1882,7 +1882,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 129 | | Sections in the search index | 1093 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1071 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 129 | | Sections in the search index | 1096 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1071 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3649,6 +3649,14 @@
   },
   {
     "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/firmware-constants.md",
+    "text": "- line 63: 2 bytes — byte count of a held file - line 64: 3 bytes — byte count of a held file - line 65: 4 bytes — byte count of a held file - line 66: 3 bytes — byte count of a held file - line 66: 2 bytes — byte count of a held file - line 67: 2 bytes — byte count of a held file - line 68: 2 bytes — byte count of a held file - line 70: 3 bytes — byte count of a held file - line 70: 3 bytes — byte count of a held file - line 71: 4 bytes — byte count of a held file - line 72: 5 bytes — byte count of a held file",
+    "anchor": "docsresearchfirmware-constantsmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
     "title": "docs/research/firmware-status.md",
     "text": "- line 29: 2 bytes — byte count of a held file - line 46: 2 bytes — byte count of a held file - line 80: 1 — table row number (first cell only) - line 81: 2 — table row number (first cell only) - line 82: 3 — table row number (first cell only) - line 83: 4 — table row number (first cell only) - line 84: 10 — table row number (first cell only) - line 85: 11 — table row number (first cell only) - line 86: 12 — table row number (first cell only) - line 87: 13 — table row number (first cell only) - line 88: 20 — table row number (first cell only) - line 89: 21 — table row number (first cell only) - line 90: 30 — table row number (first cell only) - line 91: 31 — table row number (first cell only) - line 92: 32 — table row number (first cell only) - line 93: 33 — table row number (first cell only) - line 94: 35 — table row number (first cell only) - line 95: 36 — table row number (first cell only) - line 96: 37 — table row number (first cell only) - line 97: 40 — table row number (first cell only) - line 98: 42 — table row number (first cell only) - line 99: 43 — table row number (first cell only) - line 100: 44 — table row number (first cell only) - line 101: 45 — table row number (first cell only) - line 102: 46 — table row number (first cell only) - line 103: 47 — table row number (first cell only) - line 114: 8192 bytes — byte count of a held file - line 114: 1024 bytes — byte count of a held file - line 148: 3 bytes — byte count of a held file - line 157: v05.50.4 — version number - line 162: 3477 bytes — byte count of a held file - line 162: 4715 bytes — byte count of a held file - line 162: 159 bytes — byte count of a held file - line 162: 865 bytes — byte count of a held file - line 163: 4707 bytes — byte count of a held file - line 163: 3485 bytes — byte count of a held file - line 163: 468 bytes — byte count of a held file - line 163: 556 bytes — byte count of a held file - line 165: 8192 bytes — byte count of a held file - line 165: 1024 bytes — byte count of a held file - line 316: 49451501718 — hash fragment",
     "anchor": "docsresearchfirmware-statusmd",
@@ -5322,7 +5330,7 @@
   {
     "page": "research/firmware-constants.html",
     "title": "Counts",
-    "text": "| Category | Count | |---|---:| | Cited with page | 56 | | Cited without page | 0 | | Derivable | 0 | | Unverifiable | 3 | | **Total counted** | **59** |",
+    "text": "| Category | Count | |---|---:| | Cited with page | 55 | | Cited without page | 0 | | Derivable | 1 | | Unverifiable | 3 | | **Total counted** | **59** |",
     "anchor": "counts",
     "area": "ricerca",
     "page_title": "Firmware constant census"
@@ -5330,8 +5338,24 @@
   {
     "page": "research/firmware-constants.html",
     "title": "Per-file table",
-    "text": "| File | Cited with page | Cited without page | Derivable | Unverifiable | Total | |---|---:|---:|---:|---:|---:| | boot.c | 7 | 0 | 0 | 2 | 9 | | chunk.h | 32 | 0 | 0 | 0 | 32 | | flash.c | 6 | 0 | 0 | 0 | 6 | | flash.h | 2 | 0 | 0 | 0 | 2 | | memory.h | 9 | 0 | 0 | 0 | 9 | | sci.h | 0 | 0 | 0 | 1 | 1 | | **Total** | **56** | **0** | **0** | **3** | **59** | All 32 constants in chunk.h now cite a section of docs/research/bluetooth-chunks.md (§3.1 control, §3.2 internal, §3.3 video, §3.4 bus, §3.5 file transfer, §5 address and register ranges). No value was changed.",
+    "text": "| File | Cited with page | Cited without page | Derivable | Unverifiable | Total | |---|---:|---:|---:|---:|---:| | boot.c | 7 | 0 | 0 | 2 | 9 | | chunk.h | 31 | 0 | 1 | 0 | 32 | | flash.c | 6 | 0 | 0 | 0 | 6 | | flash.h | 2 | 0 | 0 | 0 | 2 | | memory.h | 9 | 0 | 0 | 0 | 9 | | sci.h | 0 | 0 | 0 | 1 | 1 | | **Total** | **55** | **0** | **1** | **3** | **59** |",
     "anchor": "per-file-table",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
+    "page": "research/firmware-constants.html",
+    "title": "Machine-verifiable citations (chunk.h)",
+    "text": "Each cited constant names the document, the section, and the exact quoted line. The checker reads these comments and fails if the section is missing or the quoted line is absent. | Constant | Value | Document | Section | Quoted line | |---|---:|---|---|---| | CHUNK_ADDR_MAX | 6 | bluetooth-chunks.md | 5 | Register index range: 0-31 (5 bits senza fonte). Internal address range: 0-6 (3 bits senza fonte). | | CHUNK_BUS_PAUSE | 37 | bluetooth-chunks.md | 3.4 | \\| 37 \\| BusPause \\| DN \\| [37, Duration_low, Duration_high] - \"Richiede una pausa fra la precedente e la successiva transazione sul bus I2C.\" (Requests a pause between the previous and next I2C transaction.) Duration: 0-65535 ms. \\| | | CHUNK_BUS_RESULT | 36 | bluetooth-chunks.md | 3.4 | \\| 36 \\| BusResult \\| UP \\| [36, MsgNum, (Length, Data...)...] - \"Risponde ad una richiesta di trasferimento sul bus I2C.\" (Responds to an I2C bus transfer request.) MsgNum: 0-254 read messages, or 255 = error. \\| | | CHUNK_BUS_TRANSFER | 35 | bluetooth-chunks.md | 3.4 | \\| 35 \\| BusTransfer \\| DN \\| [35, MsgNum, (SlaveAddr, Flag, Length, Data...)...] - \"Richiede una transazione sul bus I2C a basso livello.\" (Requests a low-level I2C bus transaction.) MsgNum: 1-254 messages. Each message: SlaveAddr (7 bits) + Flag (bit 7: 0=write, 1=read), Length (1-255), Data (if write). \\| | | CHUNK_DIR_ENTRY | 47 | bluetooth-chunks.md | 3.5 | \\| 47 \\| DirEntry \\| UP \\| [47, Token, NameLength, EntryName...] - \"Risponde ad una richiesta di enumerazione di directory.\" (Responds to a directory enumeration request.) \\| | | CHUNK_DIR_NEXT | 46 | bluetooth-chunks.md | 3.5 | \\| 46 \\| DirNext \\| DN \\| [46, Token] - \"Richiede la lettura dell'elemento successivo in una directory aperta per enumerazione.\" (Requests reading the next element in a directory open for enumeration.) \\| | | CHUNK_DISCONNECT | 4 | bluetooth-chunks.md | 3.1 | \\| 4 \\| Disconnect \\| UP/DN \\| [4] - \"Segnala la chiusura del collegamento, senza attendere risposta.\" (Signals link closure, without waiting for a response.) \\| | | CHUNK_FILE_DATA | 45 | bluetooth-chunks.md | 3.5 | \\| 45 \\| FileData \\| UP \\| [45, Token, Length_low, Length_high, Data...] - \"Risponde ad una lettura di dati da file.\" (Responds to a file data read.) \\| | | CHUNK_FILE_OPEN | 40 | bluetooth-chunks.md | 3.5 | \\| 40 \\| FileOpen \\| DN \\| [40, Flags, NameLength, PathName...] - \"Richiede l'apertura di un file sull'host.\" (Requests opening a file on the host.) Flags: 1=Read, 2=Write, 16=Enum Dir, 33=Process Read, 34=Process Write, 64=Asynchronous. NameLength: 0-255. \\| | | CHUNK_FILE_READ | 44 | bluetooth-chunks.md | 3.5 | \\| 44 \\| FileRead \\| DN \\| [44, Token, Length_low, Length_high] - \"Richiede la lettura di un blocco di dati da un file aperto in lettura.\" (Requests reading a block of data from a file open for reading.) \\| | | CHUNK_FILE_RESULT | 42 | bluetooth-chunks.md | 3.5 | \\| 42 \\| FileResult \\| UP \\| [42, Token, Result] - \"Risponde alle richieste di operazioni sui file.\" (Responds to file operation requests.) Token: 0=none (open failed), 1-255=file token. Result: 0=Ok, 1=Read Error, 2=Write Error, 3=Open Error, 4=Close Error, 5=Token Error, 255=End of File/Dir. \\| | | CHUNK_FILE_WRITE | 43 | bluetooth-chunks.md | 3.5 | \\| 43 \\| FileWrite \\| DN \\| [43, Token, Length_low, Length_high, Data...] - \"Richiede la scrittura di un blocco di dati su un file aperto in scrittura.\" (Requests writing a block of data to a file open for writing.) \\| | | CHUNK_INTERNAL_DATA1 | 31 | bluetooth-chunks.md | 3.2 | \\| 31 \\| InternalData1 \\| UP \\| [31, value1] - \"Risponde alla lettura relativa con successo e i valori letti.\" (Responds to the related read with success and the values read.) 2 bytes. \\| | | CHUNK_INTERNAL_DATA2 | 32 | bluetooth-chunks.md | 3.2 | \\| 32 \\| InternalData2 \\| UP \\| [32, value1, value2] - 3 bytes. \\| | | CHUNK_INTERNAL_DATA3 | 33 | bluetooth-chunks.md | 3.2 | \\| 33 \\| InternalData3 \\| UP \\| [33, value1, value2, value3] - 4 bytes. \\| | | CHUNK_INTERNAL_READ1 | 29 | blue",
+    "anchor": "machine-verifiable-citations-chunkh",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
+    "page": "research/firmware-constants.html",
+    "title": "Derived from structure",
+    "text": "| Constant | Value | Reason | |---|---:|---| | CHUNK_REG_MAX | 31 | derived: register index is bits 0-4 of byte 1 (5 bits), so maximum is 2^5 - 1 = 31 |",
+    "anchor": "derived-from-structure",
     "area": "ricerca",
     "page_title": "Firmware constant census"
   },
@@ -8322,7 +8346,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 129. - Sections in the client-side search index: 1093. - Internal relative links checked: 1071; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 129. - Sections in the client-side search index: 1096. - Internal relative links checked: 1071; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

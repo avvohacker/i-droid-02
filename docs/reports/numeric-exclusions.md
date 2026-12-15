@@ -354,6 +354,20 @@ A reader can audit every exclusion here.
 - line 26: `48 bytes` — byte count of a held file
 - line 28: `96 bytes` — byte count of a held file
 
+## docs/research/firmware-constants.md
+
+- line 63: `2 bytes` — byte count of a held file
+- line 64: `3 bytes` — byte count of a held file
+- line 65: `4 bytes` — byte count of a held file
+- line 66: `3 bytes` — byte count of a held file
+- line 66: `2 bytes` — byte count of a held file
+- line 67: `2 bytes` — byte count of a held file
+- line 68: `2 bytes` — byte count of a held file
+- line 70: `3 bytes` — byte count of a held file
+- line 70: `3 bytes` — byte count of a held file
+- line 71: `4 bytes` — byte count of a held file
+- line 72: `5 bytes` — byte count of a held file
+
 ## docs/research/firmware-status.md
 
 - line 29: `2 bytes` — byte count of a held file
