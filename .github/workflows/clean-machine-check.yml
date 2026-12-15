@@ -1,0 +1,52 @@
+name: Clean-machine setup check
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-machine:
+    name: Clean machine
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential sdcc
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.4"
+
+      - name: Install Bundler
+        run: gem install bundler
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Install Ruby dependencies
+        run: bundle install
+
+      - name: Run full offline check sequence
+        run: PATH="$PWD/.venv/bin:$PATH" bash tools/check_all.sh
+
+      - name: Regenerate every derived file first, then check
+        run: PATH="$PWD/.venv/bin:$PATH" bash tools/check_all.sh --fix
+
+      - name: Build site
+        env:
+          PAGES_REPO_NWO: avvohacker/i-droid-02
+          JEKYLL_ENV: production
+        run: |
+          PAGES_REPO_NWO=avvohacker/i-droid-02 JEKYLL_ENV=production \
+            bundle exec jekyll build --source ./docs --destination ./_site --baseurl "/i-droid-02"
