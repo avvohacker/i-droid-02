@@ -28,44 +28,44 @@
 #define CHUNK_BUF_SMALL    5  /* output buffer too small */
 
 /* Chunk types from bluetooth-protocol.html */
-#define CHUNK_PING              1
-#define CHUNK_PONG              2
-#define CHUNK_SETUP             3
-#define CHUNK_DISCONNECT        4
-#define CHUNK_VIDEO_CONFIG     10
-#define CHUNK_VIDEO_START      11
-#define CHUNK_VIDEO_STOP       12
-#define CHUNK_VIDEO_BLOCK      13
-#define CHUNK_INTERNAL_WRITE3  17
-#define CHUNK_INTERNAL_WRITE2  18
-#define CHUNK_INTERNAL_WRITE1  19
-#define CHUNK_INTERNAL_WRITE_ERR 20
-#define CHUNK_INTERNAL_WRITE_OK 21
-#define CHUNK_INTERNAL_READ3   27
-#define CHUNK_INTERNAL_READ2   28
-#define CHUNK_INTERNAL_READ1   29
-#define CHUNK_INTERNAL_READ_ERR 30
-#define CHUNK_INTERNAL_DATA1   31
-#define CHUNK_INTERNAL_DATA2   32
-#define CHUNK_INTERNAL_DATA3   33
-#define CHUNK_BUS_TRANSFER     35
-#define CHUNK_BUS_RESULT       36
-#define CHUNK_BUS_PAUSE        37
-#define CHUNK_FILE_OPEN        40
-#define CHUNK_FILE_RESULT      42
-#define CHUNK_FILE_WRITE       43
-#define CHUNK_FILE_READ        44
-#define CHUNK_FILE_DATA        45
-#define CHUNK_DIR_NEXT         46
-#define CHUNK_DIR_ENTRY        47
+#define CHUNK_PING             1    /* bluetooth-chunks.md §3.1 */
+#define CHUNK_PONG             2    /* bluetooth-chunks.md §3.1 */
+#define CHUNK_SETUP            3    /* bluetooth-chunks.md §3.1 */
+#define CHUNK_DISCONNECT       4    /* bluetooth-chunks.md §3.1 */
+#define CHUNK_VIDEO_CONFIG     10   /* bluetooth-chunks.md §3.3 */
+#define CHUNK_VIDEO_START      11   /* bluetooth-chunks.md §3.3 */
+#define CHUNK_VIDEO_STOP       12   /* bluetooth-chunks.md §3.3 */
+#define CHUNK_VIDEO_BLOCK      13   /* bluetooth-chunks.md §3.3 */
+#define CHUNK_INTERNAL_WRITE3  17   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_WRITE2  18   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_WRITE1  19   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_WRITE_ERR 20   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_WRITE_OK 21   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_READ3   27   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_READ2   28   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_READ1   29   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_READ_ERR 30   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_DATA1   31   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_DATA2   32   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_INTERNAL_DATA3   33   /* bluetooth-chunks.md §3.2 */
+#define CHUNK_BUS_TRANSFER     35   /* bluetooth-chunks.md §3.4 */
+#define CHUNK_BUS_RESULT       36   /* bluetooth-chunks.md §3.4 */
+#define CHUNK_BUS_PAUSE        37   /* bluetooth-chunks.md §3.4 */
+#define CHUNK_FILE_OPEN        40   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_FILE_RESULT      42   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_FILE_WRITE       43   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_FILE_READ        44   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_FILE_DATA        45   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_DIR_NEXT         46   /* bluetooth-chunks.md §3.5 */
+#define CHUNK_DIR_ENTRY        47   /* bluetooth-chunks.md §3.5 */
 
 /* Internal address range (0-6). */
 #define CHUNK_ADDR_MIN  0
-#define CHUNK_ADDR_MAX  6
+#define CHUNK_ADDR_MAX         6    /* bluetooth-chunks.md §5 */
 
 /* Register index range (0-31). */
 #define CHUNK_REG_MIN   0
-#define CHUNK_REG_MAX   31
+#define CHUNK_REG_MAX          31   /* bluetooth-chunks.md §5 */
 
 /* Encode: produce bytes for a chunk.
  * For internal write/read types, uses addr, reg, value.

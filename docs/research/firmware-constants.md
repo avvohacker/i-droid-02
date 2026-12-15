@@ -23,8 +23,8 @@ Categories:
 
 | Category | Count |
 |---|---:|
-| Cited with page | 24 |
-| Cited without page | 32 |
+| Cited with page | 56 |
+| Cited without page | 0 |
 | Derivable | 0 |
 | Unverifiable | 3 |
 | **Total counted** | **59** |
@@ -34,12 +34,17 @@ Categories:
 | File | Cited with page | Cited without page | Derivable | Unverifiable | Total |
 |---|---:|---:|---:|---:|---:|
 | boot.c | 7 | 0 | 0 | 2 | 9 |
-| chunk.h | 0 | 32 | 0 | 0 | 32 |
+| chunk.h | 32 | 0 | 0 | 0 | 32 |
 | flash.c | 6 | 0 | 0 | 0 | 6 |
 | flash.h | 2 | 0 | 0 | 0 | 2 |
 | memory.h | 9 | 0 | 0 | 0 | 9 |
 | sci.h | 0 | 0 | 0 | 1 | 1 |
-| **Total** | **24** | **32** | **0** | **3** | **59** |
+| **Total** | **56** | **0** | **0** | **3** | **59** |
+
+
+All 32 constants in `chunk.h` now cite a section of `docs/research/bluetooth-chunks.md`
+(§3.1 control, §3.2 internal, §3.3 video, §3.4 bus, §3.5 file transfer,
+§5 address and register ranges). No value was changed.
 
 ## Unverifiable constants (no source, not derivable)
 

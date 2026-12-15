@@ -83,6 +83,10 @@ UNVERIFIABLE_BASELINE_SET = {
     ("firmware/sci.h", "SCI_BUS_CLOCK_HZ"),
 }
 
+# Constants whose value is derived from a formula or from other constants in the
+# code, not taken from a document. Counted in their own "Derivable" category.
+DERIVED = set()
+
 # Convenience constants: not counted in the census.
 CONVENIENCE = {
     "ADC_H",
@@ -202,6 +206,8 @@ def classify(rel, name, value):
     # alias: value is a bare identifier
     if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
         return "convenience"
+    if (rel, name) in DERIVED:
+        return "derived"
     if (rel, name) in SOURCED:
         return "sourced"
     if (rel, name) in UNVERIFIABLE_BASELINE_SET:
@@ -241,6 +247,7 @@ def main():
     convenience = []
     sourced = []
     unverifiable = []
+    derived_list = []
     new_constants = []
     for rel, name, value, line in constants:
         cat = classify(rel, name, value)
@@ -250,6 +257,8 @@ def main():
             sourced.append((rel, name))
         elif cat == "unverifiable":
             unverifiable.append((rel, name))
+        elif cat == "derived":
+            derived_list.append((rel, name))
         else:
             new_constants.append((rel, name))
 
@@ -257,6 +266,7 @@ def main():
     print(f"  convenience (excluded): {len(convenience)}")
     print(f"  sourced: {len(sourced)}")
     print(f"  unverifiable (grandfathered): {len(unverifiable)}")
+    print(f"  derived: {len(derived_list)}")
     print(f"  new unverifiable: {len(new_constants)}")
 
     if args.baseline:
