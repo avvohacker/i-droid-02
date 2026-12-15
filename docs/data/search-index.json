@@ -1882,7 +1882,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 127 | | Sections in the search index | 1086 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1069 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 129 | | Sections in the search index | 1092 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1071 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -3657,6 +3657,14 @@
   },
   {
     "page": "reports/numeric-exclusions.html",
+    "title": "docs/research/flash-breakdown.md",
+    "text": "- line 9: 4f06f5b482f717954260974b88056126d4632eae — hash fragment - line 10: 8818 bytes — byte count of a held file",
+    "anchor": "docsresearchflash-breakdownmd",
+    "area": "ricerca",
+    "page_title": "Numeric exclusions"
+  },
+  {
+    "page": "reports/numeric-exclusions.html",
     "title": "docs/research/flash-programming.md",
     "text": "- line 13: Rev. 3 — version number - line 24: 3 — table row number (first cell only) - line 25: 2 — table row number (first cell only) - line 26: 1 — table row number (first cell only) - line 27: 0 — table row number (first cell only)",
     "anchor": "docsresearchflash-programmingmd",
@@ -5304,6 +5312,38 @@
     "page_title": "Firmware Basis"
   },
   {
+    "page": "research/firmware-constants.html",
+    "title": "Firmware constant census",
+    "text": "Date: 2026-12-15 Scope: #define constants in firmware/*.c and firmware/*.h. Include guards, aliases, return/status codes, step identifiers, buffer sizes, and other convenience constants are excluded from the census. Only constants that carry domain meaning (hardware registers, memory map, bit masks, protocol codes, frequencies) are counted. Categories: - Cited with page: a source is named with a page or section. - Cited without page: a source is named, but no page or section. - Derivable: no source, but the value follows from a formula visible in the code. - Unverifiable: no source and not derivable. These are the constants nobody can check.",
+    "anchor": "firmware-constant-census",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
+    "page": "research/firmware-constants.html",
+    "title": "Counts",
+    "text": "| Category | Count | |---|---:| | Cited with page | 24 | | Cited without page | 32 | | Derivable | 0 | | Unverifiable | 3 | | **Total counted** | **59** |",
+    "anchor": "counts",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
+    "page": "research/firmware-constants.html",
+    "title": "Per-file table",
+    "text": "| File | Cited with page | Cited without page | Derivable | Unverifiable | Total | |---|---:|---:|---:|---:|---:| | boot.c | 7 | 0 | 0 | 2 | 9 | | chunk.h | 0 | 32 | 0 | 0 | 32 | | flash.c | 6 | 0 | 0 | 0 | 6 | | flash.h | 2 | 0 | 0 | 0 | 2 | | memory.h | 9 | 0 | 0 | 0 | 9 | | sci.h | 0 | 0 | 0 | 1 | 1 | | **Total** | **24** | **32** | **0** | **3** | **59** |",
+    "anchor": "per-file-table",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
+    "page": "research/firmware-constants.html",
+    "title": "Unverifiable constants (no source, not derivable)",
+    "text": "| File | Line | Constant | |---|---:|---| | boot.c | 19 | HEARTBEAT_DDR | | boot.c | 20 | HEARTBEAT_PORT | | sci.h | 28 | SCI_BUS_CLOCK_HZ | No citations were invented and no values were changed. A constant without a source stays unsourced until a person finds the correct page. Regenerate the census check with: python3 tools/check_firmware_constants.py Verify with: python3 tools/check_firmware_constants.py --check All rights reserved.",
+    "anchor": "unverifiable-constants-no-source-not-derivable",
+    "area": "ricerca",
+    "page_title": "Firmware constant census"
+  },
+  {
     "page": "research/firmware-roadmap.html",
     "title": "Firmware Roadmap",
     "text": "Measures on this page: 5 with source (fonte), 4 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This page turns the smallest path from the firmware architecture page into a week-by-week plan. It keeps to that path: keep the original Brain & Vision module, keep the original motor controllers, write new firmware only for the Motherboard (MC68HC908AP8), and measure the bus protocol before writing communication code. Every item names the file it will touch. Every gate names the measurement or document that opens it, taken from the measurement protocol. Where the held material is silent, the row says not documented. Sources: docs/research/firmware-architecture.md, docs/research/measurement-protocol.md, docs/research/firmware-basis.md, docs/research/hardware-interfaces.md, docs/research/rsc4128-protocol.md.",
@@ -5578,10 +5618,18 @@
   {
     "page": "research/firmware-status.html",
     "title": "Related pages",
-    "text": "- Protocol specification — proof level for every protocol element.",
+    "text": "- Protocol specification — proof level for every protocol element. - Firmware constant census — source citations for firmware constants. - Flash byte breakdown — per-module flash usage of the console firmware.",
     "anchor": "related-pages",
     "area": "ricerca",
     "page_title": "Firmware status"
+  },
+  {
+    "page": "research/flash-breakdown.html",
+    "title": "Flash byte breakdown - console firmware",
+    "text": "Date: 2026-12-15 Firmware stamp: 4f06f5b482f717954260974b88056126d4632eae Total flash used: 8818 bytes (matches size budget check) Regenerate with: python3 tools/check_flash_breakdown.py | Module | Bytes | % of total | |---|---:|---:| | chunk | 2595 | 29.4% | | console | 1378 | 15.6% | | (C library / sdcc hc08) | 1063 | 12.1% | | (constants / compiler-generated) | 645 | 7.3% | | commands | 512 | 5.8% | | sci | 507 | 5.7% | | scheduler | 404 | 4.6% | | vectors | 387 | 4.4% | | boot | 366 | 4.2% | | flash | 356 | 4.0% | | i2c | 284 | 3.2% | | timing | 183 | 2.1% | | main | 56 | 0.6% | | (C runtime / sdcc startup) | 47 | 0.5% | | adc | 30 | 0.3% | | (alignment / padding) | 5 | 0.1% | | **TOTAL** | **8818** | **100.0%** | Notes: - Source modules are attributed by symbol ranges in CSEG/CONST areas of firmware/firmware.map. - GSINIT0/GSINIT/GSFINAL (sdcc startup) and CONST (compiler-generated constants) have no per-symbol module info; attributed as buckets. - Library helpers (_divuint, _mullong, ...) grouped under (C library / sdcc hc08). - CSEG trailing padding attributed to (alignment / padding).",
+    "anchor": "flash-byte-breakdown-console-firmware",
+    "area": "ricerca",
+    "page_title": "Flash byte breakdown - console firmware"
   },
   {
     "page": "research/flash-programming.html",
@@ -8266,7 +8314,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 127. - Sections in the client-side search index: 1086. - Internal relative links checked: 1069; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 129. - Sections in the client-side search index: 1092. - Internal relative links checked: 1071; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"

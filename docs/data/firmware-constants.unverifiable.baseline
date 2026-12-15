@@ -1,0 +1,5 @@
+# Grandfathered unverifiable firmware constants (file name).
+# Regenerate with: python3 tools/check_firmware_constants.py --baseline
+firmware/boot.c HEARTBEAT_DDR
+firmware/boot.c HEARTBEAT_PORT
+firmware/sci.h SCI_BUS_CLOCK_HZ

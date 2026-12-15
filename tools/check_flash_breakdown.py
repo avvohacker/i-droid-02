@@ -125,6 +125,11 @@ def parse_map(path):
 def render_report(mod_bytes, total, sha):
     rows = sorted(mod_bytes.items(), key=lambda x: -x[1])
     lines = []
+    lines.append("---")
+    lines.append("layout: default")
+    lines.append("title: Flash byte breakdown - console firmware")
+    lines.append("---")
+    lines.append("")
     lines.append("# Flash byte breakdown - console firmware")
     lines.append("")
     lines.append(f"Date: {date.today().isoformat()}")

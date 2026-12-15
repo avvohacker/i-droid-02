@@ -1,3 +1,8 @@
+---
+layout: default
+title: Flash byte breakdown - console firmware
+---
+
 # Flash byte breakdown - console firmware
 
 Date: 2026-12-15

@@ -293,3 +293,5 @@ unverified.
 ## Related pages
 
 - [Protocol specification](protocol-spec.html) — proof level for every protocol element.
+- [Firmware constant census](firmware-constants.html) — source citations for firmware constants.
+- [Flash byte breakdown](flash-breakdown.html) — per-module flash usage of the console firmware.

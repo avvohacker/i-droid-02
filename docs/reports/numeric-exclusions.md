@@ -397,6 +397,11 @@ A reader can audit every exclusion here.
 - line 165: `8192 bytes` — byte count of a held file
 - line 165: `1024 bytes` — byte count of a held file
 
+## docs/research/flash-breakdown.md
+
+- line 9: `4f06f5b482f717954260974b88056126d4632eae` — hash fragment
+- line 10: `8818 bytes` — byte count of a held file
+
 ## docs/research/flash-programming.md
 
 - line 13: `Rev. 3` — version number
