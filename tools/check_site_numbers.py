@@ -86,7 +86,6 @@ CHECKS = [
     ("status.md", "structured fascicolo cards", r"Structured fascicolo cards:\s*(\d+)\s+of\s+(\d+)", lambda: (fascicolo_card_count(), fascicolo_card_count())),
     ("status.md", "source marks fonte", r"Measures with source \(fonte\):\s*(\d+)", lambda: source_marks_counts()[0]),
     ("status.md", "source marks senza fonte", r"without source \(senza fonte\):\s*(\d+)", lambda: source_marks_counts()[1]),
-    ("check-report.md", "checks in check_all.sh", r"all (\d+) checks in `check_all\.sh`", ci_check_count),
 ]
 
 
@@ -144,4 +143,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-PY

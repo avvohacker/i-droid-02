@@ -158,6 +158,9 @@ jobs:
       - name: Check generated files are reproducible
         run: python3 tools/check_generated_files.py
 
+      - name: Check check-report.md is up to date
+        run: python3 tools/build_check_report.py --check
+
       - name: Check site numbers match the repository
         run: python3 tools/check_site_numbers.py
 

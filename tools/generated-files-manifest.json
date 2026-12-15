@@ -215,5 +215,12 @@
     "command": "python3 tools/check_size.py",
     "category": "covered",
     "reason": "Already produced and compared by the firmware job step \"Check firmware size budget\" (tools/check_size.py --check now compares size-budget.md byte-for-byte)."
+  },
+  {
+    "path": "docs/check-report.md",
+    "tool": "tools/build_check_report.py",
+    "command": "python3 tools/build_check_report.py",
+    "category": "fast",
+    "reason": null
   }
 ]
