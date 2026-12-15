@@ -415,7 +415,8 @@ A reader can audit every exclusion here.
 
 ## docs/research/flash-breakdown.md
 
-- line 9: `4f06f5b482f717954260974b88056126d4632eae` — hash fragment
+- line 9: `cf5af76ec7832f30548db4620271d8a853840da6` — hash fragment
+- line 9: `da39a3ee` — hash fragment
 - line 10: `8818 bytes` — byte count of a held file
 
 ## docs/research/flash-programming.md
