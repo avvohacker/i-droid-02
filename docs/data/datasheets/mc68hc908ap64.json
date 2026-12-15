@@ -161,6 +161,70 @@
       "context": "ADC channels",
       "source_key": "MC68HC908AP64",
       "source_page": 249
+    },
+    {
+      "value": "5",
+      "unit": "us",
+      "page": 44,
+      "context": "flash erase setup time (tnvs)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "20",
+      "unit": "ms",
+      "page": 43,
+      "context": "flash page erase time (terase)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 43
+    },
+    {
+      "value": "200",
+      "unit": "ms",
+      "page": 44,
+      "context": "flash mass erase time (tme)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "100",
+      "unit": "us",
+      "page": 44,
+      "context": "flash mass erase hold time (tnvh1)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "10",
+      "unit": "us",
+      "page": 44,
+      "context": "flash program setup time (tpgs)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "20",
+      "unit": "us",
+      "page": 44,
+      "context": "flash program time (tprog) minimum",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "40",
+      "unit": "us",
+      "page": 44,
+      "context": "flash program time (tprog) maximum",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
+    },
+    {
+      "value": "1",
+      "unit": "us",
+      "page": 44,
+      "context": "flash recovery time (trcv)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 44
     }
   ]
 }

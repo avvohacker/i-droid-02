@@ -81,7 +81,12 @@ def _claim_pattern(number, unit):
         digits = part.lstrip("-+")
         rendered.append(re.escape(digits).replace(r"\.", "[.,]"))
     number_pat = r"\s*(?:to|[-\u2013\u2014])\s*[-+]?\s*".join(rendered)
-    unit_pat = re.escape(unit)
+    # The microsecond unit is written either as "us" or as "µs" on the
+    # page; accept both so the mark lands on the claim either way.
+    if unit.lower() == "us":
+        unit_pat = r"(?:µs|us|microseconds|micros)"
+    else:
+        unit_pat = re.escape(unit)
     return re.compile(
         r"[-+]?\s*" + number_pat + r"\s*\u00b0?\s*" + unit_pat + r"(?![A-Za-z0-9])",
         re.IGNORECASE)

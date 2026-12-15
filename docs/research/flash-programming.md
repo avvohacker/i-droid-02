@@ -6,7 +6,7 @@ title: Flash Programming
 # Flash Programming — MC68HC908AP8
 
 
-Measures on this page: 0 with source (fonte), 14 without source (senza fonte).
+Measures on this page: 14 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -55,13 +55,13 @@ Source: p. 43-44, section 2.5.3.
 
 1. Set ERASE bit, clear MASS bit in FLCR.
 2. Write any data to any FLASH location within the page address range.
-3. Wait tnvs (5 µs).
+3. Wait tnvs (5 µs [fonte](../measures.json#MC68HC908AP64-021)).
 4. Set HVEN bit.
-5. Wait terase (20 ms senza fonte).
+5. Wait terase (20 ms [fonte](../measures.json#MC68HC908AP64-022)).
 6. Clear ERASE bit.
-7. Wait tnvh (5 µs).
+7. Wait tnvh (5 µs [fonte](../measures.json#MC68HC908AP64-021)).
 8. Clear HVEN bit.
-9. Wait trcv (1 µs) before accessing memory in read mode again.
+9. Wait trcv (1 µs [fonte](../measures.json#MC68HC908AP64-028)) before accessing memory in read mode again.
 
 A page is 512 consecutive bytes starting from $X000, $X200, $X400, $X600,
 $X800, $XA00, $XC00, or $XE00. The 48-byte user interrupt vectors
@@ -73,13 +73,13 @@ Source: p. 44, section 2.5.4.
 
 1. Set both ERASE and MASS bits in FLCR.
 2. Write any data to any FLASH location within the FLASH memory address range.
-3. Wait tnvs (5 µs).
+3. Wait tnvs (5 µs [fonte](../measures.json#MC68HC908AP64-021)).
 4. Set HVEN bit.
-5. Wait tme (200 ms senza fonte).
+5. Wait tme (200 ms [fonte](../measures.json#MC68HC908AP64-023)).
 6. Clear ERASE bit.
-7. Wait tnvh1 (100 µs).
+7. Wait tnvh1 (100 µs [fonte](../measures.json#MC68HC908AP64-024)).
 8. Clear HVEN bit.
-9. Wait trcv (1 µs) before accessing memory in read mode again.
+9. Wait trcv (1 µs [fonte](../measures.json#MC68HC908AP64-028)) before accessing memory in read mode again.
 
 NOTE: Due to the relatively long mass erase time, the user should take care to
 prevent a COP reset while HVEN is set. (p. 44)
@@ -95,16 +95,16 @@ from $XX00, $XX40, $XX80, or $XXC0.
    enables latching of address and data.
 2. Write any data to any FLASH location within the row address range to be
    programmed.
-3. Wait tnvs (5 µs).
+3. Wait tnvs (5 µs [fonte](../measures.json#MC68HC908AP64-021)).
 4. Set HVEN bit.
-5. Wait tpgs (10 µs).
+5. Wait tpgs (10 µs [fonte](../measures.json#MC68HC908AP64-025)).
 6. Write data to the FLASH location to be programmed.
-7. Wait tprog (20 µs to 40 µs).
+7. Wait tprog (20 µs [fonte](../measures.json#MC68HC908AP64-026) to 40 µs [fonte](../measures.json#MC68HC908AP64-027)).
 8. Repeat steps 6 and 7 until all bytes in the row are programmed.
 9. Clear PGM bit.
-10. Wait tnvh (5 µs).
+10. Wait tnvh (5 µs [fonte](../measures.json#MC68HC908AP64-021)).
 11. Clear HVEN bit.
-12. Wait trcv (1 µs) before accessing memory in read mode again.
+12. Wait trcv (1 µs [fonte](../measures.json#MC68HC908AP64-028)) before accessing memory in read mode again.
 
 Constraint: the time between each FLASH address change (step 6 to step 6), or
 between the last FLASH address programmed and clearing PGM (step 6 to step 9),

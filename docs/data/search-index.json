@@ -1890,7 +1890,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 130 | | Sections in the search index | 1103 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 293 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1124 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 130 | | Sections in the search index | 1103 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 301 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1138 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -5722,7 +5722,7 @@
   {
     "page": "research/flash-programming.html",
     "title": "Flash Programming — MC68HC908AP8",
-    "text": "Measures on this page: 0 with source (fonte), 14 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Source: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as sources/mc68hc908ap64.pdf. All values carry a page number in that document.",
+    "text": "Measures on this page: 14 with source (fonte), 0 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Source: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as sources/mc68hc908ap64.pdf. All values carry a page number in that document.",
     "anchor": "flash-programming-mc68hc908ap8",
     "area": "ricerca",
     "page_title": "Flash Programming"
@@ -5762,7 +5762,7 @@
   {
     "page": "research/flash-programming.html",
     "title": "2. Page erase sequence",
-    "text": "Source: p. 43-44, section 2.5.3. 1. Set ERASE bit, clear MASS bit in FLCR. 2. Write any data to any FLASH location within the page address range. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait terase (20 ms senza fonte). 6. Clear ERASE bit. 7. Wait tnvh (5 µs). 8. Clear HVEN bit. 9. Wait trcv (1 µs) before accessing memory in read mode again. A page is 512 consecutive bytes starting from $X000, $X200, $X400, $X600, $X800, $XA00, $XC00, or $XE00. The 48-byte user interrupt vectors ($FFD0–$FFFF) cannot be erased by page erase; mass erase is required. (p. 43)",
+    "text": "Source: p. 43-44, section 2.5.3. 1. Set ERASE bit, clear MASS bit in FLCR. 2. Write any data to any FLASH location within the page address range. 3. Wait tnvs (5 µs fonte). 4. Set HVEN bit. 5. Wait terase (20 ms fonte). 6. Clear ERASE bit. 7. Wait tnvh (5 µs fonte). 8. Clear HVEN bit. 9. Wait trcv (1 µs fonte) before accessing memory in read mode again. A page is 512 consecutive bytes starting from $X000, $X200, $X400, $X600, $X800, $XA00, $XC00, or $XE00. The 48-byte user interrupt vectors ($FFD0–$FFFF) cannot be erased by page erase; mass erase is required. (p. 43)",
     "anchor": "2-page-erase-sequence",
     "area": "ricerca",
     "page_title": "Flash Programming"
@@ -5770,7 +5770,7 @@
   {
     "page": "research/flash-programming.html",
     "title": "3. Mass erase sequence",
-    "text": "Source: p. 44, section 2.5.4. 1. Set both ERASE and MASS bits in FLCR. 2. Write any data to any FLASH location within the FLASH memory address range. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait tme (200 ms senza fonte). 6. Clear ERASE bit. 7. Wait tnvh1 (100 µs). 8. Clear HVEN bit. 9. Wait trcv (1 µs) before accessing memory in read mode again. NOTE: Due to the relatively long mass erase time, the user should take care to prevent a COP reset while HVEN is set. (p. 44)",
+    "text": "Source: p. 44, section 2.5.4. 1. Set both ERASE and MASS bits in FLCR. 2. Write any data to any FLASH location within the FLASH memory address range. 3. Wait tnvs (5 µs fonte). 4. Set HVEN bit. 5. Wait tme (200 ms fonte). 6. Clear ERASE bit. 7. Wait tnvh1 (100 µs fonte). 8. Clear HVEN bit. 9. Wait trcv (1 µs fonte) before accessing memory in read mode again. NOTE: Due to the relatively long mass erase time, the user should take care to prevent a COP reset while HVEN is set. (p. 44)",
     "anchor": "3-mass-erase-sequence",
     "area": "ricerca",
     "page_title": "Flash Programming"
@@ -5778,7 +5778,7 @@
   {
     "page": "research/flash-programming.html",
     "title": "4. Program (byte) sequence",
-    "text": "Source: p. 44-45, section 2.5.5. Programming is done on a row basis. A row is 64 consecutive bytes starting from $XX00, $XX40, $XX80, or $XXC0. 1. Set PGM bit in FLCR. This configures memory for program operation and enables latching of address and data. 2. Write any data to any FLASH location within the row address range to be programmed. 3. Wait tnvs (5 µs). 4. Set HVEN bit. 5. Wait tpgs (10 µs). 6. Write data to the FLASH location to be programmed. 7. Wait tprog (20 µs to 40 µs). 8. Repeat steps 6 and 7 until all bytes in the row are programmed. 9. Clear PGM bit. 10. Wait tnvh (5 µs). 11. Clear HVEN bit. 12. Wait trcv (1 µs) before accessing memory in read mode again. Constraint: the time between each FLASH address change (step 6 to step 6), or between the last FLASH address programmed and clearing PGM (step 6 to step 9), must not exceed tprog max. (p. 45)",
+    "text": "Source: p. 44-45, section 2.5.5. Programming is done on a row basis. A row is 64 consecutive bytes starting from $XX00, $XX40, $XX80, or $XXC0. 1. Set PGM bit in FLCR. This configures memory for program operation and enables latching of address and data. 2. Write any data to any FLASH location within the row address range to be programmed. 3. Wait tnvs (5 µs fonte). 4. Set HVEN bit. 5. Wait tpgs (10 µs fonte). 6. Write data to the FLASH location to be programmed. 7. Wait tprog (20 µs fonte to 40 µs fonte). 8. Repeat steps 6 and 7 until all bytes in the row are programmed. 9. Clear PGM bit. 10. Wait tnvh (5 µs fonte). 11. Clear HVEN bit. 12. Wait trcv (1 µs fonte) before accessing memory in read mode again. Constraint: the time between each FLASH address change (step 6 to step 6), or between the last FLASH address programmed and clearing PGM (step 6 to step 9), must not exceed tprog max. (p. 45)",
     "anchor": "4-program-byte-sequence",
     "area": "ricerca",
     "page_title": "Flash Programming"
@@ -8402,7 +8402,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 130. - Sections in the client-side search index: 1103. - Internal relative links checked: 1124; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 518; without source (senza fonte): 94. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 130. - Sections in the client-side search index: 1103. - Internal relative links checked: 1138; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 532; without source (senza fonte): 80. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
