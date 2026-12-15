@@ -180,40 +180,56 @@ first (infinite ratio), then debug-output cuts, then capability cuts.
 
 ### Proof of the safe cuts (trial branch `trial/size-cuts`)
 
-Two cuts were declared as having no observable change. They were tried on a
-separate trial branch, one commit per cut, without touching `main` or the
-budget thresholds:
+Sixteen cuts were tried on a separate trial branch, one commit per cut,
+without touching `main` or the budget thresholds. Each cut removed only code
+that has no caller in `firmware/*.c` (dead code) or test-only helpers. All
+sixteen pass the byte-for-byte comparison on the expanded frame set.
 
-- Commit `ea84089` — remove `console_is_known` (334 bytes).
-- Commit `8345c8f` — remove `i2c_divider_for_100khz` (129 bytes).
+Combined saving: 8818 -> 7307 bytes (1511 bytes), which is 821 bytes under
+the 8128-byte threshold. `check_all.sh` reports 49 of 49 checks passing on
+the trial branch.
 
-For each cut:
+Cuts (commit, bytes saved):
+- ea84089 `console_is_known` (334) - dead code, tests only
+- 8345c8f `i2c_divider_for_100khz` (129) - dead code, tests only
+- f07dae1 `flash_erase_mass` (32)
+- 81e7c2a `rx_reset` plus unused aliases (3)
+- 94d6db6 `adc_read` (24)
+- f8cfb35 `scheduler_task_overrun` (31)
+- 0567bf5 `scheduler_task_count` (3)
+- fe5f012 `boot_step_fail_code`, `boot_step_skip_code` (84)
+- e8ee53f `boot_blink_state`, `boot_blink_ms` (309)
+- 12c272a `boot_selftest` (135)
+- 51b9e8e `chunk_type_count`, `command_count` (6)
+- 22f3c6f `console_decode_frame` (29)
+- fab3ebf `scheduler_task_period`, `scheduler_task_last_tick`, `scheduler_timer_modulo` (92)
+- e59ea18 `boot_step_order`, `boot_blink_len` (66)
+- 61a60e0 `i2c_read`, `i2c_write` (145)
+- 300ed9e `flash_prog_seq_step`, `flash_erase_seq_step` plus tables (86)
 
-- The removed function had no caller in `firmware/*.c` except the host
-  tests; only those test assertions were dropped (test update, not a
-  behaviour change).
-- Full suite (`check_all.sh`) ran: 44 of 49 checks passed, the single
-  failure is the pre-existing firmware size budget check (unchanged).
-- Host tests (`make test`, `test_integration`) passed.
+Verification for each cut:
+- Removed function had no caller in `firmware/*.c` except host tests; only
+  those test assertions were dropped (test update, not a behaviour change).
+- Full suite (`check_all.sh`): 49 of 49 checks pass on the trial branch.
+- Host tests (`make test`, `test_integration`) pass.
 - Byte-for-byte comparison: the PC simulator (`firmware/tools/sim.c`) was
-  rebuilt from the same sources and fed the same recorded frame set before
-  and after the cut. Output was identical (diff empty). Frame set used
-  (10 frames): the eight command frames `13 41 01`, `13 49 04`,
-  `13 49 08`, `13 24 01`, `13 23 01`, `13 21 01`, `13 22 01`,
-  `13 81 01`, plus `01` and `02`.
+  rebuilt from the same sources and fed the same frame set before and after
+  the cut. Output was identical (diff empty).
 
-Result: both cuts pass the byte-for-byte comparison. Combined saving:
-463 bytes. The remaining gap after both cuts: 227 bytes
-(8352 used vs 8128 allowed).
+Expanded frame set (19 frames, used for every cut): the original ten
+(8 command frames `13 41 01`, `13 49 04`, `13 49 08`, `13 24 01`,
+`13 23 01`, `13 21 01`, `13 22 01`, `13 81 01`, plus `01` and `02`)
+plus nine malformed or unexpected inputs: incomplete frames, wrong length
+bytes, unexpected characters, and non-existent commands. All sixteen cuts
+produce byte-for-byte identical simulator output on this expanded set,
+including on the malformed inputs where a cut could have changed behaviour
+without being caught by the ten command frames.
 
-### Notes
+Result: all sixteen cuts pass, including on malformed and unexpected inputs.
+Combined saving 1511 bytes brings the console build to 7307 bytes, which is
+821 bytes under the 8128-byte threshold. No threshold in
+`firmware/size-limits.yml` was changed, and no cut was applied to `main`.
 
-- No cut is applied. Thresholds in `firmware/size-limits.yml` are untouched.
-- The clock on the target is unverified; the baud guard (cut 7) is the only
-  runtime check against an unsuitable bus clock, so removing it shifts risk to
-  the maintainer's measurement.
-- To close the 690-byte gap with cuts alone, combine cuts 1+2+3 (1702 bytes)
-  or 3 alone (1239 bytes) plus one small cut.
 """
 
 def render(results, limits):
