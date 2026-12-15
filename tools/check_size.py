@@ -319,6 +319,14 @@ def main():
     content = render(results, limits)
 
     if args.check:
+        # Compare the generated file byte-for-byte, not only the thresholds.
+        try:
+            existing = OUTPUT.read_text(encoding="utf-8")
+        except OSError:
+            existing = ""
+        if existing != content:
+            print("size-budget.md is out of date", file=sys.stderr)
+            raise SystemExit(1)
         if thr_failed:
             raise SystemExit(1)
         print("firmware size budget OK")

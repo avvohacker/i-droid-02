@@ -186,6 +186,16 @@ def main():
         if total != TOTAL_EXPECTED:
             print(f"FAIL: recomputed total {total} != expected {TOTAL_EXPECTED}")
             ok = False
+        # Compare the generated report byte-for-byte as well.
+        try:
+            existing_report = open(REPORT_PATH, encoding="utf-8").read()
+        except OSError:
+            existing_report = ""
+        rebuilt = render_report(mod_bytes, total, sha_head)
+        if existing_report != rebuilt:
+            print("FAIL: flash-breakdown.md is out of date")
+            print("Regenerate with: python3 tools/check_flash_breakdown.py")
+            ok = False
         if ok:
             print(f"OK: total={total}, commit={sha_head}")
             sys.exit(0)

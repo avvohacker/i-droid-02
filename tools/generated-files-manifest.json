@@ -24,8 +24,8 @@
     "path": "docs/changelog.md",
     "tool": "tools/build_changelog.py",
     "command": "python3 tools/build_changelog.py",
-    "category": "slow",
-    "reason": "Self-referential: generated from git log, including the commit that regenerates it; cannot be byte-stable in the same commit."
+    "category": "git-history",
+    "reason": "Reproduced via tools/check_changelog_reproducible.py: shallow clone with full commit depth, checkout the commit recorded in the file, regenerate and compare byte-for-byte."
   },
   {
     "path": "docs/evidence-map.md",
@@ -171,49 +171,49 @@
     "path": "docs/research/link-audit.md",
     "tool": "tools/audit_links.py",
     "command": "python3 tools/audit_links.py",
-    "category": "slow",
-    "reason": "Network: curls every external URL cited in docs (slow and flaky)."
+    "category": "nightly",
+    "reason": "Network: regeneration fetches remote resources; runs in the nightly network workflow."
   },
   {
     "path": "docs/link-health.md",
     "tool": "tools/check_links.py",
     "command": "python3 tools/check_links.py",
-    "category": "slow",
-    "reason": "Network: fetches all cited URLs to rebuild the report and cache."
+    "category": "nightly",
+    "reason": "Network: regeneration fetches remote resources; runs in the nightly network workflow."
   },
   {
     "path": "docs/data/link-health.json",
     "tool": "tools/check_links.py",
     "command": "python3 tools/check_links.py",
-    "category": "slow",
-    "reason": "Network: fetches all cited URLs to rebuild the report and cache."
+    "category": "nightly",
+    "reason": "Network: regeneration fetches remote resources; runs in the nightly network workflow."
   },
   {
     "path": "docs/source-drift.md",
     "tool": "tools/check_source_drift.py",
     "command": "python3 tools/check_source_drift.py",
-    "category": "slow",
-    "reason": "Network: fetches each cited source to detect drift."
+    "category": "nightly",
+    "reason": "Network: regeneration fetches remote resources; runs in the nightly network workflow."
   },
   {
     "path": "docs/data/source-drift.json",
     "tool": "tools/check_source_drift.py",
     "command": "python3 tools/check_source_drift.py",
-    "category": "slow",
-    "reason": "Network: fetches each cited source to detect drift."
+    "category": "nightly",
+    "reason": "Network: regeneration fetches remote resources; runs in the nightly network workflow."
   },
   {
     "path": "docs/research/flash-breakdown.md",
     "tool": "tools/check_flash_breakdown.py",
     "command": "python3 tools/check_flash_breakdown.py",
-    "category": "slow",
-    "reason": "Rebuilds firmware with SDCC to measure flash usage."
+    "category": "covered",
+    "reason": "Already produced and compared by the firmware job step \"Check flash breakdown\" (tools/check_flash_breakdown.py --check now compares flash-breakdown.md byte-for-byte)."
   },
   {
     "path": "docs/research/size-budget.md",
     "tool": "tools/check_size.py",
     "command": "python3 tools/check_size.py",
-    "category": "slow",
-    "reason": "Compiles firmware to measure size budget."
+    "category": "covered",
+    "reason": "Already produced and compared by the firmware job step \"Check firmware size budget\" (tools/check_size.py --check now compares size-budget.md byte-for-byte)."
   }
 ]

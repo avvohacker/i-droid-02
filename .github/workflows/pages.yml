@@ -158,6 +158,9 @@ jobs:
       - name: Check generated files are reproducible
         run: python3 tools/check_generated_files.py
 
+      - name: Check changelog is reproducible
+        run: python3 tools/check_changelog_reproducible.py
+
       - name: Validate Markdown front matter and links
         run: |
           python3 - <<'PY'
@@ -253,6 +256,9 @@ jobs:
 
       - name: Check firmware size budget
         run: python3 tools/check_size.py --check
+
+      - name: Check flash breakdown
+        run: python3 tools/check_flash_breakdown.py --check
 
       - name: Check protocol end-to-end coverage
         run: python3 tools/check_protocol_e2e.py

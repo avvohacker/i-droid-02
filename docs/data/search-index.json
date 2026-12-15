@@ -1890,7 +1890,7 @@
   {
     "page": "health.html",
     "title": "Repository health",
-    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 129 | | Sections in the search index | 1098 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1071 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-13 |",
+    "text": "These numbers are generated from repository files; they summarize coverage, not correctness. A link listed in the allowlist is a known dead link that has been accepted, not a verified live link. Counts grow only when a source is actually checked and recorded; absence from a count is not proof of absence. | Metric | Value | |---|---:| | Site pages (Markdown under docs/) | 129 | | Sections in the search index | 1099 | | Structured fascicolo cards | 75 (75-issues reading) | | Measurements with value, unit and page | 203 | | Measurements compared by the control | 282 | | Citations total | 233 | | Citations verified | 233 | | Internal relative links checked | 1071 | | External links checked | 139 | | External links alive | 133 | | External links in the allowlist | 5 | | Last link verification | 2026-12-15 |",
     "anchor": "repository-health",
     "area": "ricerca",
     "page_title": "Health"
@@ -1962,7 +1962,7 @@
   {
     "page": "link-health.html",
     "title": "Summary",
-    "text": "- URLs checked: 254. - Alive: 232. - Moved (redirected): 7. - Dead: 15. - Recoverable from the Internet Archive: 12. - Checked on: 2026-12-13.",
+    "text": "- URLs checked: 270. - Alive: 244. - Moved (redirected): 9. - Dead: 17. - Recoverable from the Internet Archive: 13. - Checked on: 2026-12-15.",
     "anchor": "summary",
     "area": "ricerca",
     "page_title": "Link health"
@@ -1978,7 +1978,7 @@
   {
     "page": "link-health.html",
     "title": "http://win.adrirobot.it/id_01/istruzioni/",
-    "text": "Level: L1. Status: 403. Checked on: 2026-12-13. Facts that depend on this link: - docs/open-gaps.md:46: - Internet Archive: no item contains scans of fascicolo 15. Wayback has no snapshot of the instructions index (http://win.adrirobot.it/id_01/istruzioni/) and no archived PDF for fascicolo 15 (availability API checked for Fascicolo_15*.pd... - docs/open-gaps.md:76: ### Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403) - docs/research/wanted.md:65: - Internet Archive: availability API checked for Fascicolo_15/28/29*.pdf variants; no archived PDF for any of the three. No IA item contains scans of these issues. Wayback has no snapshot of the instructions index (http://win.adrirobot.i... - docs/research/wanted.md:72: - http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403): no Wayback snapshot of the index. Individual fascicolo PDFs (01, 02, 05, 06, ...) are archived (example: https://web.archive.org/web/20260209115956/https://win.adrirobot.it/id_01/is... - docs/research/wanted.md:86: - win.adrirobot.it: re-checked the known patterns (Fascicolo_N, Fascicolo_N-pagine_*, fascicolo_N, with and without page ranges) for N = 15, 28, 29; all HTTP 404. The host only carries issues 1-6 (fase 1) and a selection of later issues;... - docs/source-drift.md:31: | http://win.adrirobot.it/id_01/istruzioni/ | L1 | - | - | 2026-12-07 | 2026-12-07 | 403 | - docs/sources.md:60: 23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by...",
+    "text": "Level: L1. Status: 403. Checked on: 2026-12-15. Facts that depend on this link: - docs/open-gaps.md:46: - Internet Archive: no item contains scans of fascicolo 15. Wayback has no snapshot of the instructions index (http://win.adrirobot.it/id_01/istruzioni/) and no archived PDF for fascicolo 15 (availability API checked for Fascicolo_15*.pd... - docs/open-gaps.md:76: ### Dead or blocked link: http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403) - docs/research/wanted.md:65: - Internet Archive: availability API checked for Fascicolo_15/28/29*.pdf variants; no archived PDF for any of the three. No IA item contains scans of these issues. Wayback has no snapshot of the instructions index (http://win.adrirobot.i... - docs/research/wanted.md:72: - http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403): no Wayback snapshot of the index. Individual fascicolo PDFs (01, 02, 05, 06, ...) are archived (example: https://web.archive.org/web/20260209115956/https://win.adrirobot.it/id_01/is... - docs/research/wanted.md:86: - win.adrirobot.it: re-checked the known patterns (Fascicolo_N, Fascicolo_N-pagine_*, fascicolo_N, with and without page ranges) for N = 15, 28, 29; all HTTP 404. The host only carries issues 1-6 (fase 1) and a selection of later issues;... - docs/source-drift.md:31: | http://win.adrirobot.it/id_01/istruzioni/ | L1 | - | - | 2026-12-07 | 2026-12-07 | 403 | - docs/sources.md:60: 23. win.adrirobot.it, collection of i-Droid 01 instruction PDFs (fascicoli), base URL http://win.adrirobot.it/id_01/istruzioni/. Individual files and their HTTP status codes are listed in docs/research/fascicoli.md. Retrieved and read by...",
     "anchor": "httpwinadrirobotitid_01istruzioni",
     "area": "ricerca",
     "page_title": "Link health"
@@ -1986,7 +1986,7 @@
   {
     "page": "link-health.html",
     "title": "https://web.archive.org/web/20120626104957/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
-    "text": "Level: archive. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/open-gaps.md:110: - Outcome (2026-12-07 search round): found. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/201206261...",
+    "text": "Level: archive. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/open-gaps.md:110: - Outcome (2026-12-07 search round): found. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/201206261...",
     "anchor": "httpswebarchiveorgweb20120626104957httpwebarchiveorgweb20170807105027httpwwwvishaycomdocs81015tsal7600pdf",
     "area": "ricerca",
     "page_title": "Link health"
@@ -1994,7 +1994,7 @@
   {
     "page": "link-health.html",
     "title": "https://web.archive.org/web/20170807105027/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
-    "text": "Level: archive. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/open-gaps.md:110: - Outcome (2026-12-07 search round): found. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/201206261...",
+    "text": "Level: archive. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/open-gaps.md:110: - Outcome (2026-12-07 search round): found. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/201206261...",
     "anchor": "httpswebarchiveorgweb20170807105027httpwebarchiveorgweb20170807105027httpwwwvishaycomdocs81015tsal7600pdf",
     "area": "ricerca",
     "page_title": "Link health"
@@ -2002,7 +2002,7 @@
   {
     "page": "link-health.html",
     "title": "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf",
-    "text": "Level: external. Status: 403. Checked on: 2026-12-13. Facts that depend on this link: - docs/open-gaps.md:93: ### Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403) - docs/open-gaps.md:98: - Original dead URL (seen on 2026-12-07): https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). - docs/research/wanted.md:74: - https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403, seen dead on 2026-12-07): no verified replacement found (Mouser candidate https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf not verified in this environment).... - docs/source-drift.md:126: | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 403 |",
+    "text": "Level: external. Status: 403. Checked on: 2026-12-15. Facts that depend on this link: - docs/open-gaps.md:93: ### Dead or blocked link: https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403) - docs/open-gaps.md:98: - Original dead URL (seen on 2026-12-07): https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403). - docs/research/wanted.md:74: - https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403, seen dead on 2026-12-07): no verified replacement found (Mouser candidate https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf not verified in this environment).... - docs/source-drift.md:126: | https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf | external | - | - | 2026-12-07 | 2026-12-07 | 403 |",
     "anchor": "httpswwwjamecocomjamecoproductsprodds2291039pdf",
     "area": "ricerca",
     "page_title": "Link health"
@@ -2010,7 +2010,7 @@
   {
     "page": "link-health.html",
     "title": "https://www.nxp.com/products/S08GB",
-    "text": "Level: external. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/research/link-audit.md:30: - https://www.nxp.com/products/S08GB -> retired: link retired, source not reachable at 2026-12-08.",
+    "text": "Level: external. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/research/link-audit.md:30: - https://www.nxp.com/products/S08GB -> retired: link retired, source not reachable at 2026-12-08.",
     "anchor": "httpswwwnxpcomproductss08gb",
     "area": "ricerca",
     "page_title": "Link health"
@@ -2018,15 +2018,23 @@
   {
     "page": "link-health.html",
     "title": "https://www.nxp.com/products/i.MXL",
-    "text": "Level: external. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/research/link-audit.md:31: - https://www.nxp.com/products/i.MXL -> retired: link retired, source not reachable at 2026-12-08.",
+    "text": "Level: external. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/research/link-audit.md:31: - https://www.nxp.com/products/i.MXL -> retired: link retired, source not reachable at 2026-12-08.",
     "anchor": "httpswwwnxpcomproductsimxl",
     "area": "ricerca",
     "page_title": "Link health"
   },
   {
     "page": "link-health.html",
+    "title": "https://www.reddit.com/r/robotics/comments/1luvpm4/",
+    "text": "Level: external. Status: 403. Checked on: 2026-12-15. Facts that depend on this link: - docs/research/external-leads.md:31: | 15 | https://www.reddit.com/r/robotics/comments/1luvpm4/ | Reddit thread (2025): \"Does anyone remember i-Droid 01 / i-QBot 01?\" | Discussion. One commenter states the robot was \"just a toy\" and \"you couldn't reprogram their main OS.\" N...",
+    "anchor": "httpswwwredditcomrroboticscomments1luvpm4",
+    "area": "ricerca",
+    "page_title": "Link health"
+  },
+  {
+    "page": "link-health.html",
     "title": "https://www.vishay.com/docs/82491/tsop322.pdf",
-    "text": "Level: external. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/reports/outside-sources.md:30: | 12 | Vishay TSOP32238 | Infrared receiver, 38 kHz | https://www.vishay.com/docs/82491/tsop322.pdf | \"TSOP32238\" IR receiver, 38 kHz | sourced |",
+    "text": "Level: external. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/reports/outside-sources.md:30: | 12 | Vishay TSOP32238 | Infrared receiver, 38 kHz | https://www.vishay.com/docs/82491/tsop322.pdf | \"TSOP32238\" IR receiver, 38 kHz | sourced |",
     "anchor": "httpswwwvishaycomdocs82491tsop322pdf",
     "area": "ricerca",
     "page_title": "Link health"
@@ -2034,7 +2042,7 @@
   {
     "page": "link-health.html",
     "title": "https://www.vishay.com/en/product/81015",
-    "text": "Level: external. Status: 404. Checked on: 2026-12-13. Facts that depend on this link: - docs/research/link-audit.md:34: - https://www.vishay.com/en/product/81015 -> retired: link retired, source not reachable at 2026-12-08.",
+    "text": "Level: external. Status: 404. Checked on: 2026-12-15. Facts that depend on this link: - docs/research/link-audit.md:34: - https://www.vishay.com/en/product/81015 -> retired: link retired, source not reachable at 2026-12-08.",
     "anchor": "httpswwwvishaycomenproduct81015",
     "area": "ricerca",
     "page_title": "Link health"
@@ -2042,7 +2050,7 @@
   {
     "page": "link-health.html",
     "title": "All URLs",
-    "text": "| URL | Level | Cited in | Status | Final URL | ms | Archive snapshot | |---|---|---|---|---|---|---| | http://minirobot.solarbotics.net/deagostini.htm | external | docs/index.md, docs/reconstruction-and-sources.md | 200 | | 196 | | | http://radioaktiv.ru/ds/atmel/ARM_920T_TRM.pdf | L2 | docs/sources.md | 200 | | 541 | | | http://radioaktiv.ru/ds/ti/snosau0b.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/bluetooth.md, docs/research/consistency.md, docs/sources.md | 200 | | 540 | | | http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf | archive | docs/evidence-map.md, docs/gap-audit.md, docs/gaps.md, docs/hardware/modules/head-controller.md, docs/measure.md, docs/measurement-form.md, docs/open-gaps.md, docs/research/citation-audit.md, docs/research/consistency.md, docs/research/link-audit.md, docs/research/wanted.md, docs/source-drift.md, docs/work-graph.md | 200 | | 4364 | | | http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf | archive | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 4983 | | | http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf | archive | docs/evidence-map.md, docs/hardware/modules/brain-and-vision.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 4330 | | | http://web.archive.org/web/20260602083642/https://digilander.libero.it/PinoRobot/main_i-droid01.htm | archive | docs/reconstruction-and-sources.md | 200 | | 142 | | | http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP | archive | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/research/consistency.md, docs/research/link-audit.md | 200 | | 170 | | | http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf | archive | docs/evidence-map.md, docs/hardware/modules/base-controller.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 4309 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/reports/outside-sources.md, docs/research/consistency.md, docs/research/firmware-basis.md, docs/sources.md | 200 | | 203 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/brain-and-vision.md, docs/reports/outside-sources.md, docs/research/consistency.md, docs/sources.md | 200 | | 203 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/base-controller.md, docs/research/consistency.md, docs/sources.md | 200 | | 204 | | | http://win.adrirobot.it/id_01/fascicoli/fascicolo-29_g.jpg | L1 | docs/research/fascicoli.md | 200 | | 202 | | | http://win.adrirobot.it/id_01/fase_9/fase_9.htm | L1 | docs/research/fascicoli.md | 200 | | 201 | | | http://win.adrirobot.it/id_01/istruzioni/ | L1 | docs/open-gaps.md, docs/research/wanted.md, docs/source-drift.md, docs/sources.md | 403 | | 205 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | L2 | docs/research/fascicoli.md, docs/source-drift.md, docs/sources.md | 200 | | 201 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf | L2 | docs/research/fascicoli.md, docs/source-drift.md, docs/sources.md | 200 | | 201 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf | L1 | docs/research/fascicoli.md, docs/source-drift.md | 200 | | 202 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagin",
+    "text": "| URL | Level | Cited in | Status | Final URL | ms | Archive snapshot | |---|---|---|---|---|---|---| | http://micono.cocolog-nifty.com/blog/rbt001/index.html | external | docs/research/protocol-spec.md | 403 | | 456 | http://web.archive.org/web/20240620020728/http://micono.cocolog-nifty.com/blog/rbt001/index.html (20240620020728) | | http://minirobot.solarbotics.net/deagostini.htm | external | docs/index.md, docs/reconstruction-and-sources.md | 200 | | 191 | | | http://radioaktiv.ru/ds/atmel/ARM_920T_TRM.pdf | L2 | docs/sources.md | 200 | | 405 | | | http://radioaktiv.ru/ds/ti/snosau0b.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/bluetooth.md, docs/research/consistency.md, docs/sources.md | 200 | | 1128 | | | http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf | archive | docs/evidence-map.md, docs/gap-audit.md, docs/gaps.md, docs/hardware/modules/head-controller.md, docs/measure.md, docs/measurement-form.md, docs/open-gaps.md, docs/research/citation-audit.md, docs/research/consistency.md, docs/research/link-audit.md, docs/research/wanted.md, docs/source-drift.md, docs/work-graph.md | 200 | | 4283 | | | http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf | archive | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 5345 | | | http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf | archive | docs/evidence-map.md, docs/hardware/modules/brain-and-vision.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 3613 | | | http://web.archive.org/web/20260602083642/https://digilander.libero.it/PinoRobot/main_i-droid01.htm | archive | docs/reconstruction-and-sources.md | 200 | | 141 | | | http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP | archive | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/research/consistency.md, docs/research/link-audit.md | 200 | | 147 | | | http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf | archive | docs/evidence-map.md, docs/hardware/modules/base-controller.md, docs/research/consistency.md, docs/research/link-audit.md, docs/source-drift.md | 200 | | 3851 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/arms-controller.md, docs/hardware/modules/head-controller.md, docs/hardware/modules/motherboard.md, docs/reports/outside-sources.md, docs/research/consistency.md, docs/research/firmware-basis.md, docs/sources.md | 200 | | 202 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/brain-and-vision.md, docs/reports/outside-sources.md, docs/research/consistency.md, docs/sources.md | 200 | | 199 | | | http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf | L2 | docs/evidence-map.md, docs/hardware/modules/base-controller.md, docs/research/consistency.md, docs/sources.md | 200 | | 201 | | | http://win.adrirobot.it/id_01/fascicoli/fascicolo-29_g.jpg | L1 | docs/research/fascicoli.md | 200 | | 198 | | | http://win.adrirobot.it/id_01/fase_9/fase_9.htm | L1 | docs/research/fascicoli.md | 200 | | 199 | | | http://win.adrirobot.it/id_01/istruzioni/ | L1 | docs/open-gaps.md, docs/research/wanted.md, docs/source-drift.md, docs/sources.md | 403 | | 201 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf | L2 | docs/research/fascicoli.md, docs/source-drift.md, docs/sources.md | 200 | | 198 | | | http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf | L2 | docs/research/fascicoli.md, docs/source-drift.md, docs/sou",
     "anchor": "all-urls",
     "area": "ricerca",
     "page_title": "Link health"
@@ -8362,7 +8370,7 @@
   {
     "page": "status.html",
     "title": "Repository metrics",
-    "text": "- Markdown pages under docs/: 129. - Sections in the client-side search index: 1098. - Internal relative links checked: 1071; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
+    "text": "- Markdown pages under docs/: 129. - Sections in the client-side search index: 1099. - Internal relative links checked: 1071; broken: 0. - Orphan pages (not linked from any Markdown file): 0. - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies). - Measurements with a numeric value, unit and page: 203. - Measures with source (fonte): 480; without source (senza fonte): 134. - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).",
     "anchor": "repository-metrics",
     "area": "ricerca",
     "page_title": "Status"
