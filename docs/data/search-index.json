@@ -4245,7 +4245,7 @@
     "text": "Measures on this page: 11 with source (fonte), 1 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). Total unsourced statements classified: 134 Counts by group: | Group | Count | |---|---:| | I — Identifiers | 12 | | M — Measurements | 120 | | B — Behaviour | 2 | Measurements that require the iron (source \"misura sul ferro\"): 46",
     "anchor": "classification-of-unsourced-statements",
     "area": "ricerca",
-    "page_title": "unsourced-claims-classification"
+    "page_title": "Classification of unsourced statements"
   },
   {
     "page": "reports/unsourced-claims-classification.html",
@@ -4253,7 +4253,7 @@
     "text": "| # | File | Line | Exact text | Group | Source needed | |---:|---|---:|---|---|---| | 1 | commissioning.md | 27 | 10 mhz | M | misura sul ferro (strumento) | | 2 | commissioning.md | 49 | 1 hz | M | misura sul ferro | | 3 | commissioning.md | 56 | 1 mhz | M | misura sul ferro (strumento) | | 4 | commissioning.md | 63 | 8 mhz fonte | M | datasheet MC68HC908AP8 p.19 | | 5 | commissioning.md | 63 | 1 khz | M | misura sul ferro (strumento) | | 6 | commissioning.md | 75 | 100 khz | M | misura sul ferro | | 7 | commissioning.md | 75 | 1 hz | M | misura sul ferro | | 8 | commissioning.md | 75 | 1 ms | M | misura sul ferro | | 9 | commissioning.md | 122 | 0.01 v | M | misura sul ferro (strumento) | | 10 | hardware/modules/arms-controller.md | 22 | 20 mhz | M | misura sul ferro (frequenza cristallo) | | 11 | hardware/modules/base-controller.md | 25 | 40 khz | M | misura sul ferro | | 12 | hardware/modules/base-controller.md | 25 | 260-1000 mm | M | misura sul ferro | | 13 | hardware/modules/base-controller.md | 25 | 40 khz | M | misura sul ferro | | 14 | hardware/modules/base-controller.md | 26 | 40 khz | M | misura sul ferro | | 15 | hardware/modules/base-controller.md | 26 | 40 khz | M | misura sul ferro | | 16 | hardware/modules/base-controller.md | 34 | 40 khz | M | misura sul ferro | | 17 | hardware/modules/base-controller.md | 34 | 260-1000 mm | M | misura sul ferro | | 18 | hardware/modules/bluetooth.md | 32 | 2.400-2.485 ghz | M | datasheet LMX9830 | | 19 | hardware/modules/bluetooth.md | 32 | 1 mhz | M | datasheet LMX9830 | | 20 | hardware/modules/brain-and-vision.md | 26 | 2.5-3.3 v | M | datasheet PO2030N / misura sul ferro | | 21 | hardware/modules/brain-and-vision.md | 33 | 16 bits | M | datasheet MC9328MXL | | 22 | hardware/modules/head-controller.md | 26 | 20 mhz | M | misura sul ferro | | 23 | hardware/modules/motherboard.md | 25 | 20 mhz | M | misura sul ferro | | 24 | hardware/modules/motherboard.md | 44 | 20 mhz | M | misura sul ferro | | 25 | hardware/modules/motherboard.md | 52 | 8 mhz | M | datasheet MC68HC908AP8 | | 26 | manual.md | 26 | 4 microphones | M | fascicolo 14 (slide) | | 27 | methodology.md | 46 | 4 microphones | M | fascicolo 14 (slide) | | 28 | reconstruction-and-sources.md | 33 | 75 as | I | nessuna (conteggio nostro) | | 29 | reports/facts-7408341.md | 72 | 40-41 cm | M | non ottenibile senza strumenti | | 30 | reports/facts-7408341.md | 72 | 2 kg | M | non ottenibile senza strumenti | | 31 | reports/facts-7408341.md | 74 | 2-3 kg | M | non ottenibile senza strumenti | | 32 | reports/facts-7408341.md | 74 | 2 kg | M | non ottenibile senza strumenti | | 33 | reports/facts-7408341.md | 74 | 2-3 kg | M | non ottenibile senza strumenti | | 34 | reports/facts-7408341.md | 76 | 2 kg | M | non ottenibile senza strumenti | | 35 | reports/outside-sources.md | 105 | 5017 c | I | nessuna (identificatore interno) | | 36 | reports/part-number-provenance.md | 29 | 40 khz | M | misura sul ferro | | 37 | reports/part-number-provenance.md | 29 | 260-1000 mm | M | misura sul ferro | | 38 | reports/part-number-provenance.md | 68 | 40 khz | M | misura sul ferro | | 39 | reports/part-number-provenance.md | 70 | 260-1000 mm | M | misura sul ferro | | 40 | reports/part-number-provenance.md | 73 | 40 khz | M | misura sul ferro | | 41 | reports/part-numbers.md | 21 | 40 khz | M | misura sul ferro | | 42 | reports/part-numbers.md | 21 | 260-1000 mm | M | misura sul ferro | | 43 | reports/part-numbers.md | 31 | 40 khz | M | misura sul ferro | | 44 | reports/part-numbers.md | 31 | 260-1000 mm | M | misura sul ferro | | 45 | reports/part-numbers.md | 43 | 40 - 40 khz | M | misura sul ferro | | 46 | reports/part-numbers.md | 43 | 260-1000 mm | I | nessuna (codice componente) | | 47 | reports/part-numbers.md | 105 | 40 as | I | nessuna (spec protocollo interno) | | 48 | research/bluetooth-chunks.md | 63 | 3 byte | I | nessuna (spec protocollo interno) | | 49 | research/bluetooth-chunks.md | 63 | 3 bytes | I | nessuna (spec prot",
     "anchor": "full-table",
     "area": "ricerca",
-    "page_title": "unsourced-claims-classification"
+    "page_title": "Classification of unsourced statements"
   },
   {
     "page": "reports/unsourced-claims-classification.html",
@@ -4261,7 +4261,7 @@
     "text": "| File | Riga | Nostra | Fonte | Pagina | |---|---|---|---|---| | research/firmware-basis.md | 116 | 0.39 kHz | 0.3906 kHz | MC68HC908AP64 p. 241 | | hardware/modules/bluetooth.md | 32 | 2.400-2.485 GHz | 2.402-2.480 GHz | LMX9830 p. 7-8 | | research/citation-audit.md | 26 | 3 US sensori | 5 sensori a ultrasuoni (2 trasmettitori, 3 ricevitori) | fascicolo 14, p. 13 | | research/citation-audit.md | 118 | 3 US sensori | 5 sensori a ultrasuoni (2 trasmettitori, 3 ricevitori) | fascicolo 14, p. 13 |",
     "anchor": "discrepancies-to-decide-our-figure-vs-the-source-figure",
     "area": "ricerca",
-    "page_title": "unsourced-claims-classification"
+    "page_title": "Classification of unsourced statements"
   },
   {
     "page": "reports/unsourced-claims-classification.html",
@@ -4269,7 +4269,7 @@
     "text": "Measurements that cannot be verified against a document present in the repository (fascicoli 2, 3, 19, 40 and 47 not available as scans; flash programming timings with no cited page; measurements that require the iron) stay marked \"senza fonte\". Total unsourced after this turn: 96.",
     "anchor": "measurements-left-without-a-source",
     "area": "ricerca",
-    "page_title": "unsourced-claims-classification"
+    "page_title": "Classification of unsourced statements"
   },
   {
     "page": "research/bluetooth-chunks.html",
