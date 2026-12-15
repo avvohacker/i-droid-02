@@ -59,7 +59,10 @@ def ci_check_count():
 
     data = yaml.safe_load((ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8"))
     idx = 0
-    for job in (data.get("jobs") or {}).values():
+    for job_name, job in (data.get("jobs") or {}).items():
+        # check_all.sh skips the firmware job entirely.
+        if "firmware" in str(job_name).lower() or "firmware" in str(job.get("name", "")).lower():
+            continue
         for step in (job.get("steps") or []):
             name = step.get("name", "")
             run = step.get("run")
