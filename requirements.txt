@@ -3,3 +3,5 @@
 PyYAML==6.0.4
 pypdf==7.3.0
 cryptography==51.0.1
+# Optional: only needed for tools/ctl.py against real hardware (not for checks).
+pyserial>=3.5

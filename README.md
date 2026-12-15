@@ -21,9 +21,55 @@ Work in progress. The first milestone is a verified source bibliography and a ha
 - [Known issues](docs/research/known-issues.md)
 - [Restoration notes](docs/research/restoration.md)
 
-## License
+## Setup
 
-All rights reserved. Third-party material remains under its own licence; see [docs/sources.md](docs/sources.md).
+These steps build the site and run the checks on a clean machine.
+
+1. Clone the repository and enter it.
+
+2. Install system tools:
+   - `make` and `gcc` (build-essential on Debian/Ubuntu).
+   - `sdcc` (Small Device C Compiler), used by the firmware build:
+     `sudo apt-get install -y sdcc`
+   - Ruby 3.3.4 and Bundler, used by Jekyll:
+     install Ruby 3.3.4 with your version manager of choice, then `gem install bundler`.
+
+3. Install Python dependencies:
+   ```sh
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+   `pyserial` is optional and only needed for `tools/ctl.py` against real hardware.
+
+4. Install Ruby dependencies:
+   ```sh
+   bundle install
+   ```
+
+## Checking
+
+Run the full offline check sequence (stops at the first failure):
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" bash tools/check_all.sh
+```
+
+Regenerate every derived file first, then check:
+
+```sh
+PATH="$PWD/.venv/bin:$PATH" bash tools/check_all.sh --fix
+```
+
+Two checks need a Jekyll build and run in CI only: `Check colour contrast` and `Check print stylesheet is published`.
+
+## Building the site
+
+```sh
+PAGES_REPO_NWO=avvohacker/i-droid-02 JEKYLL_ENV=production \
+  bundle exec jekyll build --source ./docs --destination ./_site --baseurl "/i-droid-02"
+```
+
+The firmware size budget is regenerated during the site build, so `sdcc` must be installed first.
 
 ## Link health
 
@@ -41,3 +87,7 @@ Measurement outcomes: every entry in `measurements/values.yaml` ends in one of t
 - `measured`: a value was obtained at the bench; requires `value` and `unit`.
 - `not doable`: the measurement could not be performed; requires `reason`.
 - `not needed`: the measurement is superseded by something else; requires `replaced_by`.
+
+## License
+
+All rights reserved. Third-party material remains under its own licence; see [docs/sources.md](docs/sources.md).

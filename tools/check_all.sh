@@ -16,8 +16,10 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-# Prefer the virtual environment Python when available (local dev)
-if [[ -x /tmp/v/bin/python3 ]]; then
+# Prefer a local virtual environment Python when available (local dev)
+if [[ -x "$ROOT/.venv/bin/python3" ]]; then
+    export PATH="$ROOT/.venv/bin:$PATH"
+elif [[ -x /tmp/v/bin/python3 ]]; then
     export PATH="/tmp/v/bin:$PATH"
 fi
 
