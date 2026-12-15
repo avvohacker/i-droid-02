@@ -295,3 +295,25 @@ unverified.
 - [Protocol specification](protocol-spec.html) — proof level for every protocol element.
 - [Firmware constant census](firmware-constants.html) — source citations for firmware constants.
 - [Flash byte breakdown](flash-breakdown.html) — per-module flash usage of the console firmware.
+
+## Search index freshness failure (2026-12-15)
+
+The GitHub Actions run failed at `Content checks` -> `Check search index freshness`
+(`python3 tools/build_search_index.py --check`).
+
+Cause: a stale generated file, not a machine difference. The committed
+`docs/data/search-index.json` had been regenerated on a machine whose set of
+Markdown files differed from the runner (the local index was rebuilt after
+editing docs, but the previous commit kept an older index). The generator
+itself is deterministic: it sorts `docs/**/*.md` with Python's built-in
+`sorted()` and writes JSON with `ensure_ascii=False, indent=2`.
+
+Proof:
+- Before the fix, on the runner: `search index is stale; run tools/build_search_index.py` (exit 1).
+- Locally, after regenerating with `python3 tools/build_search_index.py`,
+  `python3 tools/build_search_index.py --check` prints
+  `search index is up to date (1092 sections)` (exit 0).
+- The run after the fix (run 49451501718) reports `Content checks -> success`.
+
+Fix: regenerate `docs/data/search-index.json` and commit it together with the
+document that changed. No change to the generator was needed.
