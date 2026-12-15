@@ -6,7 +6,7 @@ title: Firmware Basis
 # Firmware Basis
 
 
-Measures on this page: 0 with source (fonte), 14 without source (senza fonte).
+Measures on this page: 13 with source (fonte), 1 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -38,7 +38,7 @@ Sources: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), 
 
 ### Ports and pins
 
-The MC68HC908AP8 has four I/O ports (A, B, C, D), 8 bits senza fonte each, 32 pins total [p. 21, 31].
+The MC68HC908AP8 has four I/O ports (A, B, C, D), 8 bits [fonte](../measures.json#MC68HC908AP64-018) each, 32 pins total [p. 21, 31].
 
 | Port | Pins | Shared functions | Page |
 |---|---|---|---|
@@ -119,11 +119,11 @@ If nothing free is available, say so: SDCC and AS are free and target the HC08. 
 
 The MC68HC908AP8 has a monitor ROM that allows in-circuit programming [p. 115-118]. Two entry paths:
 
-1. **Blank chip (erased reset vector):** Apply VDD to IRQ1 (can use the internal pullup). Use an external 9.8304 MHz senza fonte clock (bus = clock/4 = 2.4576 MHz senza fonte) or a 32.768 kHz senza fonte crystal (PLL enabled, bus = 2.4576 MHz senza fonte). The COP is disabled. Communication at 9600 baud via SCI1 (PTB2/TxD, PTB3/RxD).
+1. **Blank chip (erased reset vector):** Apply VDD to IRQ1 (can use the internal pullup). Use an external 9.8304 MHz [fonte](../measures.json#MC68HC908AP64-012) clock (bus = clock/4 = 2.4576 MHz [fonte](../measures.json#MC68HC908AP64-013)) or a 32.768 kHz [fonte](../measures.json#MC68HC908AP64-014) crystal (PLL enabled, bus = 2.4576 MHz [fonte](../measures.json#MC68HC908AP64-013)). The COP is disabled. Communication at 9600 baud via SCI1 (PTB2/TxD, PTB3/RxD).
 
-2. **Programmed chip:** Apply VTST (1.4 x VDD, max 8.5 V senza fonte) to IRQ1. Use an external 4.9152 MHz senza fonte clock (PTB0 low, bus = clock/2) or 9.8304 MHz senza fonte (PTB0 high, bus = clock/4). Communication at 9600 baud.
+2. **Programmed chip:** Apply VTST (1.4 x VDD, max 8.5 V [fonte](../measures.json#MC68HC908AP64-016)) to IRQ1. Use an external 4.9152 MHz [fonte](../measures.json#MC68HC908AP64-015) clock (PTB0 low, bus = clock/2) or 9.8304 MHz [fonte](../measures.json#MC68HC908AP64-012) (PTB0 high, bus = clock/4). Communication at 9600 baud.
 
-**Hardware needed:** A serial interface (RS-232 or USB-to-serial adapter), an external oscillator (9.8304 MHz senza fonte or 4.9152 MHz senza fonte, or a 32.768 kHz senza fonte crystal), and a way to apply VTST (8.5 V senza fonte max) to IRQ1 for reprogramming an already-programmed chip. The SPGMR08 tool (open source, SourceForge) is a programmer utility for Linux.
+**Hardware needed:** A serial interface (RS-232 or USB-to-serial adapter), an external oscillator (9.8304 MHz [fonte](../measures.json#MC68HC908AP64-012) or 4.9152 MHz [fonte](../measures.json#MC68HC908AP64-015), or a 32.768 kHz [fonte](../measures.json#MC68HC908AP64-014) crystal), and a way to apply VTST (8.5 V [fonte](../measures.json#MC68HC908AP64-016) max) to IRQ1 for reprogramming an already-programmed chip. The SPGMR08 tool (open source, SourceForge) is a programmer utility for Linux.
 
 ### In-circuit programming route
 
@@ -220,7 +220,7 @@ What firmware needs: voltage rails, reset circuit, charger specification, power 
 - The MC68HC908AP8 firmware skeleton: reset vector, clock setup (PLL or external), port configuration, timer setup, interrupt table. All of this is fully specified in the datasheet.
 - The IIC master driver: the datasheet gives the register set, baud rate dividers, and protocol (multi-master, 100 kbps senza fonte max).
 - The SCI driver: 32 baud rates, 8/9-bit characters, parity. The baud rate registers are documented.
-- The ADC driver: 8 channels senza fonte, 10-bit, auto-scan mode.
+- The ADC driver: 8 channels [fonte](../measures.json#MC68HC908AP64-020), 10-bit, auto-scan mode.
 - The SPI driver: master/slave, 4 frequencies, full-duplex.
 - The monitor-mode flashing tool: the entry conditions, baud rate (9600), and clock requirements are all in the datasheet.
 

@@ -6,7 +6,7 @@ title: Commissioning procedure
 # Commissioning procedure: first power-on of the board
 
 
-Measures on this page: 4 with source (fonte), 9 without source (senza fonte).
+Measures on this page: 7 with source (fonte), 6 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -58,14 +58,14 @@ document. The measurements only read the board.
 ## M-C2 - Processor bus clock (fBUS)
 
 - Instrument: frequency counter (or oscilloscope with frequency measurement)
-  with at least 1 MHz senza fonte resolution. A logic analyser with frequency readout
+  with at least 1 MHz [fonte](measures.json#LMX9830-008) resolution. A logic analyser with frequency readout
   also works.
 - Points: if the board exposes fBUS on a pin, measure that pin. Otherwise
   measure the crystal on OSC1/OSC2 and divide by 4 (the MC68HC908AP8 divides
   the oscillator by 4 to obtain fBUS, per datasheet p. 19). If no crystal
   is fitted, measure OSC1 directly while an external clock is applied.
 - Expected value: not documented. The repository assumes 8,000,000 Hz. The
-  datasheet maximum for fBUS is 8 MHz senza fonte, so any value above 8,000,000 Hz is
+  datasheet maximum for fBUS is 8 MHz [fonte](measures.json#MC68HC908AP64-011), so any value above 8,000,000 Hz is
   impossible and means the measurement or the divisor is wrong.
 - Tolerance: record the value to the nearest 1 kHz senza fonte. Repeat the measurement
   three times and take the median.
@@ -77,7 +77,7 @@ document. The measurements only read the board.
 - Repository statement affected: `docs/research/firmware-status.md` section
   4.2, all 9 "Assumed" rows, and `firmware/sci.h` (`SCI_BUS_CLOCK_HZ`).
 - Assumed numbers that would change: every row in the section 4.2 table
-  (9600 baud target, 100 kHz senza fonte I2C target, ADC clock, 1 Hz senza fonte heartbeat, 1 ms senza fonte
+  (9600 baud target, 100 kHz [fonte](measures.json#MC68HC908AP64-017) I2C target, ADC clock, 1 Hz senza fonte heartbeat, 1 ms senza fonte
   scheduler tick, and the three test_dividers expected values).
 - Equipment note: a frequency counter is not common. Cheaper alternative:
   measure the SCI baud rate on the TX pin (M-C3) and work backwards:

@@ -1,5 +1,5 @@
 {
-  "fonte": 480,
+  "fonte": 520,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -15,39 +15,39 @@
     },
     "docs/check-report.md": {
       "fonte": 2,
-      "senza fonte": 0
+      "senza fonte": 1
     },
     "docs/commissioning.md": {
-      "fonte": 4,
-      "senza fonte": 9
+      "fonte": 7,
+      "senza fonte": 6
     },
     "docs/field-card.md": {
       "fonte": 15,
       "senza fonte": 0
     },
     "docs/hardware/modules/arms-controller.md": {
-      "fonte": 19,
-      "senza fonte": 1
+      "fonte": 20,
+      "senza fonte": 0
     },
     "docs/hardware/modules/base-controller.md": {
       "fonte": 15,
       "senza fonte": 7
     },
     "docs/hardware/modules/bluetooth.md": {
-      "fonte": 22,
-      "senza fonte": 2
+      "fonte": 23,
+      "senza fonte": 1
     },
     "docs/hardware/modules/brain-and-vision.md": {
       "fonte": 41,
       "senza fonte": 2
     },
     "docs/hardware/modules/head-controller.md": {
-      "fonte": 42,
-      "senza fonte": 1
+      "fonte": 43,
+      "senza fonte": 0
     },
     "docs/hardware/modules/motherboard.md": {
-      "fonte": 22,
-      "senza fonte": 3
+      "fonte": 25,
+      "senza fonte": 0
     },
     "docs/hardware/modules/voice.md": {
       "fonte": 20,
@@ -134,16 +134,16 @@
       "senza fonte": 3
     },
     "docs/research/firmware-basis.md": {
-      "fonte": 0,
-      "senza fonte": 14
+      "fonte": 13,
+      "senza fonte": 1
     },
     "docs/research/firmware-roadmap.md": {
-      "fonte": 5,
-      "senza fonte": 4
+      "fonte": 9,
+      "senza fonte": 0
     },
     "docs/research/firmware-status.md": {
-      "fonte": 0,
-      "senza fonte": 1
+      "fonte": 1,
+      "senza fonte": 0
     },
     "docs/research/flash-programming.md": {
       "fonte": 0,
@@ -154,16 +154,16 @@
       "senza fonte": 0
     },
     "docs/research/hardware.md": {
-      "fonte": 12,
-      "senza fonte": 3
+      "fonte": 14,
+      "senza fonte": 1
     },
     "docs/research/known-issues.md": {
       "fonte": 7,
       "senza fonte": 4
     },
     "docs/research/measurement-protocol.md": {
-      "fonte": 31,
-      "senza fonte": 20
+      "fonte": 41,
+      "senza fonte": 10
     },
     "docs/research/open-questions.md": {
       "fonte": 1,
@@ -194,8 +194,8 @@
       "senza fonte": 0
     },
     "docs/sources.md": {
-      "fonte": 19,
-      "senza fonte": 3
+      "fonte": 20,
+      "senza fonte": 2
     },
     "docs/start-here.md": {
       "fonte": 3,
@@ -211,5 +211,5 @@
     }
   },
   "pages_touched": 52,
-  "senza fonte": 134
+  "senza fonte": 95
 }

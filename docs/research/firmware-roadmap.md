@@ -6,7 +6,7 @@ title: Firmware Roadmap
 # Firmware Roadmap
 
 
-Measures on this page: 5 with source (fonte), 4 without source (senza fonte).
+Measures on this page: 9 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -40,8 +40,8 @@ Sources: `docs/research/firmware-architecture.md`,
   blinks or a serial port sends text. This proves we can get code onto the
   chip.
 - Must be true before it starts: access to IRQ1, TxD, RxD and a clock source;
-  a USB-to-serial adapter; VTST supply (8.5 V senza fonte max) or a blank chip; an
-  external 9.8304 MHz senza fonte oscillator (firmware-basis.md, section 3).
+  a USB-to-serial adapter; VTST supply (8.5 V [fonte](../measures.json#MC68HC908AP64-016) max) or a blank chip; an
+  external 9.8304 MHz [fonte](../measures.json#MC68HC908AP64-012) oscillator (firmware-basis.md, section 3).
 - How we know it worked: the monitor-mode tool connects at 9600 baud; the
   chip accepts a flash erase and program command; after reset, the heartbeat
   LED blinks or text appears on the serial port.
@@ -206,8 +206,8 @@ cannot be reprogrammed:
    is on the board (hardware-interfaces.md, section 1). If the pin is not
    accessible, VTST cannot be applied and monitor mode cannot be entered on a
    programmed chip.
-2. The external clock cannot be injected. The monitor mode needs a 9.8304 MHz senza fonte
-   (or 4.9152 MHz senza fonte) external clock (firmware-basis.md, section 3). If the
+2. The external clock cannot be injected. The monitor mode needs a 9.8304 MHz [fonte](../measures.json#MC68HC908AP64-012)
+   (or 4.9152 MHz [fonte](../measures.json#MC68HC908AP64-015)) external clock (firmware-basis.md, section 3). If the
    clock pin is not accessible, the chip cannot enter monitor mode.
 3. The reset vector is read-protected. The fascicoli do not state whether
    the original firmware sets security bits. If security is enabled, the

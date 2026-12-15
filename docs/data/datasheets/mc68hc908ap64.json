@@ -81,6 +81,86 @@
       "context": "package pin count (42-pin SDIP)",
       "source_key": "MC68HC908AP64",
       "source_page": 24
+    },
+    {
+      "value": "8",
+      "unit": "MHz",
+      "page": 19,
+      "context": "maximum internal bus frequency",
+      "source_key": "MC68HC908AP64",
+      "source_page": 19
+    },
+    {
+      "value": "9.8304",
+      "unit": "MHz",
+      "page": 86,
+      "context": "external oscillator clock 9.8304 MHz",
+      "source_key": "MC68HC908AP64",
+      "source_page": 86
+    },
+    {
+      "value": "2.4576",
+      "unit": "MHz",
+      "page": 86,
+      "context": "bus clock",
+      "source_key": "MC68HC908AP64",
+      "source_page": 86
+    },
+    {
+      "value": "32.768",
+      "unit": "kHz",
+      "page": 86,
+      "context": "crystal oscillator",
+      "source_key": "MC68HC908AP64",
+      "source_page": 86
+    },
+    {
+      "value": "4.9152",
+      "unit": "MHz",
+      "page": 86,
+      "context": "external oscillator clock 4.9152 MHz",
+      "source_key": "MC68HC908AP64",
+      "source_page": 86
+    },
+    {
+      "value": "8.5",
+      "unit": "V",
+      "page": 299,
+      "context": "VTST programming voltage",
+      "source_key": "MC68HC908AP64",
+      "source_page": 299
+    },
+    {
+      "value": "100",
+      "unit": "kHz",
+      "page": 241,
+      "context": "MMIIC baud rate",
+      "source_key": "MC68HC908AP64",
+      "source_page": 241
+    },
+    {
+      "value": "8",
+      "unit": "bit",
+      "page": 25,
+      "context": "I/O port width (8-bit general purpose I/O port)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 25
+    },
+    {
+      "value": "20",
+      "unit": "MHz",
+      "page": 86,
+      "context": "clock",
+      "source_key": "MC68HC908AP64",
+      "source_page": 86
+    },
+    {
+      "value": "8",
+      "unit": "channels",
+      "page": 249,
+      "context": "ADC channels",
+      "source_key": "MC68HC908AP64",
+      "source_page": 249
     }
   ]
 }

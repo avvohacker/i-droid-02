@@ -15,7 +15,6 @@ A reader can audit every exclusion here.
 
 ## docs/hardware/modules/motherboard.md
 
-- line 29: `Rev. 3` — version number
 - line 51: `200` — HTTP status code
 - line 51: `01010919900` — hash fragment
 

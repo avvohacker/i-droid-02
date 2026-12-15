@@ -57,6 +57,14 @@
       "context": "radio band (ISM)",
       "source_key": "LMX9830",
       "source_page": 1
+    },
+    {
+      "value": "1",
+      "unit": "MHz",
+      "page": 7,
+      "context": "channel spacing",
+      "source_key": "LMX9830",
+      "source_page": 7
     }
   ]
 }

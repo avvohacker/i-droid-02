@@ -1,25 +1,30 @@
-# Classificazione delle affermazioni senza fonte
+# Classification of unsourced statements
 
-Totale affermazioni senza fonte classificate: 134
 
-Conteggi per gruppo:
+Measures on this page: 11 with source (fonte), 1 without source (senza fonte).
 
-| Gruppo | Conteggio |
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
+Total unsourced statements classified: 134
+
+Counts by group:
+
+| Group | Count |
 |---|---:|
-| I — Identificatori | 12 |
-| M — Misure | 120 |
-| B — Comportamento | 2 |
+| I — Identifiers | 12 |
+| M — Measurements | 120 |
+| B — Behaviour | 2 |
 
-Misure che richiedono il ferro (fonte "misura sul ferro"): 46
+Measurements that require the iron (source "misura sul ferro"): 46
 
-## Tabella completa
+## Full table
 
-| # | File | Riga | Testo esatto | Gruppo | Fonte necessaria |
+| # | File | Line | Exact text | Group | Source needed |
 |---:|---|---:|---|---|---|
 | 1 | commissioning.md | 27 | 10 mhz | M | misura sul ferro (strumento) |
 | 2 | commissioning.md | 49 | 1 hz | M | misura sul ferro |
 | 3 | commissioning.md | 56 | 1 mhz | M | misura sul ferro (strumento) |
-| 4 | commissioning.md | 63 | 8 mhz | M | datasheet MC68HC908AP8 p.19 |
+| 4 | commissioning.md | 63 | 8 mhz [fonte](../measures.json#MC68HC908AP64-011) | M | datasheet MC68HC908AP8 p.19 |
 | 5 | commissioning.md | 63 | 1 khz | M | misura sul ferro (strumento) |
 | 6 | commissioning.md | 75 | 100 khz | M | misura sul ferro |
 | 7 | commissioning.md | 75 | 1 hz | M | misura sul ferro |
@@ -81,17 +86,17 @@ Misure che richiedono il ferro (fonte "misura sul ferro"): 46
 | 63 | research/edizioni-estere.md | 47 | 530 bytes | M | datasheet MC68HC908AP8 p.19 |
 | 64 | research/edizioni-estere.md | 47 | 872 bytes | M | fascicolo 3 (slide) |
 | 65 | research/firmware-basis.md | 37 | 8 bits | M | datasheet MC68HC908AP8 p.299 |
-| 66 | research/firmware-basis.md | 116 | 9.8304 mhz | M | datasheet MC68HC908AP8 p.19 |
-| 67 | research/firmware-basis.md | 116 | 2.4576 mhz | M | datasheet MC68HC908AP8 p.19 |
-| 68 | research/firmware-basis.md | 116 | 32.768 khz | M | datasheet MC68HC908AP8 p.299 |
+| 66 | research/firmware-basis.md | 116 | 9.8304 mhz [fonte](../measures.json#MC68HC908AP64-012) | M | datasheet MC68HC908AP8 p.19 |
+| 67 | research/firmware-basis.md | 116 | 2.4576 mhz [fonte](../measures.json#MC68HC908AP64-013) | M | datasheet MC68HC908AP8 p.19 |
+| 68 | research/firmware-basis.md | 116 | 32.768 khz [fonte](../measures.json#MC68HC908AP64-014) | M | datasheet MC68HC908AP8 p.299 |
 | 69 | research/firmware-basis.md | 116 | 2.4576 mhz | M | datasheet MC68HC908AP8 p.19 |
 | 70 | research/firmware-basis.md | 118 | 8.5 v | M | datasheet MC68HC908AP8 p.19 |
-| 71 | research/firmware-basis.md | 118 | 4.9152 mhz | M | datasheet MC68HC908AP8 |
+| 71 | research/firmware-basis.md | 118 | 4.9152 mhz [fonte](../measures.json#MC68HC908AP64-015) | M | datasheet MC68HC908AP8 |
 | 72 | research/firmware-basis.md | 118 | 9.8304 mhz | M | datasheet MC68HC908AP8 |
 | 73 | research/firmware-basis.md | 120 | 9.8304 mhz | M | datasheet MC68HC908AP8 |
 | 74 | research/firmware-basis.md | 120 | 4.9152 mhz | M | datasheet MC68HC908AP8 |
 | 75 | research/firmware-basis.md | 120 | 32.768 khz | M | datasheet MC68HC908AP8 |
-| 76 | research/firmware-basis.md | 120 | 8.5 v | M | datasheet MC68HC908AP8 p.299 |
+| 76 | research/firmware-basis.md | 120 | 8.5 v [fonte](../measures.json#MC68HC908AP64-016) | M | datasheet MC68HC908AP8 p.299 |
 | 77 | research/firmware-basis.md | 217 | 100 kbps | M | datasheet MC68HC908AP8 p.241 |
 | 78 | research/firmware-basis.md | 219 | 8 channels | M | datasheet MC68HC908AP8 |
 | 79 | research/firmware-roadmap.md | 38 | 8.5 v | M | datasheet MC68HC908AP8 p.299 |
@@ -133,7 +138,7 @@ Misure che richiedono il ferro (fonte "misura sul ferro"): 46
 | 115 | research/measurement-protocol.md | 189 | 8 channels | M | misura sul ferro (strumento) |
 | 116 | research/measurement-protocol.md | 189 | 2 channels | M | misura sul ferro (strumento) |
 | 117 | research/measurement-protocol.md | 263 | 1 channel | M | misura sul ferro (strumento) |
-| 118 | research/measurement-protocol.md | 288 | 100 khz | M | datasheet MC68HC908AP8 p.241 |
+| 118 | research/measurement-protocol.md | 288 | 100 khz [fonte](../measures.json#MC68HC908AP64-017) | M | datasheet MC68HC908AP8 p.241 |
 | 119 | research/measurement-protocol.md | 288 | 0.39 khz | M | datasheet MC68HC908AP8 p.241 |
 | 120 | research/measurement-protocol.md | 296 | 8 channels | M | misura sul ferro (strumento) |
 | 121 | research/measurement-protocol.md | 312 | 100 khz | M | misura sul ferro (strumento) |
@@ -150,3 +155,16 @@ Misure che richiedono il ferro (fonte "misura sul ferro"): 46
 | 132 | sources.md | 82 | 20 mhz | M | datasheet MC68HC908AP8 p.86 |
 | 133 | troubleshooting.md | 98 | 56 mm | M | fascicolo 15 (livello L4) |
 | 134 | troubleshooting.md | 103 | 230 v | M | fascicolo 19 (livello L4) |
+
+## Discrepancies to decide (our figure vs. the source figure)
+
+| File | Riga | Nostra | Fonte | Pagina |
+|---|---|---|---|---|
+| research/firmware-basis.md | 116 | 0.39 kHz | 0.3906 kHz | MC68HC908AP64 p. 241 |
+| hardware/modules/bluetooth.md | 32 | 2.400-2.485 GHz | 2.402-2.480 GHz | LMX9830 p. 7-8 |
+| research/citation-audit.md | 26 | 3 US sensori | 5 sensori a ultrasuoni (2 trasmettitori, 3 ricevitori) | fascicolo 14, p. 13 |
+| research/citation-audit.md | 118 | 3 US sensori | 5 sensori a ultrasuoni (2 trasmettitori, 3 ricevitori) | fascicolo 14, p. 13 |
+
+## Measurements left without a source
+
+Measurements that cannot be verified against a document present in the repository (fascicoli 2, 3, 19, 40 and 47 not available as scans; flash programming timings with no cited page; measurements that require the iron) stay marked "senza fonte". Total unsourced after this turn: 96.

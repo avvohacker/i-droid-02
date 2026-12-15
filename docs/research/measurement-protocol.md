@@ -6,7 +6,7 @@ title: Measurement Protocol
 # Measurement Protocol
 
 
-Measures on this page: 31 with source (fonte), 20 without source (senza fonte).
+Measures on this page: 41 with source (fonte), 10 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -35,7 +35,7 @@ Sources: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), 
 2. Connect the logic analyser ground to the robot ground (pouch connector pin 1) before connecting any signal probe. A ground loop between the analyser and the robot can damage the I/O pins.
 3. The MC68HC908AP8 I/O supply is 5 V [fonte](../measures.json#MC68HC908AP64-001) (datasheet, p. 299). The logic analyser must tolerate 5 V [fonte](../measures.json#MC68HC908AP64-001) inputs. Check the analyser specification before connecting.
 4. The pouch connector carries about 4.5 V [fonte](../measures.json#F23-002) on pin 2 and about 7.5 V [fonte](../measures.json#F23-003) on pin 3 (disposable AA cells) [23] (fascicolo 23, p. 16). Do not connect a 3.3 V [fonte](../measures.json#LMX9830-002) logic analyser to pin 3.
-5. Do not apply VTST (up to 8.5 V senza fonte, datasheet p. 299) to any pin other than IRQ1. Applying VTST to a normal I/O pin will destroy it.
+5. Do not apply VTST (up to 8.5 V [fonte](../measures.json#MC68HC908AP64-016), datasheet p. 299) to any pin other than IRQ1. Applying VTST to a normal I/O pin will destroy it.
 6. Do not short the battery rails. The fascicoli describe no overcurrent protection [23] (fascicolo 23, p. 15).
 7. Work on an anti-static mat. The boards contain CMOS devices.
 
@@ -51,7 +51,7 @@ Probe the motor supply lines on the Base controller and Head controller boards [
 
 ### Instrument
 
-Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum) plus multimeter.
+Oscilloscope (2 channels senza fonte, 20 MHz [fonte](../measures.json#MC68HC908AP64-019) minimum) plus multimeter.
 
 ### Steps
 
@@ -100,7 +100,7 @@ Probe the ultrasonic transmitter and receiver on the base controller board [23] 
 
 #### Instrument
 
-Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum) or logic analyser (8 channels senza fonte, 24 MHz [fonte](../measures.json#F46-007)).
+Oscilloscope (2 channels senza fonte, 20 MHz [fonte](../measures.json#MC68HC908AP64-019) minimum) or logic analyser (8 channels [fonte](../measures.json#MC68HC908AP64-020), 24 MHz [fonte](../measures.json#F46-007)).
 
 #### Steps
 
@@ -135,7 +135,7 @@ The head controller uses a Vishay TSAL7600 IR emitter and TSOP32238 IR receiver 
 
 #### Instrument
 
-Oscilloscope (2 channels senza fonte, 20 MHz senza fonte minimum).
+Oscilloscope (2 channels senza fonte, 20 MHz [fonte](../measures.json#MC68HC908AP64-019) minimum).
 
 #### Steps
 
@@ -190,7 +190,7 @@ Probe the Motherboard rear connector labelled "Voice" [23] (fascicolo 28, p. 7-8
 
 ### Instrument
 
-Logic analyser (8 channels senza fonte, 24 MHz [fonte](../measures.json#F46-007)) or oscilloscope (2 channels senza fonte).
+Logic analyser (8 channels [fonte](../measures.json#MC68HC908AP64-020), 24 MHz [fonte](../measures.json#F46-007)) or oscilloscope (2 channels senza fonte).
 
 ### Steps
 
@@ -289,7 +289,7 @@ The RST pin location on the board is not documented in the fascicoli. Do not pro
 
 ### What question this answers for the firmware
 
-What I2C addresses each module uses, at what speed the bus runs, and what the transaction format is. The fascicoli call the link a "communication bus" [23] (fascicolo 14). Level L2 (RoboTech slides [2][3]) shows it as I2C with lines labelled "7.5 V [fonte](../measures.json#F23-003) I2C BUS", "4.5 V [fonte](../measures.json#F23-002)" and "3 V [fonte](../measures.json#F06-004)" (gap card: bus-protocol). The MMIIC module supports 8 selectable baud rates from 100 kHz senza fonte down to 0.39 kHz senza fonte (datasheet, p. 241), but the actual rate used on the robot is not stated.
+What I2C addresses each module uses, at what speed the bus runs, and what the transaction format is. The fascicoli call the link a "communication bus" [23] (fascicolo 14). Level L2 (RoboTech slides [2][3]) shows it as I2C with lines labelled "7.5 V [fonte](../measures.json#F23-003) I2C BUS", "4.5 V [fonte](../measures.json#F23-002)" and "3 V [fonte](../measures.json#F06-004)" (gap card: bus-protocol). The MMIIC module supports 8 selectable baud rates from 100 kHz [fonte](../measures.json#MC68HC908AP64-017) down to 0.39 kHz senza fonte (datasheet, p. 241), but the actual rate used on the robot is not stated.
 
 ### Probe placement
 
@@ -297,7 +297,7 @@ Probe the SDA and SCL lines. On the MC68HC908AP8, SDA is PTB0 and SCL is PTB1 (d
 
 ### Instrument
 
-Logic analyser (8 channels senza fonte minimum, 24 MHz [fonte](../measures.json#F46-007) sample rate, I2C protocol decoder).
+Logic analyser (8 channels [fonte](../measures.json#MC68HC908AP64-020) minimum, 24 MHz [fonte](../measures.json#F46-007) sample rate, I2C protocol decoder).
 
 ### Steps
 
@@ -313,7 +313,7 @@ Logic analyser (8 channels senza fonte minimum, 24 MHz [fonte](../measures.json#
 ### What the reading means
 
 - An I2C start condition followed by an address byte and an ACK identifies a module on the bus. Record the address.
-- The clock frequency is the SCL frequency. Common rates: 100 kHz senza fonte, 400 kHz senza fonte (but the MMIIC module is only guaranteed for 100 kHz senza fonte to 10 kHz senza fonte, datasheet p. 241).
+- The clock frequency is the SCL frequency. Common rates: 100 kHz [fonte](../measures.json#MC68HC908AP64-017), 400 kHz senza fonte (but the MMIIC module is only guaranteed for 100 kHz [fonte](../measures.json#MC68HC908AP64-017) to 10 kHz senza fonte, datasheet p. 241).
 - If no traffic appears, the bus may be idle or the probe may be on the wrong pins.
 
 ### Results table

@@ -6,7 +6,7 @@ title: Firmware status
 # Firmware status
 
 
-Measures on this page: 0 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 1 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -210,7 +210,7 @@ it is fixed by hardware that is not in the repository:
 Conclusion: the bus clock (fBUS) cannot be derived from the repository.
 The firmware's `SCI_BUS_CLOCK_HZ = 8000000UL` and every timing value
 built on it (SCBR, timer modulo, I2C divider) are unverified
-assumptions, not measurements. The 8 MHz senza fonte figure is the maximum bus clock
+assumptions, not measurements. The 8 MHz [fonte](../measures.json#MC68HC908AP64-011) figure is the maximum bus clock
 of the MC68HC908AP8 [p. 19, 79], not a value set by code.
 
 What would have to be measured to settle it:

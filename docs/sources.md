@@ -6,7 +6,7 @@ title: Sources
 # Sources
 
 
-Measures on this page: 19 with source (fonte), 3 without source (senza fonte).
+Measures on this page: 20 with source (fonte), 2 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -83,7 +83,7 @@ Text extraction follow-up (2026-12-06): all 72 PDFs hosted at that time were par
     sha256 278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2,
     322 pages, captured 2026-12-07). Mirror URL used:
     http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf.
-    Notes: 8-bit MCU, 8 KB [fonte](measures.json#F14-001) flash, 20 MHz senza fonte clock (p. 86), 5 V [fonte](measures.json#MC68HC908AP64-001) I/O with on-chip
+    Notes: 8-bit MCU, 8 KB [fonte](measures.json#F14-001) flash, 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (p. 86), 5 V [fonte](measures.json#MC68HC908AP64-001) I/O with on-chip
     regulator and 100 nF [fonte](measures.json#MC68HC908AP64-003) bypass. Used on the Motherboard and Arms/Head
     controllers; monitors battery voltage on both rails.
 

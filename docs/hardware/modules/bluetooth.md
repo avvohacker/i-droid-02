@@ -6,7 +6,7 @@ title: Bluetooth Module
 # Bluetooth Module
 
 
-Measures on this page: 22 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 23 with source (fonte), 1 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -33,7 +33,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
-- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels [fonte](../../measures.json#F40-002) of 1 MHz senza fonte, 1-3 Mbps [fonte](../../measures.json#F40-004) throughput, 1-100 m [fonte](../../measures.json#F40-003) range.
+- Radio parameters (fascicolo 40, p. 16, single source): 2.400-2.485 GHz (the fascicolo prints MHz), 79 channels [fonte](../../measures.json#F40-002) of 1 MHz [fonte](../../measures.json#LMX9830-008), 1-3 Mbps [fonte](../../measures.json#F40-004) throughput, 1-100 m [fonte](../../measures.json#F40-003) range.
 
 ## Imported values (datasheet sources)
 

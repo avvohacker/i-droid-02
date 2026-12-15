@@ -6,7 +6,7 @@ title: Hardware
 # Hardware
 
 
-Measures on this page: 12 with source (fonte), 3 without source (senza fonte).
+Measures on this page: 14 with source (fonte), 1 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -16,8 +16,8 @@ Sources: RoboTech lecture slides [2][3][4] and RoboTech presentation [1].
 
 I-Droid 01 uses distributed control across 9 microcontrollers [2] p.11:
 
-- Head / Sound Follower: Freescale MC68HC908AP8 (20 MHz senza fonte, 8 KB [fonte](../measures.json#F14-001)) [2] p.12.
-- Motherboard: Freescale MC68HC908AP8 (20 MHz senza fonte, 8 KB [fonte](../measures.json#F14-001)) [2] p.12.
+- Head / Sound Follower: Freescale MC68HC908AP8 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), 8 KB [fonte](../measures.json#F14-001)) [2] p.12.
+- Motherboard: Freescale MC68HC908AP8 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), 8 KB [fonte](../measures.json#F14-001)) [2] p.12.
 - Voice: Sensory RSC-4128, 1 MB [fonte](../measures.json#F14-005) Flash, simultaneous read/write [2] p.11.
 - Bluetooth: National LMX9830A [2] p.11.
 - Brain and Vision: Freescale MC9328MXL, ARM9, 150 MHz [fonte](../measures.json#F14-006), 16 MB [fonte](../measures.json#F14-007) Flash, 16 MB [fonte](../measures.json#F14-007) SDRAM; operating system Embedded Linux 2.4 with C compiler (Tiny C) on board [2] p.11.

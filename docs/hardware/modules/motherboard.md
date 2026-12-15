@@ -6,7 +6,7 @@ title: Motherboard
 # Motherboard
 
 
-Measures on this page: 22 with source (fonte), 3 without source (senza fonte).
+Measures on this page: 25 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -26,7 +26,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Electrical characteristics for a substitute (datasheet, level L2)
 
-Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP family, Rev. 3) that a restorer needs to check a substitute microcontroller. The 20 MHz senza fonte clock is a slide value (senza fonte) and is not in the register.
+Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP family, Rev. 3) that a restorer needs to check a substitute microcontroller. The 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock is a slide value (senza fonte) and is not in the register.
 
 | Parameter | Value | Register entry | Page in held document |
 |---|---|---|---|
@@ -47,13 +47,13 @@ Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP fa
 
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
-- Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage on both rails, drives the alphanumeric display and the three-button keypad (function stated in fascicolo 14, p. 12, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O, on-chip regulator with 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller.
+- Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86); monitors battery voltage on both rails, drives the alphanumeric display and the three-button keypad (function stated in fascicolo 14, p. 12, level L1). Datasheet: public, NXP MC68HC908AP family Rev. 4 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf; official product page http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived), HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O, on-chip regulator with 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass. Status: legacy 8-bit MCU. Functional substitute criterion: as for the Arms controller.
 - Xiamen Ocular GDM1602H 16x2 character LCD module. Function: alphanumeric display on the robot body (fascicolo 14, p. 12, level L1; part number from level L2). Public datasheet found: Xiamen Ocular GDM1602H, 16x2 character LCD module, 1 page (mirror: http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf; manufacturer index http://www.xmocular.com/datasheet.aspx?page=5, HTTP 200 on 2026-12-07). Status: unknown; treat as a generic 16x2 module. Functional substitute criterion: 16x2 character LCD with an HD44780-compatible interface and matching pinout and supply voltage; verify before replacement.
 
 ## Imported values (datasheet sources)
 
 - MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O; on-chip regulator 2.5 V [fonte](../../measures.json#MC68HC908AP64-002) (p. 27); 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass.
-- MC68HC908AP64 datasheet (Rev. 3): operating voltage 2.7 to 5.5 V [fonte](../../measures.json#MC68HC908AP64-005); run current 10 mA [fonte](../../measures.json#MC68HC908AP64-006) typical and 20 mA [fonte](../../measures.json#MC68HC908AP64-007) max at 8 MHz senza fonte; wait current 2.5 mA [fonte](../../measures.json#MC68HC908AP64-008) typical and 10 mA [fonte](../../measures.json#MC68HC908AP64-006) max; operating temperature -40 to +85 C [fonte](../../measures.json#LMX9830-005); 42-pin SDIP package.
+- MC68HC908AP64 datasheet (Rev. 3): operating voltage 2.7 to 5.5 V [fonte](../../measures.json#MC68HC908AP64-005); run current 10 mA [fonte](../../measures.json#MC68HC908AP64-006) typical and 20 mA [fonte](../../measures.json#MC68HC908AP64-007) max at 8 MHz [fonte](../../measures.json#MC68HC908AP64-011); wait current 2.5 mA [fonte](../../measures.json#MC68HC908AP64-008) typical and 10 mA [fonte](../../measures.json#MC68HC908AP64-006) max; operating temperature -40 to +85 C [fonte](../../measures.json#LMX9830-005); 42-pin SDIP package.
 - GDM1602H (scheda GDM1602H, p. 1): supply 4.7-5.5 V [fonte](../../measures.json#GDM1602H-001) (5 V [fonte](../../measures.json#MC68HC908AP64-001) version) or 2.7-5.3 V [fonte](../../measures.json#GDM1602H-006) (3.3 V [fonte](../../measures.json#LMX9830-002) version); supply current 1.5-4 mA [fonte](../../measures.json#GDM1602H-002); module 65.5 x 36.7 mm [fonte](../../measures.json#GDM1602H-003); viewing area 54.0 x 14.4 mm [fonte](../../measures.json#GDM1602H-004); character 2.55 x 4.99 mm [fonte](../../measures.json#GDM1602H-005).
 
 ## Mounting location
