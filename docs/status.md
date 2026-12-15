@@ -15,7 +15,7 @@ Last updated: 2026-12-15.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies).
 - Measurements with a numeric value, unit and page: 203.
-- Measures with source (fonte): 520; without source (senza fonte): 95.
+- Measures with source (fonte): 518; without source (senza fonte): 94.
 - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).
 
 ## Done
