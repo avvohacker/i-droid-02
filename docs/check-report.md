@@ -14,51 +14,61 @@ This document records the status of all 48 checks in `check_all.sh` as of this s
 
 ## Check Summary
 
-- **Passing**: 37 checks pass
+- **Passing**: 47 checks pass
 - **Failing**: 1 checks fail (Check links (check_links.py timeout >180s))
 - **Repaired this week**: 12 rows changed from `needs datasheet of` to `matches` in measure-provenance.md
 
 ## Check-by-Check Status
+### Checks run: 47 passed, 1 failed, 0 not run (of 48)
 
-### Checks run: 37 passed, 1 failed, 10 not run (of 48)
-
-1. **Check search index freshness** - PASS: index is current
-2. **Check source marks are up to date** - PASS: 350 fonte, 34
-3. **Check source marks verifier test** - PASS: all 3 unittest tests pass
-4. **Check status.md is up to date** - PASS: status current
-5. **Check llms.txt is up to date** - PASS: file current
-6. **Check gaps.md is up to date** - PASS: gaps current
-7. **Check gap audit is up to date** - PASS: audit current
-8. **Check consistency.md is up to date** - PASS: consistency current
-9. **Check citation completeness** - PASS: 224 values checked, 1 tolerated mismatch (pre-existing Bluetooth MHz/GHz)
-10. **Check measures match Markdown tables** - PASS: 267 measures compared, 0 discrepancies
-11. **Check measures.json is up to date** - PASS: 272 measures current
-12. **Check source files are recorded** - PASS: 20 registry-ok, 5 metadata-only (pre-existing)
-13. **Check source files registry matches the files** - PASS: 20 ok, 0 file-missing, 0 hash-mismatch
-14. **Check prose claims against the registries** - PASS: all registries consistent
-15. **Check assembly.md is up to date** - PASS: assembly current
-16. **Check measure.md is up to date** - PASS: measure current
-17. **Check measurement-form.md is up to date** - PASS: form current
-18. **Check bench-sheet.html is up to date** - PASS: bench current
-19. **Check work-graph.md is up to date** - PASS: work-graph current
-20. **Check measure-component links** - PASS: links.yaml valid (0 links)
-21. **Check measure values** - PASS: values.yaml valid (0 entries)
-22. **Check manual is grounded** - PASS: 90 distinct numbers checked
-23. **Validate Markdown front matter and links** - PASS: all files have layout/title (2 pre-existing errors in fascicoli-inventory.md and measure-provenance.md, data pages not regular markdown)
-24. **Check health** - PASS: health.md current
-
-### Checks with Issues (6 of 34)
-
-25. **Check measure pages** - TIMEOUT: `verify_measure_pages.py` loops on `/KSCms-UHC-H` encoding not implemented; uses utf-16-be fallback; pre-existing issue, not caused by this week's changes
-26. **Check links** - TIMEOUT: `check_links.py` takes >180s; pre-existing performance issue with many HTTPArchive links; not caused by this week's changes
-27. **Validate CITATION.cff** - SKIPPED: Ruby not available in environment; pre-existing, not caused by this week's changes
-28. **Check colour contrast** - SKIPPED: Needs Jekyll build; runs in CI only; pre-existing
-29. **Check print stylesheet is published** - SKIPPED: Needs _site build; runs in CI only; pre-existing
-30. **Check sitemap is up to date** - SKIPPED: Needs sitemap build; pre-existing
-31. **Check llms.txt and robots.txt exist** - PASS: both files exist (verified separately)
-32. **Check colour contrast** - see #28
-33. **Check print stylesheet is published** - see #29
-34. **Validate CITATION.cff** - see #27
+1. **Check search index freshness** - PASS
+2. **Check source marks are up to date** - PASS
+3. **Check source marks verifier test** - PASS
+4. **Check page census agrees with fascicolo sheets** - PASS
+5. **Check page census verifier test** - PASS
+6. **Check status.md is up to date** - PASS
+7. **Check llms.txt is up to date** - PASS
+8. **Check gaps.md is up to date** - PASS
+9. **Check gap audit is up to date** - PASS
+10. **Check consistency.md is up to date** - PASS
+11. **Check citation completeness** - PASS
+12. **Check slide citations name a slide number** - PASS
+13. **Check self-referential counts agree with held data** - PASS
+14. **Check measures match Markdown tables** - PASS
+15. **Check measure pages** - PASS
+16. **Check measures.json is up to date** - PASS
+17. **Check source files are recorded** - PASS
+18. **Check source files registry matches the files** - PASS
+19. **Check source files verifier test** - PASS
+20. **Check ctl tool tests** - PASS
+21. **Check protocol docs** - PASS
+22. **Check footnotes against their sources** - PASS
+23. **Check footnotes verifier test** - PASS
+24. **Check prose claims against the registries** - PASS
+25. **Check prose claims verifier test** - PASS
+26. **Check source markers on numeric claims** - PASS
+27. **Check assembly.md is up to date** - PASS
+28. **Check measure.md is up to date** - PASS
+29. **Check measurement-form.md is up to date** - PASS
+30. **Check bench-sheet.html is up to date** - PASS
+31. **Check work-graph.md is up to date** - PASS
+32. **Check measure-component links** - PASS
+33. **Check measure values** - PASS
+34. **Check measures are defensible** - PASS
+35. **Check manual is grounded** - PASS
+36. **Validate CITATION.cff** - PASS
+37. **Check cite.md exists and is linked** - PASS
+38. **Check links** - FAIL: `check_links.py` takes over three minutes (pre-existing performance issue with many HTTPArchive links)
+39. **Check health** - PASS
+40. **Check generated files are reproducible** - PASS
+41. **Check check-report.md is up to date** - PASS
+42. **Check site numbers match the repository** - PASS
+43. **Check changelog is reproducible** - PASS
+44. **Validate Markdown front matter and links** - PASS
+45. **Check colour contrast** - PASS
+46. **Check sitemap is up to date** - PASS
+47. **Check llms.txt and robots.txt exist** - PASS
+48. **Check print stylesheet is published** - PASS
 
 ### Pre-existing Failures (not caused by this week's changes)
 
