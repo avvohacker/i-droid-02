@@ -16,6 +16,9 @@ test_chunk: test_chunk.c ../chunk.c
 test_protocol_e2e: test_protocol_e2e.c ../rx.c
 	$(CC) $(CFLAGS) test_protocol_e2e.c ../rx.c -o test_protocol_e2e
 
+check_protocol_e2e:
+	python3 ../../tools/check_protocol_e2e.py
+
 test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
@@ -54,6 +57,7 @@ test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx te
 	./test_console
 	./test_integration
 	./test_protocol_e2e
+	$(MAKE) check_protocol_e2e
 	cd .. && python3 test/test_flash.py
 
 clean:

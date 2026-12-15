@@ -251,6 +251,9 @@ jobs:
       - name: Check firmware size budget
         run: python3 tools/check_size.py --check
 
+      - name: Check protocol end-to-end coverage
+        run: python3 tools/check_protocol_e2e.py
+
       - name: Check simulator builds
         run: |
           cd firmware/tools && gcc -DTEST_BUILD -I.. sim.c ../rx.c ../commands.c -o /tmp/sim && printf '13 41 01\n' | /tmp/sim
