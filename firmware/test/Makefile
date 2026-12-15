@@ -22,6 +22,9 @@ check_protocol_e2e:
 check_sim_output:
 	python3 ../../tools/check_sim_output.py
 
+check_trial_cuts:
+	python3 ../../tools/check_trial_cuts.py
+
 test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
