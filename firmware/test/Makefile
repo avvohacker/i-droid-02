@@ -19,6 +19,9 @@ test_protocol_e2e: test_protocol_e2e.c ../rx.c
 check_protocol_e2e:
 	python3 ../../tools/check_protocol_e2e.py
 
+check_sim_output:
+	python3 ../../tools/check_sim_output.py
+
 test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
@@ -43,7 +46,7 @@ test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c 
 test_integration: test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c
 	$(CC) $(CFLAGS) test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c -o test_integration
 
-test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration test_protocol_e2e
+test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration test_protocol_e2e check_sim_output
 	./test_dividers
 	./test_timing
 	./test_commands
@@ -58,6 +61,7 @@ test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx te
 	./test_integration
 	./test_protocol_e2e
 	$(MAKE) check_protocol_e2e
+	$(MAKE) check_sim_output
 	cd .. && python3 test/test_flash.py
 
 clean:

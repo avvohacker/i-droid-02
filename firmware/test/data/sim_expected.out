@@ -1,0 +1,24 @@
+addr=2 reg=1 value=1 action=forward slow raw=13 41 01
+addr=2 reg=9 value=4 action=base raise (stand up) raw=13 49 04
+addr=2 reg=9 value=8 action=base lower (sit down) raw=13 49 08
+addr=1 reg=4 value=1 action=head pan left (value 1) raw=13 24 01
+addr=1 reg=3 value=1 action=head pan right (value 1) raw=13 23 01
+addr=1 reg=1 value=1 action=head tilt up (value 1) raw=13 21 01
+addr=1 reg=2 value=1 action=head tilt down (value 1) raw=13 22 01
+addr=4 reg=1 value=1 action=left arm command 1 raw=13 81 01
+addr=0 reg=0 value=0 action=write register raw=01
+addr=0 reg=0 value=0 action=write register raw=02
+addr=2 reg=1 value=19 action=forward value 19 raw=13 41 13
+addr=0 reg=0 value=0 action=write register raw=01
+addr=0 reg=0 value=0 action=write register raw=02
+addr=7 reg=31 value=0 action=write register raw=13 FF 01
+addr=0 reg=0 value=0 action=write register raw=01
+addr=0 reg=1 value=2 action=write register raw=13 01 02
+addr=1 reg=4 value=2 action=head pan left (value 2) raw=13 24 02
+addr=4 reg=25 value=1 action=arm command 1 raw=13 99 01
+addr=0 reg=0 value=0 action=write register raw=01
+--- register state ---
+base FWD_REG(1)=19 BASE_REG(9)=8
+head reg1=1 reg2=1 reg3=1 reg4=2
+arms left=1 right=0
+frames processed: 19
