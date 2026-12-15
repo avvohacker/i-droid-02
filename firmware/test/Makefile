@@ -13,6 +13,9 @@ test_commands: test_commands.c ../commands.c ../chunk.c
 test_chunk: test_chunk.c ../chunk.c
 	$(CC) $(CFLAGS) test_chunk.c ../chunk.c -o test_chunk
 
+test_protocol_e2e: test_protocol_e2e.c ../rx.c
+	$(CC) $(CFLAGS) test_protocol_e2e.c ../rx.c -o test_protocol_e2e
+
 test_sniffer: test_sniffer.c ../sniffer.c ../chunk.c
 	$(CC) $(CFLAGS) test_sniffer.c ../sniffer.c ../chunk.c -o test_sniffer
 
@@ -37,7 +40,7 @@ test_console: test_console.c ../console.c ../flash.c ../scheduler.c ../timing.c 
 test_integration: test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c
 	$(CC) $(CFLAGS) test_integration.c ../console.c ../commands.c ../rx.c ../sci.c ../flash.c ../sniffer.c -o test_integration
 
-test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
+test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration test_protocol_e2e
 	./test_dividers
 	./test_timing
 	./test_commands
@@ -50,9 +53,10 @@ test: test_dividers test_timing test_commands test_chunk test_sniffer test_rx te
 	./test_boot
 	./test_console
 	./test_integration
+	./test_protocol_e2e
 	cd .. && python3 test/test_flash.py
 
 clean:
-	rm -f test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration
+	rm -f test_dividers test_timing test_commands test_chunk test_sniffer test_rx test_roundtrip test_flash_hw test_scheduler test_boot test_console test_integration test_protocol_e2e
 
 .PHONY: test clean
