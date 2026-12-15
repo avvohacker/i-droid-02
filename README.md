@@ -25,7 +25,12 @@ Work in progress. The first milestone is a verified source bibliography and a ha
 
 These steps build the site and run the checks on a clean machine.
 
-1. Clone the repository and enter it.
+1. Clone the repository with full history and enter it:
+   ```sh
+   git clone https://github.com/avvohacker/i-droid-02.git
+   cd i-droid-02
+   ```
+   A full clone is required: the changelog reproducibility check needs the complete commit history.
 
 2. Install system tools:
    - `make` and `gcc` (build-essential on Debian/Ubuntu).
