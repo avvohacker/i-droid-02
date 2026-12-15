@@ -14,12 +14,12 @@ This document records the status of all 48 checks in `check_all.sh` as of this s
 
 ## Check Summary
 
-- **Passing**: 47 checks pass
-- **Failing**: 1 checks fail (Check links (check_links.py timeout >180s))
+- **Passing**: 48 checks pass
+- **Failing**: 0 checks fail (none)
 - **Repaired this week**: 12 rows changed from `needs datasheet of` to `matches` in measure-provenance.md
 
 ## Check-by-Check Status
-### Checks run: 47 passed, 1 failed, 0 not run (of 48)
+### Checks run: 48 passed, 0 failed, 0 not run (of 48)
 
 1. **Check search index freshness** - PASS
 2. **Check source marks are up to date** - PASS
@@ -58,7 +58,7 @@ This document records the status of all 48 checks in `check_all.sh` as of this s
 35. **Check manual is grounded** - PASS
 36. **Validate CITATION.cff** - PASS
 37. **Check cite.md exists and is linked** - PASS
-38. **Check links** - FAIL: `check_links.py` takes over three minutes (pre-existing performance issue with many HTTPArchive links)
+38. **Check links** - PASS
 39. **Check health** - PASS
 40. **Check generated files are reproducible** - PASS
 41. **Check check-report.md is up to date** - PASS

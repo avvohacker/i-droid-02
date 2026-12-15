@@ -229,65 +229,65 @@ A reader can audit every exclusion here.
 ## docs/research/consistency.md
 
 - line 78: `200` — HTTP status code
-- line 232: `303` — HTTP status code
-- line 233: `314` — HTTP status code
-- line 234: `Rev. 1.9` — version number
-- line 234: `404` — HTTP status code
-- line 234: `317` — HTTP status code
-- line 234: `20170807105027` — hash fragment
-- line 325: `Rev. 1.9` — version number
-- line 325: `404` — HTTP status code
-- line 325: `20170807105027` — hash fragment
-- line 326: `Rev. 1.9` — version number
-- line 326: `404` — HTTP status code
-- line 326: `20170807105027` — hash fragment
-- line 337: `Rev. 1.9` — version number
-- line 337: `404` — HTTP status code
-- line 337: `20170807105027` — hash fragment
-- line 338: `Rev. 1.9` — version number
-- line 338: `404` — HTTP status code
-- line 338: `20170807105027` — hash fragment
+- line 230: `303` — HTTP status code
+- line 231: `314` — HTTP status code
+- line 232: `Rev. 1.9` — version number
+- line 232: `404` — HTTP status code
+- line 232: `317` — HTTP status code
+- line 232: `20170807105027` — hash fragment
+- line 323: `Rev. 1.9` — version number
+- line 323: `404` — HTTP status code
+- line 323: `20170807105027` — hash fragment
+- line 324: `Rev. 1.9` — version number
+- line 324: `404` — HTTP status code
+- line 324: `20170807105027` — hash fragment
+- line 335: `Rev. 1.9` — version number
+- line 335: `404` — HTTP status code
+- line 335: `20170807105027` — hash fragment
+- line 336: `Rev. 1.9` — version number
+- line 336: `404` — HTTP status code
+- line 336: `20170807105027` — hash fragment
+- line 362: `a0b8464` — hash fragment
+- line 363: `a0b8464` — hash fragment
 - line 364: `a0b8464` — hash fragment
 - line 365: `a0b8464` — hash fragment
 - line 366: `a0b8464` — hash fragment
 - line 367: `a0b8464` — hash fragment
-- line 368: `a0b8464` — hash fragment
-- line 369: `a0b8464` — hash fragment
+- line 390: `200` — HTTP status code
+- line 391: `200` — HTTP status code
 - line 392: `200` — HTTP status code
 - line 393: `200` — HTTP status code
 - line 394: `200` — HTTP status code
-- line 395: `200` — HTTP status code
+- line 395: `404` — HTTP status code
 - line 396: `200` — HTTP status code
-- line 397: `404` — HTTP status code
+- line 397: `200` — HTTP status code
 - line 398: `200` — HTTP status code
 - line 399: `200` — HTTP status code
 - line 400: `200` — HTTP status code
-- line 401: `200` — HTTP status code
-- line 402: `200` — HTTP status code
-- line 443: `065bb4a5bf8c` — hash fragment
-- line 457: `Rev. 8` — version number
-- line 490: `bcca518` — hash fragment
+- line 441: `065bb4a5bf8c` — hash fragment
+- line 455: `Rev. 8` — version number
+- line 488: `bcca518` — hash fragment
+- line 489: `a82d85e` — hash fragment
+- line 490: `a82d85e` — hash fragment
 - line 491: `a82d85e` — hash fragment
 - line 492: `a82d85e` — hash fragment
 - line 493: `a82d85e` — hash fragment
 - line 494: `a82d85e` — hash fragment
 - line 495: `a82d85e` — hash fragment
 - line 496: `a82d85e` — hash fragment
-- line 497: `a82d85e` — hash fragment
-- line 498: `a82d85e` — hash fragment
-- line 625: `Rev. 1.9` — version number
-- line 625: `404` — HTTP status code
-- line 625: `20170807105027` — hash fragment
+- line 623: `Rev. 1.9` — version number
+- line 623: `404` — HTTP status code
+- line 623: `20170807105027` — hash fragment
+- line 624: `Rev. 1.9` — version number
+- line 624: `404` — HTTP status code
+- line 624: `20170807105027` — hash fragment
 - line 626: `Rev. 1.9` — version number
 - line 626: `404` — HTTP status code
 - line 626: `20170807105027` — hash fragment
-- line 628: `Rev. 1.9` — version number
-- line 628: `404` — HTTP status code
-- line 628: `20170807105027` — hash fragment
-- line 629: `303` — HTTP status code
-- line 631: `Rev. 1.9` — version number
-- line 631: `404` — HTTP status code
-- line 631: `20170807105027` — hash fragment
+- line 627: `303` — HTTP status code
+- line 629: `Rev. 1.9` — version number
+- line 629: `404` — HTTP status code
+- line 629: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 

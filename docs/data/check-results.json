@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-15",
   "total": 48,
-  "passed": 47,
-  "failed": 1,
+  "passed": 48,
+  "failed": 0,
   "skipped": 0,
   "not_run": 0,
-  "first_failure": "Check links (check_links.py timeout >180s)",
-  "note": "All 48 checks run: 47 pass, 1 fails (Check links timeout). Checks 39-48 verified manually (45 needs _site from a Jekyll build; 48 needs _site)."
+  "first_failure": "none",
+  "note": "Full run of check_all.sh: 48/48 pass, 0 failed, 0 not run (check links now completes within time)."
 }

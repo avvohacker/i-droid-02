@@ -58,7 +58,7 @@ This document records the status of all {{CHECK_COUNT}} checks in `check_all.sh`
 35. **Check manual is grounded** - PASS
 36. **Validate CITATION.cff** - PASS
 37. **Check cite.md exists and is linked** - PASS
-38. **Check links** - FAIL: `check_links.py` takes over three minutes (pre-existing performance issue with many HTTPArchive links)
+38. **Check links** - PASS
 39. **Check health** - PASS
 40. **Check generated files are reproducible** - PASS
 41. **Check check-report.md is up to date** - PASS
