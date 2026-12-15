@@ -18,11 +18,12 @@ Citation rules are in [cite.html](cite.html); this page does not repeat them.
 ## Documents, in order
 
 1. [Measurement protocol](measure.html) — what each open measurement asks for, where to touch, and what to expect. Open it to know what a measurement is.
-2. [Bench sheet](bench-sheet.html) — printable sheet for recording values at the bench. Open it when you are ready to write results down.
-3. [Bench plan](bench-plan.html) — order of work, grouped by preparation, so two measurements sharing a disassembly are done in one sitting. Open it before you pick up a tool.
-4. [Measurement form](measurement-form.html) — printable form with the YAML blocks to paste into `measurements/values.yaml`. Open it to copy results back into the corpus.
-5. [Work graph](work-graph.html) — which measurement closes which gap. Open it to see what a result unlocks.
-6. [Manual](manual.html) — technical manual for the i-Droid 01. Open it for module details, power, and troubleshooting.
+2. [Commissioning procedure](commissioning.html) — first power-on measurements for the board: clock, serial baud, supply under load, crystal, first ping reply. Open it before the first power-on.
+3. [Bench sheet](bench-sheet.html) — printable sheet for recording values at the bench. Open it when you are ready to write results down.
+4. [Bench plan](bench-plan.html) — order of work, grouped by preparation, so two measurements sharing a disassembly are done in one sitting. Open it before you pick up a tool.
+5. [Measurement form](measurement-form.html) — printable form with the YAML blocks to paste into `measurements/values.yaml`. Open it to copy results back into the corpus.
+6. [Work graph](work-graph.html) — which measurement closes which gap. Open it to see what a result unlocks.
+7. [Manual](manual.html) — technical manual for the i-Droid 01. Open it for module details, power, and troubleshooting.
 
 ## Typical path
 

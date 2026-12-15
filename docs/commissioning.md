@@ -5,6 +5,11 @@ title: Commissioning procedure
 
 # Commissioning procedure: first power-on of the board
 
+
+Measures on this page: 4 with source (fonte), 9 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
 This page is for the person who has the board on the bench. The firmware in
 this repository has never run on hardware: every frequency, baud rate and
 timing value in it is assumed, not measured (see
@@ -23,7 +28,7 @@ document. The measurements only read the board.
 
 ## M-C1 - Crystal or resonator present on OSC1/OSC2
 
-- Instrument: visual inspection of the board; oscilloscope (10 MHz bandwidth
+- Instrument: visual inspection of the board; oscilloscope (10 MHz senza fonte bandwidth
   or better) for confirmation.
 - Points: the two pins of the MC68HC908AP8 marked OSC1 and OSC2, and the
   component between them.
@@ -47,22 +52,22 @@ document. The measurements only read the board.
   confirms the crystal is oscillating; without it, a dead crystal looks the
   same as a working one. Cheaper alternative: power the board and measure
   the heartbeat period on PTA0 with a multimeter in frequency mode or a
-  phone oscilloscope app; a stable ~1 Hz blink suggests a running crystal
+  phone oscilloscope app; a stable ~1 Hz senza fonte blink suggests a running crystal
   clock, an absent or erratic blink suggests the clock is not running.
 
 ## M-C2 - Processor bus clock (fBUS)
 
 - Instrument: frequency counter (or oscilloscope with frequency measurement)
-  with at least 1 MHz resolution. A logic analyser with frequency readout
+  with at least 1 MHz senza fonte resolution. A logic analyser with frequency readout
   also works.
 - Points: if the board exposes fBUS on a pin, measure that pin. Otherwise
   measure the crystal on OSC1/OSC2 and divide by 4 (the MC68HC908AP8 divides
   the oscillator by 4 to obtain fBUS, per datasheet p. 19). If no crystal
   is fitted, measure OSC1 directly while an external clock is applied.
 - Expected value: not documented. The repository assumes 8,000,000 Hz. The
-  datasheet maximum for fBUS is 8 MHz, so any value above 8,000,000 Hz is
+  datasheet maximum for fBUS is 8 MHz senza fonte, so any value above 8,000,000 Hz is
   impossible and means the measurement or the divisor is wrong.
-- Tolerance: record the value to the nearest 1 kHz. Repeat the measurement
+- Tolerance: record the value to the nearest 1 kHz senza fonte. Repeat the measurement
   three times and take the median.
 - If it equals 8,000,000 Hz (within 1%): all 9 assumed timing numbers in
   section 4.2 hold as written, and the firmware can be flashed as-is.
@@ -72,7 +77,7 @@ document. The measurements only read the board.
 - Repository statement affected: `docs/research/firmware-status.md` section
   4.2, all 9 "Assumed" rows, and `firmware/sci.h` (`SCI_BUS_CLOCK_HZ`).
 - Assumed numbers that would change: every row in the section 4.2 table
-  (9600 baud target, 100 kHz I2C target, ADC clock, 1 Hz heartbeat, 1 ms
+  (9600 baud target, 100 kHz senza fonte I2C target, ADC clock, 1 Hz senza fonte heartbeat, 1 ms senza fonte
   scheduler tick, and the three test_dividers expected values).
 - Equipment note: a frequency counter is not common. Cheaper alternative:
   measure the SCI baud rate on the TX pin (M-C3) and work backwards:
@@ -112,13 +117,13 @@ document. The measurements only read the board.
 
 - Instrument: multimeter in DC voltage mode (or oscilloscope DC-coupled).
 - Points: VDD and VSS of the MC68HC908AP8, or the three pouch pins
-  documented in fascicolo 23 (ground, about 4.5 V, about 7.5 V).
+  documented in fascicolo 23 (ground, about 4.5 V [fonte](measures.json#F23-002), about 7.5 V [fonte](measures.json#F23-003)).
 - Expected value: not documented for the logic supply. The battery group
-  delivers about 4.5 V (three cells) or about 7.5 V (five cells). The
+  delivers about 4.5 V [fonte](measures.json#F23-002) (three cells) or about 7.5 V [fonte](measures.json#F23-003) (five cells). The
   regulator output, if any, is not stated in the repository.
 - Procedure: measure at rest (robot idle), then with one motor commanded to
   move (M-C5). Record both values and the difference.
-- Tolerance: record to 0.01 V.
+- Tolerance: record to 0.01 V senza fonte.
 - If the loaded voltage stays within 5% of the rest value: the supply is
   stiff enough and brownout resets during motor moves are unlikely.
 - If it drops more than 5%: the regulator or battery is undersized for

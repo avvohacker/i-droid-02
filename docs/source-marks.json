@@ -1,5 +1,5 @@
 {
-  "fonte": 476,
+  "fonte": 480,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -16,6 +16,10 @@
     "docs/check-report.md": {
       "fonte": 2,
       "senza fonte": 0
+    },
+    "docs/commissioning.md": {
+      "fonte": 4,
+      "senza fonte": 9
     },
     "docs/field-card.md": {
       "fonte": 15,
@@ -206,6 +210,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 51,
-  "senza fonte": 125
+  "pages_touched": 52,
+  "senza fonte": 134
 }
