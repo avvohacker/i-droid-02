@@ -105,6 +105,7 @@ GENERATED = {
     "docs/assembly/tests.md",
     "docs/bench-sheet.html",
     "docs/changelog.md",
+    "docs/check-report.md",
     "docs/coverage.md",
     "docs/data/search-index.json",
     "docs/gap-audit.md",
