@@ -139,5 +139,3 @@ Combined saving 1511 bytes brings the console build to 7307 bytes, which is
 821 bytes under the 8128-byte threshold. No threshold in
 `firmware/size-limits.yml` was changed, and no cut was applied to `main`.
 
-
-<!-- flash breakdown test -->
