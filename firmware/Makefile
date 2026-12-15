@@ -33,4 +33,10 @@ sniffer:
 console:
 	$(MAKE) CONSOLE=1
 
-.PHONY: all clean sniffer
+.PHONY: all clean sniffer console flash-breakdown check-flash-breakdown
+
+flash-breakdown:
+	python3 ../tools/check_flash_breakdown.py
+
+check-flash-breakdown:
+	python3 ../tools/check_flash_breakdown.py --check
