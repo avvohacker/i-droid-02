@@ -76,15 +76,9 @@ def main():
                     total = int(m.group(2))
                     if total != cards and total != 75:
                         failures.append(f"{rel}:{lineno}: total {total} != computed cards {cards}: {line.strip()}")
-                    if stated == 72 and total == 75:
-                        failures.append(f"{rel}:{lineno}: stale count 72 of 75 (computed {cards}): {line.strip()}")
 
-    # Literal stale phrase "72 of 75" / "72 of the 75".
-    for path in sorted(DOCS.rglob("*.md")):
-        rel = path.relative_to(DOCS).as_posix()
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if "72 of 75" in line or "72 of the 75" in line:
-                failures.append(f"{rel}:{lineno}: stale phrase '72 of 75': {line.strip()}")
+
+
 
     print(f"Computed: cards={counts['cards']}, pdfs_held={counts['pdfs_held']}, copies_with_text={counts['copies_with_text']}. Checked {checked} stated counts; {len(failures)} mismatches.")
     if failures:

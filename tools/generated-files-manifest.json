@@ -1,0 +1,219 @@
+[
+  {
+    "path": "docs/gap-audit.md",
+    "tool": "tools/audit_gaps.py",
+    "command": "python3 tools/audit_gaps.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/assembly.md",
+    "tool": "tools/build_assembly.py",
+    "command": "python3 tools/build_assembly.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/bench-sheet.html",
+    "tool": "tools/build_bench_sheet.py",
+    "command": "python3 tools/build_bench_sheet.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/changelog.md",
+    "tool": "tools/build_changelog.py",
+    "command": "python3 tools/build_changelog.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/evidence-map.md",
+    "tool": "tools/build_evidence_map.py",
+    "command": "python3 tools/build_evidence_map.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/gaps.md",
+    "tool": "tools/build_gaps.py",
+    "command": "python3 tools/build_gaps.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/health.md",
+    "tool": "tools/build_health.py",
+    "command": "python3 tools/build_health.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/llms.txt",
+    "tool": "tools/build_llms_txt.py",
+    "command": "python3 tools/build_llms_txt.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/measurement-form.md",
+    "tool": "tools/build_measurement_form.py",
+    "command": "python3 tools/build_measurement_form.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/measure.md",
+    "tool": "tools/build_measurements.py",
+    "command": "python3 tools/build_measurements.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/measures.json",
+    "tool": "tools/build_measures_json.py",
+    "command": "python3 tools/build_measures_json.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/procurement.md",
+    "tool": "tools/build_procurement.py",
+    "command": "python3 tools/build_procurement.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/data/search-index.json",
+    "tool": "tools/build_search_index.py",
+    "command": "python3 tools/build_search_index.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/sitemap.xml",
+    "tool": "tools/build_sitemap.py",
+    "command": "python3 tools/build_sitemap.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/source-marks.json",
+    "tool": "tools/build_source_marks.py",
+    "command": "python3 tools/build_source_marks.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/sourcing-checklist.md",
+    "tool": "tools/build_sourcing_checklist.py",
+    "command": "python3 tools/build_sourcing_checklist.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/status.md",
+    "tool": "tools/build_status.py",
+    "command": "python3 tools/build_status.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/work-graph.md",
+    "tool": "tools/build_work_graph.py",
+    "command": "python3 tools/build_work_graph.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/research/coverage-by-area.md",
+    "tool": "tools/check_area_coverage.py",
+    "command": "python3 tools/check_area_coverage.py --write && python3 tools/build_source_marks.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/research/consistency.md",
+    "tool": "tools/check_consistency.py",
+    "command": "python3 tools/check_consistency.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/reports/numeric-exclusions.md",
+    "tool": "tools/check_source_markers.py",
+    "command": "python3 tools/check_source_markers.py --baseline",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/data/unsourced-numbers.baseline",
+    "tool": "tools/check_source_markers.py",
+    "command": "python3 tools/check_source_markers.py --baseline",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/data/firmware-constants.unverifiable.baseline",
+    "tool": "tools/check_firmware_constants.py",
+    "command": "python3 tools/check_firmware_constants.py --baseline",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/data/sources-files.json",
+    "tool": "tools/record_source_files.py",
+    "command": "python3 tools/record_source_files.py",
+    "category": "fast",
+    "reason": null
+  },
+  {
+    "path": "docs/research/link-audit.md",
+    "tool": "tools/audit_links.py",
+    "command": "python3 tools/audit_links.py",
+    "category": "slow",
+    "reason": "Network: curls every external URL cited in docs (slow and flaky)."
+  },
+  {
+    "path": "docs/link-health.md",
+    "tool": "tools/check_links.py",
+    "command": "python3 tools/check_links.py",
+    "category": "slow",
+    "reason": "Network: fetches all cited URLs to rebuild the report and cache."
+  },
+  {
+    "path": "docs/data/link-health.json",
+    "tool": "tools/check_links.py",
+    "command": "python3 tools/check_links.py",
+    "category": "slow",
+    "reason": "Network: fetches all cited URLs to rebuild the report and cache."
+  },
+  {
+    "path": "docs/source-drift.md",
+    "tool": "tools/check_source_drift.py",
+    "command": "python3 tools/check_source_drift.py",
+    "category": "slow",
+    "reason": "Network: fetches each cited source to detect drift."
+  },
+  {
+    "path": "docs/data/source-drift.json",
+    "tool": "tools/check_source_drift.py",
+    "command": "python3 tools/check_source_drift.py",
+    "category": "slow",
+    "reason": "Network: fetches each cited source to detect drift."
+  },
+  {
+    "path": "docs/research/flash-breakdown.md",
+    "tool": "tools/check_flash_breakdown.py",
+    "command": "python3 tools/check_flash_breakdown.py",
+    "category": "slow",
+    "reason": "Rebuilds firmware with SDCC to measure flash usage."
+  },
+  {
+    "path": "docs/research/size-budget.md",
+    "tool": "tools/check_size.py",
+    "command": "python3 tools/check_size.py",
+    "category": "slow",
+    "reason": "Compiles firmware to measure size budget."
+  }
+]

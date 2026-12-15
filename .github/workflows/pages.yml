@@ -155,6 +155,9 @@ jobs:
       - name: Check health
         run: python3 tools/build_health.py --check
 
+      - name: Check generated files are reproducible
+        run: python3 tools/check_generated_files.py
+
       - name: Validate Markdown front matter and links
         run: |
           python3 - <<'PY'

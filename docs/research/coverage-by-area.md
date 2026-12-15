@@ -10,17 +10,17 @@ Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-Coverage: 75 of the 75 fascicoli (75-issues reading) hosted and read (100.0%). Fascicoli 15, 28 and 29 were not hosted at the time of the first harvest; they are now held under sources/scans/ and are included in the counts below.
+Coverage: 72 of 75 fascicoli hosted and read (96.0%). Three are not hosted and have no verified subject, parts or measurements: 15, 28, 29. They are excluded from every count below; their gaps are tracked in `docs/research/wanted.md`.
 
 Counts are derived from `docs/data/fascicoli/*.json` by `tools/check_area_coverage.py`. A fascicolo can belong to more than one area, so the card counts do not add up to 72. "Measurements" counts entries that carry a numeric value, a unit and a printed page.
 
 | Area | Fascicoli treating it | Cards | Measurements with unit and page |
 |---|---|---:|---:|
-| Testa e sensori | 01-11, 14, 23, 27, 45-47, 51, 53, 59, 61-64, 66 | 25 | 88 |
+| Testa e sensori | 01-11, 14, 23, 27, 45-47, 51, 53, 59, 61-64, 66 | 25 | 86 |
 | Locomozione | 16-22, 31, 32, 34-41, 43, 44, 48-50, 56-60 | 27 | 52 |
 | Braccia e mani | 18-22, 27, 34, 68-75 | 15 | 51 |
-| Alimentazione | 06, 11-14, 23, 26 | 7 | 48 |
-| Comunicazione | 14, 24, 26, 30, 33, 40, 42, 50, 52, 55, 71 | 11 | 36 |
+| Alimentazione | 06, 11-14, 23, 26 | 7 | 46 |
+| Comunicazione | 14, 24, 26, 30, 33, 40, 42, 50, 52, 55, 71 | 11 | 34 |
 | Struttura meccanica | 16-22, 31, 32, 34-41, 43, 44, 48-50, 56-60, 72, 73, 75 | 30 | 70 |
 
 ## What remains without a source
