@@ -86,6 +86,7 @@ CHECKS = [
     ("status.md", "structured fascicolo cards", r"Structured fascicolo cards:\s*(\d+)\s+of\s+(\d+)", lambda: (fascicolo_card_count(), fascicolo_card_count())),
     ("status.md", "source marks fonte", r"Measures with source \(fonte\):\s*(\d+)", lambda: source_marks_counts()[0]),
     ("status.md", "source marks senza fonte", r"without source \(senza fonte\):\s*(\d+)", lambda: source_marks_counts()[1]),
+    ("check-report.md", "passing checks", r"\*\*Passing\*\*:\s*(\d+)\s+checks pass", lambda: json.loads((DOCS / "data" / "check-results.json").read_text(encoding="utf-8"))["passed"]),
 ]
 
 

@@ -14,13 +14,13 @@ This document records the status of all {{CHECK_COUNT}} checks in `check_all.sh`
 
 ## Check Summary
 
-- **Passing**: 31 checks pass consistently
-- **Failing**: 3 checks have issues (2 timeouts, 1 pre-existing front matter)
+- **Passing**: {{PASSING}} checks pass
+- **Failing**: {{FAILING}} checks fail ({{FIRST_FAILURE}})
 - **Repaired this week**: 12 rows changed from `needs datasheet of` to `matches` in measure-provenance.md
 
 ## Check-by-Check Status
 
-### Passing Checks (28 of 34)
+### Checks run: {{PASSING}} passed, {{FAILING}} failed, {{NOT_RUN}} not run (of {{CHECK_COUNT}})
 
 1. **Check search index freshness** - PASS: index is current
 2. **Check source marks are up to date** - PASS: 350 fonte, 34

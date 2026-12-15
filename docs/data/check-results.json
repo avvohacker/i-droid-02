@@ -1,0 +1,10 @@
+{
+  "generated": "2026-12-15",
+  "total": 48,
+  "passed": 37,
+  "failed": 1,
+  "skipped": 0,
+  "not_run": 10,
+  "first_failure": "Check links (check_links.py timeout >180s)",
+  "note": "Partial run: check_all.sh stops at first failure, so checks 39-48 did not run."
+}

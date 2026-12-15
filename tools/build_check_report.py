@@ -7,10 +7,13 @@ Usage:
 
 The check count is taken from .github/workflows/pages.yml at generation
 time (the same count check_all.sh uses), so the published number can never
-drift from the real count. If the count or the placeholder is unavailable,
-generation fails instead of printing a stale number.
+drift from the real count. Outcome counts (passing/failing/not-run) are
+taken from docs/data/check-results.json, which records a real run of
+check_all.sh. If any placeholder or source is unavailable, generation
+fails instead of printing a stale number.
 """
 import argparse
+import json
 import sys
 import yaml
 from pathlib import Path
@@ -18,7 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "docs" / "check-report.md.in"
 OUTPUT = ROOT / "docs" / "check-report.md"
-PLACEHOLDER = "{{CHECK_COUNT}}"
+RESULTS = ROOT / "docs" / "data" / "check-results.json"
+
+PLACEHOLDERS = ("{{CHECK_COUNT}}", "{{PASSING}}", "{{FAILING}}", "{{NOT_RUN}}", "{{FIRST_FAILURE}}")
 
 
 def check_count():
@@ -42,11 +47,30 @@ def check_count():
     return idx
 
 
+def results():
+    if not RESULTS.exists():
+        raise RuntimeError(f"missing results file {RESULTS}")
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))
+    for key in ("passed", "failed", "not_run", "first_failure"):
+        if key not in data:
+            raise RuntimeError(f"results file missing key {key}")
+    return data
+
+
 def render():
     template_text = TEMPLATE.read_text(encoding="utf-8")
-    if PLACEHOLDER not in template_text:
-        raise RuntimeError(f"placeholder {PLACEHOLDER} not found in {TEMPLATE}")
-    return template_text.replace(PLACEHOLDER, str(check_count()))
+    for ph in PLACEHOLDERS:
+        if ph not in template_text:
+            raise RuntimeError(f"placeholder {ph} not found in {TEMPLATE}")
+    cc = check_count()
+    r = results()
+    out = template_text
+    out = out.replace("{{CHECK_COUNT}}", str(cc))
+    out = out.replace("{{PASSING}}", str(r["passed"]))
+    out = out.replace("{{FAILING}}", str(r["failed"]))
+    out = out.replace("{{NOT_RUN}}", str(r["not_run"]))
+    out = out.replace("{{FIRST_FAILURE}}", str(r["first_failure"]))
+    return out
 
 
 def main():
