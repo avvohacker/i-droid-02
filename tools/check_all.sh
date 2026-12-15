@@ -56,6 +56,10 @@ idx = 0
 for job_name, job in jobs.items():
     if not isinstance(job, dict):
         continue
+    # Firmware checks need sdcc and a separate toolchain; they run in their
+    # own CI job. Skip them here so content checks stay runnable anywhere.
+    if "firmware" in str(job_name).lower() or "firmware" in str(job.get("name", "")).lower():
+        continue
     for step in job.get("steps", []) or []:
         if not isinstance(step, dict):
             continue

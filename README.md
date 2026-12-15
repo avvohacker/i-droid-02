@@ -67,6 +67,8 @@ PATH="$PWD/.venv/bin:$PATH" bash tools/check_all.sh --fix
 
 Two checks need a Jekyll build and run in CI only: `Check colour contrast` and `Check print stylesheet is published`.
 
+Firmware checks (including the firmware size budget) run in the separate `Firmware build` CI job, not in `check_all.sh`, because they need `sdcc` and a dedicated toolchain. Run them with `cd firmware && make` and `python3 tools/check_size.py --check` when you have `sdcc` installed.
+
 ## Building the site
 
 ```sh
