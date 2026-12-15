@@ -28,9 +28,17 @@ def run(cmd, cwd=None):
     return subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, env=env)
 
 
-def git_head_sha():
-    r = run("git rev-parse HEAD", cwd=ROOT)
-    return r.stdout.strip()
+def firmware_stamp():
+    """SHA of the last commit touching firmware/ plus a dirty suffix if the working tree has uncommitted firmware changes."""
+    r = run("git log -1 --format=%H -- firmware/", cwd=ROOT)
+    sha = r.stdout.strip()
+    r2 = run("git status --porcelain -- firmware/", cwd=ROOT)
+    if r2.stdout.strip():
+        r3 = run("git diff -- firmware/", cwd=ROOT)
+        import hashlib
+        dirty = hashlib.sha1(r3.stdout.encode("utf-8")).hexdigest()[:8]
+        sha = sha + "-dirty-" + dirty
+    return sha
 
 
 def build_firmware():
@@ -120,8 +128,9 @@ def render_report(mod_bytes, total, sha):
     lines.append("# Flash byte breakdown - console firmware")
     lines.append("")
     lines.append(f"Date: {date.today().isoformat()}")
-    lines.append(f"Commit: {sha}")
+    lines.append(f"Firmware stamp: {sha}")
     lines.append(f"Total flash used: {total} bytes (matches size budget check)")
+    lines.append(f"Regenerate with: python3 tools/check_flash_breakdown.py")
     lines.append("")
     lines.append("| Module | Bytes | % of total |")
     lines.append("|---|---:|---:|")
@@ -140,7 +149,7 @@ def render_report(mod_bytes, total, sha):
 
 def parse_report(path):
     text = open(path).read()
-    m = re.search(r"^Commit:\s*(.+)$", text, re.M)
+    m = re.search(r"^Firmware stamp:\s*(.+)$", text, re.M)
     sha = m.group(1).strip() if m else None
     m = re.search(r"^\|\s*\*\*TOTAL\*\*\s*\|\s*\*\*(\d+)\*\*", text, re.M)
     if not m:
@@ -159,13 +168,15 @@ def main():
 
     if args.check:
         sha_report, total_report = parse_report(REPORT_PATH)
-        sha_head = git_head_sha()
+        sha_head = firmware_stamp()
         ok = True
         if total_report != total:
             print(f"FAIL: report total {total_report} != recomputed total {total}")
+            print("Regenerate with: python3 tools/check_flash_breakdown.py")
             ok = False
         if sha_report != sha_head:
-            print(f"FAIL: report commit {sha_report} != current HEAD {sha_head}")
+            print(f"FAIL: report firmware stamp {sha_report} != current firmware stamp {sha_head}")
+            print("Regenerate with: python3 tools/check_flash_breakdown.py")
             ok = False
         if total != TOTAL_EXPECTED:
             print(f"FAIL: recomputed total {total} != expected {TOTAL_EXPECTED}")
@@ -175,7 +186,7 @@ def main():
             sys.exit(0)
         sys.exit(1)
     else:
-        sha = git_head_sha()
+        sha = firmware_stamp()
         content = render_report(mod_bytes, total, sha)
         os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
         with open(REPORT_PATH, "w") as f:
