@@ -6,7 +6,7 @@ title: Unsourced 80 classification
 # Unsourced 80 classification
 
 
-Measures on this page: 31 with source (fonte), 4 without source (senza fonte).
+Measures on this page: 31 with source (fonte), 20 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -99,6 +99,10 @@ Groups (a) and the one closed group (b) value are closed. A measure is closed on
 | `hardware/modules/brain-and-vision.md` | 30 | 2.5-3.3 V | (b) not documentable | Discordance (value not verbatim in held source; see source-discordances.md) |
 | `hardware/modules/brain-and-vision.md` | 37 | 16 bits | (b) closed in third pass | Fascicolo 47, p. 15 (F47-012: larghezza di scrittura Flash) |
 | `hardware/modules/motherboard.md` | 29 | 20 MHz | (c) already covered | Already in register as MC68HC908AP64-019 (20 MHz clock); prose claim only needs linking |
+
+## Web search conclusion (passes 4-7)
+
+The 16 values that remain without a source after passes 4-7 are: 0.39 kHz senza fonte, 1 channel senza fonte, 12 V senza fonte, 2 channels senza fonte, 2.5-3.3 V senza fonte, 205 bytes senza fonte, 230 V senza fonte, 3 US senza fonte, 3 bits senza fonte, 3 byte senza fonte, 3 bytes senza fonte, 40 kHz senza fonte, 4128 as senza fonte, 5 bits senza fonte, 530 bytes senza fonte, 872 bytes senza fonte. Web search is exhausted. Sources tried: adrirobot.it (presentation, processori, camera_cmos, Modifiche pages), RoboTech lecture PDFs (2008/2009), Instructables, component datasheets (ChinaSound CUR10G1A-40, Sensory RSC-4128, NXP MC68HC908AP64, Sino-Pro SP2030x). No page states any of these 16 values with that unit for this robot or for the exact component it refers to. All 16 measures stay (senza fonte).
 
 ## Closed in third pass (all held sources, not only datasheets)
 
