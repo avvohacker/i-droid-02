@@ -6,7 +6,7 @@ title: Unsourced 80 classification
 # Unsourced 80 classification
 
 
-Measures on this page: 29 with source (fonte), 4 without source (senza fonte).
+Measures on this page: 31 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -165,7 +165,22 @@ Search scope: all other pages of win.adrirobot.it (processori, moduli, CD, fasi,
 |---|---|---|
 | 12 V | adrirobot.it Modifiche.html ("La tensione in ingresso (J1) deve essere tra i 10V e i 12V") | The page states 12 V as the max input voltage for the power supply, not as the robot's operating voltage (12 V/230 V). Different meaning; not closed. |
 
-## Web searches without result (fifth pass)
+## Closed in sixth pass (expanded web search, second round)
+
+Search scope: adrirobot.it remaining pages (camera_cmos, processori, Modifiche, etc.), web.archive.org copies, Instructables, blogs, community modifications, chip datasheets.
+
+| Value with unit | File and line | Source (web) | Register entry | Note |
+|---|---|---|---|---|
+| 56 mm | `research/known-issues.md` 16, `research/troubleshooting.md` 44 | [Instructables: I-Droid 01 Is Not Dead Yet](https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01) ("Length = 56mm" for the LiPo battery upgrade), archived as `sources/outside/instructables-iqbot/instructables-iqbot.html` | | Independent web source states the value with the same unit (mm) for the same battery component. |
+| 6 cells | `research/known-issues.md` 16, `research/troubleshooting.md` 44 | [Instructables: I-Droid 01 Is Not Dead Yet](https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01) ("I have used six LiPo Batteries"), archived as `sources/outside/instructables-iqbot/instructables-iqbot.html` | | Independent web source states the count (6) for the same LiPo battery component. |
+
+## Discarded matches (sixth pass)
+
+| Value with unit | Candidate source | Why discarded |
+|---|---|---|
+| 2.5-3.3 V | adrirobot.it camera_cmos page ("Power supply 2.5V for core and 2.5 ~ 3.3V for I/O") | The page states the value for the PO2030 sensor, not for the Sino-Pro SP2030x designation that the docs' substitute criterion refers to. Different component; not closed. |
+
+## Web searches without result (sixth pass)
 
 These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs, component datasheets, forums). No page states the value with that unit for this robot or for the component it refers to. The measures stay (senza fonte).
 
@@ -186,15 +201,13 @@ These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs,
 | 4128 as | RSC-4128 command code | no web source |
 | 5 bits | I2C register field width | no web source |
 | 530 bytes | internal memory layout | no web source |
-| 56 mm | sensor dimension | no web source |
-| 6 cells | LiPo battery pack | no web source |
 | 872 bytes | internal memory layout | no web source |
 
 ## Summary
 
 - Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
 - Group (a) documentable: 3 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030), both from the MC68HC908AP64 datasheet p. 241; plus 200 MHz [fonte](../measures.json#MC9328MXL-001), from the MC9328MXL datasheet p. 1).
-- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass; three further values, 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001), 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), closed in the fifth pass).
+- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass; three further values, 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001), 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), closed in the fifth pass; two further values, 56 mm [fonte](../measures.json#INSTRUCTABLES-IQBOT-002), 6 cells [fonte](../measures.json#INSTRUCTABLES-IQBOT-001), closed in the sixth pass).
 - Group (c) already covered: 2 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), already registered as MC68HC908AP64-019).
 
 Group (a) has been closed in this turn: two new measures added to `docs/data/datasheets/mc68hc908ap64.json` (10 kHz [fonte](../measures.json#MC68HC908AP64-029) and 400 kHz [fonte](../measures.json#MC68HC908AP64-030), MMIIC baud-rate table, p. 241), and the `senza fonte` markers on `docs/research/measurement-protocol.md` lines 316 (both values) replaced with `[fonte]` links.

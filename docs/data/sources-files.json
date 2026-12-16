@@ -211,6 +211,14 @@
       "text_extractable": true
     },
     {
+      "file": "sources/outside/instructables-iqbot/instructables-iqbot.html",
+      "bytes": 22070,
+      "sha256": "e120fb6e0144516045b7449a2ad55df420bdcfce597c4b1c116d4392723ca207",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
       "file": "sources/outside/lm35/lm35.pdf",
       "bytes": 1416803,
       "sha256": "889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1",

@@ -6,7 +6,7 @@ title: Troubleshooting
 # Troubleshooting
 
 
-Measures on this page: 6 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 7 with source (fonte), 1 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -101,7 +101,7 @@ This page collects symptoms reported or implied by the fascicoli, with the phase
 
 All entries below are third-party reports. They are not reproduced or verified by us.
 
-- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm senza fonte, a MH MINI 360 step-down converter set to 5 V [fonte](measures.json#MC68HC908AP64-001) for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V [fonte](measures.json#MC68HC908AP64-001) and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us.
+- **LiPo battery upgrade** (level L4, source [15]): replacement of the original cells with 6 LiPo cells of about 27 x 9 x 56 mm [fonte](measures.json#INSTRUCTABLES-IQBOT-002), a MH MINI 360 step-down converter set to 5 V [fonte](measures.json#MC68HC908AP64-001) for logic voltage, and two 1N4001 protection diodes. The buck output must be set to 5 V [fonte](measures.json#MC68HC908AP64-001) and the logic pin checked before connecting the robot's power cable. Reported by one owner; not verified by us.
 - **Replacement control software** (level L4, sources [15][16]): Palingenesis published Windows PC and Android control software, plus IR remote control support, under GPL-3.0. The repository contains compiled binaries only.
 - **Android compatibility** (level L4, source [15]): Sony phones were reported to have problems with the Android app.
 - **Hardware modifications by Rafał Jackiewicz** (level L4, source [19]): Li-ion battery conversion, digital compass, 12 V/230 V senza fonte operation, solar panels, and an autonomous control attempt.

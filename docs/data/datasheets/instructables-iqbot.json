@@ -1,0 +1,28 @@
+{
+  "sigle": "INSTRUCTABLES-IQBOT",
+  "source": "instructables-iqbot.html",
+  "measurements": [
+    {
+      "value": "6",
+      "unit": "cells",
+      "page": 1,
+      "context": "LiPo battery upgrade: six LiPo cells for the i-Droid 01 community modification",
+      "source_key": "instructables-iqbot",
+      "source_page": null,
+      "no_page_reason": "web page (Instructables), no scanned PDF in repository",
+      "source_url": "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01",
+      "source_date": "2026-12-16"
+    },
+    {
+      "value": "56",
+      "unit": "mm",
+      "page": 1,
+      "context": "LiPo battery upgrade: battery length 56 mm for the i-Droid 01 community modification",
+      "source_key": "instructables-iqbot",
+      "source_page": null,
+      "no_page_reason": "web page (Instructables), no scanned PDF in repository",
+      "source_url": "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01",
+      "source_date": "2026-12-16"
+    }
+  ]
+}
