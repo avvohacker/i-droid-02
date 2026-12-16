@@ -203,6 +203,29 @@ These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs,
 | 530 bytes | internal memory layout | no web source |
 | 872 bytes | internal memory layout | no web source |
 
+## Web searches without result (seventh pass, component datasheets)
+
+Searched official datasheets and component pages for the remaining 16 values. No page states the value with that unit for this robot or for the exact component it refers to.
+
+| Value with unit | Component / context searched | Result |
+|---|---|---|
+| 0.39 kHz | MC68HC908AP64 I2C baud rate (NXP datasheet) | datasheet states 0.3906 kHz, not 0.39 kHz; no web page states 0.39 kHz |
+| 1 channel | oscilloscope probe channel count | no web source; tool-specific detail |
+| 12 V | community modification supply | no web source states this for the robot |
+| 2 channels | oscilloscope probe channel count | no web source; tool-specific detail |
+| 2.5-3.3 V | Sino-Pro SP2030x CMOS sensor I/O supply | no SP2030x datasheet found online; adrirobot.it states it for PO2030 (different component) |
+| 205 bytes | internal memory layout | no web source; firmware-internal detail |
+| 230 V | community modification supply | no web source states this for the robot |
+| 3 US | ultrasonic sensor count | adrirobot states 3 receivers, but unit (US) does not match claim unit (us); not closed |
+| 3 bits | I2C register field width | no web source; protocol-internal detail |
+| 3 byte | I2C register access width | no web source; protocol-internal detail |
+| 3 bytes | I2C register access width | no web source; protocol-internal detail |
+| 40 kHz | ChinaSound CUR10G1A-40 ultrasonic receiver | no official datasheet found online stating 40 kHz for this part |
+| 4128 as | RSC-4128 voice module command code | Sensory RSC-4128 datasheet does not state 4128 as a command code |
+| 5 bits | I2C register field width | no web source; protocol-internal detail |
+| 530 bytes | internal memory layout | no web source; firmware-internal detail |
+| 872 bytes | internal memory layout | no web source; firmware-internal detail |
+
 ## Summary
 
 - Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
