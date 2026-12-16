@@ -26,7 +26,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 
 ## Electrical characteristics for a substitute (datasheet, level L2)
 
-Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP family, Rev. 3) that a restorer needs to check a substitute microcontroller. The 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock is a slide value (senza fonte) and is not in the register.
+Values printed in the held datasheet `sources/mc68hc908ap64.pdf` (MC68HC908AP family, Rev. 3) that a restorer needs to check a substitute microcontroller. The 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock is a slide value.
 
 | Parameter | Value | Register entry | Page in held document |
 |---|---|---|---|

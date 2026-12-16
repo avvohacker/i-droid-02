@@ -225,6 +225,22 @@
       "context": "flash recovery time (trcv)",
       "source_key": "MC68HC908AP64",
       "source_page": 44
+    },
+    {
+      "value": "10",
+      "unit": "kHz",
+      "page": 241,
+      "context": "MMIIC minimum guaranteed baud rate (100 kHz to 10 kHz)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 241
+    },
+    {
+      "value": "400",
+      "unit": "kHz",
+      "page": 241,
+      "context": "MMIIC baud rate (divider table entry: 400 kHz)",
+      "source_key": "MC68HC908AP64",
+      "source_page": 241
     }
   ]
 }

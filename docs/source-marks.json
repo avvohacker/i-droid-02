@@ -1,5 +1,5 @@
 {
-  "fonte": 532,
+  "fonte": 540,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -97,6 +97,10 @@
       "fonte": 15,
       "senza fonte": 7
     },
+    "docs/reports/unsourced-80-classification.md": {
+      "fonte": 6,
+      "senza fonte": 0
+    },
     "docs/research/bluetooth-chunks.md": {
       "fonte": 0,
       "senza fonte": 4
@@ -158,8 +162,8 @@
       "senza fonte": 4
     },
     "docs/research/measurement-protocol.md": {
-      "fonte": 41,
-      "senza fonte": 10
+      "fonte": 43,
+      "senza fonte": 8
     },
     "docs/research/open-questions.md": {
       "fonte": 1,
@@ -206,6 +210,6 @@
       "senza fonte": 2
     }
   },
-  "pages_touched": 51,
-  "senza fonte": 80
+  "pages_touched": 52,
+  "senza fonte": 78
 }

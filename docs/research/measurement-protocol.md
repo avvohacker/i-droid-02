@@ -6,7 +6,7 @@ title: Measurement Protocol
 # Measurement Protocol
 
 
-Measures on this page: 41 with source (fonte), 10 without source (senza fonte).
+Measures on this page: 43 with source (fonte), 8 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -313,7 +313,7 @@ Logic analyser (8 channels [fonte](../measures.json#MC68HC908AP64-020) minimum, 
 ### What the reading means
 
 - An I2C start condition followed by an address byte and an ACK identifies a module on the bus. Record the address.
-- The clock frequency is the SCL frequency. Common rates: 100 kHz [fonte](../measures.json#MC68HC908AP64-017), 400 kHz senza fonte (but the MMIIC module is only guaranteed for 100 kHz [fonte](../measures.json#MC68HC908AP64-017) to 10 kHz senza fonte, datasheet p. 241).
+- The clock frequency is the SCL frequency. Common rates: 100 kHz [fonte](../measures.json#MC68HC908AP64-017), 400 kHz [fonte](../measures.json#MC68HC908AP64-030) (but the MMIIC module is only guaranteed for 100 kHz [fonte](../measures.json#MC68HC908AP64-017) to 10 kHz [fonte](../measures.json#MC68HC908AP64-029), datasheet p. 241).
 - If no traffic appears, the bus may be idle or the probe may be on the wrong pins.
 
 ### Results table
