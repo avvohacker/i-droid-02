@@ -53,7 +53,7 @@ For `InternalWrite1` (ChunkType 19), the frame is 3 bytes:
 - Byte 2: `RegisterValue1` (0-255).
 
 The source states: "l'accesso è limitato ai primi 32 registri con
-lunghezze di 1, 2 o 3 byte senza fonte" (access is limited to the first 32
+lunghezze di 1, 2 o 3 byte senza fonte senza fonte" (access is limited to the first 32
 registers with lengths of 1, 2, or 3 bytes senza fonte).
 
 ## 3. Module register map (from i2c-protocol.html)
