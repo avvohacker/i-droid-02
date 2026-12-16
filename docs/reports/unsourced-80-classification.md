@@ -102,7 +102,7 @@ Groups (a) and the one closed group (b) value are closed. A measure is closed on
 
 ## Web search conclusion (passes 4-7)
 
-The 16 values that remain without a source after passes 4-7 are: 0.39 kHz, 1 channel, 12 V, 2 channels, 2.5-3.3 V, 205 bytes, 230 V, 3 US, 3 bits, 3 byte, 3 bytes, 40 kHz, 4128 as, 5 bits, 530 bytes, 872 bytes. Web search is exhausted. Sources tried: adrirobot.it (presentation, processori, camera_cmos, Modifiche pages), RoboTech lecture PDFs (2008/2009), Instructables, component datasheets (ChinaSound CUR10G1A-40, Sensory RSC-4128, NXP MC68HC908AP64, Sino-Pro SP2030x). No page states any of these 16 values with that unit for this robot or for the exact component it refers to. All 16 measures stay (senza fonte).
+The 16 values that remain without a source after passes 4-7 are: 0.39 kHz senza fonte, 1 channel senza fonte, 12 V senza fonte, 2 channels senza fonte, 2.5-3.3 V senza fonte, 205 bytes senza fonte, 230 V senza fonte, 3 US senza fonte, 3 bits senza fonte, 3 byte senza fonte, 3 bytes senza fonte, 40 kHz senza fonte, 4128 as senza fonte, 5 bits senza fonte, 530 bytes senza fonte, 872 bytes senza fonte. Web search is exhausted. Sources tried: adrirobot.it (presentation, processori, camera_cmos, Modifiche pages), RoboTech lecture PDFs (2008/2009), Instructables, component datasheets (ChinaSound CUR10G1A-40, Sensory RSC-4128, NXP MC68HC908AP64, Sino-Pro SP2030x). No page states any of these 16 values with that unit for this robot or for the exact component it refers to. All 16 measures stay (senza fonte).
 
 ## Closed in third pass (all held sources, not only datasheets)
 
