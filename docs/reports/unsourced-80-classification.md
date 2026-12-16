@@ -104,6 +104,8 @@ Groups (a) and the one closed group (b) value are closed. A measure is closed on
 
 The 16 values that remain without a source after passes 4-7 are: 0.39 kHz senza fonte, 1 channel senza fonte, 12 V senza fonte, 2 channels senza fonte, 2.5-3.3 V senza fonte, 205 bytes senza fonte, 230 V senza fonte, 3 US senza fonte, 3 bits senza fonte, 3 byte senza fonte, 3 bytes senza fonte, 40 kHz senza fonte, 4128 as senza fonte, 5 bits senza fonte, 530 bytes senza fonte, 872 bytes senza fonte. Web search is exhausted. Sources tried: adrirobot.it (presentation, processori, camera_cmos, Modifiche pages), RoboTech lecture PDFs (2008/2009), Instructables, component datasheets (ChinaSound CUR10G1A-40, Sensory RSC-4128, NXP MC68HC908AP64, Sino-Pro SP2030x). No page states any of these 16 values with that unit for this robot or for the exact component it refers to. All 16 measures stay (senza fonte).
 
+Note on source-marks count: this section adds 16 occurrences of "senza fonte" (one per value listed above). These 16 strings are the reason source-marks.json moved from 591 fonte / 56 to 591 fonte / 72. They are not new unsourced measures: the same 16 values were already counted in the table rows above. The increase is a text-counting effect of this summary line, not a change in the number of unsourced measures.
+
 ## Closed in third pass (all held sources, not only datasheets)
 
 Search scope: every held source under `sources/` and `docs/data/fascicoli/` (fascicoli JSON, RoboTech slides and scans, source-text extracts, raw data), not only `docs/data/datasheets/`. Each value was matched digit-for-digit and unit-for-unit, including decimal point/comma, spacing, case (`kHz`/`KHz`), and interval forms (hyphen, en-dash, `to`).
