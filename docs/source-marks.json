@@ -1,5 +1,5 @@
 {
-  "fonte": 548,
+  "fonte": 568,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -54,12 +54,12 @@
       "senza fonte": 0
     },
     "docs/manual.md": {
-      "fonte": 34,
-      "senza fonte": 1
+      "fonte": 35,
+      "senza fonte": 0
     },
     "docs/methodology.md": {
-      "fonte": 1,
-      "senza fonte": 1
+      "fonte": 2,
+      "senza fonte": 0
     },
     "docs/path.md": {
       "fonte": 3,
@@ -82,8 +82,8 @@
       "senza fonte": 0
     },
     "docs/reports/facts-7408341.md": {
-      "fonte": 7,
-      "senza fonte": 6
+      "fonte": 10,
+      "senza fonte": 3
     },
     "docs/reports/outside-sources.md": {
       "fonte": 0,
@@ -98,7 +98,7 @@
       "senza fonte": 7
     },
     "docs/reports/unsourced-80-classification.md": {
-      "fonte": 13,
+      "fonte": 21,
       "senza fonte": 0
     },
     "docs/research/bluetooth-chunks.md": {
@@ -106,12 +106,12 @@
       "senza fonte": 4
     },
     "docs/research/bom.md": {
-      "fonte": 0,
-      "senza fonte": 1
+      "fonte": 1,
+      "senza fonte": 0
     },
     "docs/research/citation-audit.md": {
-      "fonte": 31,
-      "senza fonte": 4
+      "fonte": 32,
+      "senza fonte": 3
     },
     "docs/research/coherence-audit.md": {
       "fonte": 2,
@@ -122,8 +122,8 @@
       "senza fonte": 3
     },
     "docs/research/components.md": {
-      "fonte": 0,
-      "senza fonte": 2
+      "fonte": 2,
+      "senza fonte": 0
     },
     "docs/research/coverage-by-area.md": {
       "fonte": 2,
@@ -154,8 +154,8 @@
       "senza fonte": 0
     },
     "docs/research/hardware.md": {
-      "fonte": 14,
-      "senza fonte": 1
+      "fonte": 15,
+      "senza fonte": 0
     },
     "docs/research/known-issues.md": {
       "fonte": 7,
@@ -170,8 +170,8 @@
       "senza fonte": 0
     },
     "docs/research/overview.md": {
-      "fonte": 6,
-      "senza fonte": 3
+      "fonte": 8,
+      "senza fonte": 1
     },
     "docs/research/rsc4128-protocol.md": {
       "fonte": 13,
@@ -211,5 +211,5 @@
     }
   },
   "pages_touched": 52,
-  "senza fonte": 77
+  "senza fonte": 65
 }

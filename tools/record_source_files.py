@@ -14,6 +14,7 @@ them. The script only records a file that is present on disk.
 
 import argparse
 import hashlib
+import os
 import json
 import sys
 from pathlib import Path
@@ -122,8 +123,47 @@ def describe(path):
     return entry
 
 
+def describe_outside(path):
+    data = path.read_bytes()
+    entry = {
+        "file": str(path.relative_to(ROOT)).replace(os.sep, "/"),
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "status": "downloaded",
+        "pages": None,
+        "text_extractable": None,
+    }
+    if path.suffix.lower() == ".pdf" and PdfReader is not None:
+        try:
+            reader = PdfReader(str(path))
+            entry["pages"] = len(reader.pages)
+            chars = 0
+            for page in reader.pages:
+                try:
+                    chars += len(page.extract_text() or "")
+                except Exception:
+                    pass
+            entry["text_extractable"] = chars > 0
+            if chars == 0:
+                entry["note"] = "scan without extractable text; measures stay no-page"
+        except Exception:
+            pass
+    elif path.suffix.lower() in (".html", ".htm", ".txt"):
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            entry["text_extractable"] = len(text.strip()) > 0
+        except Exception:
+            pass
+    return entry
+
+
 def build():
     files = [describe(p) for p in sorted(SOURCES.glob("*.pdf"))]
+    outside_dir = SOURCES / "outside"
+    if outside_dir.is_dir():
+        for p in sorted(outside_dir.rglob("*")):
+            if p.is_file() and p.suffix.lower() in (".pdf", ".html", ".htm", ".txt"):
+                files.append(describe_outside(p))
     return {
         "version": 1,
         "sources_dir": "sources/",

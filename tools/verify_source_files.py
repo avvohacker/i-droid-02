@@ -60,9 +60,11 @@ def _sha256(path):
 
 
 def _page_count(path):
-    if PdfReader is None:
-        raise RuntimeError("pypdf is required to read PDF sources")
-    return len(PdfReader(str(path)).pages)
+    if str(path).lower().endswith(".pdf"):
+        if PdfReader is None:
+            raise RuntimeError("pypdf is required to read PDF sources")
+        return len(PdfReader(str(path)).pages)
+    return None
 
 
 def _citations(measures):
@@ -131,7 +133,7 @@ def verify(registry, measures, root=ROOT):
         except Exception as exc:  # unreadable PDF: page count cannot match
             record(name, "pages-wrong", f"cannot read pages: {exc}")
             continue
-        if actual_pages != entry.get("pages"):
+        if actual_pages is not None and actual_pages != entry.get("pages"):
             record(
                 name, "pages-wrong",
                 f"registry pages={entry.get('pages')}; file pages={actual_pages}")
@@ -139,7 +141,7 @@ def verify(registry, measures, root=ROOT):
         # 4. every citing measure reports a page inside the real range
         key = Path(declared).stem.lower()
         bad = [(mid, page) for mid, page in cited.get(key, [])
-               if page < 1 or page > actual_pages]
+               if actual_pages is not None and (page < 1 or page > actual_pages)]
         if bad:
             named = ", ".join(f"{mid} p.{page}" for mid, page in bad)
             record(name, "page-out-of-range",

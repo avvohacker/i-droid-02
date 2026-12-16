@@ -6,7 +6,7 @@ title: Citation audit
 # Citation audit of the hardware (fascicolo-derived) pages
 
 
-Measures on this page: 31 with source (fonte), 4 without source (senza fonte).
+Measures on this page: 32 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -126,7 +126,7 @@ The RoboTech lecture slides are now held in this repository: `sources/outside/ro
 - `hardware/modules/brain-and-vision.md` (old line 25): deleted.
 - `hardware/modules/brain-and-vision.md` (old line 55): deleted.
 - `hardware/modules/head-controller.md` (old line 47): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
-- `hardware/modules/head-controller.md` (old line 48): deleted (held slides print 4 microphones senza fonte and one microphone connection to the head controller, not three).
+- `hardware/modules/head-controller.md` (old line 48): deleted (held slides print 4 microphones [fonte](../measures.json#ADRIROBOT-002) and one microphone connection to the head controller, not three).
 - `hardware/modules/motherboard.md` (old line 43): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").
 - `hardware/modules/motherboard.md` (old line 44): deleted (held slides do not print battery-pack or keypad connections to the motherboard).
 - `hardware/modules/voice.md` (old line 20): word corrected (slide 16, held file robotech-2008.pdf): "communication bus" -> "I2C bus" (the deck prints "I2C BUS").

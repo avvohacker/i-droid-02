@@ -6,7 +6,7 @@ title: Components
 # Components
 
 
-Measures on this page: 0 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -32,7 +32,7 @@ This page lists components we could identify from RoboTech's lecture material [2
 - IR receiver TSOP32238 (Vishay) [3] p.10.
 - Touch sensor [2][3].
 - Temperature sensor LM35 (National) [2] p.8.
-- 4 microphones senza fonte [2] p.2.
+- 4 microphones [fonte](../measures.json#ADRIROBOT-002) [2] p.2.
 - LCD GDM1602H (Xiamen Ocular) [3] p.10.
 
 ## Actuators
@@ -52,7 +52,7 @@ This page lists components we could identify from RoboTech's lecture material [2
 
 ## Mechanical
 
-- Weight: 2 kg senza fonte [2] p.6. Height: not stated in the slides we hold.
+- Weight: 2 kg [fonte](../measures.json#ADRIROBOT-001) [2] p.6. Height: not stated in the slides we hold.
 - Head pan: 13 positions; head tilt: 5 positions [2] p.6.
 - Arms: 16 positions [2] p.6.
 - Hand: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: "HAND: 2 positions"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: "1 dof hand". Hip: 2 positions [2] p.5 (2007 p.5 / 2008 p.9 / 2009 p.9: "HIP: 2 positions"). Conflicting reading on the Technical Specifications page: 2007 p.6 / 2008 p.11 / 2009 p.11: "1 actuated hip joint". The slides do not agree; both readings are printed above.

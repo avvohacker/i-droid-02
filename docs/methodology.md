@@ -6,7 +6,7 @@ title: Methodology and source hierarchy
 # Methodology and source hierarchy
 
 
-Measures on this page: 1 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -47,7 +47,7 @@ If the highest level that could answer a question is silent, the next level is c
 ### Number of microphones
 
 - L1 states: the fascicoli deliver three microphones for the Sound Follower module in the head (issues 02, 04 and 05) plus one microphone for the Voice module (issue 27): four microphones in total.
-- L2 states: RoboTech's lecture slides [2][3] say the robot has 4 microphones senza fonte.
+- L2 states: RoboTech's lecture slides [2][3] say the robot has 4 microphones [fonte](measures.json#ADRIROBOT-002).
 - Conclusion (levels L1 and L2 agree, sources [23] and [2][3]): the count is 4. The fascicoli add a functional split that the slides do not give: 3 Sound Follower microphones plus 1 Voice microphone. There is no disagreement between the two levels on the count; the open question is whether the four units named in the slides are exactly those four, and that is not stated.
 
 ## What this repository does not do

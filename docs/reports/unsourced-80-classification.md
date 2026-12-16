@@ -6,7 +6,7 @@ title: Unsourced 80 classification
 # Unsourced 80 classification
 
 
-Measures on this page: 13 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 21 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -139,11 +139,49 @@ These held sources state the same digit but with a different unit or a different
 | 8 kHz | LMX9830 / RSC-4128 datasheets / RoboTech slides | voice sampling / PWM low-pass; discordance #4 (MC68HC908AP64 has only 32.768 kHz and 8.0 MHz) |
 | 872 bytes | (none) | internal memory layout; no held source |
 
+## Closed in fourth pass (web search)
+
+Search scope: the open web (adrirobot.it, RoboTech lecture PDFs on didawiki.cli.di.unipi.it, component datasheets). Each value was matched digit-for-digit and unit-for-unit against a page that speaks about this robot or about the component the measure refers to.
+
+| Value with unit | File and line | Source (web) | Register entry | Note |
+|---|---|---|---|---|
+| 2 kg | `research/overview.md` 17; `research/components.md` 55; `research/consistency.md` 30 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) ("PESO | 2 Kg"), archived as `sources/outside/adrirobot-id01/adrirobot-id01.html` | | Independent web source confirms the slide value. |
+| 4 microphones | `research/overview.md` 21; `research/components.md` 55; `research/bom.md` 420; `research/citation-audit.md` 129 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) ("MICROFONI | 4"), archived as `sources/outside/adrirobot-id01/adrirobot-id01.html` | | Independent web source confirms the slide count. |
+| 8 kHz | `research/hardware.md` 35; `research/measurement-protocol.md` 179 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) ("PWM, low-pass 8KHz"), archived as `sources/outside/adrirobot-id01/adrirobot-id01.html` | | Independent web source confirms the slide value. |
+
+## Web searches without result (fourth pass)
+
+These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs, component datasheets, forums). No page states the value with that unit for this robot or for the component it refers to. The measures stay (senza fonte).
+
+| Value with unit | Searched for | Result |
+|---|---|---|
+| 0.39 kHz | I2C baud rate, MC68HC908AP64 | only 0.3906 kHz in the datasheet (discordance #6) |
+| 1 channel | oscilloscope channel count | no web source states this for the probe used |
+| 100 kbps | I2C max speed | only 100 kHz in the datasheet (discordance #5) |
+| 12 V | community modification supply | no web source states this for the robot |
+| 2 channels | oscilloscope channel count | no web source states this for the probe used |
+| 2.5-3.3 V | CMOS sensor supply | PO2030N datasheet states 2.5-3.1 V (discordance #2); no SP2030X datasheet found |
+| 20-60 cm | IR sensor range | RoboTech slides state 20-60 cm, but no independent web source found |
+| 205 bytes | internal memory layout | no web source |
+| 230 V | community modification supply | no web source states this for the robot |
+| 260-1000 mm | ultrasonic range | no web source states this range |
+| 3 US | ultrasonic sensor count | adrirobot states 3 receivers, but the unit (US) does not match the claim unit (us = microseconds is a false reading); not closed |
+| 3 bits | I2C register field width | no web source |
+| 3 byte | I2C register access width | no web source |
+| 3 bytes | I2C register access width | no web source |
+| 40 kHz | ultrasonic sensor frequency | no datasheet found for ChinaSound CUR10G1A-40 stating 40 kHz explicitly |
+| 4128 as | RSC-4128 command code | no web source |
+| 5 bits | I2C register field width | no web source |
+| 530 bytes | internal memory layout | no web source |
+| 56 mm | sensor dimension | no web source |
+| 6 cells | LiPo battery pack | no web source |
+| 872 bytes | internal memory layout | no web source |
+
 ## Summary
 
 - Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
 - Group (a) documentable: 3 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030), both from the MC68HC908AP64 datasheet p. 241; plus 200 MHz [fonte](../measures.json#MC9328MXL-001), from the MC9328MXL datasheet p. 1).
-- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012) (previously unsourced), closed in the third pass).
+- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass).
 - Group (c) already covered: 2 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), already registered as MC68HC908AP64-019).
 
 Group (a) has been closed in this turn: two new measures added to `docs/data/datasheets/mc68hc908ap64.json` (10 kHz [fonte](../measures.json#MC68HC908AP64-029) and 400 kHz [fonte](../measures.json#MC68HC908AP64-030), MMIIC baud-rate table, p. 241), and the `senza fonte` markers on `docs/research/measurement-protocol.md` lines 316 (both values) replaced with `[fonte]` links.
@@ -151,5 +189,7 @@ Group (a) has been closed in this turn: two new measures added to `docs/data/dat
 Group (b) second pass: the 200 MHz [fonte](../measures.json#MC9328MXL-001) marker on `docs/research/firmware-architecture.md` line 32 was replaced with a `[fonte]` link to MC9328MXL-001 (MC9328MXL datasheet, p. 1, core clock up to 200 MHz [fonte](../measures.json#MC9328MXL-001)). The measure was already registered; only the prose marker was missing. All other 72 group (b) values remain. The held datasheets were searched for all 26 distinct group (b) values (with alternate wordings, tables of baud rates, voltages, bus frequencies, channel counts, typical/min/max values, footnotes); only 200 MHz [fonte](../measures.json#MC9328MXL-001) matched verbatim with the same unit and meaning.
 
 Group (b) third pass: the "16 bits [fonte](../measures.json#F47-012)" marker (previously unsourced) on `hardware/modules/brain-and-vision.md` line 37 was replaced with a `[fonte]` link to F47-012 (fascicolo 47, p. 15, larghezza di scrittura Flash). The fascicolo states the value; the datasheet (MC9328MXL) only states "16 Bit/Pixel" (TFT panel mode). All other 25 distinct group (b) values remain. The held sources searched were: fascicoli JSON (75), RoboTech slides (2008/2009) and scans, source-text extracts, raw data, and all `docs/data/datasheets/`. Each value was matched digit-for-digit and unit-for-unit, including decimal point/comma, spacing, case, and interval forms. Discarded matches are listed in the table above.
+
+Group (b) fourth pass: three values closed via the adrirobot.it presentation page (https://win.adrirobot.it/id_01/principale/id_01.htm, archived as sources/outside/adrirobot-id01/adrirobot-id01.html): 2 kg [fonte](../measures.json#ADRIROBOT-001) ("PESO | 2 Kg [fonte](../measures.json#ADRIROBOT-001)"), 4 microphones [fonte](../measures.json#ADRIROBOT-002) ("MICROFONI | 4"), 8 kHz [fonte](../measures.json#ADRIROBOT-003) ("PWM, low-pass 8KHz [fonte](../measures.json#ADRIROBOT-003)"). The page is an independent web source that confirms the slide values. 21 distinct group (b) values remain without a source. Web searches without result are listed in the table above.
 
 Group (c) claims are linked, not re-recorded: `docs/research/firmware-architecture.md` line 26 and `docs/hardware/modules/motherboard.md` line 29 now cite MC68HC908AP64-019 for the 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock.

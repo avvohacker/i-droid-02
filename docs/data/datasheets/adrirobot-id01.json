@@ -1,0 +1,39 @@
+{
+  "sigle": "ADRIROBOT",
+  "source": "adrirobot-id01.html",
+  "measurements": [
+    {
+      "value": "2",
+      "unit": "kg",
+      "page": 1,
+      "context": "robot weight",
+      "source_key": "adrirobot-id01",
+      "source_page": null,
+      "source_url": "https://win.adrirobot.it/id_01/principale/id_01.htm",
+      "source_date": "2026-12-16",
+      "no_page_reason": "web page (adrirobot.it), no scanned PDF in repository"
+    },
+    {
+      "value": "4",
+      "unit": "microphones",
+      "page": 1,
+      "context": "microphone count",
+      "source_key": "adrirobot-id01",
+      "source_page": null,
+      "source_url": "https://win.adrirobot.it/id_01/principale/id_01.htm",
+      "source_date": "2026-12-16",
+      "no_page_reason": "web page (adrirobot.it), no scanned PDF in repository"
+    },
+    {
+      "value": "8",
+      "unit": "kHz",
+      "page": 1,
+      "context": "PWM low-pass filter frequency",
+      "source_key": "adrirobot-id01",
+      "source_page": null,
+      "source_url": "https://win.adrirobot.it/id_01/principale/id_01.htm",
+      "source_date": "2026-12-16",
+      "no_page_reason": "web page (adrirobot.it), no scanned PDF in repository"
+    }
+  ]
+}

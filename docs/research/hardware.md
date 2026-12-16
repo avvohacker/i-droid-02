@@ -6,7 +6,7 @@ title: Hardware
 # Hardware
 
 
-Measures on this page: 14 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 15 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -32,7 +32,7 @@ I-Droid 01 uses distributed control across 9 microcontrollers [2] p.11:
 - RS-232 [2] p.6.
 - Bluetooth 2.0 module [3] p.11.
 - USB (device) [3] p.11.
-- 1 analog output (Brain and Vision module): PWM, 8 kHz senza fonte low-pass [3] p.11.
+- 1 analog output (Brain and Vision module): PWM, 8 kHz [fonte](../measures.json#ADRIROBOT-003) low-pass [3] p.11.
 - 2 analog inputs (Arms module) [3] p.11.
 - 4 digital input/output (Arms module) [3] p.11.
 - 6 additional GPIO: 4 digital I/O, 2 analog inputs [2] p.4 (2007 p.4 / 2008 p.8 / 2009 p.8: "6 ADDITIONAL GPIO (GENERAL PURPOSE IO 4 DIO, 2 AI)"). Conflicting reading on the hardware-architecture page: 2007 p.12 / 2008 p.16 / 2009 p.16: "GPIO (3DI,3DO,2AI)" (3 digital in, 3 digital out, 2 analog in). The slides do not agree; both readings are printed above.

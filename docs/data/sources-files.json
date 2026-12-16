@@ -161,6 +161,206 @@
       "status": "downloaded",
       "pages": 6,
       "text_extractable": true
+    },
+    {
+      "file": "sources/outside/adrirobot-id01/adrirobot-id01.html",
+      "bytes": 120988,
+      "sha256": "3269e5dd19108095fe5d9769063e465f3c72af39639acc910ab822cc2c023510",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/cmos-sensor-po2030n/po2030n.pdf",
+      "bytes": 125333,
+      "sha256": "ea2341565b6045e11cb587ad0aa0264be30d68078574b2ecaf1768da2409c945",
+      "status": "downloaded",
+      "pages": 9,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/cmos-sensor-po2030n/po2030n.source.txt",
+      "bytes": 200,
+      "sha256": "00060bedb3bc56d777aaea09910f4f2a1801f745c334f67cf35f030266ecf3c8",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/gdm1602h/gdm1602h.pdf",
+      "bytes": 473561,
+      "sha256": "61b63ec5025a3035be567a083d6b92bb66ed172bdd7d51a81f77a2546a8140d6",
+      "status": "downloaded",
+      "pages": 1,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/gdm1602h/gdm1602h.source.txt",
+      "bytes": 200,
+      "sha256": "af44b0a5764533aed5101484cc05c623288998448876b66a3e9380a1acaefa6a",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/lm35/lm35.pdf",
+      "bytes": 1416803,
+      "sha256": "889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1",
+      "status": "downloaded",
+      "pages": 38,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/lm35/lm35.source.txt",
+      "bytes": 178,
+      "sha256": "4adcf42d48e58e55786d4aa6e4963844fdba86c963937e603e2210b3db41fa3c",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/lmx9830/lmx9830.pdf",
+      "bytes": 2303707,
+      "sha256": "1a3882339829de60947cb29fe9db3d4ef9362b8bd3c93225dd58f38d962b47d4",
+      "status": "downloaded",
+      "pages": 55,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/lmx9830/lmx9830.source.txt",
+      "bytes": 196,
+      "sha256": "3141c5bf3a616c70d3e8f8e46a64d2bc81eb419d6d343d4cb9270a8d714ccf83",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc68hc908ap8/mc68hc908ap64.pdf",
+      "bytes": 1992435,
+      "sha256": "278172911a13e0f577314a50f9a5c698060bcd21bbb7beea39fdc212684d55b2",
+      "status": "downloaded",
+      "pages": 322,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc68hc908ap8/mc68hc908ap64.source.txt",
+      "bytes": 211,
+      "sha256": "30f76a5b57feab258d45c5e28d75fb1cfdc893d7ec1a18b6c13a5c40db7137bb",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc9328mxl/mc9328mxl.pdf",
+      "bytes": 1604945,
+      "sha256": "a0266f19a2536ab5ed5e496d26376cc6d4536b51641a845bee01cc0afb8460b4",
+      "status": "downloaded",
+      "pages": 86,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc9328mxl/mc9328mxl.source.txt",
+      "bytes": 203,
+      "sha256": "a8f4baae7233bd816faf03083184642c15d81e6bf93945855ba4dbe5ca2b509d",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc9s08gt16/mc9s08gb60.pdf",
+      "bytes": 2421438,
+      "sha256": "5017c9b2269cd983b8fe0e5f86ab42b9de8528301dd77584cde091b9e4bfe4ee",
+      "status": "downloaded",
+      "pages": 290,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/mc9s08gt16/mc9s08gb60.source.txt",
+      "bytes": 195,
+      "sha256": "6243535bc259d00360e7fea3184a12481fb6f72ae9a92ef537007ae318baf35c",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/robotec-slides/robotech-2008.pdf",
+      "bytes": 7681451,
+      "sha256": "f1c99843ee51781424b81766bbceb0d3bd41972b6abc7ae9daf6861c89822bea",
+      "status": "downloaded",
+      "pages": 28,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/robotec-slides/robotech-2008.source.txt",
+      "bytes": 258,
+      "sha256": "92523f32ee5416c42ab96c4a9883b5e84837d669467fd8584a17c434461ff3c4",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/robotec-slides/robotech-2009.pdf",
+      "bytes": 1681883,
+      "sha256": "4b1853fd9ad92badfbc3026e9c389c988b205a24cc6d3577d868bfcec1dc67fc",
+      "status": "downloaded",
+      "pages": 28,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/robotec-slides/robotech-2009.source.txt",
+      "bytes": 227,
+      "sha256": "c0c0527d66f71069026cc4d43c509e37a27d4f705989733ce6783d63610cbaf7",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/rsc4128/rsc4128.pdf",
+      "bytes": 711843,
+      "sha256": "1246f159325eb692f949c689e2e16a7da5c1a20ca0c19da319b2cb384882935a",
+      "status": "downloaded",
+      "pages": 49,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/rsc4128/rsc4128.source.txt",
+      "bytes": 162,
+      "sha256": "8a47f1b5579adbf2a447135f87111d66bb7621c354b4852878e3d245c7ca541d",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/tsal7600/tsal7600.pdf",
+      "bytes": 98754,
+      "sha256": "adbea8ea75a66f35e2e5768bae58f416341fe6a878e80059041c410de9d46527",
+      "status": "downloaded",
+      "pages": 5,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/tsal7600/tsal7600.source.txt",
+      "bytes": 218,
+      "sha256": "273e239cd5c8817440dc964fd9640c1c8958f15052091249bc0918a057305b34",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/tsop32238/tsop32238.pdf",
+      "bytes": 256613,
+      "sha256": "4198f22ca0db6d16bb5984ec2d388589cf6bcdafd548a479c33de9758cea8a24",
+      "status": "downloaded",
+      "pages": 8,
+      "text_extractable": true
+    },
+    {
+      "file": "sources/outside/tsop32238/tsop32238.source.txt",
+      "bytes": 185,
+      "sha256": "d1d0ad577bb74c5017fd5a000779eec7df28ebfa22507796439127e887c942f2",
+      "status": "downloaded",
+      "pages": null,
+      "text_extractable": true
     }
   ],
   "metadata_only": [

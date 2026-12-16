@@ -6,7 +6,7 @@ title: Manual
 # Manual for the i-Droid 01
 
 
-Measures on this page: 34 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 35 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -27,7 +27,7 @@ Where a fact is not known, the text says so in place and points to the gap. Noth
 
 The i-Droid 01 is an educational robot published by De Agostini in 75 fascicoli (75-issues reading) (L1). It is a mobile, talking robot with a head, arms, wheels, a camera and a microphone array. The corpus covers 75 of the 75 fascicoli. Fascicoli 15, 28 and 29 were not hosted at the time of the first harvest; they are now held under sources/scans/ (G).
 
-The robot carries 4 microphones senza fonte: 3 for the Sound Follower module in the head and 1 for the Voice module (L1 and L2 agree on the count of 4).
+The robot carries 4 microphones [fonte](measures.json#ADRIROBOT-002): 3 for the Sound Follower module in the head and 1 for the Voice module (L1 and L2 agree on the count of 4).
 
 The robot has seven electronic modules: Brain & Vision, Bluetooth, Voice, Arms controller, Base controller, Head controller (Sound Follower), Motherboard (L1, fascicolo 14).
 
