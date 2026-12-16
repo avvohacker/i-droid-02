@@ -6,7 +6,7 @@ title: Firmware Basis
 # Firmware Basis
 
 
-Measures on this page: 13 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 14 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -218,7 +218,7 @@ What firmware needs: voltage rails, reset circuit, charger specification, power 
 
 **What can be written today:**
 - The MC68HC908AP8 firmware skeleton: reset vector, clock setup (PLL or external), port configuration, timer setup, interrupt table. All of this is fully specified in the datasheet.
-- The IIC master driver: the datasheet gives the register set, baud rate dividers, and protocol (multi-master, 100 kbps senza fonte max).
+- The IIC master driver: the datasheet gives the register set, baud rate dividers, and protocol (multi-master, 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001) max).
 - The SCI driver: 32 baud rates, 8/9-bit characters, parity. The baud rate registers are documented.
 - The ADC driver: 8 channels [fonte](../measures.json#MC68HC908AP64-020), 10-bit, auto-scan mode.
 - The SPI driver: master/slave, 4 frequencies, full-duplex.

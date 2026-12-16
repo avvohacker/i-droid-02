@@ -6,7 +6,7 @@ title: Part number provenance
 # Part number provenance
 
 
-Measures on this page: 4 with source (fonte), 5 without source (senza fonte).
+Measures on this page: 6 with source (fonte), 3 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -30,7 +30,7 @@ For each number the command `git log -S "<number>" --oneline` was run over the w
 
 ### Verdict: sourced
 
-The RoboTech slides [2][3] name the exact part number. Slide text (2007): "Receiver: ChinaSound CUR10G1A-40". Slide text (2008): "US Sensors: CUR10G1A-40 & CUT10G1A-40 by ChinaSound". The commit points at documents that name it, so the number is sourced. The slide values attached to it (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not in the slides and remain without source.
+The RoboTech slides [2][3] name the exact part number. Slide text (2007): "Receiver: ChinaSound CUR10G1A-40". Slide text (2008): "US Sensors: CUR10G1A-40 & CUT10G1A-40 by ChinaSound". The commit points at documents that name it, so the number is sourced. The slide values attached to it (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), 55 degree beam) are not in the slides and remain without source.
 
 ## CUT10G1A-40
 
@@ -71,7 +71,7 @@ Commit 7408341 introduced the following facts in the same paragraph of `docs/res
 - "standard 160x120" resolution: unsourced (the slides state "160x120." as a bare value; the word "standard" and the claim that it is the standard resolution are not in the slides).
 - "40 kHz senza fonte senza fonte" drive frequency: unsourced (not in the slides).
 - "9.9 x 6.0 mm" sensor size: unsourced (not in the slides).
-- "260-1000 mm senza fonte senza fonte" range: unsourced (not in the slides).
+- "260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002) senza fonte" range: unsourced (not in the slides).
 - "55 degree beam": unsourced (not in the slides).
 
 The same commit also introduced other component facts citing [2][3]: MC68HC908AP8, MC9328MXL, LMX9830A, MC9S08GT16, RSC-4128, QG8/QG4, TSAL7600, TSOP32238, LM35, GDM1602H. None of those were independently verified against a datasheet at introduction time. The ultrasonic part numbers CUR10G1A-40 and CUT10G1A-40 are sourced from the slides; SP2030x is unsourced from the commit's own citation. The slide-only values (40 kHz senza fonte, size, range, beam, "standard 160x120") remain without a register entry and are marked on the module sheets.

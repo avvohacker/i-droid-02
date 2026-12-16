@@ -6,7 +6,7 @@ title: Base Controller
 # Base Controller
 
 
-Measures on this page: 15 with source (fonte), 7 without source (senza fonte).
+Measures on this page: 17 with source (fonte), 5 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -27,7 +27,7 @@ Level of every statement below is L1 unless marked otherwise (source [23], fasci
 Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fascicolo states these part numbers.
 
 - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../../measures.json#F14-009) flash and 40 MHz [fonte](../../measures.json#MC9S08GB60-003) clock (slide); manages the two wheel motors and their optical encoders, the sit/stand motor, and the five ultrasonic sensors (function stated in fascicolo 14, p. 13, level L1). Datasheet: public, NXP MC9S08GB/GT Rev. 2.3 (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf; official product page link retired, source not reachable at 2026-12-08, HTTP 200, product page, no datasheet link; original URL http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf (archived) returned HTTP 404 on 2026-12-07). Restoration data: HCS08 core, 1.8-3.6 V [fonte](../../measures.json#MC9S08GB60-001) I/O (per datasheet VDD range), -40 to +85 C [fonte](../../measures.json#LMX9830-005). Status: legacy HCS08. Functional substitute criterion: 8-bit (or better) MCU with at least 16 KB [fonte](../../measures.json#F14-009) flash, timers and an ADC; verify 1.8-3.6 V [fonte](../../measures.json#MC9S08GB60-001) I/O and clock.
-- ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz senza fonte ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, p. 13, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm senza fonte range, 55 degree beam, 40 kHz senza fonte. Functional substitute criterion: 40 kHz senza fonte ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz senza fonte drive circuit; verify acoustic and electrical compatibility.
+- ChinaSound CUR10G1A-40 (receiver) and CUT10G1A-40 (transmitter) ultrasonic sensors. Function: five 40 kHz senza fonte ultrasonic sensors, two transmitters and three receivers, for obstacle detection (fascicolo 14, p. 13, level L1; part numbers from level L2). No public datasheet found in this search. Status: unknown; treat as obsolete. Restoration data from the slides: 9.9 x 6.0 mm, 260-1000 mm [fonte](../../measures.json#ROBOTECH-2008-002) range, 55 degree beam, 40 kHz senza fonte. Functional substitute criterion: 40 kHz senza fonte ultrasonic transducer pair with a matching range and beam, compatible with the 40 kHz senza fonte drive circuit; verify acoustic and electrical compatibility.
 
 ## Imported values (datasheet sources)
 
@@ -43,7 +43,7 @@ MC9S08GT16 (scheda MC9S08GB60): [fonte]
 | Operating temperature range | -40 to +85 C | MC9S08GB60-002 | p. 260  [fonte] |
 | HCS08 core clock (max) | 40 MHz | MC9S08GB60-003 | p. 272  [fonte] |
 
-The five ultrasonic sensors (ChinaSound CUR10G1A-40 / CUT10G1A-40) have no public datasheet in this repository; their 40 kHz senza fonte drive frequency, 9.9 x 6.0 mm size, 260-1000 mm senza fonte range, and 55 degree beam are slide values without a register entry, so no substitute table is given here.
+The five ultrasonic sensors (ChinaSound CUR10G1A-40 / CUT10G1A-40) have no public datasheet in this repository; their 40 kHz senza fonte drive frequency, 9.9 x 6.0 mm size, 260-1000 mm [fonte](../../measures.json#ROBOTECH-2008-002) range, and 55 degree beam are slide values without a register entry, so no substitute table is given here.
 
 See [Components without a held document](../../components-without-held-document.html).
 

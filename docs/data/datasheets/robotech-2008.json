@@ -1,0 +1,28 @@
+{
+  "sigle": "ROBOTECH-2008",
+  "source": "robotech-2008.pdf",
+  "measurements": [
+    {
+      "value": "20-60",
+      "unit": "cm",
+      "page": 1,
+      "context": "IR sensor operative range",
+      "source_key": "robotech-2008",
+      "source_page": null,
+      "no_page_reason": "outside source PDF, not a held fascicolo scan",
+      "source_url": "http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
+      "source_date": "2026-12-16"
+    },
+    {
+      "value": "260-1000",
+      "unit": "mm",
+      "page": 1,
+      "context": "US sensor range",
+      "source_key": "robotech-2008",
+      "source_page": null,
+      "no_page_reason": "outside source PDF, value in non-extractable form",
+      "source_url": "http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
+      "source_date": "2026-12-16"
+    }
+  ]
+}

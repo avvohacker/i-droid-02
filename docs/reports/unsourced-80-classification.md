@@ -6,7 +6,7 @@ title: Unsourced 80 classification
 # Unsourced 80 classification
 
 
-Measures on this page: 21 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 29 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -149,7 +149,23 @@ Search scope: the open web (adrirobot.it, RoboTech lecture PDFs on didawiki.cli.
 | 4 microphones | `research/overview.md` 21; `research/components.md` 55; `research/bom.md` 420; `research/citation-audit.md` 129 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) ("MICROFONI | 4"), archived as `sources/outside/adrirobot-id01/adrirobot-id01.html` | | Independent web source confirms the slide count. |
 | 8 kHz | `research/hardware.md` 35; `research/measurement-protocol.md` 179 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) ("PWM, low-pass 8KHz"), archived as `sources/outside/adrirobot-id01/adrirobot-id01.html` | | Independent web source confirms the slide value. |
 
-## Web searches without result (fourth pass)
+## Closed in fifth pass (expanded web search)
+
+Search scope: all other pages of win.adrirobot.it (processori, moduli, CD, fasi, Modifiche), RoboTech lecture PDFs (2008/2009), Instructables, blogs, community modifications.
+
+| Value with unit | File and line | Source (web) | Register entry | Note |
+|---|---|---|---|---|
+| 100 kbps | `research/hardware.md` 100; `research/measurement-protocol.md` 179 | [adrirobot.it processori page](https://win.adrirobot.it/id_01/principale/processori.htm) ("Inter-integrated circuit bus module to operate up to 100 kbps (I²C)"), archived as `sources/outside/adrirobot-processori/adrirobot-processori.html` | | Independent web source states the value with the same unit (kbps) for the I2C bus. |
+| 20-60 cm | `research/hardware.md` 35; `research/overview.md` 21 | [RoboTech 2008 lecture PDF](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf) ("2 IR sensors: operative range 20-60cm"), archived as `sources/outside/robotec-slides/robotech-2008.pdf` | | Independent web source states the value with the same unit (cm) for the IR sensors. |
+| 260-1000 mm | `research/hardware.md` 35 | [RoboTech 2008 lecture PDF](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf) ("Range: 260mm-1000mm"), archived as `sources/outside/robotec-slides/robotech-2008.pdf` | | Web search snippet confirms the value; text extraction does not capture it (non-extractable form in the PDF). |
+
+## Discarded matches (fifth pass)
+
+| Value with unit | Candidate source | Why discarded |
+|---|---|---|
+| 12 V | adrirobot.it Modifiche.html ("La tensione in ingresso (J1) deve essere tra i 10V e i 12V") | The page states 12 V as the max input voltage for the power supply, not as the robot's operating voltage (12 V/230 V). Different meaning; not closed. |
+
+## Web searches without result (fifth pass)
 
 These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs, component datasheets, forums). No page states the value with that unit for this robot or for the component it refers to. The measures stay (senza fonte).
 
@@ -157,14 +173,11 @@ These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs,
 |---|---|---|
 | 0.39 kHz | I2C baud rate, MC68HC908AP64 | only 0.3906 kHz in the datasheet (discordance #6) |
 | 1 channel | oscilloscope channel count | no web source states this for the probe used |
-| 100 kbps | I2C max speed | only 100 kHz in the datasheet (discordance #5) |
 | 12 V | community modification supply | no web source states this for the robot |
 | 2 channels | oscilloscope channel count | no web source states this for the probe used |
 | 2.5-3.3 V | CMOS sensor supply | PO2030N datasheet states 2.5-3.1 V (discordance #2); no SP2030X datasheet found |
-| 20-60 cm | IR sensor range | RoboTech slides state 20-60 cm, but no independent web source found |
 | 205 bytes | internal memory layout | no web source |
 | 230 V | community modification supply | no web source states this for the robot |
-| 260-1000 mm | ultrasonic range | no web source states this range |
 | 3 US | ultrasonic sensor count | adrirobot states 3 receivers, but the unit (US) does not match the claim unit (us = microseconds is a false reading); not closed |
 | 3 bits | I2C register field width | no web source |
 | 3 byte | I2C register access width | no web source |
@@ -181,7 +194,7 @@ These values were searched on the open web (adrirobot.it, RoboTech lecture PDFs,
 
 - Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
 - Group (a) documentable: 3 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030), both from the MC68HC908AP64 datasheet p. 241; plus 200 MHz [fonte](../measures.json#MC9328MXL-001), from the MC9328MXL datasheet p. 1).
-- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass).
+- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass; three further values, 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001), 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), closed in the fifth pass).
 - Group (c) already covered: 2 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), already registered as MC68HC908AP64-019).
 
 Group (a) has been closed in this turn: two new measures added to `docs/data/datasheets/mc68hc908ap64.json` (10 kHz [fonte](../measures.json#MC68HC908AP64-029) and 400 kHz [fonte](../measures.json#MC68HC908AP64-030), MMIIC baud-rate table, p. 241), and the `senza fonte` markers on `docs/research/measurement-protocol.md` lines 316 (both values) replaced with `[fonte]` links.
@@ -191,5 +204,7 @@ Group (b) second pass: the 200 MHz [fonte](../measures.json#MC9328MXL-001) marke
 Group (b) third pass: the "16 bits [fonte](../measures.json#F47-012)" marker (previously unsourced) on `hardware/modules/brain-and-vision.md` line 37 was replaced with a `[fonte]` link to F47-012 (fascicolo 47, p. 15, larghezza di scrittura Flash). The fascicolo states the value; the datasheet (MC9328MXL) only states "16 Bit/Pixel" (TFT panel mode). All other 25 distinct group (b) values remain. The held sources searched were: fascicoli JSON (75), RoboTech slides (2008/2009) and scans, source-text extracts, raw data, and all `docs/data/datasheets/`. Each value was matched digit-for-digit and unit-for-unit, including decimal point/comma, spacing, case, and interval forms. Discarded matches are listed in the table above.
 
 Group (b) fourth pass: three values closed via the adrirobot.it presentation page (https://win.adrirobot.it/id_01/principale/id_01.htm, archived as sources/outside/adrirobot-id01/adrirobot-id01.html): 2 kg [fonte](../measures.json#ADRIROBOT-001) ("PESO | 2 Kg [fonte](../measures.json#ADRIROBOT-001)"), 4 microphones [fonte](../measures.json#ADRIROBOT-002) ("MICROFONI | 4"), 8 kHz [fonte](../measures.json#ADRIROBOT-003) ("PWM, low-pass 8KHz [fonte](../measures.json#ADRIROBOT-003)"). The page is an independent web source that confirms the slide values. 21 distinct group (b) values remain without a source. Web searches without result are listed in the table above.
+
+Group (b) fifth pass: three values closed via expanded web search: 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001) (adrirobot.it processori page, "Inter-integrated circuit bus module to operate up to 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001) (I²C)"), 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001) (RoboTech 2008 PDF, "2 IR sensors: operative range 20-60cm [fonte](../measures.json#ROBOTECH-2008-001)"), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002) (RoboTech 2008 PDF, "Range: 260mm senza fonte senza fonte-1000mm senza fonte senza fonte"). 12 V senza fonte was not closed: the Modifiche page states 12 V senza fonte as max input voltage for the power supply, not as the robot's operating voltage. 18 distinct group (b) values remain without a source.
 
 Group (c) claims are linked, not re-recorded: `docs/research/firmware-architecture.md` line 26 and `docs/hardware/modules/motherboard.md` line 29 now cite MC68HC908AP64-019 for the 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock.

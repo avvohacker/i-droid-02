@@ -1,0 +1,17 @@
+{
+  "sigle": "ADRIROBOT-PROCESSORI",
+  "source": "adrirobot-processori.html",
+  "measurements": [
+    {
+      "value": "100",
+      "unit": "kbps",
+      "page": 1,
+      "context": "I2C bus max speed",
+      "source_key": "adrirobot-processori",
+      "source_page": null,
+      "no_page_reason": "web page (adrirobot.it), no scanned PDF in repository",
+      "source_url": "https://win.adrirobot.it/id_01/principale/processori.htm",
+      "source_date": "2026-12-16"
+    }
+  ]
+}

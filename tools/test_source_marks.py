@@ -72,7 +72,7 @@ class TestSourceMarks(unittest.TestCase):
         self.assertIn("40 kHz senza fonte", text)
         self.assertIn(REMOVED_ID, text)
         # Every senza-fonte mark sits next to a measure that is still there.
-        self.assertIn("260-1000 mm senza fonte", text)
+        self.assertIn("260-1000 mm [fonte]", text)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ title: Part numbers without a datasheet
 # Part numbers without a datasheet
 
 
-Measures on this page: 15 with source (fonte), 7 without source (senza fonte).
+Measures on this page: 18 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -22,7 +22,7 @@ Three part numbers in the repository have no datasheet and no identified maker e
 - Fascicolo 11, pp. 14-16: describes the five ultrasonic sensor holes (2 emitters [fonte](../measures.json#F11-002), 3 receivers [fonte](../measures.json#F11-003)) in the marsupio upper half.
 - Fascicolo 63, pp. 14-16: "Ricevitore a ultrasuoni" — completes the ultrasonic obstacle-detection system (three receivers, two transmitters).
 - The part number `CUR10G1A-40` does not appear in any fascicolo. It comes from level L2 (RoboTech lecture slides, [2][3]).
-- Slide values (level L2, not read from a datasheet): 40 kHz senza fonte drive frequency; 9.9 x 6.0 mm size; 260-1000 mm senza fonte range; 55 degree beam.
+- Slide values (level L2, not read from a datasheet): 40 kHz senza fonte drive frequency; 9.9 x 6.0 mm size; 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002) range; 55 degree beam.
 
 ### What was found and where
 
@@ -32,7 +32,7 @@ Three part numbers in the repository have no datasheet and no identified maker e
 
 ### Verdict: not identified
 
-No document names the exact part number `CUR10G1A-40` and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte, 55 degree beam) are not read from a datasheet and remain outside the register.
+No document names the exact part number `CUR10G1A-40` and states what the part is. The Chinasound catalogue does not list it. The part number appears only in the RoboTech slides (level L2) and in this repository's own notes. The slide values (40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), 55 degree beam) are not read from a datasheet and remain outside the register.
 
 Additional checks (this turn): the part number does not appear in any of the 75 fascicoli (text layer or part list); no near variant was found in any fascicolo; the source site (win.adrirobot.it) does not mention it; no archived Chinasound page was found mentioning it.
 
@@ -44,7 +44,7 @@ Additional checks (this turn): the part number does not appear in any of the 75 
 
 - Same fascicoli as CUR10G1A-40 above: fascicolo 14, p. 13 (five ultrasonic sensors, two transmitters and three receivers); fascicolo 11, pp. 14-16 (sensor holes); fascicolo 63, pp. 14-16 (completes the system).
 - The part number `CUT10G1A-40` does not appear in any fascicolo. It comes from level L2 (RoboTech lecture slides, [2][3]).
-- Slide values (level L2, not read from a datasheet): same as CUR10G1A-40 — 40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm senza fonte range, 55 degree beam.
+- Slide values (level L2, not read from a datasheet): same as CUR10G1A-40 — 40 kHz senza fonte, 9.9 x 6.0 mm, 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002) range, 55 degree beam.
 
 ### What was found and where
 

@@ -6,7 +6,7 @@ title: Overview
 # i-Droid 01 overview
 
 
-Measures on this page: 8 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 9 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -22,7 +22,7 @@ i-Droid 01 is a build-it-yourself humanoid robot sold by De Agostini as a magazi
 - 1 CMOS camera [2][3].
 - 1 touch sensor [2][3].
 - 3 ultrasonic sensors [2][3].
-- 2 IR sensors (20-60 cm senza fonte range) [2][3].
+- 2 IR sensors (20-60 cm [fonte](../measures.json#ROBOTECH-2008-001) range) [2][3].
 - 1 temperature sensor [2][3].
 - 24 LEDs [2][3].
 - 1 universal remote controller [2][3].
