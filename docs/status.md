@@ -10,7 +10,7 @@ Last updated: 2026-12-16.
 ## Repository metrics
 
 - Markdown pages under `docs/`: 132.
-- Sections in the client-side search index: 1115.
+- Sections in the client-side search index: 1116.
 - Internal relative links checked: 1203; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies).
@@ -34,6 +34,8 @@ Last updated: 2026-12-16.
 - Measurement plan, sheet and form published under `repairs/`.
 - Client-side search published (`search.md`).
 - Site audit published (`research/site-audit-2026-12-07.md`).
+- Web search for sources on the 80 unsourced measures completed (passes 1-7): 8 closed, 16 of group (b) remain without source; see `reports/unsourced-80-classification.md`.
+- Source discordances report updated with recent web search findings (passes 4-7): 7 discordances remain open; see `reports/source-discordances.md`.
 
 ## Not yet verified
 
@@ -46,5 +48,17 @@ Last updated: 2026-12-16.
 ## Blockers / decisions needed
 
 See `next-steps.md`.
+
+- GitHub Actions deploy fails on the step "Check firmware size budget" (job "Firmware build"); content checks pass. The firmware size budget threshold is the owner's decision.
+- Published site (GitHub Pages) is up to date with the latest content; the deploy failure does not affect published content.
+
+## Pending decisions for the owner
+
+- Firmware size budget threshold: the deploy fails on "Check firmware size budget"; whether to raise the threshold or reduce firmware size is the owner's decision.
+- Trial branch `trial/size-cuts`: whether to merge the size-cut experiments into main is the owner's decision.
+- Source discordances: 7 remain open; whether to keep them side by side or resolve them is the owner's decision.
+- Whether to mirror the fascicoli PDFs in this repository (copyright of De Agostini; likely not allowed).
+- Whether to include third-party code as a submodule or only link to it.
+- Which language(s) to prioritise for documentation beyond English.
 
 All rights reserved.
