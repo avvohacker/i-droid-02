@@ -6,7 +6,7 @@ title: Unsourced 80 classification
 # Unsourced 80 classification
 
 
-Measures on this page: 6 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 11 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -18,7 +18,7 @@ Groups:
 - (b) not documentable with what we hold: the value is a slide value, a community report, an internal protocol constant, or a tool specification. A note states which source would be needed.
 - (c) already covered by another measure in the register: the value is already recorded elsewhere; the prose claim only needs linking.
 
-Only group (a) is closed. A measure is closed only when the value is identical to the source, including the number of digits. A mismatch is a discordance, not a closure, and is tracked in `source-discordances.md`.
+Groups (a) and the one closed group (b) value are closed. A measure is closed only when the value is identical to the source, including the number of digits. A mismatch is a discordance, not a closure, and is tracked in `source-discordances.md`. The remaining 72 group (b) values were searched across all held datasheets (alternate wordings, baud-rate and voltage tables, bus frequencies, channel counts, typical/min/max values, footnotes); none matched verbatim with the same unit and meaning, so they stay.
 
 | File | Line | Value with unit | Group | Source / note |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ Only group (a) is closed. A measure is closed only when the value is identical t
 | `research/edizioni-estere.md` | 54 | 530 bytes | (b) not documentable | Internal memory layout; no held source |
 | `research/edizioni-estere.md` | 55 | 872 bytes | (b) not documentable | Internal memory layout; no held source |
 | `research/firmware-architecture.md` | 26 | 20 MHz | (c) already covered | Already in register as MC68HC908AP64-019 (20 MHz clock); prose claim only needs linking |
-| `research/firmware-architecture.md` | 32 | 200 MHz | (b) not documentable | ARM920T core clock (slide value); datasheet states 200 MHz max |
+| `research/firmware-architecture.md` | 32 | 200 MHz | (b) closed in second pass | ARM920T core clock; now cited (MC9328MXL datasheet, p. 1, core up to 200 MHz) |
 | `research/firmware-basis.md` | 221 | 100 kbps | (b) not documentable | Discordance (value not verbatim in held source; see source-discordances.md) |
 | `research/firmware-constants.md` | 51 | 5 bits | (b) not documentable | Protocol specification (I2C register index); no held source states the width |
 | `research/firmware-constants.md` | 51 | 3 bits | (b) not documentable | Protocol specification (I2C register address); no held source states the width |
@@ -103,10 +103,12 @@ Only group (a) is closed. A measure is closed only when the value is identical t
 ## Summary
 
 - Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
-- Group (a) documentable: 2 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030); both from the MC68HC908AP64 datasheet, p. 241).
-- Group (b) not documentable: 73.
+- Group (a) documentable: 3 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030), both from the MC68HC908AP64 datasheet p. 241; plus 200 MHz [fonte](../measures.json#MC9328MXL-001), from the MC9328MXL datasheet p. 1).
+- Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in this second pass).
 - Group (c) already covered: 2 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), already registered as MC68HC908AP64-019).
 
 Group (a) has been closed in this turn: two new measures added to `docs/data/datasheets/mc68hc908ap64.json` (10 kHz [fonte](../measures.json#MC68HC908AP64-029) and 400 kHz [fonte](../measures.json#MC68HC908AP64-030), MMIIC baud-rate table, p. 241), and the `senza fonte` markers on `docs/research/measurement-protocol.md` lines 316 (both values) replaced with `[fonte]` links.
+
+Group (b) second pass: the 200 MHz [fonte](../measures.json#MC9328MXL-001) marker on `docs/research/firmware-architecture.md` line 32 was replaced with a `[fonte]` link to MC9328MXL-001 (MC9328MXL datasheet, p. 1, core clock up to 200 MHz [fonte](../measures.json#MC9328MXL-001)). The measure was already registered; only the prose marker was missing. All other 72 group (b) values remain. The held datasheets were searched for all 26 distinct group (b) values (with alternate wordings, tables of baud rates, voltages, bus frequencies, channel counts, typical/min/max values, footnotes); only 200 MHz [fonte](../measures.json#MC9328MXL-001) matched verbatim with the same unit and meaning.
 
 Group (c) claims are linked, not re-recorded: `docs/research/firmware-architecture.md` line 26 and `docs/hardware/modules/motherboard.md` line 29 now cite MC68HC908AP64-019 for the 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock.
