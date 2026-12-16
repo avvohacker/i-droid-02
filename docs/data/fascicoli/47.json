@@ -164,6 +164,15 @@
       "source_key": "fascicolo 47",
       "source_page": 16,
       "no_page_reason": "mechanical or assembly count; no datasheet in the repository covers it; fascicolo PDF not shipped"
+    },
+    {
+      "value": "16",
+      "unit": "bit",
+      "page": 15,
+      "context": "larghezza di scrittura Flash",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity"
     }
   ],
   "summary": "Details the Brain & Vision board (32-bit 150 MHz CPU, 16 MB RAM/Flash, USB transceiver) and adds the left front wheel motor with screws and shaft support.",

@@ -1,5 +1,5 @@
 {
-  "fonte": 545,
+  "fonte": 548,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -34,8 +34,8 @@
       "senza fonte": 1
     },
     "docs/hardware/modules/brain-and-vision.md": {
-      "fonte": 41,
-      "senza fonte": 2
+      "fonte": 42,
+      "senza fonte": 1
     },
     "docs/hardware/modules/head-controller.md": {
       "fonte": 43,
@@ -98,7 +98,7 @@
       "senza fonte": 7
     },
     "docs/reports/unsourced-80-classification.md": {
-      "fonte": 11,
+      "fonte": 13,
       "senza fonte": 0
     },
     "docs/research/bluetooth-chunks.md": {
@@ -211,5 +211,5 @@
     }
   },
   "pages_touched": 52,
-  "senza fonte": 78
+  "senza fonte": 77
 }

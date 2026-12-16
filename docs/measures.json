@@ -1,11 +1,11 @@
 {
   "version": 1,
   "summary": {
-    "held": 308,
-    "cited_by_page": 145,
+    "held": 309,
+    "cited_by_page": 146,
     "held_only": 163
   },
-  "summary_line": "The register holds 308 measures: 145 are cited by a content page, 163 are held as readings not yet used.",
+  "summary_line": "The register holds 309 measures: 146 are cited by a content page, 163 are held as readings not yet used.",
   "measures": [
     {
       "id": "F01-001",
@@ -2926,6 +2926,26 @@
       "ours": null,
       "derived": null,
       "cited_by_page": false
+    },
+    {
+      "id": "F47-012",
+      "sigla": "fascicolo 47",
+      "grandezza": "larghezza di scrittura Flash",
+      "valore": "16",
+      "unità": "bit",
+      "source_key": "fascicolo 47",
+      "source_page": 15,
+      "datasheet_key": null,
+      "datasheet_page": null,
+      "datasheet_value": null,
+      "datasheet_unit": null,
+      "datasheet_verdict": null,
+      "no_page_reason": "fascicolo PDF not shipped; no datasheet in the repository covers this quantity",
+      "qualifier": "",
+      "note": null,
+      "ours": null,
+      "derived": null,
+      "cited_by_page": true
     },
     {
       "id": "F48-001",

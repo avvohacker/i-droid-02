@@ -6,7 +6,7 @@ title: Brain & Vision
 # Brain & Vision
 
 
-Measures on this page: 41 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 42 with source (fonte), 1 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -34,7 +34,7 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 These values are stated in the fascicoli and are not present in the RoboTech slides (level L2). Each is cited to its fascicolo and page; values that come from a single fascicolo are marked as single source.
 
 - Camera (fascicolo 46, p. 14, single source): 640x480 pixels, 307200 total pixels, 5.2 micrometres [fonte](../../measures.json#PO2030N-011) per pixel, 30 fps [fonte](../../measures.json#F46-004) maximum, 26.7 fps [fonte](../../measures.json#F46-006) used by I-Droid01, 27 MHz [fonte](../../measures.json#F46-005) maximum processing, 24 MHz [fonte](../../measures.json#F46-007) used by I-Droid01, 9-bit ADC, 5:6:5 RGB [fonte](../../measures.json#F46-009) output.
-- Processor and memory (fascicolo 47, pp. 14-15, single source): 32-bit processor, 150 MHz [fonte](../../measures.json#F14-006) clock, 16 MB [fonte](../../measures.json#F14-007) RAM (maximum 133 MHz [fonte](../../measures.json#F47-004)), 16 MB [fonte](../../measures.json#F14-007) Flash (20 years data retention, 100 ns [fonte](../../measures.json#F47-007) access time, 240 us [fonte](../../measures.json#F47-008) write time per 16 bits senza fonte), USB transceiver at 12 Mb/s [fonte](../../measures.json#F47-009).
+- Processor and memory (fascicolo 47, pp. 14-15, single source): 32-bit processor, 150 MHz [fonte](../../measures.json#F14-006) clock, 16 MB [fonte](../../measures.json#F14-007) RAM (maximum 133 MHz [fonte](../../measures.json#F47-004)), 16 MB [fonte](../../measures.json#F14-007) Flash (20 years data retention, 100 ns [fonte](../../measures.json#F47-007) access time, 240 us [fonte](../../measures.json#F47-008) write time per 16 bits [fonte](../../measures.json#F47-012)), USB transceiver at 12 Mb/s [fonte](../../measures.json#F47-009).
 - Neural network (fascicolo 70, p. 14, single source): 20x20 self-organising map (20 neurons per side), 28 emotional stimuli, 8 emotional states.
 
 ## Imported values (datasheet sources)
