@@ -252,21 +252,20 @@ A reader can audit every exclusion here.
 - line 365: `a0b8464` — hash fragment
 - line 366: `a0b8464` — hash fragment
 - line 367: `a0b8464` — hash fragment
-- line 390: `200` — HTTP status code
 - line 391: `200` — HTTP status code
 - line 392: `200` — HTTP status code
 - line 393: `200` — HTTP status code
 - line 394: `200` — HTTP status code
-- line 395: `404` — HTTP status code
-- line 396: `200` — HTTP status code
+- line 395: `200` — HTTP status code
+- line 396: `404` — HTTP status code
 - line 397: `200` — HTTP status code
 - line 398: `200` — HTTP status code
 - line 399: `200` — HTTP status code
 - line 400: `200` — HTTP status code
-- line 441: `065bb4a5bf8c` — hash fragment
-- line 455: `Rev. 8` — version number
-- line 488: `bcca518` — hash fragment
-- line 489: `a82d85e` — hash fragment
+- line 401: `200` — HTTP status code
+- line 442: `065bb4a5bf8c` — hash fragment
+- line 456: `Rev. 8` — version number
+- line 489: `bcca518` — hash fragment
 - line 490: `a82d85e` — hash fragment
 - line 491: `a82d85e` — hash fragment
 - line 492: `a82d85e` — hash fragment
@@ -274,19 +273,20 @@ A reader can audit every exclusion here.
 - line 494: `a82d85e` — hash fragment
 - line 495: `a82d85e` — hash fragment
 - line 496: `a82d85e` — hash fragment
-- line 623: `Rev. 1.9` — version number
-- line 623: `404` — HTTP status code
-- line 623: `20170807105027` — hash fragment
+- line 497: `a82d85e` — hash fragment
 - line 624: `Rev. 1.9` — version number
 - line 624: `404` — HTTP status code
 - line 624: `20170807105027` — hash fragment
-- line 626: `Rev. 1.9` — version number
-- line 626: `404` — HTTP status code
-- line 626: `20170807105027` — hash fragment
-- line 627: `303` — HTTP status code
-- line 629: `Rev. 1.9` — version number
-- line 629: `404` — HTTP status code
-- line 629: `20170807105027` — hash fragment
+- line 625: `Rev. 1.9` — version number
+- line 625: `404` — HTTP status code
+- line 625: `20170807105027` — hash fragment
+- line 627: `Rev. 1.9` — version number
+- line 627: `404` — HTTP status code
+- line 627: `20170807105027` — hash fragment
+- line 628: `303` — HTTP status code
+- line 630: `Rev. 1.9` — version number
+- line 630: `404` — HTTP status code
+- line 630: `20170807105027` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
