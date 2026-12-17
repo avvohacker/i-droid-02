@@ -1,7 +1,44 @@
 {
-  "checked": "2026-12-13",
-  "generated": "2026-12-13",
+  "checked": "2026-12-17",
+  "generated": "2026-12-17",
   "results": {
+    "http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/reports/unsourced-80-classification.md"
+      ],
+      "dead": true,
+      "error": null,
+      "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
+      "level": "external",
+      "moved": false,
+      "ms": 1015,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/reports/unsourced-80-classification.md:164: | 20-60 cm | `research/hardware.md` 35; `research/overview.md` 21 | [RoboTech 2008 lecture PDF](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf) (\"2 IR sensors: operative range 20...",
+        "docs/reports/unsourced-80-classification.md:165: | 260-1000 mm | `research/hardware.md` 35 | [RoboTech 2008 lecture PDF](http://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf) (\"Range: 260mm-1000mm\"), archived as `sources/outside/robo..."
+      ],
+      "status": 404
+    },
+    "http://micono.cocolog-nifty.com/blog/rbt001/index.html": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/protocol-spec.md"
+      ],
+      "dead": true,
+      "error": null,
+      "final": "http://micono.cocolog-nifty.com/blog/rbt001/index.html",
+      "level": "external",
+      "moved": false,
+      "ms": 532,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/protocol-spec.md:395: - `http://micono.cocolog-nifty.com/blog/rbt001/index.html`: returned HTTP 403;"
+      ],
+      "status": 403
+    },
     "http://minirobot.solarbotics.net/deagostini.htm": {
       "attempts": 1,
       "cited": [
@@ -13,7 +50,7 @@
       "final": "http://minirobot.solarbotics.net/deagostini.htm",
       "level": "external",
       "moved": false,
-      "ms": 196,
+      "ms": 108,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -32,7 +69,7 @@
       "final": "http://radioaktiv.ru/ds/atmel/ARM_920T_TRM.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 541,
+      "ms": 590,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -53,16 +90,16 @@
       "final": "http://radioaktiv.ru/ds/ti/snosau0b.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 540,
+      "ms": 793,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/evidence-map.md:106: | docs/hardware/modules/bluetooth.md | National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without describing the fun...",
         "docs/hardware/modules/bluetooth.md:30: - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without describing the function. The module integrates radio, b...",
-        "docs/research/consistency.md:169: - `evidence-map.md:106` - `3.3 V` - | docs/hardware/modules/bluetooth.md | National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National ...",
-        "docs/research/consistency.md:170: - `evidence-map.md:106` - `3.3 V` - | docs/hardware/modules/bluetooth.md | National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National ...",
-        "docs/research/consistency.md:236: - `hardware/modules/bluetooth.md:30` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
-        "docs/research/consistency.md:237: - `hardware/modules/bluetooth.md:30` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
+        "docs/research/consistency.md:183: - `evidence-map.md:106` - `3.3 V` - | docs/hardware/modules/bluetooth.md | National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National ...",
+        "docs/research/consistency.md:184: - `evidence-map.md:106` - `3.3 V` - | docs/hardware/modules/bluetooth.md | National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National ...",
+        "docs/research/consistency.md:247: - `hardware/modules/bluetooth.md:30` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
+        "docs/research/consistency.md:248: - `hardware/modules/bluetooth.md:30` - `3.3 V` - - National Semiconductor / Texas Instruments LMX9830 Bluetooth serial-port module. Function: Bluetooth 2.0 class 2 node; the slides only state \"Bluetooth: National LMX9830A\" without descri...",
         "docs/sources.md:73: http://radioaktiv.ru/ds/ti/snosau0b.pdf. Notes: class 2 Bluetooth 2.0"
       ],
       "status": 200
@@ -89,7 +126,7 @@
       "final": "http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4364,
+      "ms": 9343,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -104,18 +141,18 @@
         "docs/open-gaps.md:107: ### Dead or blocked link: http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404)",
         "docs/open-gaps.md:111: - Original dead URL (seen on 2026-12-07): http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404).",
         "docs/research/citation-audit.md:93: - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public ...",
-        "docs/research/consistency.md:173: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
-        "docs/research/consistency.md:219: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
-        "docs/research/consistency.md:247: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
-        "docs/research/consistency.md:310: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
-        "docs/research/consistency.md:311: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
-        "docs/research/consistency.md:322: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
-        "docs/research/consistency.md:323: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
-        "docs/research/consistency.md:362: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
-        "docs/research/consistency.md:572: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
-        "docs/research/consistency.md:573: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
-        "docs/research/consistency.md:575: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
-        "docs/research/consistency.md:578: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:186: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
+        "docs/research/consistency.md:230: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
+        "docs/research/consistency.md:257: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
+        "docs/research/consistency.md:318: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:319: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
+        "docs/research/consistency.md:328: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
+        "docs/research/consistency.md:329: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
+        "docs/research/consistency.md:408: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
+        "docs/research/consistency.md:654: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
+        "docs/research/consistency.md:655: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
+        "docs/research/consistency.md:656: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
+        "docs/research/consistency.md:657: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
         "docs/research/link-audit.md:20: | http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) | 404 | evidence-map.md, gap-audit.md, gaps.md, hardware/modules/head-controller.md, link-health.md, measure.md, measurement-form.md, op...",
         "docs/research/link-audit.md:33: - `https://www.vishay.com/docs/81015/tsal7600.pdf` -> `http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf` (archived).",
         "docs/research/wanted.md:76: - http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404, seen dead on 2026-12-07): replacement https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP ...",
@@ -143,24 +180,24 @@
       "final": "http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4983,
+      "ms": 5894,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
-        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders,...",
-        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals f...",
-        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage o...",
-        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights, ar...",
-        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals for sound direction, manages pan and tilt mot...",
-        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage on both rails, drives the alphanumeric di...",
-        "docs/research/consistency.md:157: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:158: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:161: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); proc...",
-        "docs/research/consistency.md:162: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet...",
-        "docs/research/consistency.md:220: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:221: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:246: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone sig...",
-        "docs/research/consistency.md:261: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery vol...",
+        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); manages arm...",
+        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); processes t...",
+        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86...",
+        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); manages arm motors and optical encoders, the temp...",
+        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); processes the three microphone signals for sound ...",
+        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86); monitors battery voltage on bot...",
+        "docs/research/consistency.md:171: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:172: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:175: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:176: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908A...",
+        "docs/research/consistency.md:231: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:232: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:256: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); pr...",
+        "docs/research/consistency.md:271: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide; datashe...",
         "docs/research/link-audit.md:13: | http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) | 404 | evidence-map.md, hardware/modules/arms-controller.md, hardware/modules/head-controller.md, hardware/modules/motherboa...",
         "docs/research/link-audit.md:26: - `https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf` -> `http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf` (archived).",
         "docs/source-drift.md:127: | http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |"
@@ -181,14 +218,14 @@
       "final": "http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4330,
+      "ms": 5545,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/evidence-map.md:107: | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](measures.json#F14-006), 16 MB [fonte](me...",
         "docs/hardware/modules/brain-and-vision.md:29: - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../../measures.json#F14-006), 16 MB [fonte](../../measures.json#F14-007) Flash, 16 M...",
-        "docs/research/consistency.md:171: - `evidence-map.md:107` - `3.3 V` - | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../m...",
-        "docs/research/consistency.md:240: - `hardware/modules/brain-and-vision.md:29` - `3.3 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../measures.json#F14-006), 1...",
+        "docs/research/consistency.md:185: - `evidence-map.md:107` - `3.3 V` - | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../m...",
+        "docs/research/consistency.md:251: - `hardware/modules/brain-and-vision.md:29` - `3.3 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../measures.json#F14-006), 1...",
         "docs/research/link-audit.md:14: | http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf (archived) | 404 | evidence-map.md, hardware/modules/brain-and-vision.md, link-health.md, research/consistency.md, research/link-health.md, ...",
         "docs/research/link-audit.md:27: - `https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf` -> `http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf` (archived).",
         "docs/source-drift.md:128: | http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |"
@@ -205,7 +242,7 @@
       "final": "http://web.archive.org/web/20260602083642/https://digilander.libero.it/PinoRobot/main_i-droid01.htm",
       "level": "archive",
       "moved": false,
-      "ms": 142,
+      "ms": 5409,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -228,24 +265,24 @@
       "final": "http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP",
       "level": "archive",
       "moved": false,
-      "ms": 170,
+      "ms": 5717,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
-        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders,...",
-        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals f...",
-        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage o...",
-        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights, ar...",
-        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals for sound direction, manages pan and tilt mot...",
-        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage on both rails, drives the alphanumeric di...",
-        "docs/research/consistency.md:157: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:158: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:161: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); proc...",
-        "docs/research/consistency.md:162: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet...",
-        "docs/research/consistency.md:220: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:221: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:246: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone sig...",
-        "docs/research/consistency.md:261: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery vol...",
+        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); manages arm...",
+        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); processes t...",
+        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86...",
+        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); manages arm motors and optical encoders, the temp...",
+        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); processes the three microphone signals for sound ...",
+        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86); monitors battery voltage on bot...",
+        "docs/research/consistency.md:171: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:172: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:175: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:176: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908A...",
+        "docs/research/consistency.md:231: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:232: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:256: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); pr...",
+        "docs/research/consistency.md:271: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide; datashe...",
         "docs/research/link-audit.md:16: | http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP (archived) | 404 | hardware/modules/arms-controller.md, hardware/modules/head-controller.md, hardware/modules/motherboard.md, research/consistency.md, resear...",
         "docs/research/link-audit.md:29: - `https://www.nxp.com/products/HC08AP` -> `http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP` (archived)."
       ],
@@ -265,16 +302,16 @@
       "final": "http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4309,
+      "ms": 5512,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/evidence-map.md:39: | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](measures.json#F14-009) flash and 40 MHz [fonte](measures.json#MC9S08GB60-003) clock (slide); manages the two...",
         "docs/hardware/modules/base-controller.md:29: - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../../measures.json#F14-009) flash and 40 MHz [fonte](../../measures.json#MC9S08GB60-003) clock (slide); manages the two wheel motors and their optical encode...",
-        "docs/research/consistency.md:159: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
-        "docs/research/consistency.md:160: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
-        "docs/research/consistency.md:232: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
-        "docs/research/consistency.md:233: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
+        "docs/research/consistency.md:173: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
+        "docs/research/consistency.md:174: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
+        "docs/research/consistency.md:243: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
+        "docs/research/consistency.md:244: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
         "docs/research/link-audit.md:15: | http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf (archived) | 404 | evidence-map.md, hardware/modules/base-controller.md, link-health.md, research/consistency.md, research/link-health.md, ...",
         "docs/research/link-audit.md:28: - `https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf` -> `http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf` (archived).",
         "docs/source-drift.md:129: | http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf (archived) | external | - | - | 2026-12-07 | 2026-12-07 | 404 |"
@@ -289,6 +326,8 @@
         "docs/hardware/modules/head-controller.md",
         "docs/hardware/modules/motherboard.md",
         "docs/reports/outside-sources.md",
+        "docs/reports/source-discordances.md",
+        "docs/reports/unsourced-claims-classification.md",
         "docs/research/consistency.md",
         "docs/research/firmware-basis.md",
         "docs/sources.md"
@@ -298,25 +337,28 @@
       "final": "http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 203,
+      "ms": 343,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
-        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders,...",
-        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals f...",
-        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage o...",
-        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical encoders, the temperature sensor, position lights, ar...",
-        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone signals for sound direction, manages pan and tilt mot...",
-        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery voltage on both rails, drives the alphanumeric di...",
+        "docs/evidence-map.md:32: | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); manages arm...",
+        "docs/evidence-map.md:61: | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide); processes t...",
+        "docs/evidence-map.md:70: | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](measures.json#F14-001) flash and 20 MHz [fonte](measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86...",
+        "docs/hardware/modules/arms-controller.md:28: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); manages arm motors and optical encoders, the temp...",
+        "docs/hardware/modules/head-controller.md:32: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide); processes the three microphone signals for sound ...",
+        "docs/hardware/modules/motherboard.md:50: - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../../measures.json#F14-001) flash and 20 MHz [fonte](../../measures.json#MC68HC908AP64-019) clock (slide; datasheet, p. 86); monitors battery voltage on bot...",
         "docs/reports/outside-sources.md:19: | 1 | Freescale MC68HC908AP8 | 8-bit MCU, 8 KB Flash, 512 B RAM, on arms/head/motherboard controllers | http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf (mirror); NXP official datasheet MC68HC908AP64 (archived) | \"MC68H...",
-        "docs/research/consistency.md:157: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:158: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); mana...",
-        "docs/research/consistency.md:161: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); proc...",
-        "docs/research/consistency.md:162: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet...",
-        "docs/research/consistency.md:220: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:221: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); manages arm motors and optical enc...",
-        "docs/research/consistency.md:246: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide); processes the three microphone sig...",
-        "docs/research/consistency.md:261: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz senza fonte clock (slide; datasheet, p. 86); monitors battery vol...",
+        "docs/reports/source-discordances.md:21: | 6 | `docs/research/firmware-basis.md` | 0.39 kHz | MC68HC908AP64: 0.3906 kHz | 241 | Closed: 0.39 kHz is a rounding of the datasheet value 0.3906 kHz (p. 241); no contradiction, only precision differs. Source: http://win.adrirobot.it/d...",
+        "docs/reports/unsourced-claims-classification.md:186: The only values with a findable public source were the MC68HC908AP64 ones (held datasheet, publicly available at http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf). Two VTST (8.5 V [fonte](../measures.json#MC68HC908AP64-...",
+        "docs/research/consistency.md:171: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:172: - `evidence-map.md:32` - `5 V` - | [23] | docs/hardware/modules/arms-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:175: - `evidence-map.md:61` - `5 V` - | [23] | docs/hardware/modules/head-controller.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC...",
+        "docs/research/consistency.md:176: - `evidence-map.md:70` - `5 V` - | [23] | docs/hardware/modules/motherboard.md | Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908A...",
+        "docs/research/consistency.md:231: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:232: - `hardware/modules/arms-controller.md:28` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); ma...",
+        "docs/research/consistency.md:256: - `hardware/modules/head-controller.md:32` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide); pr...",
+        "docs/research/consistency.md:271: - `hardware/modules/motherboard.md:50` - `5 V` - - Freescale MC68HC908AP8 microcontroller. Function: 8-bit MCU with 8 KB [fonte](../measures.json#F14-001) flash and 20 MHz [fonte](../measures.json#MC68HC908AP64-019) clock (slide; datashe...",
+        "docs/research/consistency.md:400: - `reports/unsourced-claims-classification.md:186` - `5 V` - The only values with a findable public source were the MC68HC908AP64 ones (held datasheet, publicly available at http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64....",
         "docs/research/firmware-basis.md:15: Sources: MC68HC908AP Family Data Sheet, Rev. 3 (Freescale Semiconductor, 2005), held as `sources/mc68hc908ap64.pdf` (mirror: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf, fetched 2026-12-11, sha256: 278172911a13e0f5...",
         "docs/sources.md:85: http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf."
       ],
@@ -336,15 +378,15 @@
       "final": "http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 203,
+      "ms": 351,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/evidence-map.md:107: | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](measures.json#F14-006), 16 MB [fonte](me...",
         "docs/hardware/modules/brain-and-vision.md:29: - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../../measures.json#F14-006), 16 MB [fonte](../../measures.json#F14-007) Flash, 16 M...",
         "docs/reports/outside-sources.md:25: | 7 | Freescale MC9328MXL (i.MXL) | ARM920T applications processor, main processor of Brain & Vision | http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf (mirror); NXP archived datasheet | \"MC9328MXL\" / \"i.MXL\", ARM920T core ...",
-        "docs/research/consistency.md:171: - `evidence-map.md:107` - `3.3 V` - | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../m...",
-        "docs/research/consistency.md:240: - `hardware/modules/brain-and-vision.md:29` - `3.3 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../measures.json#F14-006), 1...",
+        "docs/research/consistency.md:185: - `evidence-map.md:107` - `3.3 V` - | docs/hardware/modules/brain-and-vision.md | Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../m...",
+        "docs/research/consistency.md:251: - `hardware/modules/brain-and-vision.md:29` - `3.3 V` - - Freescale MC9328MXL (i.MXL) applications processor. Function: main processor of the Brain & Vision module (slide: \"Freescale MC9328MXL 150 MHz [fonte](../measures.json#F14-006), 1...",
         "docs/sources.md:116: http://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf. Notes:"
       ],
       "status": 200
@@ -362,16 +404,16 @@
       "final": "http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 204,
+      "ms": 340,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/evidence-map.md:39: | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](measures.json#F14-009) flash and 40 MHz [fonte](measures.json#MC9S08GB60-003) clock (slide); manages the two...",
         "docs/hardware/modules/base-controller.md:29: - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../../measures.json#F14-009) flash and 40 MHz [fonte](../../measures.json#MC9S08GB60-003) clock (slide); manages the two wheel motors and their optical encode...",
-        "docs/research/consistency.md:159: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
-        "docs/research/consistency.md:160: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
-        "docs/research/consistency.md:232: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
-        "docs/research/consistency.md:233: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
+        "docs/research/consistency.md:173: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
+        "docs/research/consistency.md:174: - `evidence-map.md:39` - `6 V` - | [23] | docs/hardware/modules/base-controller.md | Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08G...",
+        "docs/research/consistency.md:243: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
+        "docs/research/consistency.md:244: - `hardware/modules/base-controller.md:29` - `6 V` - - Freescale MC9S08GT16 microcontroller. Function: 8-bit MCU with 16 KB [fonte](../measures.json#F14-009) flash and 40 MHz [fonte](../measures.json#MC9S08GB60-003) clock (slide); manage...",
         "docs/sources.md:124: http://win.adrirobot.it/datasheet/processori/pdf/MC9S08GB60.pdf. Notes:"
       ],
       "status": 200
@@ -386,7 +428,7 @@
       "final": "http://win.adrirobot.it/id_01/fascicoli/fascicolo-29_g.jpg",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 358,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -404,7 +446,7 @@
       "final": "http://win.adrirobot.it/id_01/fase_9/fase_9.htm",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 376,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -425,7 +467,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/",
       "level": "L1",
       "moved": false,
-      "ms": 205,
+      "ms": 346,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -451,7 +493,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 201,
+      "ms": 349,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -473,7 +515,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_02-pagine_13-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 201,
+      "ms": 356,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -494,7 +536,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_03-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 344,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -514,7 +556,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_04-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 349,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -535,7 +577,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_05-pagine_13-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 200,
+      "ms": 356,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -557,7 +599,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_06-pagine_11-16.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 201,
+      "ms": 346,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -578,7 +620,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_07-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 335,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -598,7 +640,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_08-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 354,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -618,7 +660,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_09-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 358,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -638,7 +680,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_10-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 345,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -659,7 +701,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_11-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 338,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -681,7 +723,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_12-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 428,
+      "ms": 337,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -701,7 +743,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_13-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 345,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -722,7 +764,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_14-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 368,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -743,7 +785,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 358,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -762,7 +804,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_16-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 414,
+      "ms": 1128,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -782,7 +824,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_17-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 337,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -802,7 +844,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_18-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 418,
+      "ms": 985,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -822,7 +864,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_19-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 531,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -842,7 +884,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_20-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 344,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -862,7 +904,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_21-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 345,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -882,7 +924,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_22-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 889,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -903,7 +945,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_23-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 411,
+      "ms": 340,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -925,7 +967,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_24-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 348,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -945,7 +987,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_25-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 360,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -965,7 +1007,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_26-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 343,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -985,7 +1027,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_27-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 342,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1004,7 +1046,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 342,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1024,7 +1066,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 341,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1045,7 +1087,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_30-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 358,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1065,7 +1107,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_31-pagine_10-11.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 336,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1085,7 +1127,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_32-pagine_08-09.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 353,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1105,7 +1147,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_33-pagine_11-12.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 345,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1125,7 +1167,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_34-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 336,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1145,7 +1187,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_35-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 354,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1165,7 +1207,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_36-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 364,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1185,7 +1227,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_37-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 363,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1205,7 +1247,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_38-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 350,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1225,7 +1267,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_39-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 364,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1245,7 +1287,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_40-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 882,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1265,7 +1307,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_41-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 357,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1285,7 +1327,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_42-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 345,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1305,7 +1347,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_43-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 375,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1325,7 +1367,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_44-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 393,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1345,7 +1387,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_45-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 349,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1365,7 +1407,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_46-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 445,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1385,7 +1427,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 381,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1405,7 +1447,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_48-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 353,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1425,7 +1467,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_49-pagine_09-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 355,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1445,7 +1487,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_50-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 346,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1465,7 +1507,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_51-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 343,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1485,7 +1527,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_52-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 352,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1505,7 +1547,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_53-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 336,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1525,7 +1567,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_54-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 336,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1545,7 +1587,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_55-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 340,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1565,7 +1607,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_56-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 347,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1585,7 +1627,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_57-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 201,
+      "ms": 349,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1605,7 +1647,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_58-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 615,
+      "ms": 350,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1625,7 +1667,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_59-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 361,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1645,7 +1687,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_60-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 335,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1665,7 +1707,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_61-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 363,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1685,7 +1727,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_62-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 357,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1705,7 +1747,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_63-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 200,
+      "ms": 355,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1725,7 +1767,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_64-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 347,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1745,7 +1787,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_65-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 334,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1765,7 +1807,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_66-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 350,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1785,7 +1827,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_67-pagine_11-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 335,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1805,7 +1847,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_68-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 203,
+      "ms": 350,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1825,7 +1867,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_69-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 346,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1845,7 +1887,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_70-pagine_08-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 343,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1865,7 +1907,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_71-pagine_12-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 205,
+      "ms": 351,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1885,7 +1927,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_72-pagine_09-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 204,
+      "ms": 373,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1905,7 +1947,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_73-pagine_10-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 198,
+      "ms": 339,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1925,7 +1967,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_74-pagine_14-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 350,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1945,7 +1987,7 @@
       "final": "http://win.adrirobot.it/id_01/istruzioni/Fascicolo_75-pagine_13-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 202,
+      "ms": 365,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1964,7 +2006,7 @@
       "final": "http://win.adrirobot.it/id_01/moduli/base/base.htm",
       "level": "L1",
       "moved": false,
-      "ms": 199,
+      "ms": 348,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -1983,7 +2025,7 @@
       "final": "http://win.adrirobot.it/id_01/principale/id_01.htm",
       "level": "L1",
       "moved": false,
-      "ms": 400,
+      "ms": 351,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2004,7 +2046,7 @@
       "final": "http://win.adrirobot.it/storia_robot/storia_robotica_a_fascicoli.htm",
       "level": "external",
       "moved": false,
-      "ms": 203,
+      "ms": 335,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2022,7 +2064,7 @@
       "final": "http://www.maxim4u.com/download.php?id=1659738&pdfid=D1BD6C2AD05C234ACEADE1A19B2BBBC1&file=0331%5Crsc-4128_2030182.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 85,
+      "ms": 219,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2045,7 +2087,7 @@
       "final": "http://www.xmocular.com/Upload/CMpdf/GDM1602H-01010919900.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 4490,
+      "ms": 2656,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2071,7 +2113,7 @@
       "final": "http://www.xmocular.com/datasheet.aspx?page=5",
       "level": "external",
       "moved": false,
-      "ms": 2872,
+      "ms": 3775,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2092,11 +2134,11 @@
       "final": "https://avvohacker.github.io/i-droid-02/",
       "level": "site",
       "moved": false,
-      "ms": 18,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
-        "docs/reconstruction-and-sources.md:61: [^s5]: This corpus, fascicoli register (`docs/data/fascicoli.json`, 75 rows, issues 15, 28 and 29 not available) and assembly index, https://avvohacker.github.io/i-droid-02/ (accessed 2026-12-10).",
+        "docs/reconstruction-and-sources.md:61: [^s5]: This corpus, fascicoli register (`docs/data/fascicoli.json`, 75 rows, issues 15, 28 and 29 now held and read) and assembly index, https://avvohacker.github.io/i-droid-02/ (accessed 2026-12-10).",
         "docs/research/site-audit.md:9: Live host: https://avvohacker.github.io/i-droid-02/ (GitHub Pages).",
         "docs/source-drift.md:104: | https://avvohacker.github.io/i-droid-02/ | site | content | f95f61dadb0e716695bc8dc633386acf0b7f2e62d2059803e564912554b73fd6 | 2026-12-07 | 2026-12-07 | 200 |"
       ],
@@ -2112,7 +2154,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/accessibility.html",
       "level": "site",
       "moved": false,
-      "ms": 86,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2130,7 +2172,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/architecture.html",
       "level": "site",
       "moved": false,
-      "ms": 94,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2148,7 +2190,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/assembly-phases.html",
       "level": "site",
       "moved": false,
-      "ms": 30,
+      "ms": 22,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2166,7 +2208,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/assembly.html",
       "level": "site",
       "moved": false,
-      "ms": 67,
+      "ms": 26,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2184,7 +2226,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/assembly/index.html",
       "level": "site",
       "moved": false,
-      "ms": 42,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2202,7 +2244,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/assembly/tests.html",
       "level": "site",
       "moved": false,
-      "ms": 47,
+      "ms": 24,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2220,7 +2262,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/bench-plan.html",
       "level": "site",
       "moved": false,
-      "ms": 47,
+      "ms": 44,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2238,7 +2280,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/bench-sheet.html",
       "level": "site",
       "moved": false,
-      "ms": 42,
+      "ms": 31,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2256,7 +2298,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/changelog.html",
       "level": "site",
       "moved": false,
-      "ms": 33,
+      "ms": 18,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2274,7 +2316,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/check-report.html",
       "level": "site",
       "moved": false,
-      "ms": 43,
+      "ms": 25,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2292,7 +2334,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/cite.html",
       "level": "site",
       "moved": false,
-      "ms": 43,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2310,7 +2352,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/coverage.html",
       "level": "site",
       "moved": false,
-      "ms": 61,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2328,7 +2370,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/decisions/unsourced-measures.html",
       "level": "site",
       "moved": false,
-      "ms": 32,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2346,7 +2388,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/evidence-map.html",
       "level": "site",
       "moved": false,
-      "ms": 39,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2364,7 +2406,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/fascicoli-index.html",
       "level": "site",
       "moved": false,
-      "ms": 126,
+      "ms": 17,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2382,7 +2424,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/field-card.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 21,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2400,7 +2442,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/gap-audit.html",
       "level": "site",
       "moved": false,
-      "ms": 113,
+      "ms": 34,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2418,7 +2460,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/gaps.html",
       "level": "site",
       "moved": false,
-      "ms": 53,
+      "ms": 30,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2436,7 +2478,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/arms-controller.html",
       "level": "site",
       "moved": false,
-      "ms": 40,
+      "ms": 21,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2454,7 +2496,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/base-controller.html",
       "level": "site",
       "moved": false,
-      "ms": 37,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2472,7 +2514,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/bluetooth.html",
       "level": "site",
       "moved": false,
-      "ms": 33,
+      "ms": 50,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2490,7 +2532,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/brain-and-vision.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 56,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2508,7 +2550,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/head-controller.html",
       "level": "site",
       "moved": false,
-      "ms": 45,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2526,7 +2568,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/index.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 17,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2546,7 +2588,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/motherboard.html",
       "level": "site",
       "moved": false,
-      "ms": 12,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2566,7 +2608,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/modules/voice.html",
       "level": "site",
       "moved": false,
-      "ms": 17,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2584,7 +2626,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/hardware/power.html",
       "level": "site",
       "moved": false,
-      "ms": 20,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2602,7 +2644,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/health.html",
       "level": "site",
       "moved": false,
-      "ms": 66,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2620,7 +2662,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/index.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2638,7 +2680,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/link-health.html",
       "level": "site",
       "moved": false,
-      "ms": 77,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2656,7 +2698,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/manual.html",
       "level": "site",
       "moved": false,
-      "ms": 96,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2674,7 +2716,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/measure.html",
       "level": "site",
       "moved": false,
-      "ms": 67,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2692,7 +2734,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/measurement-form.html",
       "level": "site",
       "moved": false,
-      "ms": 27,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2710,7 +2752,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/methodology.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2728,7 +2770,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/next-steps.html",
       "level": "site",
       "moved": false,
-      "ms": 26,
+      "ms": 25,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2746,7 +2788,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/open-gaps.html",
       "level": "site",
       "moved": false,
-      "ms": 108,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2764,7 +2806,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/path.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2782,7 +2824,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/procurement.html",
       "level": "site",
       "moved": false,
-      "ms": 85,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2800,7 +2842,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/programming.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 20,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2818,7 +2860,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/programming/compatibility.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 21,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2836,7 +2878,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/reconstruction-and-sources.html",
       "level": "site",
       "moved": false,
-      "ms": 70,
+      "ms": 24,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2854,7 +2896,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/repairs/measurement-plan.html",
       "level": "site",
       "moved": false,
-      "ms": 28,
+      "ms": 20,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2874,7 +2916,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/repairs/measurement-sheet.html",
       "level": "site",
       "moved": false,
-      "ms": 15,
+      "ms": 18,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2894,7 +2936,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/repairs/replacements.html",
       "level": "site",
       "moved": false,
-      "ms": 90,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2912,7 +2954,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/reports/outside-sources.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2930,7 +2972,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/bom-sample.html",
       "level": "site",
       "moved": false,
-      "ms": 40,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2948,7 +2990,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/bom.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2966,7 +3008,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/citation-audit.html",
       "level": "site",
       "moved": false,
-      "ms": 24,
+      "ms": 46,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -2984,7 +3026,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/coherence-audit-full.html",
       "level": "site",
       "moved": false,
-      "ms": 24,
+      "ms": 22,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3002,7 +3044,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/coherence-audit.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 49,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3020,7 +3062,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/components.html",
       "level": "site",
       "moved": false,
-      "ms": 39,
+      "ms": 58,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3038,7 +3080,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/consistency.html",
       "level": "site",
       "moved": false,
-      "ms": 33,
+      "ms": 36,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3056,7 +3098,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/coverage-by-area.html",
       "level": "site",
       "moved": false,
-      "ms": 19,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3074,7 +3116,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/edizioni-estere.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3092,7 +3134,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/fascicoli-inventory.html",
       "level": "site",
       "moved": false,
-      "ms": 20,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3110,7 +3152,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/fascicoli.html",
       "level": "site",
       "moved": false,
-      "ms": 60,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3128,7 +3170,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 114,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3146,7 +3188,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/bus-addresses-timing.html",
       "level": "site",
       "moved": false,
-      "ms": 55,
+      "ms": 38,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3164,7 +3206,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/bus-protocol.html",
       "level": "site",
       "moved": false,
-      "ms": 22,
+      "ms": 32,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3182,7 +3224,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/camera-interface.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 42,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3200,7 +3242,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/motor-electrical-data.html",
       "level": "site",
       "moved": false,
-      "ms": 60,
+      "ms": 46,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3218,7 +3260,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/neural-network-to-motor-mapping.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3236,7 +3278,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/gaps/voice-command-subscriber.html",
       "level": "site",
       "moved": false,
-      "ms": 31,
+      "ms": 28,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3254,7 +3296,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/hardware.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 97,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3272,7 +3314,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/held-texts.html",
       "level": "site",
       "moved": false,
-      "ms": 45,
+      "ms": 21,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3290,7 +3332,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/known-issues.html",
       "level": "site",
       "moved": false,
-      "ms": 32,
+      "ms": 22,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3308,7 +3350,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/link-audit.html",
       "level": "site",
       "moved": false,
-      "ms": 24,
+      "ms": 29,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3326,7 +3368,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/link-health.html",
       "level": "site",
       "moved": false,
-      "ms": 22,
+      "ms": 21,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3344,7 +3386,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/manual-review.html",
       "level": "site",
       "moved": false,
-      "ms": 22,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3362,7 +3404,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/measure-conflicts.html",
       "level": "site",
       "moved": false,
-      "ms": 43,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3380,7 +3422,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/measure-coverage.html",
       "level": "site",
       "moved": false,
-      "ms": 20,
+      "ms": 30,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3398,7 +3440,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/measure-provenance.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 29,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3416,7 +3458,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/numeric-audit.html",
       "level": "site",
       "moved": false,
-      "ms": 36,
+      "ms": 157,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3434,7 +3476,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/numeric-consistency.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 30,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3452,7 +3494,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/open-questions.html",
       "level": "site",
       "moved": false,
-      "ms": 27,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3472,7 +3514,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/overview.html",
       "level": "site",
       "moved": false,
-      "ms": 16,
+      "ms": 12,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3492,7 +3534,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/reproducibility.html",
       "level": "site",
       "moved": false,
-      "ms": 28,
+      "ms": 43,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3510,7 +3552,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/restoration.html",
       "level": "site",
       "moved": false,
-      "ms": 29,
+      "ms": 22,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3528,7 +3570,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/scan-harvest.html",
       "level": "site",
       "moved": false,
-      "ms": 20,
+      "ms": 17,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3546,7 +3588,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/site-audit-2026-12-07.html",
       "level": "site",
       "moved": false,
-      "ms": 21,
+      "ms": 38,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3564,7 +3606,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/software.html",
       "level": "site",
       "moved": false,
-      "ms": 43,
+      "ms": 42,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3582,7 +3624,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/source-drift.html",
       "level": "site",
       "moved": false,
-      "ms": 27,
+      "ms": 28,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3600,7 +3642,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/sources-sweep.html",
       "level": "site",
       "moved": false,
-      "ms": 44,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3618,7 +3660,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/sources-wanted.html",
       "level": "site",
       "moved": false,
-      "ms": 44,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3636,7 +3678,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/research/wanted.html",
       "level": "site",
       "moved": false,
-      "ms": 48,
+      "ms": 25,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3654,7 +3696,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/search.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 19,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3672,7 +3714,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/site-revisions.html",
       "level": "site",
       "moved": false,
-      "ms": 76,
+      "ms": 16,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3690,7 +3732,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/software.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3708,7 +3750,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/software/compatibility.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3726,7 +3768,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/source-drift.html",
       "level": "site",
       "moved": false,
-      "ms": 24,
+      "ms": 15,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3744,7 +3786,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/sources.html",
       "level": "site",
       "moved": false,
-      "ms": 29,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3762,7 +3804,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/sourcing-checklist.html",
       "level": "site",
       "moved": false,
-      "ms": 45,
+      "ms": 13,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3780,7 +3822,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/start-here.html",
       "level": "site",
       "moved": false,
-      "ms": 19,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3798,7 +3840,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/status.html",
       "level": "site",
       "moved": false,
-      "ms": 19,
+      "ms": 12,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3816,7 +3858,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/technical-sheet.html",
       "level": "site",
       "moved": false,
-      "ms": 25,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3834,7 +3876,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/troubleshooting.html",
       "level": "site",
       "moved": false,
-      "ms": 23,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3852,7 +3894,7 @@
       "final": "https://avvohacker.github.io/i-droid-02/work-graph.html",
       "level": "site",
       "moved": false,
-      "ms": 73,
+      "ms": 14,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3871,7 +3913,7 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/lezione_d.i_-_esercitazione_umanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 428,
+      "ms": 550,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3883,6 +3925,7 @@
     "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf": {
       "attempts": 1,
       "cited": [
+        "docs/research/external-leads.md",
         "docs/source-drift.md",
         "docs/sources.md"
       ],
@@ -3891,10 +3934,11 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 637,
+      "ms": 711,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/research/external-leads.md:22: | 6 | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf | University of Pisa lecture slides (2008) by RoboTech Srl. | Same as above, earlier version. Hardware and software ...",
         "docs/source-drift.md:109: | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf | L2 | content | 66ed98cbc5ce28b2e35b4a55c8301a3ae570c50a1b5268387a160ea1163be816 | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:25: 3. Teti, G. (RoboTech), *I-Droid 01 Humanoid Robot* lecture slides, 2008. URL: https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2008/lezione_d.i_2008_-_esercitazione_robot_umanoide.pdf."
       ],
@@ -3903,6 +3947,7 @@
     "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf": {
       "attempts": 1,
       "cited": [
+        "docs/research/external-leads.md",
         "docs/source-drift.md",
         "docs/sources.md"
       ],
@@ -3911,10 +3956,11 @@
       "final": "https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 416,
+      "ms": 710,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/research/external-leads.md:21: | 5 | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf | University of Pisa lecture slides (2009) by RoboTech Srl. | Hardware architecture, software architecture, I2C manager, 9 threads, 84 voice comman...",
         "docs/source-drift.md:110: | https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf | L2 | content | 4d7df5034158bfc544a87601fae314978a63d34649cee6f761308a9ed26c254e | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:26: 4. Teti, G. (RoboTech), *I-Droid 01 Humanoid Robot* lecture slides, 2009. URL: https://didawiki.cli.di.unipi.it/lib/exe/fetch.php/pro/pro2009-d1-robotumanoide.pdf."
       ],
@@ -3930,7 +3976,7 @@
       "final": "https://digilander.libero.it/PinoRobot/main_i-droid01.htm",
       "level": "external",
       "moved": false,
-      "ms": 500,
+      "ms": 801,
       "snapshot": "http://web.archive.org/web/20260602083642/https://digilander.libero.it/PinoRobot/main_i-droid01.htm",
       "snapshot_date": "20260602083642",
       "snippets": [
@@ -3949,7 +3995,7 @@
       "final": "https://github.com/GeoSn0w/iDroid-Resurrected",
       "level": "L4",
       "moved": false,
-      "ms": 354,
+      "ms": 371,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -3961,6 +4007,9 @@
     "https://github.com/Palingenesis/I-Droid-01": {
       "attempts": 1,
       "cited": [
+        "docs/research/command-codes.md",
+        "docs/research/external-leads.md",
+        "docs/research/protocol-spec.md",
         "docs/source-drift.md",
         "docs/sources.md"
       ],
@@ -3969,12 +4018,62 @@
       "final": "https://github.com/Palingenesis/I-Droid-01",
       "level": "L4",
       "moved": false,
-      "ms": 353,
+      "ms": 516,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/research/command-codes.md:29: | Palingenesis repo | https://github.com/Palingenesis/I-Droid-01 | Repository tree (API) | Compiled binaries only: `Android_Application/Tims_Android_IDroid01_Controller.apk` (about 10.3 MB) and a ClickOnce Windows application under `PC_A...",
+        "docs/research/command-codes.md:96: The repository at https://github.com/Palingenesis/I-Droid-01 contains only",
+        "docs/research/external-leads.md:18: | 2 | https://github.com/Palingenesis/I-Droid-01 | GitHub repository by Palingenesis (Tim Jackson, England). Programs written for the I-Droid 01 robot. GPL-3.0 licence. 23 commits. | PC and Android applications that control the robot ove...",
+        "docs/research/external-leads.md:77: `https://github.com/Palingenesis/I-Droid-01` containing PC and Android",
+        "docs/research/protocol-spec.md:380: - `https://github.com/Palingenesis/I-Droid-01` (read; repository tree and",
         "docs/source-drift.md:112: | https://github.com/Palingenesis/I-Droid-01 | L4 | content | 2215c75c3827d567da78c4b40ea363ac159c6b93353f042787ec5d1178ce1d0c | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:44: 16. Palingenesis, *I-Droid-01* repository, GitHub, licence GPL-3.0. URL: https://github.com/Palingenesis/I-Droid-01. Notes: PC and Android applications."
+      ],
+      "status": 200
+    },
+    "https://github.com/Palingenesis/PulseView-Decoder-I2C-ASCII": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://github.com/Palingenesis/PulseView-Decoder-I2C-ASCII",
+      "level": "repository",
+      "moved": false,
+      "ms": 466,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:28: | 12 | https://github.com/Palingenesis/PulseView-Decoder-I2C-ASCII | GitHub repository by Palingenesis. PulseView I2C decoder modified to show ASCII characters. | A tool for decoding I2C traffic in PulseView. Could be used to sniff the i..."
+      ],
+      "status": 200
+    },
+    "https://github.com/avvohacker/i-droid-02": {
+      "attempts": 1,
+      "cited": [
+        "docs/changelog.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://github.com/avvohacker/i-droid-02",
+      "level": "repository",
+      "moved": false,
+      "ms": 678,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/changelog.md:787: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:788: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:789: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:790: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:791: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:792: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:793: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:796: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:797: - Merge https://github.com/avvohacker/i-droid-02",
+        "docs/changelog.md:798: - Merge https://github.com/avvohacker/i-droid-02"
       ],
       "status": 200
     },
@@ -3989,12 +4088,30 @@
       "final": "https://github.com/iDroid-Project/openiBoot",
       "level": "L4",
       "moved": false,
-      "ms": 345,
+      "ms": 462,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/source-drift.md:113: | https://github.com/iDroid-Project/openiBoot | L4 | content | 5a42ddc5a359a8084d5ededa52c6283ddebdd8d2c332cd769c0b0e9bfdeb286c | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:55: 21. iDroid-Project on GitHub (openiBoot etc.) is about porting iOS concepts to other devices, not the De Agostini robot. URL: https://github.com/iDroid-Project/openiBoot. Listed only to avoid confusion."
+      ],
+      "status": 200
+    },
+    "https://github.com/idroid-project/openiBoot": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://github.com/idroid-project/openiBoot",
+      "level": "repository",
+      "moved": false,
+      "ms": 449,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:30: | 14 | https://github.com/idroid-project/openiBoot | GitHub repository. openiBoot for the iDroid project (iPhones). | Unrelated to the De Agostini robot. Different project. | Yes | Free (open source) |"
       ],
       "status": 200
     },
@@ -4008,7 +4125,7 @@
       "final": "https://ieeexplore.ieee.org/document/4624593",
       "level": "external",
       "moved": false,
-      "ms": 21,
+      "ms": 28,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4029,7 +4146,7 @@
       "final": "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4624593",
       "level": "L2",
       "moved": true,
-      "ms": 142,
+      "ms": 579,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4062,7 +4179,7 @@
       "final": "https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 38,
+      "ms": 42,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4077,18 +4194,18 @@
         "docs/open-gaps.md:110: - Outcome (2026-12-07 search round): `found`. Living replacement: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP 200). Wayback snapshots also respond HTTP 200: https://web.archive.org/web/201206261...",
         "docs/reports/outside-sources.md:29: | 11 | Vishay TSAL7600 | Infrared emitter, 940 nm | https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf | \"TSAL7600\" IR emitter, 940 nm | sourced |",
         "docs/research/citation-audit.md:93: - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public ...",
-        "docs/research/consistency.md:173: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
-        "docs/research/consistency.md:219: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
-        "docs/research/consistency.md:247: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
-        "docs/research/consistency.md:310: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
-        "docs/research/consistency.md:311: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
-        "docs/research/consistency.md:322: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
-        "docs/research/consistency.md:323: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
-        "docs/research/consistency.md:362: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
-        "docs/research/consistency.md:572: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
-        "docs/research/consistency.md:573: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
-        "docs/research/consistency.md:575: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
-        "docs/research/consistency.md:578: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:186: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
+        "docs/research/consistency.md:230: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
+        "docs/research/consistency.md:257: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
+        "docs/research/consistency.md:318: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:319: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
+        "docs/research/consistency.md:328: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
+        "docs/research/consistency.md:329: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
+        "docs/research/consistency.md:408: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
+        "docs/research/consistency.md:654: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
+        "docs/research/consistency.md:655: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
+        "docs/research/consistency.md:656: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
+        "docs/research/consistency.md:657: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
         "docs/research/wanted.md:76: - http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf (archived) (HTTP 404, seen dead on 2026-12-07): replacement https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf (HTTP ...",
         "docs/sources.md:154: https://media.digikey.com/pdf/Data%20Sheets/Vishay%20Semiconductors/TSAL7600.pdf.",
         "docs/work-graph.md:232: ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public bu...",
@@ -4109,7 +4226,7 @@
       "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
       "level": "L2",
       "moved": true,
-      "ms": 1248,
+      "ms": 2358,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4128,7 +4245,7 @@
       "final": "https://robotyka.pl/robot-i-droid-01-w-twoim-domu/",
       "level": "external",
       "moved": false,
-      "ms": 577,
+      "ms": 580,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4136,9 +4253,48 @@
       ],
       "status": 200
     },
+    "https://room.noritan.org/myrobot/015-technical.html": {
+      "attempts": 1,
+      "cited": [
+        "docs/reports/foreign-editions.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://room.noritan.org/myrobot/015-technical.html",
+      "level": "external",
+      "moved": false,
+      "ms": 569,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/reports/foreign-editions.md:68: - **Japanese edition (Weekly My Robot), issue 15**: a collector's technical review exists at `https://room.noritan.org/myrobot/015-technical.html` (noritan.org, copyright 2006). It is a reverse-engineering analysis of the head controller...",
+        "docs/reports/foreign-editions.md:85: | 15 | Japanese (Weekly My Robot, issue 15) | Partial reference (technical review, not manual scan) | https://room.noritan.org/myrobot/015-technical.html |"
+      ],
+      "status": 200
+    },
+    "https://room.noritan.org/myrobot/028-technical.html": {
+      "attempts": 1,
+      "cited": [
+        "docs/reports/foreign-editions.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://room.noritan.org/myrobot/028-technical.html",
+      "level": "external",
+      "moved": false,
+      "ms": 597,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/reports/foreign-editions.md:73: - **Japanese edition (Weekly My Robot), issue 28**: a collector's technical review exists at `https://room.noritan.org/myrobot/028-technical.html` (noritan.org, copyright 2007). It is a reverse-engineering analysis of the motherboard: co...",
+        "docs/reports/foreign-editions.md:86: | 28 | Japanese (Weekly My Robot, issue 28) | Partial reference (technical review, not manual scan) | https://room.noritan.org/myrobot/028-technical.html |"
+      ],
+      "status": 200
+    },
     "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html": {
       "attempts": 1,
       "cited": [
+        "docs/research/protocol-spec.md",
         "docs/source-drift.md",
         "docs/sources.md"
       ],
@@ -4147,12 +4303,31 @@
       "final": "https://timsblogplace.blogspot.com/2020/12/i-droid-01.html",
       "level": "L4",
       "moved": false,
-      "ms": 73,
+      "ms": 169,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/research/protocol-spec.md:384: - `https://timsblogplace.blogspot.com/2020/12/i-droid-01.html` (read; no",
         "docs/source-drift.md:117: | https://timsblogplace.blogspot.com/2020/12/i-droid-01.html | L4 | content | 509b5a0497041c34958e7975fcaeb7a4f79f6fa910c7ca4dab9acc448354d92e | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:45: 17. Palingenesis blog post on i-Droid 01. URL: https://timsblogplace.blogspot.com/2020/12/i-droid-01.html."
+      ],
+      "status": 200
+    },
+    "https://web.archive.org/web/2007/http://www.i-droid01.com": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://web.archive.org/web/20080105142643/http://www.i-droid01.com/",
+      "level": "archive",
+      "moved": true,
+      "ms": 172,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:20: | 4 | https://web.archive.org/web/2007/http://www.i-droid01.com | Archived version of the official i-droid01.com website on the Wayback Machine. | The official site hosted firmware updates, CD contents, manuals, and a forum. The forum ma..."
       ],
       "status": 200
     },
@@ -4166,7 +4341,7 @@
       "final": "https://web.archive.org/web/20120626104957/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4564,
+      "ms": 6447,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4184,7 +4359,7 @@
       "final": "https://web.archive.org/web/20170807105027/http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 4619,
+      "ms": 5295,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4203,7 +4378,7 @@
       "final": "https://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/",
       "level": "archive",
       "moved": false,
-      "ms": 221,
+      "ms": 78,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4223,12 +4398,48 @@
       "final": "https://web.archive.org/web/20260209115956/https://win.adrirobot.it/id_01/istruzioni/Fascicolo_01-pagine_12-16.pdf",
       "level": "archive",
       "moved": false,
-      "ms": 5271,
+      "ms": 5311,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/open-gaps.md:79: - Outcome (2026-12-07 search round): `mirror only`. The index page returns HTTP 403 and has no Wayback snapshot. Partial mirrors do exist: individual fascicolo PDFs (for example fascicoli 01, 02, 05, 06) are archived on Wayback (example ...",
         "docs/research/wanted.md:72: - http://win.adrirobot.it/id_01/istruzioni/ (HTTP 403): no Wayback snapshot of the index. Individual fascicolo PDFs (01, 02, 05, 06, ...) are archived (example: https://web.archive.org/web/20260209115956/https://win.adrirobot.it/id_01/is..."
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/reports/source-discordances.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/datasheet/processori/pdf/MC9328MXL.pdf",
+      "level": "external",
+      "moved": false,
+      "ms": 530,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/reports/source-discordances.md:18: | 3 | `docs/hardware/modules/brain-and-vision.md` | 16 bits (MC9328MXL) | MC9328MXL: \"16 Bit/Pixel\" (TFT panel mode, p. 51-52); Fascicolo 47 p. 15: \"per 16 bits\" (Flash write width) | 51-52, 15 | Closed: the value 16 is confirmed by both..."
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/CD/CD3/CD3.htm": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/CD/CD3/CD3.htm",
+      "level": "L1",
+      "moved": false,
+      "ms": 539,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:23: | 7 | https://win.adrirobot.it/id_01/CD/CD3/CD3.htm | Page describing the third programming CD-ROM (fascicolo 66). | States that the Manuals section of CD3 contains \"the documentation relative to the I2C protocol, used in data transmissi..."
       ],
       "status": 200
     },
@@ -4242,7 +4453,7 @@
       "final": "https://win.adrirobot.it/id_01/fascicoli/fascicolo-15_g.jpg",
       "level": "L1",
       "moved": false,
-      "ms": 298,
+      "ms": 512,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4261,7 +4472,7 @@
       "final": "https://win.adrirobot.it/id_01/fascicoli/fascicolo-28_g.jpg",
       "level": "L1",
       "moved": false,
-      "ms": 299,
+      "ms": 521,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4281,7 +4492,7 @@
       "final": "https://win.adrirobot.it/id_01/fascicoli/fascicolo-29_g.jpg",
       "level": "L1",
       "moved": false,
-      "ms": 304,
+      "ms": 529,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4300,7 +4511,7 @@
       "final": "https://win.adrirobot.it/id_01/fase_3/fase_3.htm",
       "level": "L1",
       "moved": false,
-      "ms": 304,
+      "ms": 672,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4319,7 +4530,7 @@
       "final": "https://win.adrirobot.it/id_01/fase_9/fase_9.htm",
       "level": "L1",
       "moved": false,
-      "ms": 343,
+      "ms": 567,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4340,7 +4551,7 @@
       "final": "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_15-pagine_05-16.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 304,
+      "ms": 513,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4363,7 +4574,7 @@
       "final": "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_28-pagine_05-16%20.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 307,
+      "ms": 518,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4386,13 +4597,128 @@
       "final": "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf",
       "level": "L1",
       "moved": false,
-      "ms": 305,
+      "ms": 515,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/research/fascicoli.md:69: | 29 | partial (pages 14\u201316 only) | PDF at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf (3 pages = magazine pages 14\u201316, text extractable). Subject: \"I PRIMI ELEMENTI DEL BACINO\" (pelvis/hip gearbox componen...",
         "docs/research/sources-wanted.md:20: - Fascicolo 29: subject now known to be \"I PRIMI ELEMENTI DEL BACINO\" (pelvis/hip gearbox components). **Partially hosted at win.adrirobot.it**: only magazine pages 14\u201316 available as https://win.adrirobot.it/id_01/istruzioni/Fascicolo_2...",
         "docs/research/wanted.md:14: - Fascicolo 29 - **partially hosted**; HTTP 200 at https://win.adrirobot.it/id_01/istruzioni/Fascicolo_29-pagine_14-16%20.pdf (3 pages = magazine pages 14\u201316, text extractable). Subject: \"I PRIMI ELEMENTI DEL BACINO\" (pelvis/hip gearbox ..."
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_01-16.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/reports/source-discordances.md"
+      ],
+      "dead": true,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_47-pagine_01-16.pdf",
+      "level": "L1",
+      "moved": false,
+      "ms": 516,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/reports/source-discordances.md:18: | 3 | `docs/hardware/modules/brain-and-vision.md` | 16 bits (MC9328MXL) | MC9328MXL: \"16 Bit/Pixel\" (TFT panel mode, p. 51-52); Fascicolo 47 p. 15: \"per 16 bits\" (Flash write width) | 51-52, 15 | Closed: the value 16 is confirmed by both..."
+      ],
+      "status": 404
+    },
+    "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_77-pagine_11-16.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/istruzioni/Fascicolo_77-pagine_11-16.pdf",
+      "level": "L1",
+      "moved": false,
+      "ms": 502,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:26: | 10 | https://win.adrirobot.it/id_01/istruzioni/Fascicolo_77-pagine_11-16.pdf | Fascicolo 77 (pp. 11-16). Java programming example. | Shows Java code using `protocol.connect()`, `protocol.setup(5000)`, `SerialJavaxCommProvider(portName,..."
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_Mobile_Control%201.8.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/protocol-spec.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_Mobile_Control%201.8.pdf",
+      "level": "L1",
+      "moved": false,
+      "ms": 517,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/protocol-spec.md:378: - `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_Mobile_Control%201.8.pdf`"
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/command-codes.md",
+        "docs/research/protocol-spec.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf",
+      "level": "L1",
+      "moved": false,
+      "ms": 506,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/command-codes.md:28: | PC Control guide | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf | `Guida_PC_Control 1.5.pdf` | User manual for the PC Control software (v1.5). Documents the numeric-keypad mapping for stand up (key...",
+        "docs/research/protocol-spec.md:376: - `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Guida_PC_Control%201.5.pdf`"
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/command-codes.md",
+        "docs/research/external-leads.md",
+        "docs/research/protocol-spec.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip",
+      "level": "L1",
+      "moved": false,
+      "ms": 1157,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/command-codes.md:27: | Protocol ZIP | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip | `i2c-protocol.html` (39,439 bytes) and `bluetooth-protocol.html` (32,095 bytes) | Two HTML documents from the CD3 manuals sec...",
+        "docs/research/external-leads.md:17: | 1 | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip | ZIP archive (14,388 bytes) hosted on win.adrirobot.it, linked from the \"Protocolli bluetooth e i2c\" page. | The I2C protocol document an...",
+        "docs/research/external-leads.md:58: `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip`,",
+        "docs/research/protocol-spec.md:372: - `https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Doc/Protocolli%20bluetooth%20e%20i2c.zip`"
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Software.html": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Software.html",
+      "level": "L1",
+      "moved": false,
+      "ms": 513,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:25: | 9 | https://win.adrirobot.it/id_01/le_pagine_di_chiccow/Software.html | User-contributed page by \"Chiccow\" on win.adrirobot.it. | States that Java programming requires knowledge of the Bluetooth and I2C communication protocols, and lin..."
       ],
       "status": 200
     },
@@ -4406,6 +4732,7 @@
         "docs/measure.md",
         "docs/measurement-form.md",
         "docs/reports/outside-sources.md",
+        "docs/reports/source-discordances.md",
         "docs/research/citation-audit.md",
         "docs/research/coherence-audit.md",
         "docs/research/consistency.md",
@@ -4417,7 +4744,7 @@
       "final": "https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 306,
+      "ms": 523,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4432,22 +4759,12 @@
         "docs/measurement-form.md:658: ### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not...",
         "docs/measurement-form.md:661: - What to measure: CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMO...",
         "docs/reports/outside-sources.md:27: | 9 | Pixel Plus P02030NC / PO2030N | CMOS image sensor designation (2009 lecture) | https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf | \"PO2030N\" CMOS image sensor, 640x480 / 160x120 | sourced |",
+        "docs/reports/source-discordances.md:17: | 2 | `docs/hardware/modules/brain-and-vision.md` | 2.5-3.3 V (PO2030N) | PO2030N: 2.5-3.1 V | 2 | Closed: corrected to 2.5-3.1 V per the held PO2030N datasheet (I/O supply max 3.1 V, p. 2). Source: https://win.adrirobot.it/id_01/moduli/...",
         "docs/research/citation-audit.md:90: - `hardware/modules/brain-and-vision.md` (line 33): - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function n...",
         "docs/research/coherence-audit.md:78: | 50 | brain-and-vision.md | n/a | CMOS sensor no public datasheet found | Pixelplus PO2030N (mirror) | public brief (9 pp) | contradicted | original claim 'no public datasheet found' is contradicted: public 9-page brief at https://win.a...",
-        "docs/research/consistency.md:172: - `evidence-map.md:108` - `3.3 V` - | docs/hardware/modules/brain-and-vision.md | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain...",
-        "docs/research/consistency.md:217: - `gap-audit.md:350` - `3.3 V` - | 303 | Components without a public datasheet | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain ...",
-        "docs/research/consistency.md:218: - `gap-audit.md:361` - `3.3 V` - | 314 | Empty fields in module cards | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision ...",
-        "docs/research/consistency.md:241: - `hardware/modules/brain-and-vision.md:30` - `3.3 V` - - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; functi...",
-        "docs/research/consistency.md:308: - `measure.md:272` - `3.3 V` - ### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brai...",
-        "docs/research/consistency.md:309: - `measure.md:274` - `3.3 V` - - What to measure: CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not s...",
-        "docs/research/consistency.md:320: - `measurement-form.md:658` - `3.3 V` - ### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for...",
-        "docs/research/consistency.md:321: - `measurement-form.md:661` - `3.3 V` - - What to measure: CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; funct...",
-        "docs/research/consistency.md:361: - `research/citation-audit.md:90` - `3.3 V` - - `hardware/modules/brain-and-vision.md` (line 33): - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: ca...",
-        "docs/research/consistency.md:570: - `work-graph.md:214` - `3.3 V` - ### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the B...",
-        "docs/research/consistency.md:571: - `work-graph.md:219` - `3.3 V` - - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the s...",
-        "docs/research/consistency.md:574: - `work-graph.md:302` - `3.3 V` - | FIELD-hardware-modules-brain-and-vision.md-30 | not stated | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camer...",
-        "docs/research/consistency.md:576: - `work-graph.md:620` - `3.3 V` - | 303 | CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in...",
-        "docs/research/consistency.md:577: - `work-graph.md:671` - `3.3 V` - FIELD-hardware-modules-brain-and-vision.md-30 -> CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brai...",
+        "docs/research/consistency.md:361: - `reports/source-discordances.md:17` - `3.3 V` - | 2 | `docs/hardware/modules/brain-and-vision.md` | 2.5-3.3 V (PO2030N) | PO2030N: 2.5-3.1 V | 2 | Closed: corrected to 2.5-3.1 V per the held PO2030N datasheet (I/O supply max 3.1 V, p. ...",
+        "docs/research/consistency.md:362: - `reports/source-discordances.md:17` - `3.3V` - | 2 | `docs/hardware/modules/brain-and-vision.md` | 2.5-3.3 V (PO2030N) | PO2030N: 2.5-3.1 V | 2 | Closed: corrected to 2.5-3.1 V per the held PO2030N datasheet (I/O supply max 3.1 V, p. 2...",
+        "docs/research/consistency.md:407: - `research/citation-audit.md:90` - `3.3 V` - - `hardware/modules/brain-and-vision.md` (line 33): - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: ca...",
         "docs/sources.md:132: https://win.adrirobot.it/id_01/moduli/camera_cmos/PO2030_B.pdf. Notes: the",
         "docs/work-graph.md:214: ### FIELD-hardware-modules-brain-and-vision.md-30 - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not...",
         "docs/work-graph.md:219: - CMOS image sensor: the slides name two designations, Sino-Pro SP2030x (2008 lecture) and Pixel Plus P02030NC (2009 lecture). Function: camera for the Brain & Vision module; function not stated in the slides beyond \"CMOS camera\". Public...",
@@ -4464,6 +4781,8 @@
         "docs/fascicoli-index.md",
         "docs/index.md",
         "docs/reconstruction-and-sources.md",
+        "docs/reports/source-discordances.md",
+        "docs/reports/unsourced-80-classification.md",
         "docs/technical-sheet.md"
       ],
       "dead": false,
@@ -4471,7 +4790,7 @@
       "final": "https://win.adrirobot.it/id_01/principale/id_01.htm",
       "level": "L1",
       "moved": false,
-      "ms": 350,
+      "ms": 897,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4480,6 +4799,12 @@
         "docs/fascicoli-index.md:100: [^dates]: Adriano Gandolfo, I-Droid 01 technical page, \u201cElenco dei pezzi\u201d tables with release dates, https://win.adrirobot.it/id_01/principale/id_01.htm (accessed 2026-12-10). Dates are reproduced as printed there. Issues 23, 24, 30 and ...",
         "docs/index.md:116: [^home1]: Adriano Gandolfo, I-Droid 01 presentation page (first issues 20 August 2005, 75 planned plus 15 added, 4 CD-ROMs, seven modules), https://win.adrirobot.it/id_01/principale/id_01.htm (accessed 2026-12-10).",
         "docs/reconstruction-and-sources.md:53: [^s1]: Adriano Gandolfo, I-Droid 01 presentation and technical page, https://win.adrirobot.it/id_01/principale/id_01.htm (accessed 2026-12-10).",
+        "docs/reports/source-discordances.md:19: | 4 | `docs/research/hardware.md` | 8 kHz | MC68HC908AP64: only 32.768 kHz and 8.0 MHz present | (none) | Closed: value is sourced to `measures.json#ADRIROBOT-003` (adrirobot presentation, https://win.adrirobot.it/id_01/principale/id_01....",
+        "docs/reports/source-discordances.md:22: | 7 | `docs/research/bom.md`, `docs/research/components.md`, `docs/manual.md`, `docs/methodology.md` | 4 microphones | Fascicoli 2 and 15: 3 microphones (Sound Follower module only) + 1 microphone (Voice module, issue 27) = 4 total | 2, ...",
+        "docs/reports/unsourced-80-classification.md:153: | 2 kg | `research/overview.md` 17; `research/components.md` 55; `research/consistency.md` 30 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) (\"PESO | 2 Kg\"), archived as `sources/outside/adrirobot...",
+        "docs/reports/unsourced-80-classification.md:154: | 4 microphones | `research/overview.md` 21; `research/components.md` 55; `research/bom.md` 420; `research/citation-audit.md` 129 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) (\"MICROFONI | 4\"), ...",
+        "docs/reports/unsourced-80-classification.md:155: | 8 kHz | `research/hardware.md` 35; `research/measurement-protocol.md` 179 | [adrirobot.it presentation page](https://win.adrirobot.it/id_01/principale/id_01.htm) (\"PWM, low-pass 8KHz\"), archived as `sources/outside/adrirobot-id01/adrir...",
+        "docs/reports/unsourced-80-classification.md:247: Group (b) fourth pass: three values closed via the adrirobot.it presentation page (https://win.adrirobot.it/id_01/principale/id_01.htm, archived as sources/outside/adrirobot-id01/adrirobot-id01.html): 2 kg [fonte](../measures.json#ADRIRO...",
         "docs/technical-sheet.md:36: [^adri-main]: Adriano Gandolfo, I-Droid 01 presentation and technical page, module table, operating system, neural network, voice recognition and synthesis rows, https://win.adrirobot.it/id_01/principale/id_01.htm (accessed 2026-12-10)."
       ],
       "status": 200
@@ -4487,6 +4812,8 @@
     "https://win.adrirobot.it/id_01/principale/processori.htm": {
       "attempts": 1,
       "cited": [
+        "docs/reports/source-discordances.md",
+        "docs/reports/unsourced-80-classification.md",
         "docs/technical-sheet.md"
       ],
       "dead": false,
@@ -4494,11 +4821,31 @@
       "final": "https://win.adrirobot.it/id_01/principale/processori.htm",
       "level": "L1",
       "moved": false,
-      "ms": 308,
+      "ms": 508,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/reports/source-discordances.md:20: | 5 | `docs/research/firmware-basis.md` | 100 kbps | MC68HC908AP64: 100 kHz | 241 | Closed: both sources agree on I2C standard mode (100 kHz clock = 100 kbps data rate). Source 1: adrirobot processori page (https://win.adrirobot.it/id_01...",
+        "docs/reports/unsourced-80-classification.md:163: | 100 kbps | `research/hardware.md` 100; `research/measurement-protocol.md` 179 | [adrirobot.it processori page](https://win.adrirobot.it/id_01/principale/processori.htm) (\"Inter-integrated circuit bus module to operate up to 100 kbps (I...",
         "docs/technical-sheet.md:38: [^adri-proc]: Adriano Gandolfo, \u201cDescrizione processori utilizzati per il robot I-Droid 01\u201d, processor pages with manufacturer datasheet links, https://win.adrirobot.it/id_01/principale/processori.htm (accessed 2026-12-10)."
+      ],
+      "status": 200
+    },
+    "https://win.adrirobot.it/id_01/software/id_01_sofware.htm": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://win.adrirobot.it/id_01/software/id_01_sofware.htm",
+      "level": "L1",
+      "moved": false,
+      "ms": 517,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:24: | 8 | https://win.adrirobot.it/id_01/software/id_01_sofware.htm | Software page on win.adrirobot.it. | Links to firmware update guide, PC Control guide, Mobile Control guide, and the Brain & Vision operating system. Mentions \"Protocolli ..."
       ],
       "status": 200
     },
@@ -4514,7 +4861,7 @@
       "final": "https://win.adrirobot.it/storia_robot/storia_robotica_a_fascicoli.htm",
       "level": "external",
       "moved": false,
-      "ms": 346,
+      "ms": 733,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4535,7 +4882,7 @@
       "final": "https://www.adrirobot.it/robot-commerciali/",
       "level": "L2",
       "moved": false,
-      "ms": 498,
+      "ms": 840,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4555,7 +4902,7 @@
       "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
       "level": "L2",
       "moved": true,
-      "ms": 1256,
+      "ms": 1233,
       "snapshot": "http://web.archive.org/web/20260808011755/https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
       "snapshot_date": "20260808011755",
       "snippets": [
@@ -4574,7 +4921,7 @@
       "final": "https://www.adrirobot.it/robot-deagostini-con-componenti-allegati-a-fascicoli/",
       "level": "external",
       "moved": false,
-      "ms": 309,
+      "ms": 854,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4593,7 +4940,7 @@
       "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "level": "L2",
       "moved": true,
-      "ms": 1296,
+      "ms": 2175,
       "snapshot": "http://web.archive.org/web/20260207065536/https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "snapshot_date": "20260207065536",
       "snippets": [
@@ -4614,7 +4961,7 @@
       "final": "https://www.adrirobot.it/robot_a-fascicoli/robot-i-droid-01/",
       "level": "external",
       "moved": false,
-      "ms": 308,
+      "ms": 504,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4636,7 +4983,7 @@
       "final": "https://www.adrirobot.it/tag/i-droid-01/",
       "level": "L2",
       "moved": true,
-      "ms": 1096,
+      "ms": 1238,
       "snapshot": "http://web.archive.org/web/20260711104946/https://www.adrirobot.it/tag/i-droid-01/",
       "snapshot_date": "20260711104946",
       "snippets": [
@@ -4655,7 +5002,7 @@
       "final": "https://www.adrirobot.it/tag/i-droid-01/",
       "level": "external",
       "moved": false,
-      "ms": 726,
+      "ms": 531,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4673,7 +5020,7 @@
       "final": "https://www.farnell.com/datasheets/11378.pdf",
       "level": "external",
       "moved": false,
-      "ms": 174,
+      "ms": 200,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4684,6 +5031,9 @@
     "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01": {
       "attempts": 1,
       "cited": [
+        "docs/reports/unsourced-80-classification.md",
+        "docs/research/external-leads.md",
+        "docs/research/protocol-spec.md",
         "docs/source-drift.md",
         "docs/sources.md"
       ],
@@ -4692,10 +5042,14 @@
       "final": "https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01",
       "level": "L4",
       "moved": false,
-      "ms": 149,
+      "ms": 134,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
+        "docs/reports/unsourced-80-classification.md:179: | 56 mm | `research/known-issues.md` 16, `research/troubleshooting.md` 44 | [Instructables: I-Droid 01 Is Not Dead Yet](https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01) (\"Length = 56mm\" for the LiPo battery upgrade...",
+        "docs/reports/unsourced-80-classification.md:180: | 6 cells | `research/known-issues.md` 16, `research/troubleshooting.md` 44 | [Instructables: I-Droid 01 Is Not Dead Yet](https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01) (\"I have used six LiPo Batteries\"), archive...",
+        "docs/research/external-leads.md:19: | 3 | https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 | Instructables article by Palingenesis (2022). \"I-Droid 01 Is Not Dead Yet.\" | States that \"the robot did come with documentation on what commands it will resp...",
+        "docs/research/protocol-spec.md:386: - `https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01`",
         "docs/source-drift.md:125: | https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 | L4 | content | a5828865bfa85cb50ed9d57a134ed65ba86024c34c9861fe33c7800009c58ef5 | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:43: 15. Palingenesis, *I-Droid 01 Is Not Dead Yet. [AKA I-Qbot 01]*, Instructables, 2022-11-01, licence CC BY-NC-SA 4.0. URL: https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01. Notes: LiPo battery upgrade, MH MINI 360 st..."
       ],
@@ -4713,7 +5067,7 @@
       "final": "https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf",
       "level": "external",
       "moved": false,
-      "ms": 38,
+      "ms": 42,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4729,6 +5083,7 @@
       "cited": [
         "docs/open-gaps.md",
         "docs/reports/outside-sources.md",
+        "docs/reports/source-discordances.md",
         "docs/research/wanted.md"
       ],
       "dead": false,
@@ -4736,12 +5091,13 @@
       "final": "https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf",
       "level": "external",
       "moved": false,
-      "ms": 42,
+      "ms": 114,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/open-gaps.md:96: - Outcome (2026-12-07 search round): `no replacement found`. Candidate mirror https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf (reported HTTP 200, 46 pages, Rev. C) was not verified in this environment (timeout/anti-bot) and is ...",
         "docs/reports/outside-sources.md:24: | 6 | National / TI LMX9830 | Bluetooth serial-port module | https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf | \"LMX9830\" Bluetooth serial-port module | sourced |",
+        "docs/reports/source-discordances.md:16: | 1 | `docs/hardware/modules/bluetooth.md` | 2.400-2.485 GHz | LMX9830: 2.4 GHz ISM band (scheda LMX9830, p. 1); 79 channels of 1 MHz | 7-8, 1 | Closed: 2.400-2.485 GHz is the ISM band range (2.4 GHz), not the LMX9830's channel frequenci...",
         "docs/research/wanted.md:74: - https://www.jameco.com/Jameco/Products/ProdDS/2291039.pdf (HTTP 403, seen dead on 2026-12-07): no verified replacement found (Mouser candidate https://www.mouser.com/datasheet/2/405/lmx9830-444870.pdf not verified in this environment)...."
       ],
       "status": 200
@@ -4756,7 +5112,7 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
       "level": "external",
       "moved": false,
-      "ms": 24,
+      "ms": 108,
       "snapshot": "http://web.archive.org/web/20240915180858/https://www.nxp.com/docs/en/data-sheet/MC68HC908AP64.pdf",
       "snapshot_date": "20240915180858",
       "snippets": [
@@ -4774,7 +5130,7 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
       "level": "external",
       "moved": false,
-      "ms": 23,
+      "ms": 130,
       "snapshot": "http://web.archive.org/web/20250210100659/https://www.nxp.com/docs/en/data-sheet/MC9328MXL.pdf",
       "snapshot_date": "20250210100659",
       "snippets": [
@@ -4793,7 +5149,7 @@
       "final": "https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
       "level": "external",
       "moved": false,
-      "ms": 31,
+      "ms": 100,
       "snapshot": "http://web.archive.org/web/20260905083136/https://www.nxp.com/docs/en/data-sheet/MC9S08GB60.pdf",
       "snapshot_date": "20260905083136",
       "snippets": [
@@ -4812,7 +5168,7 @@
       "final": "https://www.nxp.com/products/HC08AP",
       "level": "external",
       "moved": false,
-      "ms": 25,
+      "ms": 121,
       "snapshot": "http://web.archive.org/web/20260717110705/https://www.nxp.com/products/HC08AP",
       "snapshot_date": "20260717110705",
       "snippets": [
@@ -4830,7 +5186,7 @@
       "final": "https://www.nxp.com/products/S08GB",
       "level": "external",
       "moved": false,
-      "ms": 28,
+      "ms": 94,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4848,7 +5204,7 @@
       "final": "https://www.nxp.com/products/i.MXL",
       "level": "external",
       "moved": false,
-      "ms": 22,
+      "ms": 120,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4866,7 +5222,7 @@
       "final": "https://www.radioradar.net/en/datasheets_search/R/S/C/RSC-4128_Sensory.pdf.html",
       "level": "external",
       "moved": false,
-      "ms": 402,
+      "ms": 635,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4874,10 +5230,29 @@
       ],
       "status": 200
     },
+    "https://www.reddit.com/r/robotics/comments/1luvpm4/": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": true,
+      "error": null,
+      "final": "https://www.reddit.com/r/robotics/comments/1luvpm4/",
+      "level": "external",
+      "moved": false,
+      "ms": 17,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:31: | 15 | https://www.reddit.com/r/robotics/comments/1luvpm4/ | Reddit thread (2025): \"Does anyone remember i-Droid 01 / i-QBot 01?\" | Discussion. One commenter states the robot was \"just a toy\" and \"you couldn't reprogram their main OS.\" N..."
+      ],
+      "status": 403
+    },
     "https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/": {
       "attempts": 1,
       "cited": [
         "docs/open-gaps.md",
+        "docs/research/protocol-spec.md",
         "docs/research/wanted.md",
         "docs/source-drift.md",
         "docs/sources.md"
@@ -4887,16 +5262,35 @@
       "final": "https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/",
       "level": "L4",
       "moved": false,
-      "ms": 13,
+      "ms": 12,
       "snapshot": "http://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/",
       "snapshot_date": "20250708220553",
       "snippets": [
         "docs/open-gaps.md:101: ### Dead or blocked link: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403)",
+        "docs/research/protocol-spec.md:388: - `https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/`",
         "docs/research/wanted.md:75: - https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ (HTTP 403): Wayback snapshot at https://web.archive.org/web/20250708220553/https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remem...",
         "docs/source-drift.md:131: | https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/ | L4 | - | - | 2026-12-07 | 2026-12-07 | 403 |",
         "docs/sources.md:46: 18. Reddit r/robotics, *Does anyone remember i-Droid 01 / i-QBot 01?*, 2025-07-08. URL: https://www.reddit.com/r/robotics/comments/1luvpm4/does_anyone_remember_idroid_01_iqbot_01/. Notes: owner reports on programming limits and PC connec..."
       ],
       "status": 403
+    },
+    "https://www.robotechsrl.com/": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://www.robotechsrl.com/",
+      "level": "external",
+      "moved": false,
+      "ms": 703,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:27: | 11 | https://www.robotechsrl.com/ | RoboTech Srl company website (Pisa, Italy). | Company profile. I-Droid 01 sold ~100,000 units in 8 countries. Winner of EURON/EUnited Robotics Technology Transfer Award 2008. No technical protocol de..."
+      ],
+      "status": 200
     },
     "https://www.robotechsrl.com/recognitions-awards": {
       "attempts": 1,
@@ -4909,7 +5303,7 @@
       "final": "https://www.robotechsrl.com/recognitions-awards/",
       "level": "external",
       "moved": true,
-      "ms": 1143,
+      "ms": 1907,
       "snapshot": "http://web.archive.org/web/20260811021348/https://www.robotechsrl.com/recognitions-awards/",
       "snapshot_date": "20260811021348",
       "snippets": [
@@ -4929,7 +5323,7 @@
       "final": "https://www.robotechsrl.com/robotech/wp-content/uploads/2015/04/ROBOTECH_presentation_ENG.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 537,
+      "ms": 953,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4949,7 +5343,7 @@
       "final": "https://www.semanticscholar.org/author/M.-Haegele/2065877306",
       "level": "external",
       "moved": false,
-      "ms": 13,
+      "ms": 34,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -4969,7 +5363,7 @@
       "final": "https://sensory.com/",
       "level": "external",
       "moved": true,
-      "ms": 190,
+      "ms": 236,
       "snapshot": "http://web.archive.org/web/20261115004058/https://sensory.com/",
       "snapshot_date": "20261115004058",
       "snippets": [
@@ -4991,13 +5385,13 @@
       "final": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 25,
+      "ms": 116,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
         "docs/hardware/modules/arms-controller.md:29: - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, p. 13, level L1; part number from level L2). Datasheet: public, TI LM35 (https://www.ti.com/...",
         "docs/reports/outside-sources.md:20: | 2 | National / TI LM35 | Precision temperature sensor, +10 mV/degC | https://www.ti.com/lit/ds/symlink/lm35.pdf | \"LM35\" precision centigrade temperature sensor, 10 mV/degC | sourced |",
-        "docs/research/consistency.md:222: - `hardware/modules/arms-controller.md:29` - `30 V` - - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, p. 13, level L1; part number from leve...",
+        "docs/research/consistency.md:233: - `hardware/modules/arms-controller.md:29` - `30 V` - - National Semiconductor / Texas Instruments LM35 temperature sensor. Function: temperature sensor managed by the Arms controller (fascicolo 14, p. 13, level L1; part number from leve...",
         "docs/source-drift.md:133: | https://www.ti.com/lit/ds/symlink/lm35.pdf | external | content | 67a4a5fbff5410cddcfdafb13d96e0f6edf3bd0e00117fea4d547a037e3884a2 | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:168: https://www.ti.com/lit/ds/symlink/lm35.pdf. Source level L2."
       ],
@@ -5013,7 +5407,7 @@
       "final": "https://www.vishay.com/docs/81011/tsal6400.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 96,
+      "ms": 404,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -5031,7 +5425,7 @@
       "final": "https://www.vishay.com/docs/81015/tsal7600.pdf",
       "level": "external",
       "moved": false,
-      "ms": 95,
+      "ms": 412,
       "snapshot": "http://web.archive.org/web/20170807105027/http://www.vishay.com/docs/81015/tsal7600.pdf",
       "snapshot_date": "20170807105027",
       "snippets": [
@@ -5059,7 +5453,7 @@
       "final": "https://www.vishay.com/docs/82489/tsop322.pdf",
       "level": "L2",
       "moved": false,
-      "ms": 86,
+      "ms": 381,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -5072,18 +5466,18 @@
         "docs/measurement-form.md:728: ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public bu...",
         "docs/measurement-form.md:731: - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Vishay, Rev. 1.9, mi...",
         "docs/research/citation-audit.md:93: - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public ...",
-        "docs/research/consistency.md:173: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
-        "docs/research/consistency.md:219: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
-        "docs/research/consistency.md:247: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
-        "docs/research/consistency.md:310: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
-        "docs/research/consistency.md:311: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
-        "docs/research/consistency.md:322: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
-        "docs/research/consistency.md:323: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
-        "docs/research/consistency.md:362: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
-        "docs/research/consistency.md:572: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
-        "docs/research/consistency.md:573: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
-        "docs/research/consistency.md:575: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
-        "docs/research/consistency.md:578: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:186: - `evidence-map.md:109` - `5 V` - | docs/hardware/modules/head-controller.md | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). D...",
+        "docs/research/consistency.md:230: - `gap-audit.md:364` - `5 V` - | 317 | Empty fields in module cards | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet:...",
+        "docs/research/consistency.md:257: - `hardware/modules/head-controller.md:33` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 publi...",
+        "docs/research/consistency.md:318: - `measure.md:302` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
+        "docs/research/consistency.md:319: - `measure.md:304` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but o...",
+        "docs/research/consistency.md:328: - `measurement-form.md:728` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assi...",
+        "docs/research/consistency.md:329: - `measurement-form.md:731` - `5 V` - - What to measure: Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 pub...",
+        "docs/research/consistency.md:408: - `research/citation-audit.md:93` - `5 V` - - `hardware/modules/head-controller.md` (line 32): - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a mod...",
+        "docs/research/consistency.md:654: - `work-graph.md:232` - `5 V` - ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment...",
+        "docs/research/consistency.md:655: - `work-graph.md:237` - `5 V` - - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public but obsolete (Visha...",
+        "docs/research/consistency.md:656: - `work-graph.md:304` - `5 V` - | FIELD-hardware-modules-head-controller.md-33 | not stated | Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module...",
+        "docs/research/consistency.md:657: - `work-graph.md:673` - `5 V` - FIELD-hardware-modules-head-controller.md-33 -> Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). ...",
         "docs/source-drift.md:135: | https://www.vishay.com/docs/82489/tsop322.pdf | external | content | 559c659f577a0f46969d78e973eb4b6ced220a017c1556be283ed584270d23a3 | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:161: https://www.vishay.com/docs/82489/tsop322.pdf. Source level L2.",
         "docs/work-graph.md:232: ### FIELD-hardware-modules-head-controller.md-33 - Vishay TSAL7600 infrared emitter and TSOP32238 infrared receiver. Function: not stated in the slides (listed among the sensors without a module assignment). Datasheet: TSAL7600 public bu...",
@@ -5103,7 +5497,7 @@
       "final": "https://www.vishay.com/docs/82491/tsop322.pdf",
       "level": "external",
       "moved": false,
-      "ms": 85,
+      "ms": 399,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -5121,7 +5515,7 @@
       "final": "https://www.vishay.com/en/product/81015",
       "level": "external",
       "moved": false,
-      "ms": 90,
+      "ms": 397,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -5140,7 +5534,7 @@
       "final": "https://www.youtube.com/@idroidrepair382/about",
       "level": "L4",
       "moved": false,
-      "ms": 194,
+      "ms": 266,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
@@ -5161,14 +5555,50 @@
       "final": "https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w",
       "level": "L4",
       "moved": false,
-      "ms": 369,
+      "ms": 563,
       "snapshot": null,
       "snapshot_date": null,
       "snippets": [
-        "docs/research/consistency.md:551: - `sources.md:50` - `12V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBB...",
-        "docs/research/consistency.md:552: - `sources.md:50` - `230V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOB...",
+        "docs/research/consistency.md:635: - `sources.md:50` - `12V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBB...",
+        "docs/research/consistency.md:636: - `sources.md:50` - `230V` - 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOB...",
         "docs/source-drift.md:137: | https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w | L4 | content | 465ec8136a9a24eaae5e0d76c982348b674cdab88a34c93a80d11b3eb822f51f | 2026-12-07 | 2026-12-07 | 200 |",
         "docs/sources.md:50: 19. Rafa\u0142 Jackiewicz, YouTube channel (i-Droid modifications: Li-ion, digital compass, 12V/230V senza fonte, solar panels; autonomous control attempt 02). URL: https://www.youtube.com/channel/UCXPRcTc_Rz2vGOBBgnc669w."
+      ],
+      "status": 200
+    },
+    "https://www.youtube.com/watch?v=UwblEIpiM28": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://www.youtube.com/watch?v=UwblEIpiM28",
+      "level": "external",
+      "moved": false,
+      "ms": 556,
+      "snapshot": null,
+      "snapshot_date": null,
+      "snippets": [
+        "docs/research/external-leads.md:29: | 13 | https://www.youtube.com/watch?v=UwblEIpiM28 | YouTube video by Palingenesis showing PC software for I-Droid 01. | Visual demonstration of the PC control software. May show command names or buttons. | Yes | Free |"
+      ],
+      "status": 200
+    },
+    "https://youtube.com/watch?v=UwblEIpiM28": {
+      "attempts": 1,
+      "cited": [
+        "docs/research/external-leads.md"
+      ],
+      "dead": false,
+      "error": null,
+      "final": "https://www.youtube.com/watch?v=UwblEIpiM28",
+      "level": "external",
+      "moved": true,
+      "ms": 162,
+      "snapshot": "http://web.archive.org/web/20251229144153/https://www.youtube.com/watch?v=UwblEIpiM28",
+      "snapshot_date": "20251229144153",
+      "snippets": [
+        "docs/research/external-leads.md:19: | 3 | https://www.instructables.com/I-Droid-01-Is-Not-Dead-Yet-AKA-I-Qbot-01 | Instructables article by Palingenesis (2022). \"I-Droid 01 Is Not Dead Yet.\" | States that \"the robot did come with documentation on what commands it will resp..."
       ],
       "status": 200
     }

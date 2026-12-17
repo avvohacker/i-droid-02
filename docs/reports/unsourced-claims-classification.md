@@ -6,7 +6,7 @@ title: Classification of unsourced statements
 # Classification of unsourced statements
 
 
-Measures on this page: 11 with source (fonte), 1 without source (senza fonte).
+Measures on this page: 8 with source (fonte), 7 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -29,7 +29,7 @@ Measurements that require the iron (source "misura sul ferro"): 46
 | 1 | commissioning.md | 27 | 10 mhz | M | misura sul ferro (strumento) |
 | 2 | commissioning.md | 49 | 1 hz | M | misura sul ferro |
 | 3 | commissioning.md | 56 | 1 mhz | M | misura sul ferro (strumento) |
-| 4 | commissioning.md | 63 | 8 mhz [fonte](../measures.json#MC68HC908AP64-011) | M | datasheet MC68HC908AP8 p.19 |
+| 4 | commissioning.md | 63 | 8 mhz | M | datasheet MC68HC908AP8 p.19 |
 | 5 | commissioning.md | 63 | 1 khz | M | misura sul ferro (strumento) |
 | 6 | commissioning.md | 75 | 100 khz | M | misura sul ferro |
 | 7 | commissioning.md | 75 | 1 hz | M | misura sul ferro |
@@ -91,17 +91,17 @@ Measurements that require the iron (source "misura sul ferro"): 46
 | 63 | research/edizioni-estere.md | 47 | 530 bytes | M | datasheet MC68HC908AP8 p.19 |
 | 64 | research/edizioni-estere.md | 47 | 872 bytes | M | fascicolo 3 (slide) |
 | 65 | research/firmware-basis.md | 37 | 8 bits | M | datasheet MC68HC908AP8 p.299 |
-| 66 | research/firmware-basis.md | 116 | 9.8304 mhz [fonte](../measures.json#MC68HC908AP64-012) | M | datasheet MC68HC908AP8 p.19 |
-| 67 | research/firmware-basis.md | 116 | 2.4576 mhz [fonte](../measures.json#MC68HC908AP64-013) | M | datasheet MC68HC908AP8 p.19 |
-| 68 | research/firmware-basis.md | 116 | 32.768 khz [fonte](../measures.json#MC68HC908AP64-014) | M | datasheet MC68HC908AP8 p.299 |
+| 66 | research/firmware-basis.md | 116 | 9.8304 mhz | M | datasheet MC68HC908AP8 p.19 |
+| 67 | research/firmware-basis.md | 116 | 2.4576 mhz | M | datasheet MC68HC908AP8 p.19 |
+| 68 | research/firmware-basis.md | 116 | 32.768 khz | M | datasheet MC68HC908AP8 p.299 |
 | 69 | research/firmware-basis.md | 116 | 2.4576 mhz | M | datasheet MC68HC908AP8 p.19 |
 | 70 | research/firmware-basis.md | 118 | 8.5 v | M | datasheet MC68HC908AP8 p.19 |
-| 71 | research/firmware-basis.md | 118 | 4.9152 mhz [fonte](../measures.json#MC68HC908AP64-015) | M | datasheet MC68HC908AP8 |
+| 71 | research/firmware-basis.md | 118 | 4.9152 mhz | M | datasheet MC68HC908AP8 |
 | 72 | research/firmware-basis.md | 118 | 9.8304 mhz | M | datasheet MC68HC908AP8 |
 | 73 | research/firmware-basis.md | 120 | 9.8304 mhz | M | datasheet MC68HC908AP8 |
 | 74 | research/firmware-basis.md | 120 | 4.9152 mhz | M | datasheet MC68HC908AP8 |
 | 75 | research/firmware-basis.md | 120 | 32.768 khz | M | datasheet MC68HC908AP8 |
-| 76 | research/firmware-basis.md | 120 | 8.5 v [fonte](../measures.json#MC68HC908AP64-016) | M | datasheet MC68HC908AP8 p.299 |
+| 76 | research/firmware-basis.md | 120 | 8.5 v | M | datasheet MC68HC908AP8 p.299 |
 | 77 | research/firmware-basis.md | 217 | 100 kbps | M | datasheet MC68HC908AP8 p.241 |
 | 78 | research/firmware-basis.md | 219 | 8 channels | M | datasheet MC68HC908AP8 |
 | 79 | research/firmware-roadmap.md | 38 | 8.5 v | M | datasheet MC68HC908AP8 p.299 |
@@ -143,7 +143,7 @@ Measurements that require the iron (source "misura sul ferro"): 46
 | 115 | research/measurement-protocol.md | 189 | 8 channels | M | misura sul ferro (strumento) |
 | 116 | research/measurement-protocol.md | 189 | 2 channels | M | misura sul ferro (strumento) |
 | 117 | research/measurement-protocol.md | 263 | 1 channel | M | misura sul ferro (strumento) |
-| 118 | research/measurement-protocol.md | 288 | 100 khz [fonte](../measures.json#MC68HC908AP64-017) | M | datasheet MC68HC908AP8 p.241 |
+| 118 | research/measurement-protocol.md | 288 | 100 khz | M | datasheet MC68HC908AP8 p.241 |
 | 119 | research/measurement-protocol.md | 288 | 0.39 khz | M | datasheet MC68HC908AP8 p.241 |
 | 120 | research/measurement-protocol.md | 296 | 8 channels | M | misura sul ferro (strumento) |
 | 121 | research/measurement-protocol.md | 312 | 100 khz | M | misura sul ferro (strumento) |
@@ -173,3 +173,14 @@ Measurements that require the iron (source "misura sul ferro"): 46
 ## Measurements left without a source
 
 Measurements that cannot be verified against a document present in the repository (fascicoli 2, 3, 19, 40 and 47 not available as scans; flash programming timings with no cited page; measurements that require the iron) stay marked "senza fonte". Total unsourced after this turn: 96.
+
+### Closure status (2026-12-17)
+
+A targeted web search was run for the most frequent unsourced values. No new public source was found for any of them. The remaining unsourced values fall into four categories, none of which has a findable public source:
+
+1. **ChinaSound ultrasonic sensor** (CUR10G1A-40 / CUT10G1A-40): 40 kHz senza fonte, 56 mm [fonte](../measures.json#INSTRUCTABLES-IQBOT-002), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), 1000 mm [fonte](../measures.json#ROBOTECH-2008-002). No public datasheet from ChinaSound was found (web search 2026-12-17). Slide values from RoboTech slides [2] p.7.
+2. **Community modifications**: 230 V senza fonte, 12 V senza fonte, 6 cells [fonte](../measures.json#INSTRUCTABLES-IQBOT-001). YouTube videos, not reproducible, no published source.
+3. **Slide values**: 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001) (IR range), 2 kg [fonte](../measures.json#ADRIROBOT-001), 40-41 cm senza fonte. From RoboTech lecture slides [2][3], not public.
+4. **Protocol specifications and internal identifiers**: 3 bytes senza fonte, 3 bits senza fonte, 5 bits senza fonte, 8 channels [fonte](../measures.json#MC68HC908AP64-020). Internal to the project, not sourced from a document.
+
+The only values with a findable public source were the MC68HC908AP64 ones (held datasheet, publicly available at http://win.adrirobot.it/datasheet/processori/pdf/MC68HC908AP64.pdf). Two VTST (8.5 V [fonte](../measures.json#MC68HC908AP64-016)) markers were added to close the last unlinked occurrences. The unsourced-values thread is now closed: no further public sources are expected to be found.

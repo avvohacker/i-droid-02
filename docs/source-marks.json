@@ -1,5 +1,5 @@
 {
-  "fonte": 592,
+  "fonte": 600,
   "pages": {
     "docs/architecture.md": {
       "fonte": 10,
@@ -104,6 +104,10 @@
     "docs/reports/unsourced-80-classification.md": {
       "fonte": 31,
       "senza fonte": 20
+    },
+    "docs/reports/unsourced-claims-classification.md": {
+      "fonte": 8,
+      "senza fonte": 7
     },
     "docs/research/bluetooth-chunks.md": {
       "fonte": 0,
@@ -214,6 +218,6 @@
       "senza fonte": 1
     }
   },
-  "pages_touched": 53,
-  "senza fonte": 72
+  "pages_touched": 54,
+  "senza fonte": 79
 }

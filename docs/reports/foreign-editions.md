@@ -59,11 +59,33 @@ Conclusion for the Japanese edition: it does not close the gap. The page ranges 
 
 Searched for "i-Droid 01" De Agostini with "chinesisch", "Chinese", "中文", "组装", "中国". No Chinese-language edition was found. No hit recorded.
 
-## Summary
+## Fresh search (2026-12-17)
 
-Only one foreign-language edition was found: the Japanese "週刊マイロボット" (Weekly My Robot) by De Agostini Japan. It is a translation of the Italian edition and its issue numbers map to the same fascicoli. No foreign edition was found to carry the pages that the Italian edition lacks. The gaps remain open:
+A targeted search was run for each of the three fascicoli that have gaps in the Italian edition. The goal: find an official foreign edition or a public translation that carries the missing pages (fascicolo 15 pages 1-4; fascicolo 29 pages 1-13).
 
-- Fascicolo 15, pages 1-4: not found in any foreign edition.
-- Fascicolo 29, pages 1-13: not found in any foreign edition.
+### Fascicolo 15 (Sound Follower, head controller board) — partial reference found
+
+- **Japanese edition (Weekly My Robot), issue 15**: a collector's technical review exists at `https://room.noritan.org/myrobot/015-technical.html` (noritan.org, copyright 2006). It is a reverse-engineering analysis of the head controller board: components (MC68HC908AP8, LM324, LM358, LM339, BCV26, BCV27, BC846B, BAS16), motor drive circuit, LED drive, oscillator, encoder input, microphone input, monitor terminal. It is a partial reference, not a scan of the manual pages. It does not carry the Italian fascicolo's assembly instructions.
+- **Result**: partial reference only. No full scan of the Japanese issue 15 manual pages was found.
+
+### Fascicolo 28 (Motherboard) — partial reference found
+
+- **Japanese edition (Weekly My Robot), issue 28**: a collector's technical review exists at `https://room.noritan.org/myrobot/028-technical.html` (noritan.org, copyright 2007). It is a reverse-engineering analysis of the motherboard: components (MC68HC908AP8, LMV358, LM2734Y, SS1P3L), power supply circuit, voltage detection, connectors (base, arm, monitor, voice, LCD, Bluetooth, keyboard, head, brain). It is a partial reference, not a scan of the manual pages.
+- **Result**: partial reference only. No full scan of the Japanese issue 28 manual pages was found.
+
+### Fascicolo 29 (Hip gearbox, wheels and axles) — not found
+
+- No foreign-edition scan or partial reference was found for this fascicolo. The Japanese edition covers the hip up/down gearbox around issues 29-32, a different scope, so a direct page match was not established. No noritan.org or other collector review covers issue 29.
+- **Result**: not found.
+
+### Summary of fresh search
+
+| Fascicolo | Foreign edition found | Type | URL |
+|---|---|---|---|
+| 15 | Japanese (Weekly My Robot, issue 15) | Partial reference (technical review, not manual scan) | https://room.noritan.org/myrobot/015-technical.html |
+| 28 | Japanese (Weekly My Robot, issue 28) | Partial reference (technical review, not manual scan) | https://room.noritan.org/myrobot/028-technical.html |
+| 29 | None | Not found | — |
+
+The gaps remain open. The missing pages (fascicolo 15 pages 1-4; fascicolo 29 pages 1-13) are not confirmed to exist in any foreign edition or public translation.
 
 The next search should try: the Italian De Agostini site (i-droid01.com) for a more complete PDF of fascicoli 15 and 29; second-hand market listings (eBay, Mercari) for complete copies of the Italian or Japanese magazines; and the Internet Archive for scanned copies.
