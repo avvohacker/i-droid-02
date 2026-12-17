@@ -14,6 +14,7 @@ This page lists every report in `docs/reports/`. Each report is generated or mai
 | Facts (a0b8464) | [facts-a0b8464.md](facts-a0b8464.md) | Fact-level audit. |
 | Foreign editions | [foreign-editions.md](foreign-editions.md) | Search for foreign-language editions of the i-Droid 01 partwork. |
 | Numeric campaign close | [numeric-campaign-close.md](numeric-campaign-close.md) | Close-out of the numeric audit campaign. |
+| noritan.org import | [noritan-import.md](noritan-import.md) | Import of noritan.org technical reviews (issues 15 and 28). |
 | Numeric exclusions | [numeric-exclusions.md](numeric-exclusions.md) | Numeric claims excluded from the audit. |
 | Outside sources | [outside-sources.md](outside-sources.md) | Sources found outside the held documents. |
 | Page census | [page-census.md](page-census.md) | Census of held fascicolo pages. |

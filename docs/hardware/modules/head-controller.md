@@ -6,7 +6,7 @@ title: Head Controller (Sound Follower)
 # Head Controller (Sound Follower)
 
 
-Measures on this page: 43 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 49 with source (fonte), 4 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -82,6 +82,22 @@ TSOP32238 infrared receiver (scheda TSOP32238, p. 2):
 | Operating temperature range | -25 to 85 C | TSOP32238-005 | p. 2  [fonte] |
 
 Surge current, storage temperature, soldering temperature and thermal resistance for the TSAL devices are manufacturing/transient limits and are not listed here; they stay in the register.
+
+## Imported values (noritan.org technical review, level L3)
+
+Source: https://room.noritan.org/myrobot/015-technical.html (noritan.org, copyright 2006, [37]). Reverse-engineering analysis of the head controller board. Level L3 (community observation, not a manual scan).
+
+- Microcontroller: Freescale MC68HC908AP8 (confirmed by noritan.org [37]).
+- Analog ICs: LM324 (quad op-amp), LM358 (dual op-amp), LM339 (quad comparator) — all from ON Semiconductor [37].
+- Transistors/diodes: BCV26 (PNP Darlington), BCV27 (NPN Darlington), BC846B (NPN general-purpose), BAS16 (high-speed diode) — all from Philips [37].
+- Motor drive circuit: 2 motors (Tilt and Pan), each driven by 2 digital signals. Supply: 4.5 V [fonte](../../measures.json#F23-002) VDD (3 batteries [fonte](../../measures.json#F06-004)), 7.5 V [fonte](../../measures.json#F23-003) VPWR (5 batteries senza fonte). Control pins: PTD4/PTD5 (or PTD6/PTD7) per motor. Truth table: LOW/LOW = stop, HIGH/LOW = forward, LOW/HIGH = reverse, HIGH/HIGH = forbidden [37].
+- LED drive: 20 LEDs total (from fascicolo 06). Head controller board has 6 transistors for eye LEDs (not 4 as senza fonte in the test controller of fascicolo 06). Ear LEDs driven directly by MCU pins [37].
+- Oscillator: 32.768 kHz [fonte](../../measures.json#MC68HC908AP64-014) crystal; internal PLL generates up to 32 MHz senza fonte clock for the MCU [37].
+- Encoder input: Tilt and Pan encoders. 470 ohm senza fonte resistor for LED (always on), 10 kohm pull-up for phototransistor, RC filter [37].
+- Microphone input: 3 microphones [fonte](../../measures.json#F02-003) (left, right, rear). 2-stage amplifier (60 dB gain). Peak detection with comparator. Component mapping table on the noritan.org page [37].
+- Monitor terminal: 8-pin connector for flash programming. Only works on an erased chip (no OSC1 signal) [37].
+
+Note: the noritan.org page states 3 microphones [fonte](../../measures.json#F02-003) for the Sound Follower module, consistent with our documentation (3 for Sound Follower + 1 for Voice = 4 total). No conflict.
 
 ## Mounting location
 

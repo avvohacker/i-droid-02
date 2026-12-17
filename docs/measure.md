@@ -314,7 +314,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-head-controller.md-93 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-head-controller.md-109 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/head-controller.md
@@ -329,7 +329,7 @@ Record a completed measurement in `measurements/values.yaml` following `measurem
 | Date | |
 | Conditions | |
 
-### FIELD-hardware-modules-motherboard.md-66 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
+### FIELD-hardware-modules-motherboard.md-82 - Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 
 - What to measure: Power supply voltage, pinout and signal levels: not stated in the fascicoli [23]. (ambiguous: classified as needs measurement)
 - Where on the unit: hardware/modules/motherboard.md

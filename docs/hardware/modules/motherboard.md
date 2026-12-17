@@ -6,7 +6,7 @@ title: Motherboard
 # Motherboard
 
 
-Measures on this page: 25 with source (fonte), 0 without source (senza fonte).
+Measures on this page: 32 with source (fonte), 9 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -55,6 +55,22 @@ Sources: RoboTech lecture slides [2][3]. Every entry below is level L2; no fasci
 - MC68HC908AP8 (scheda MC68HC908AP64, p. 297): 5 V [fonte](../../measures.json#MC68HC908AP64-001) I/O; on-chip regulator 2.5 V [fonte](../../measures.json#MC68HC908AP64-002) (p. 27); 100 nF [fonte](../../measures.json#MC68HC908AP64-003) bypass.
 - MC68HC908AP64 datasheet (Rev. 3): operating voltage 2.7 to 5.5 V [fonte](../../measures.json#MC68HC908AP64-005); run current 10 mA [fonte](../../measures.json#MC68HC908AP64-006) typical and 20 mA [fonte](../../measures.json#MC68HC908AP64-007) max at 8 MHz [fonte](../../measures.json#MC68HC908AP64-011); wait current 2.5 mA [fonte](../../measures.json#MC68HC908AP64-008) typical and 10 mA [fonte](../../measures.json#MC68HC908AP64-006) max; operating temperature -40 to +85 C [fonte](../../measures.json#LMX9830-005); 42-pin SDIP package.
 - GDM1602H (scheda GDM1602H, p. 1): supply 4.7-5.5 V [fonte](../../measures.json#GDM1602H-001) (5 V [fonte](../../measures.json#MC68HC908AP64-001) version) or 2.7-5.3 V [fonte](../../measures.json#GDM1602H-006) (3.3 V [fonte](../../measures.json#LMX9830-002) version); supply current 1.5-4 mA [fonte](../../measures.json#GDM1602H-002); module 65.5 x 36.7 mm [fonte](../../measures.json#GDM1602H-003); viewing area 54.0 x 14.4 mm [fonte](../../measures.json#GDM1602H-004); character 2.55 x 4.99 mm [fonte](../../measures.json#GDM1602H-005).
+
+## Imported values (noritan.org technical review, level L3)
+
+Source: https://room.noritan.org/myrobot/028-technical.html (noritan.org, copyright 2007, [38]). Reverse-engineering analysis of the motherboard. Level L3 (community observation, not a manual scan).
+
+- Microcontroller: Freescale MC68HC908AP8 (confirmed by noritan.org [38]).
+- Op-amp: National LMV358 (dual op-amp, 2.7-5.5 V [fonte](../../measures.json#MC68HC908AP64-005) supply range) [38].
+- DC/DC converter: National LM2734Y (6-pin TSOT, marking "SFEB") [38].
+- Diode: Vishay SS1P3L (Schottky barrier) [38].
+- Power supply: 4.5 V [fonte](../../measures.json#F23-002) and 7.5 V [fonte](../../measures.json#F23-003) from the battery box. DC/DC converter produces 3.05 V senza fonte VDD. LM2734Y max duty 90%, ON resistance 600 mohm. Minimum V4P5 ~4.0 V [38].
+- Voltage detection: LMV358 as voltage follower. V4P5 halved to ADC input. VPWR x0.22 to ADC input. Max V4P5 = 4.10 V, max VPWR = 9.3 V [fonte](../../measures.json#F06-004) senza fonte [38].
+- LM358 vs LMV358: LM358 range 3-32 V senza fonte, LMV358 range 2.7-5.5 V [fonte](../../measures.json#MC68HC908AP64-005). The motherboard uses LMV358 (low-voltage version) [38].
+- Connectors: J2 (base power + I2C), J3 (arm power + I2C), J4 (monitor, not populated, for MCU programming), J5 (voice, SCI + hardware interrupt, open-drain Tx with pull-up), J6 (LCD, GDM1602H, 3.05 V senza fonte senza fonte, no backlight), J7 (Bluetooth, SCI + hardware interrupt, pull-ups on SCTxD/SCRxD), J8 (keyboard, external pull-ups needed), J9/J10 (head, I2C, 4.7 kohm pull-up), J11 (brain, I2C, SPI, SCI, hardware interrupt) [38].
+- LCD: GDM1602H, no backlight. Contrast: V0 = VDD - 4.6 V senza fonte (standard formula) but actual measured 0.058 V senza fonte (3.0 V difference) [38].
+- The LCD is powered at 3.05 V from the DC/DC converter output [38].
+- Crystal: 32.768 kHz [fonte](../../measures.json#MC68HC908AP64-014) with PLL to 32 MHz senza fonte (same as head controller) [38].
 
 ## Mounting location
 

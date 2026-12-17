@@ -6,7 +6,7 @@ title: Sources
 # Sources
 
 
-Measures on this page: 20 with source (fonte), 2 without source (senza fonte).
+Measures on this page: 28 with source (fonte), 10 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -166,6 +166,15 @@ Text extraction follow-up (2026-12-06): all 72 PDFs hosted at that time were par
     sha256 889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1,
     38 pages, captured 2026-12-11). URL:
     https://www.ti.com/lit/ds/symlink/lm35.pdf. Source level L2.
+
+## K. noritan.org (Japanese collector technical reviews)
+
+37. noritan.org, *Weekly My Robot - issue 15, Head Controller Board technical review* (copyright 2006). URL: https://room.noritan.org/myrobot/015-technical.html. Notes: reverse-engineering analysis of the head controller board (Sound Follower): components (MC68HC908AP8, LM324, LM358, LM339, BCV26, BCV27, BC846B, BAS16), motor drive circuit (4.5 V [fonte](measures.json#F23-002) VDD, 7.5 V [fonte](measures.json#F23-003) VPWR, truth table), LED drive (20 LEDs, 6 transistors for eyes, ears driven by MCU), oscillator (32.768 kHz [fonte](measures.json#MC68HC908AP64-014) crystal), encoder input (470 ohm senza fonte resistor, 10 kohm pull-up, RC filter), microphone input (3 microphones [fonte](measures.json#F02-003), 2-stage amp, 60 dB gain, peak detection), monitor terminal (8-pin, flash programming, erased chip only). The internal PLL generates a clock up to 32 MHz senza fonte. Level L3 (community reverse engineering, not a manual scan). Partial reference only; does not carry the Italian fascicolo's assembly instructions.
+
+38. noritan.org, *Weekly My Robot - issue 28, Motherboard technical review* (copyright 2007). URL: https://room.noritan.org/myrobot/028-technical.html. Notes: reverse-engineering analysis of the motherboard: components (MC68HC908AP8, LMV358, LM2734Y, SS1P3L), LM358 vs LMV358 comparison, connectors (J2 base, J3 arm, J4 monitor, J5 voice, J6 LCD, J7 Bluetooth, J8 keyboard, J9/J10 head, J11 brain), crystal (32.768 kHz [fonte](measures.json#MC68HC908AP64-014), PLL output up to 32 MHz senza fonte). Power supply: 4.5 V [fonte](measures.json#F23-002) and 7.5 V [fonte](measures.json#F23-003) to the DC/DC converter output, min V4P5 about 4.0 V. Voltage detection: V4P5 halved, VPWR x0.22, max V4P5 4.10 V, max VPWR 9.3 V senza fonte. The LCD is powered at 3.05 V senza fonte from the DC/DC converter. Contrast voltage 0.058 V senza fonte (standard formula VDD-4.6 V senza fonte gives a different value). Level L3 (community reverse engineering, not a manual scan). Partial reference only; does not carry the Italian fascicolo's assembly instructions.
+
+
+Some sources are in Italian or Polish; quotations are kept in the original language. We did not reproduce protected text; only short factual summaries and links are given.
 
 ## Access note
 
