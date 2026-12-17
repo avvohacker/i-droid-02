@@ -10,7 +10,7 @@ Measures on this page: 31 with source (fonte), 20 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-Classification of every `senza fonte` marker in `docs/research/` and `docs/hardware/` (80 tokens in `source-marks.json`, of which 77 are measure markers and 3 are page-header counters). Each row is one occurrence: file, line, value with unit, group, and the source or note.
+Classification of every `senza fonte` marker in `docs/research/` and `docs/hardware/` (72 tokens in `source-marks.json`, all measure markers). Each row is one occurrence: file, line, value with unit, group, and the source or note.
 
 Groups:
 
@@ -32,7 +32,6 @@ Groups (a) and the one closed group (b) value are closed. A measure is closed on
 | `research/citation-audit.md` | 122 | 3 US | (b) not documentable | No held source documents this value with this unit |
 | `research/citation-audit.md` | 129 | 4 microphones | (b) not documentable | Discordance (value not verbatim in held source; see source-discordances.md) |
 | `research/command-codes.md` | 45 | 3 bytes | (b) not documentable | Protocol specification (I2C register access); no held source states the width |
-| `research/command-codes.md` | 56 | 3 byte | (b) not documentable | Protocol specification (I2C register access); no held source states the width |
 | `research/command-codes.md` | 56 | 3 byte | (b) not documentable | Protocol specification (I2C register access); no held source states the width |
 | `research/command-codes.md` | 57 | 3 bytes | (b) not documentable | Protocol specification (I2C register access); no held source states the width |
 | `research/components.md` | 35 | 4 microphones | (b) not documentable | Discordance (value not verbatim in held source; see source-discordances.md) |
@@ -234,7 +233,7 @@ Searched official datasheets and component pages for the remaining 16 values. No
 
 ## Summary
 
-- Total `senza fonte` markers classified: 77 measure markers (+3 page-header counters = 80 tokens).
+- Total `senza fonte` markers classified: 76 measure markers (72 current + 4 closed).
 - Group (a) documentable: 3 (10 kHz [fonte](../measures.json#MC68HC908AP64-029), 400 kHz [fonte](../measures.json#MC68HC908AP64-030), both from the MC68HC908AP64 datasheet p. 241; plus 200 MHz [fonte](../measures.json#MC9328MXL-001), from the MC9328MXL datasheet p. 1).
 - Group (b) not documentable: 72 (one further value, 200 MHz [fonte](../measures.json#MC9328MXL-001), closed in the second pass; one further value, 16 bits [fonte](../measures.json#F47-012), closed in the third pass; three further values, 2 kg [fonte](../measures.json#ADRIROBOT-001), 4 microphones [fonte](../measures.json#ADRIROBOT-002), 8 kHz [fonte](../measures.json#ADRIROBOT-003), closed in the fourth pass; three further values, 100 kbps [fonte](../measures.json#ADRIROBOT-PROCESSORI-001), 20-60 cm [fonte](../measures.json#ROBOTECH-2008-001), 260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002), closed in the fifth pass; two further values, 56 mm [fonte](../measures.json#INSTRUCTABLES-IQBOT-002), 6 cells [fonte](../measures.json#INSTRUCTABLES-IQBOT-001), closed in the sixth pass).
 - Group (c) already covered: 2 (20 MHz [fonte](../measures.json#MC68HC908AP64-019), already registered as MC68HC908AP64-019).
