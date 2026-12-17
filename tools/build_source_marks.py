@@ -211,7 +211,8 @@ def _strip_old_count(lines):
 
 MARK_RE = re.compile(
     r"\s*\[fonte\]\([^)]*\)"
-    r"|\s+senza fonte(?=[\s.;,:)]|$)")
+    r"|\s+senza fonte(?!\w)"
+)
 
 
 def _strip_old_marks(line):

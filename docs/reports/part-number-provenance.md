@@ -69,9 +69,9 @@ Commit 7408341 introduced the following facts in the same paragraph of `docs/res
 - "2 transmitters [fonte](../measures.json#F14-015) and 3 receivers [fonte](../measures.json#F11-003)" for the ultrasonic sensors: sourced (slides show "3 RECEIVER" and two transmitters).
 - "RGB, 0,3 Mega Pixel; max resolution 640x480" for the CMOS camera: sourced (slides state both values).
 - "standard 160x120" resolution: unsourced (the slides state "160x120." as a bare value; the word "standard" and the claim that it is the standard resolution are not in the slides).
-- "40 kHz senza fonte senza fonte" drive frequency: unsourced (not in the slides).
+- "40 kHz senza fonte" drive frequency: unsourced (not in the slides).
 - "9.9 x 6.0 mm" sensor size: unsourced (not in the slides).
-- "260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002) senza fonte" range: unsourced (not in the slides).
+- "260-1000 mm [fonte](../measures.json#ROBOTECH-2008-002)" range: unsourced (not in the slides).
 - "55 degree beam": unsourced (not in the slides).
 
 The same commit also introduced other component facts citing [2][3]: MC68HC908AP8, MC9328MXL, LMX9830A, MC9S08GT16, RSC-4128, QG8/QG4, TSAL7600, TSOP32238, LM35, GDM1602H. None of those were independently verified against a datasheet at introduction time. The ultrasonic part numbers CUR10G1A-40 and CUT10G1A-40 are sourced from the slides; SP2030x is unsourced from the commit's own citation. The slide-only values (40 kHz senza fonte, size, range, beam, "standard 160x120") remain without a register entry and are marked on the module sheets.
