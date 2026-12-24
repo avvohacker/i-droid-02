@@ -5,38 +5,20 @@ Usage:
     python3 tools/build_llms_txt.py
     python3 tools/build_llms_txt.py --check
 
-The body is fixed; only the "Last updated" line is generated from the
-repository's latest commit date, so it is never written by hand.
+The body is fixed, so the output is independent of the current date.
 """
 
 import argparse
-import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 
 OUTPUT = Path("docs/llms.txt")
 
 
-def last_updated():
-    result = subprocess.run(
-        ["git", "log", "-1", "--format=%cs", "--", "docs/llms.txt"],
-        capture_output=True,
-        text=True,
-    )
-    value = result.stdout.strip()
-    if value:
-        return value
-    return date.today().isoformat()
-
-
 def render():
-    updated = last_updated()
     return f"""# i-Droid 02
 
 > Documentation corpus for the i-Droid 01 robot by De Agostini, built from the 75 fascicoli and from independent sources. The site exists so that a human or a machine can find, read and cite every fact about the robot in one place.
-
-Last updated: {updated}
 
 This site is a documentation corpus for the i-Droid 01 educational robot: hardware, software, assembly, measurements, gaps, and restoration notes. It is written for restorers, researchers and tools that need citable facts about the robot rather than marketing copy.
 

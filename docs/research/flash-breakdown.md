@@ -5,8 +5,7 @@ title: Flash byte breakdown - console firmware
 
 # Flash byte breakdown - console firmware
 
-Date: 2026-12-15
-Firmware stamp: cf5af76ec7832f30548db4620271d8a853840da6-dirty-da39a3ee
+Firmware stamp: cf5af76ec7832f30548db4620271d8a853840da6
 Total flash used: 8818 bytes (matches size budget check)
 Regenerate with: python3 tools/check_flash_breakdown.py
 

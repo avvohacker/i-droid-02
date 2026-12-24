@@ -9,7 +9,6 @@ Usage:
 import argparse
 import json
 import re
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -127,7 +126,6 @@ def render():
     cards, expected_cards, hosted, measurements = count_fascicoli()
     fonte, senza_fonte = count_source_marks()
     checked, broken, orphans = audit_links()
-    today = date.today().isoformat()
 
     lines = [
         "---",
@@ -136,8 +134,6 @@ def render():
         "---",
         "",
         "# Status",
-        "",
-        f"Last updated: {today}.",
         "",
         "## Repository metrics",
         "",

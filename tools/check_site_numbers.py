@@ -37,12 +37,6 @@ def link_verification_date():
     return json.loads((DOCS / "data" / "link-health.json").read_text(encoding="utf-8"))["generated"]
 
 
-def git_latest_date():
-    return subprocess.check_output(
-        ["git", "-C", str(ROOT), "log", "-1", "--format=%cs"], text=True
-    ).strip()
-
-
 def source_marks_counts():
     out = subprocess.check_output(
         [sys.executable, str(ROOT / "tools" / "build_source_marks.py"), "--check"],
@@ -80,7 +74,6 @@ CHECKS = [
     ("health.md", "sections in the search index", r"Sections in the search index\s*\|\s*(\d+)", search_section_count),
     ("health.md", "structured fascicolo cards", r"Structured fascicolo cards\s*\|\s*(\d+)", fascicolo_card_count),
     ("health.md", "last link verification", r"Last link verification\s*\|\s*(\d{4}-\d{2}-\d{2})", link_verification_date),
-    ("status.md", "last updated", r"Last updated:\s*(\d{4}-\d{2}-\d{2})", git_latest_date),
     ("status.md", "markdown pages under docs/", r"Markdown pages under `docs/`:\s*(\d+)", md_page_count),
     ("status.md", "sections in the client-side search index", r"Sections in the client-side search index:\s*(\d+)", search_section_count),
     ("status.md", "structured fascicolo cards", r"Structured fascicolo cards:\s*(\d+)\s+of\s+(\d+)", lambda: (fascicolo_card_count(), fascicolo_card_count())),

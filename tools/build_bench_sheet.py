@@ -5,7 +5,6 @@ import argparse
 import html
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,7 +89,6 @@ def sort_key(it):
 
 def render():
     items = sorted(bmf.collect(), key=sort_key)
-    today = date.today().isoformat()
     existing_values = load_existing_values()
 
     open_items = [it for it in items if it["id"] not in existing_values]
@@ -167,7 +165,7 @@ def render():
     parts.append("<body>")
     parts.append('  <div class="sheet">')
     parts.append("    <h1>i-Droid 01 bench sheet</h1>")
-    parts.append('    <p class="meta">Generated ' + today + ' from the corpus. Fill in by hand at the bench or type here; copy the results into measurements/values.yaml.</p>')
+    parts.append('    <p class="meta">Generated from the corpus. Fill in by hand at the bench or type here; copy the results into measurements/values.yaml.</p>')
 
     parts.append("    <h2>Safety reminder (from the corpus only)</h2>")
     parts.append('    <div class="safety"><ul>')

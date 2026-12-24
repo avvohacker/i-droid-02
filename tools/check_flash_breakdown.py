@@ -11,7 +11,6 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
-from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRMWARE_DIR = os.path.join(ROOT, "firmware")
@@ -132,7 +131,6 @@ def render_report(mod_bytes, total, sha):
     lines.append("")
     lines.append("# Flash byte breakdown - console firmware")
     lines.append("")
-    lines.append(f"Date: {date.today().isoformat()}")
     lines.append(f"Firmware stamp: {sha}")
     lines.append(f"Total flash used: {total} bytes (matches size budget check)")
     lines.append(f"Regenerate with: python3 tools/check_flash_breakdown.py")

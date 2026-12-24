@@ -227,80 +227,80 @@ A reader can audit every exclusion here.
 
 ## docs/research/consistency.md
 
-- line 78: `200` — HTTP status code
-- line 97: `205 bytes` — byte count of a held file
-- line 97: `3 bytes` — byte count of a held file
-- line 97: `530 bytes` — byte count of a held file
-- line 97: `872 bytes` — byte count of a held file
-- line 244: `Rev. 1.9` — version number
-- line 244: `404` — HTTP status code
-- line 244: `317` — HTTP status code
-- line 244: `20170807105027` — hash fragment
-- line 345: `Rev. 1.9` — version number
-- line 345: `404` — HTTP status code
-- line 345: `20170807105027` — hash fragment
-- line 346: `Rev. 1.9` — version number
-- line 346: `404` — HTTP status code
-- line 346: `20170807105027` — hash fragment
-- line 355: `Rev. 1.9` — version number
-- line 355: `404` — HTTP status code
-- line 355: `20170807105027` — hash fragment
-- line 356: `Rev. 1.9` — version number
-- line 356: `404` — HTTP status code
-- line 356: `20170807105027` — hash fragment
+- line 76: `200` — HTTP status code
+- line 95: `205 bytes` — byte count of a held file
+- line 95: `3 bytes` — byte count of a held file
+- line 95: `530 bytes` — byte count of a held file
+- line 95: `872 bytes` — byte count of a held file
+- line 242: `Rev. 1.9` — version number
+- line 242: `404` — HTTP status code
+- line 242: `317` — HTTP status code
+- line 242: `20170807105027` — hash fragment
+- line 343: `Rev. 1.9` — version number
+- line 343: `404` — HTTP status code
+- line 343: `20170807105027` — hash fragment
+- line 344: `Rev. 1.9` — version number
+- line 344: `404` — HTTP status code
+- line 344: `20170807105027` — hash fragment
+- line 353: `Rev. 1.9` — version number
+- line 353: `404` — HTTP status code
+- line 353: `20170807105027` — hash fragment
+- line 354: `Rev. 1.9` — version number
+- line 354: `404` — HTTP status code
+- line 354: `20170807105027` — hash fragment
+- line 380: `a0b8464` — hash fragment
+- line 381: `a0b8464` — hash fragment
 - line 382: `a0b8464` — hash fragment
 - line 383: `a0b8464` — hash fragment
 - line 384: `a0b8464` — hash fragment
 - line 385: `a0b8464` — hash fragment
-- line 386: `a0b8464` — hash fragment
-- line 387: `a0b8464` — hash fragment
+- line 409: `205 bytes` — byte count of a held file
+- line 409: `3 bytes` — byte count of a held file
+- line 409: `530 bytes` — byte count of a held file
+- line 409: `872 bytes` — byte count of a held file
+- line 410: `205 bytes` — byte count of a held file
+- line 410: `3 bytes` — byte count of a held file
+- line 410: `530 bytes` — byte count of a held file
+- line 410: `872 bytes` — byte count of a held file
 - line 411: `205 bytes` — byte count of a held file
 - line 411: `3 bytes` — byte count of a held file
 - line 411: `530 bytes` — byte count of a held file
 - line 411: `872 bytes` — byte count of a held file
-- line 412: `205 bytes` — byte count of a held file
-- line 412: `3 bytes` — byte count of a held file
-- line 412: `530 bytes` — byte count of a held file
-- line 412: `872 bytes` — byte count of a held file
-- line 413: `205 bytes` — byte count of a held file
-- line 413: `3 bytes` — byte count of a held file
-- line 413: `530 bytes` — byte count of a held file
-- line 413: `872 bytes` — byte count of a held file
+- line 457: `200` — HTTP status code
+- line 458: `200` — HTTP status code
 - line 459: `200` — HTTP status code
 - line 460: `200` — HTTP status code
 - line 461: `200` — HTTP status code
-- line 462: `200` — HTTP status code
+- line 462: `404` — HTTP status code
 - line 463: `200` — HTTP status code
-- line 464: `404` — HTTP status code
+- line 464: `200` — HTTP status code
 - line 465: `200` — HTTP status code
 - line 466: `200` — HTTP status code
 - line 467: `200` — HTTP status code
-- line 468: `200` — HTTP status code
-- line 469: `200` — HTTP status code
-- line 510: `065bb4a5bf8c` — hash fragment
-- line 524: `Rev. 8` — version number
-- line 557: `bcca518` — hash fragment
+- line 508: `065bb4a5bf8c` — hash fragment
+- line 522: `Rev. 8` — version number
+- line 555: `bcca518` — hash fragment
+- line 556: `a82d85e` — hash fragment
+- line 557: `a82d85e` — hash fragment
 - line 558: `a82d85e` — hash fragment
 - line 559: `a82d85e` — hash fragment
 - line 560: `a82d85e` — hash fragment
 - line 561: `a82d85e` — hash fragment
 - line 562: `a82d85e` — hash fragment
 - line 563: `a82d85e` — hash fragment
-- line 564: `a82d85e` — hash fragment
-- line 565: `a82d85e` — hash fragment
+- line 696: `Rev. 1.9` — version number
+- line 696: `404` — HTTP status code
+- line 696: `20170807105027` — hash fragment
+- line 697: `Rev. 1.9` — version number
+- line 697: `404` — HTTP status code
+- line 697: `20170807105027` — hash fragment
 - line 698: `Rev. 1.9` — version number
 - line 698: `404` — HTTP status code
 - line 698: `20170807105027` — hash fragment
 - line 699: `Rev. 1.9` — version number
 - line 699: `404` — HTTP status code
 - line 699: `20170807105027` — hash fragment
-- line 700: `Rev. 1.9` — version number
-- line 700: `404` — HTTP status code
-- line 700: `20170807105027` — hash fragment
-- line 701: `Rev. 1.9` — version number
-- line 701: `404` — HTTP status code
-- line 701: `20170807105027` — hash fragment
-- line 711: `7408341` — hash fragment
+- line 709: `7408341` — hash fragment
 
 ## docs/research/edizioni-estere.md
 
