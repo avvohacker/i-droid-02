@@ -113,11 +113,13 @@ def build_and_measure():
 
 
 ANALYSIS = r"""
-## Consumption map (console build, measured)
+## Consumption map (console build, pre-cut baseline, measured)
 
-The console build exceeds its flash threshold by 690 bytes
-(8818 used vs 8128 allowed). Breakdown by module (code in CSEG +
-constants in CONST). Bytes are taken from the linker map, not estimated.
+Before the safe cuts below, the console build exceeded its flash threshold
+by 690 bytes (8818 used vs 8128 allowed). The applied cuts bring it to
+7307 bytes, which is 821 bytes under the threshold. Breakdown by module of
+the pre-cut baseline (code in CSEG + constants in CONST). Bytes are taken
+from the linker map, not estimated.
 
 | Module     | Code (CSEG) | Const (CONST) | Total | Share |
 |------------|------------:|--------------:|------:|------:|
@@ -147,7 +149,7 @@ constants in CONST). Bytes are taken from the linker map, not estimated.
 By kind: code 8126 bytes (92.2%), string literals 567 bytes (6.4%),
 constant tables 78 bytes (0.9%), startup glue 47 bytes (0.5%).
 
-### Top 5 heaviest functions
+### Top 5 heaviest functions (pre-cut baseline)
 
 | Function                    | Module | Bytes | Role |
 |-----------------------------|--------|------:|------|
@@ -161,8 +163,9 @@ constant tables 78 bytes (0.9%), startup glue 47 bytes (0.5%).
 
 Each row was measured by rebuilding the console variant with the cut applied
 and reading `flash_used` from the linker map. Savings are from the 8818-byte
-baseline. Cuts are not applied; the choice belongs to the maintainer.
-Combining cuts may not add up exactly (shared strings and helpers).
+pre-cut baseline. Cuts 1 and 2 are among the sixteen safe cuts now applied;
+cuts 3-8 are not applied. Combining cuts may not add up exactly (shared
+strings and helpers).
 
 | # | Cut | Bytes saved | Functional loss | Observable change |
 |---|-----|------------:|-----------------|:-----------------:|
@@ -178,39 +181,38 @@ Combining cuts may not add up exactly (shared strings and helpers).
 Ordered by measured bytes saved relative to functional damage: dead-code cuts
 first (infinite ratio), then debug-output cuts, then capability cuts.
 
-### Proof of the safe cuts (trial branch `trial/size-cuts`)
+### Applied safe cuts
 
-Sixteen cuts were tried on a separate trial branch, one commit per cut,
-without touching `main` or the budget thresholds. Each cut removed only code
-that has no caller in `firmware/*.c` (dead code) or test-only helpers. All
-sixteen pass the byte-for-byte comparison on the expanded frame set.
+Sixteen cuts were applied to `main`, one commit per cut, without changing
+the budget thresholds. Each cut removed only code that has no caller in
+`firmware/*.c` (dead code) or test-only helpers. All sixteen pass the
+byte-for-byte comparison on the expanded frame set.
 
 Combined saving: 8818 -> 7307 bytes (1511 bytes), which is 821 bytes under
-the 8128-byte threshold. `check_all.sh` reports 49 of 49 checks passing on
-the trial branch.
+the 8128-byte threshold. The full check suite passes on `main`.
 
 Cuts (commit, bytes saved):
-- ea84089 `console_is_known` (334) - dead code, tests only
-- 8345c8f `i2c_divider_for_100khz` (129) - dead code, tests only
-- f07dae1 `flash_erase_mass` (32)
-- 81e7c2a `rx_reset` plus unused aliases (3)
-- 94d6db6 `adc_read` (24)
-- f8cfb35 `scheduler_task_overrun` (31)
-- 0567bf5 `scheduler_task_count` (3)
-- fe5f012 `boot_step_fail_code`, `boot_step_skip_code` (84)
-- e8ee53f `boot_blink_state`, `boot_blink_ms` (309)
-- 12c272a `boot_selftest` (135)
-- 51b9e8e `chunk_type_count`, `command_count` (6)
-- 22f3c6f `console_decode_frame` (29)
-- fab3ebf `scheduler_task_period`, `scheduler_task_last_tick`, `scheduler_timer_modulo` (92)
-- e59ea18 `boot_step_order`, `boot_blink_len` (66)
-- 61a60e0 `i2c_read`, `i2c_write` (145)
-- 300ed9e `flash_prog_seq_step`, `flash_erase_seq_step` plus tables (86)
+- 44e8cc4 `console_is_known` (334) - dead code, tests only
+- d5a5af6 `i2c_divider_for_100khz` (129) - dead code, tests only
+- bea4892 `flash_erase_mass` (32)
+- c5b3e39 `rx_reset` plus unused aliases (3)
+- 1f8b7b7 `adc_read` (24)
+- e8383b9 `scheduler_task_overrun` (31)
+- bc45ec9 `scheduler_task_count` (3)
+- 5f4832e `boot_step_fail_code`, `boot_step_skip_code` (84)
+- 60b4cef `boot_blink_state`, `boot_blink_ms` (309)
+- 04b518c `boot_selftest` (135)
+- 5f9ad25 `chunk_type_count`, `command_count` (6)
+- 4fe770a `console_decode_frame` (29)
+- 89c89f9 `scheduler_task_period`, `scheduler_task_last_tick`, `scheduler_timer_modulo` (92)
+- a06b283 `boot_step_order`, `boot_blink_len` (66)
+- dfcd65b `i2c_read`, `i2c_write` (145)
+- 26fd07a `flash_prog_seq_step`, `flash_erase_seq_step` plus tables (86)
 
 Verification for each cut:
 - Removed function had no caller in `firmware/*.c` except host tests; only
   those test assertions were dropped (test update, not a behaviour change).
-- Full suite (`check_all.sh`): 49 of 49 checks pass on the trial branch.
+- Full suite (`check_all.sh`) passes on `main`.
 - Host tests (`make test`, `test_integration`) pass.
 - Byte-for-byte comparison: the PC simulator (`firmware/tools/sim.c`) was
   rebuilt from the same sources and fed the same frame set before and after
@@ -226,9 +228,9 @@ including on the malformed inputs where a cut could have changed behaviour
 without being caught by the ten command frames.
 
 Result: all sixteen cuts pass, including on malformed and unexpected inputs.
-Combined saving 1511 bytes brings the console build to 7307 bytes, which is
+The sixteen applied cuts bring the console build to 7307 bytes, which is
 821 bytes under the 8128-byte threshold. No threshold in
-`firmware/size-limits.yml` was changed, and no cut was applied to `main`.
+`firmware/size-limits.yml` was changed.
 
 """
 

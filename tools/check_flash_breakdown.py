@@ -17,7 +17,7 @@ FIRMWARE_DIR = os.path.join(ROOT, "firmware")
 REPORT_PATH = os.path.join(ROOT, "docs", "research", "flash-breakdown.md")
 FLASH_START = 0x0860
 FLASH_END = 0x285F
-TOTAL_EXPECTED = 8818
+TOTAL_EXPECTED = 7307
 
 
 def run(cmd, cwd=None):
@@ -31,7 +31,7 @@ def firmware_stamp():
     """SHA of the last commit touching firmware/ plus a dirty suffix if the working tree has uncommitted firmware changes."""
     r = run("git log -1 --format=%H -- firmware/", cwd=ROOT)
     sha = r.stdout.strip()
-    r2 = run("git status --porcelain -- firmware/", cwd=ROOT)
+    r2 = run("git status --porcelain --untracked-files=no -- firmware/", cwd=ROOT)
     if r2.stdout.strip():
         r3 = run("git diff -- firmware/", cwd=ROOT)
         import hashlib
