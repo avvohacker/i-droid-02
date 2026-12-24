@@ -34,8 +34,12 @@ These steps build the site and run the checks on a clean machine.
 
 2. Install system tools:
    - `make` and `gcc` (build-essential on Debian/Ubuntu).
-   - `sdcc` (Small Device C Compiler), used by the firmware build:
-     `sudo apt-get install -y sdcc`
+   - `sdcc` 4.5.0 (Small Device C Compiler), used by the firmware build:
+     download `sdcc-4.5.0-amd64-unknown-linux2.5.tar.bz2` from
+     <https://sourceforge.net/projects/sdcc/files/sdcc-linux-amd64/4.5.0/>,
+     unpack it in `/tmp`, and make `/tmp/sdcc` point to `/tmp/sdcc-4.5.0`.
+     The size budget numbers are measured with SDCC 4.5.0; the Ubuntu 24.04
+     `sdcc` package (4.2.0) compiles different sizes.
    - Ruby 3.3.4 and Bundler, used by Jekyll:
      install Ruby 3.3.4 with your version manager of choice, then `gem install bundler`.
 

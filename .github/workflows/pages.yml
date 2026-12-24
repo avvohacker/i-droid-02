@@ -248,8 +248,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install SDCC
-        run: sudo apt-get update && sudo apt-get install -y sdcc
+      - name: Install SDCC 4.5.0
+        run: |
+          curl -fsSL --retry 3 -o /tmp/sdcc.tar.bz2 https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/4.5.0/sdcc-4.5.0-amd64-unknown-linux2.5.tar.bz2
+          tar xjf /tmp/sdcc.tar.bz2 -C /tmp
+          ln -sfn /tmp/sdcc-4.5.0 /tmp/sdcc
+          echo "/tmp/sdcc/bin" >> "$GITHUB_PATH"
 
       - name: Check firmware builds
         run: cd firmware && make
@@ -298,8 +302,12 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install SDCC for size budget
-        run: sudo apt-get update && sudo apt-get install -y sdcc
+      - name: Install SDCC 4.5.0 for size budget
+        run: |
+          curl -fsSL --retry 3 -o /tmp/sdcc.tar.bz2 https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/4.5.0/sdcc-4.5.0-amd64-unknown-linux2.5.tar.bz2
+          tar xjf /tmp/sdcc.tar.bz2 -C /tmp
+          ln -sfn /tmp/sdcc-4.5.0 /tmp/sdcc
+          echo "/tmp/sdcc/bin" >> "$GITHUB_PATH"
 
       - name: Regenerate firmware size budget
         run: python3 tools/check_size.py

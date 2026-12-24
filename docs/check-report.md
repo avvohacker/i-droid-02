@@ -72,11 +72,11 @@ This document records the status of all 48 checks in `check_all.sh` as of this s
 
 ### Firmware checks (run locally, not part of `check_all.sh`)
 
-Obtained locally on this machine with sdcc 4.2.0 #13081 (the version the `Firmware build` CI job installs with `sudo apt-get install -y sdcc` on ubuntu-24.04). These checks are not part of `check_all.sh` and are not counted in the totals above.
+Obtained locally with sdcc 4.5.0 #15242, the version the CI firmware jobs install so the measured size budget is reproducible. These checks are not part of `check_all.sh` and are not counted in the totals above.
 
-- **Firmware build** (`cd firmware && make`): PASS. Produced `firmware/firmware.ihx` (15474 bytes as Intel HEX); flash used 6591 bytes (production build).
-- **Firmware size budget** (`python3 tools/check_size.py --check`): FAIL (pre-existing; not caused by this work). console build flash_used 8603 bytes exceeds the 8128-byte threshold by 475 bytes. production build flash_used 6591 bytes is within the 7552-byte threshold.
-- **Firmware flash breakdown** (`python3 tools/check_flash_breakdown.py --check`): FAIL (pre-existing; not caused by this work). recomputed total 8603 bytes does not match the 8818 bytes recorded in `docs/research/flash-breakdown.md` (compiler-version difference).
+- **Firmware build** (`cd firmware && make`): PASS. Produced `firmware/firmware.ihx` (production build).
+- **Firmware size budget** (`python3 tools/check_size.py --check`): PASS. console build flash_used 7307 bytes (821 bytes under the 8128-byte threshold); production build flash_used 5074 bytes (within the 7552-byte threshold).
+- **Firmware flash breakdown** (`python3 tools/check_flash_breakdown.py --check`): PASS. recomputed total 7307 bytes matches `docs/research/flash-breakdown.md`.
 
 ### Pre-existing Failures (not caused by this week's changes)
 

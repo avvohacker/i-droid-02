@@ -33,7 +33,8 @@ title: Status
 - Client-side search published (`search.md`).
 - Site audit published (`research/site-audit-2026-12-07.md`).
 - Web search for sources on the 80 unsourced measures completed (passes 1-7): 8 closed, 16 of group (b) remain without source; see `reports/unsourced-80-classification.md`.
-- Source discordances report updated with recent web search findings (passes 4-7): 7 discordances remain open; see `reports/source-discordances.md`.
+- Source discordances report: rows 1-7 are closed; row 13 (MCU clock, 20 MHz vs 32 MHz) remains open and needs a physical measurement; see `reports/source-discordances.md`.
+- Firmware size budget: sixteen safe cuts applied; the console build is 7307 bytes, 821 bytes under the 8128-byte threshold (`research/size-budget.md`).
 
 ## Not yet verified
 
@@ -47,14 +48,11 @@ title: Status
 
 See `next-steps.md`.
 
-- GitHub Actions deploy fails on the step "Check firmware size budget" (job "Firmware build"); content checks pass. The firmware size budget threshold is the owner's decision.
-- Published site (GitHub Pages) is up to date with the latest content; the deploy failure does not affect published content.
+- Open source discordance row 13 (MCU clock: 20 MHz slide value vs 32 MHz crystal and PLL per noritan.org). It needs a physical measurement of the crystal and PLL configuration on a real board; it is not a decision for the owner.
+- No firmware size blocker: the sixteen safe cuts bring the console build from 8818 to 7307 bytes, 821 bytes under the 8128-byte threshold, with the threshold unchanged.
 
 ## Pending decisions for the owner
 
-- Firmware size budget threshold: the deploy fails on "Check firmware size budget"; whether to raise the threshold or reduce firmware size is the owner's decision.
-- Trial branch `trial/size-cuts`: whether to merge the size-cut experiments into main is the owner's decision.
-- Source discordances: 7 remain open; whether to keep them side by side or resolve them is the owner's decision.
 - Whether to mirror the fascicoli PDFs in this repository (copyright of De Agostini; likely not allowed).
 - Whether to include third-party code as a submodule or only link to it.
 - Which language(s) to prioritise for documentation beyond English.
