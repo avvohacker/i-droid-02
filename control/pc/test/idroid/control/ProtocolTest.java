@@ -1,6 +1,8 @@
 package idroid.control;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -46,6 +48,18 @@ public final class ProtocolTest {
         test("CLI reply 15 exits 0 and names InternalWriteOk", ProtocolTest::testCliReplyOk);
         test("CLI reply 14 exits 0 and names InternalWriteErr", ProtocolTest::testCliReplyErr);
         test("CLI reply 13 exits 1 and names the type it got", ProtocolTest::testCliReplyRejectsCommand);
+        test("simulator answers InternalWriteOk for each of the eight catalogued commands",
+                ProtocolTest::testSimulatorOkForCommands);
+        test("simulator answers InternalWriteErr above address 6", ProtocolTest::testSimulatorErrAboveAddress6);
+        test("failNext gives one InternalWriteErr and then InternalWriteOk", ProtocolTest::testSimulatorFailNext);
+        test("simulator rejects non-command frames and accepts only type 19 command frames",
+                ProtocolTest::testSimulatorRejectsNonCommand);
+        test("StreamLink round trip over byte-array streams", ProtocolTest::testStreamLinkRoundTrip);
+        test("StreamLink over an empty input fails with the timeout message", ProtocolTest::testStreamLinkTimeout);
+        test("StreamLink keeps buffered extra bytes for the next exchange", ProtocolTest::testStreamLinkBuffersExtraBytes);
+        test("RobotSession counts one write and one ok reply and rejects a bad frame",
+                ProtocolTest::testRobotSession);
+        test("CLI send runs the offline simulator and rejects --fail with --port", ProtocolTest::testCliSend);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -426,6 +440,246 @@ public final class ProtocolTest {
                 "reply without bytes shows the reply usage: " + missing.err);
         check(missing.err.contains("reply <hex bytes>"),
                 "usage lists the reply mode: " + missing.err);
+    }
+
+    private static void testSimulatorOkForCommands() {
+        SimulatedLink link = new SimulatedLink();
+        try {
+            for (String[] row : EXPECTED) {
+                Command command = CommandCatalog.requireByName(row[0]);
+                byte[] reply = exchange(link, command.encoded());
+                equal("15", Hex.format(reply), row[0] + " simulator reply");
+                check(InternalWriteReply.decode(reply).ok(), row[0] + " simulator reply must be ok");
+            }
+            equal("15", Hex.format(exchange(link, bytes("13 40 01"))),
+                    "simulator accepts a non-catalog type 19 frame with a valid address");
+            check(SimulatedLink.CAVEAT.contains("encodes our reading of the protocol"),
+                    "simulator caveat: " + SimulatedLink.CAVEAT);
+            check(SimulatedLink.CAVEAT.contains("never been compared with a real robot"),
+                    "simulator caveat: " + SimulatedLink.CAVEAT);
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testSimulatorErrAboveAddress6() {
+        SimulatedLink link = new SimulatedLink();
+        try {
+            byte[] address7 = link.exchange(bytes("13 E0 00"));
+            equal("14", Hex.format(address7), "address 7 simulator reply");
+            check(!InternalWriteReply.decode(address7).ok(), "address 7 reply must be InternalWriteErr");
+            byte[] address7Max = exchange(link, new byte[] {19, (byte) ((7 << 5) | 31), (byte) 0xFF});
+            equal("14", Hex.format(address7Max), "address 7 maximum register reply");
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testSimulatorFailNext() {
+        SimulatedLink link = new SimulatedLink();
+        try {
+            link.failNext();
+            equal("14", Hex.format(exchange(link, bytes("13 49 04"))), "first reply after failNext");
+            equal("15", Hex.format(exchange(link, bytes("13 49 04"))), "second reply after failNext");
+            link.failNext();
+            equal("14", Hex.format(exchange(link, bytes("13 41 01"))), "failNext again");
+            equal("15", Hex.format(exchange(link, bytes("13 41 01"))), "normal behaviour resumes");
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testSimulatorRejectsNonCommand() {
+        SimulatedLink link = new SimulatedLink();
+        try {
+            ProtocolException replyFrame = expectThrows(ProtocolException.class,
+                    () -> exchange(link, bytes("15")), "reply frame sent to simulator");
+            check(replyFrame.getMessage().contains("simulator answers only command frames"),
+                    replyFrame.getMessage());
+            check(replyFrame.getMessage().contains("0x15"), replyFrame.getMessage());
+            ProtocolException empty = expectThrows(ProtocolException.class,
+                    () -> exchange(link, new byte[0]), "empty frame sent to simulator");
+            check(empty.getMessage().contains("empty"), empty.getMessage());
+            ProtocolException nullFrame = expectThrows(ProtocolException.class,
+                    () -> exchange(link, null), "null frame sent to simulator");
+            check(nullFrame.getMessage().contains("null"), nullFrame.getMessage());
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testStreamLinkRoundTrip() {
+        byte[] command = bytes("13 49 04");
+        ByteArrayInputStream input = new ByteArrayInputStream(bytes("15"));
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        StreamLink link = new StreamLink(input, output);
+        try {
+            byte[] reply = exchange(link, command);
+            equal("15", Hex.format(reply), "StreamLink reply");
+            check(Arrays.equals(command, output.toByteArray()),
+                    "StreamLink wrote the exact frame: " + Hex.format(output.toByteArray()));
+            ProtocolException nullFrame = expectThrows(ProtocolException.class,
+                    () -> exchange(link, null), "null frame on StreamLink");
+            check(nullFrame.getMessage().contains("null"), nullFrame.getMessage());
+            ProtocolException emptyFrame = expectThrows(ProtocolException.class,
+                    () -> exchange(link, new byte[0]), "empty frame on StreamLink");
+            check(emptyFrame.getMessage().contains("empty"), emptyFrame.getMessage());
+            ProtocolException oversized = expectThrows(ProtocolException.class,
+                    () -> exchange(link, bytes("13 41 01 00")), "oversized frame on StreamLink");
+            check(oversized.getMessage().contains("too long"), oversized.getMessage());
+        } finally {
+            link.close();
+            link.close();
+        }
+    }
+
+    private static void testStreamLinkTimeout() {
+        ByteArrayInputStream empty = new ByteArrayInputStream(new byte[0]);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        StreamLink link = new StreamLink(empty, output, 50L);
+        try {
+            ProtocolException timeout = expectThrows(ProtocolException.class,
+                    () -> exchange(link, bytes("13 41 01")), "empty input timeout");
+            check(timeout.getMessage().contains("timeout"), timeout.getMessage());
+            check(timeout.getMessage().contains("50 ms"), timeout.getMessage());
+            check(timeout.getMessage().contains("13 41 01"), timeout.getMessage());
+            check(Arrays.equals(bytes("13 41 01"), output.toByteArray()),
+                    "frame written before the timeout: " + Hex.format(output.toByteArray()));
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testStreamLinkBuffersExtraBytes() {
+        ByteArrayInputStream input = new ByteArrayInputStream(bytes("15 14 15"));
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        StreamLink link = new StreamLink(input, output, 50L);
+        try {
+            equal("15", Hex.format(exchange(link, bytes("13 49 04"))), "first buffered reply");
+            equal("14", Hex.format(exchange(link, bytes("13 41 01"))), "second buffered reply");
+            equal("15", Hex.format(exchange(link, bytes("13 49 04"))), "third buffered reply");
+            check(Arrays.equals(bytes("13 49 04 13 41 01 13 49 04"), output.toByteArray()),
+                    "every frame written: " + Hex.format(output.toByteArray()));
+            equal(0, input.available(), "no unread bytes left in the stream");
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testRobotSession() {
+        SimulatedLink simulator = new SimulatedLink();
+        RobotSession session = new RobotSession(simulator);
+        try {
+            InternalWriteReply ok = session.write(CommandCatalog.requireByName("STAND_UP").frame());
+            check(ok.ok(), "session ok reply");
+            equal(1L, session.writes(), "write counter");
+            equal(1L, session.okReplies(), "ok counter");
+            equal(0L, session.errReplies(), "err counter");
+            check(session.toString().contains("writes=1"), "session toString: " + session);
+            simulator.failNext();
+            InternalWriteReply err = session.write(CommandCatalog.requireByName("SIT_DOWN").frame());
+            check(!err.ok(), "session err reply");
+            equal(2L, session.writes(), "write counter after err");
+            equal(1L, session.okReplies(), "ok counter after err");
+            equal(1L, session.errReplies(), "err counter after err");
+        } finally {
+            simulator.close();
+        }
+
+        Link badFrame = new Link() {
+            @Override
+            public byte[] exchange(byte[] frame) {
+                return bytes("13 41 01");
+            }
+
+            @Override
+            public void close() {
+            }
+        };
+        RobotSession badSession = new RobotSession(badFrame);
+        ProtocolException rejected = expectThrows(ProtocolException.class,
+                () -> badSession.write(CommandCatalog.requireByName("GO_FORWARD").frame()),
+                "bad reply frame");
+        check(rejected.getMessage().contains("not a reply"), rejected.getMessage());
+        equal(0L, badSession.writes(), "bad reply must not count as a completed write");
+
+        Link ioFailure = new Link() {
+            @Override
+            public byte[] exchange(byte[] frame) throws IOException {
+                throw new IOException("port closed");
+            }
+
+            @Override
+            public void close() {
+            }
+        };
+        RobotSession ioSession = new RobotSession(ioFailure);
+        ProtocolException wrapped = expectThrows(ProtocolException.class,
+                () -> ioSession.write(CommandCatalog.requireByName("GO_FORWARD").frame()),
+                "link I/O failure");
+        check(wrapped.getMessage().contains("13 41 01"), wrapped.getMessage());
+        check(wrapped.getMessage().contains("port closed"), wrapped.getMessage());
+    }
+
+    private static void testCliSend() {
+        Result ok = runCli("send", "encode:STAND_UP");
+        equal(0, ok.code, "CLI send encode exit code");
+        equal("", ok.err, "CLI send encode stderr");
+        check(ok.out.contains("Command: STAND_UP"), "send shows command name: " + ok.out);
+        check(ok.out.contains("Bytes sent: 13 49 04"), "send shows bytes sent: " + ok.out);
+        check(ok.out.contains("Reply frame: 15"), "send shows reply frame: " + ok.out);
+        check(ok.out.contains("InternalWriteOk"), "send shows InternalWriteOk: " + ok.out);
+        check(ok.out.contains("the module accepted the I2C register write"),
+                "send shows ok meaning: " + ok.out);
+        check(ok.out.contains("writes=1"), "send shows write counter: " + ok.out);
+        check(ok.out.contains("okReplies=1"), "send shows ok counter: " + ok.out);
+        check(ok.out.contains("errReplies=0"), "send shows err counter: " + ok.out);
+        check(ok.out.contains(InternalWriteReply.CAVEAT), "send shows reply caveat");
+        check(ok.out.contains(SimulatedLink.CAVEAT), "send shows simulator caveat");
+
+        Result hexOk = runCli("send", "hex:13", "49", "04");
+        equal(0, hexOk.code, "CLI send hex exit code");
+        check(hexOk.out.contains("Command: STAND_UP"), "send hex names catalog command: " + hexOk.out);
+
+        Result fail = runCli("send", "hex:13", "49", "04", "--fail");
+        equal(1, fail.code, "CLI send --fail exit code");
+        equal("", fail.err, "CLI send --fail stderr");
+        check(fail.out.contains("Reply frame: 14"), "send --fail shows reply frame: " + fail.out);
+        check(fail.out.contains("InternalWriteErr"), "send --fail shows InternalWriteErr: " + fail.out);
+        check(fail.out.contains("the module refused the I2C register write"),
+                "send --fail shows err meaning: " + fail.out);
+        check(fail.out.contains("does not say why the write failed"),
+                "send --fail says the reason is missing: " + fail.out);
+        check(fail.out.contains("errReplies=1"), "send --fail shows err counter: " + fail.out);
+
+        Result conflict = runCli("send", "hex:13", "49", "04", "--fail", "--port",
+                "/dev/rfcomm-does-not-exist");
+        equal(2, conflict.code, "send --fail with --port exit code");
+        equal("", conflict.out, "send --fail with --port stdout");
+        check(conflict.err.contains("--fail") && conflict.err.contains("--port"),
+                "send conflict message: " + conflict.err);
+
+        equal(2, runCli("send").code, "send without command exit code");
+        equal(1, runCli("send", "hex:GG").code, "send invalid hex exit code");
+        equal(1, runCli("send", "encode:NOT_A_COMMAND").code, "send unknown command exit code");
+        Result nonCommand = runCli("send", "hex:15", "41", "01");
+        equal(1, nonCommand.code, "send reply frame as command exit code");
+        equal("", nonCommand.out, "send reply frame stdout");
+        check(nonCommand.err.contains("wrong chunk type"), "send reply frame stderr: " + nonCommand.err);
+        Result shortFrame = runCli("send", "hex:15");
+        equal(1, shortFrame.code, "send short frame exit code");
+        equal("", shortFrame.out, "send short frame stdout");
+        check(shortFrame.err.contains("too short"), "send short frame stderr: " + shortFrame.err);
+        Result unknownMode = runCli("other", "x");
+        check(unknownMode.err.contains("send"), "unknown mode message names send: " + unknownMode.err);
+    }
+
+    private static byte[] exchange(Link link, byte[] frame) {
+        try {
+            return link.exchange(frame);
+        } catch (IOException e) {
+            throw new AssertionError("unexpected IOException: " + e, e);
+        }
     }
 
     private static void assertCliRejected(String[] args, String expectedText, String what) {

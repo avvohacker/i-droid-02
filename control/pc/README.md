@@ -1,8 +1,9 @@
 # PC control (Java)
 
 First building block of the PC control app for the i-Droid 01 robot. It works
-on the documented Bluetooth frame format only. It does not open Bluetooth,
-change firmware, or touch hardware yet.
+on the documented Bluetooth frame format. It uses the operating system's
+RFCOMM serial device or an offline simulator; it does not use a Bluetooth
+library or change firmware.
 
 Sources:
 
@@ -81,6 +82,105 @@ robot. Because a reply carries no address and no register, the PC can only
 pair it with a write if the link is strictly serialised, one write at a time.
 That pairing rule is our reading, not a documented fact.
 
+## Transport: serial RFCOMM and the offline simulator
+
+No external Bluetooth library is used. BlueCove and its forks are
+unmaintained, and the JDK alone has no Bluetooth stack. The PC uses the
+operating system's paired RFCOMM channel as a serial device: `/dev/rfcomm0`
+on Linux and `/dev/tty.*` on macOS, opened with plain `java.io`.
+
+The channel must already be paired and bound by the operating system before
+the Java code opens it. The Java code does not discover devices, pair, or
+configure Bluetooth.
+
+Linux: bind an already paired address to RFCOMM channel 0. This creates
+`/dev/rfcomm0`:
+
+```sh
+sudo rfcomm bind 0 <BD_ADDR> 1
+```
+
+Release it when done with `sudo rfcomm release 0`.
+
+macOS: pair the robot in System Settings > Bluetooth. The paired serial
+device appears as `/dev/tty.*`; pass that path to `--port`.
+
+Limits:
+
+- The serial device path is the only Bluetooth integration. It depends on
+the operating system driver and on the robot being paired and in range.
+- One exchange sends one frame and reads one reply frame. The read deadline
+  is 2000 ms by default (`StreamLink.DEFAULT_TIMEOUT_MILLIS`). On timeout the
+  exchange fails with a `ProtocolException` naming the bytes sent and the
+  milliseconds waited.
+- Exchanges are strictly serialised: one write in flight at a time. A reply
+  carries no address and no register, so the PC cannot match a late reply to
+  a write. `RobotSession.write` and `StreamLink.exchange` are `synchronized`.
+- If a read returns more than one byte, byte 0 is the reply for that exchange
+  and the extra bytes stay in an internal pending buffer for the next
+  exchange calls.
+- The link does not check that the robot is an i-Droid 01 or that the other
+  end understands chunk type 19.
+
+### Offline simulator
+
+Without `--port`, `send` uses `SimulatedLink`, a deterministic fake robot. A
+type 19 frame with an internal address 0-6 gets `InternalWriteOk`; a type 19
+frame with an internal address above 6 gets `InternalWriteErr`; any other
+chunk type is rejected because the simulator answers only command frames.
+`--fail` makes exactly the next reply `InternalWriteErr`, then normal
+behaviour resumes.
+
+Caveat: this simulator encodes our reading of the protocol and has never been
+compared with a real robot.
+
+`send` examples, from `control/pc` after compiling:
+
+```sh
+java -cp build/classes idroid.control.Main send encode:STAND_UP
+java -cp build/classes idroid.control.Main send hex:13 49 04
+java -cp build/classes idroid.control.Main send hex:13 49 04 --fail
+java -cp build/classes idroid.control.Main send hex:13 49 04 --port /dev/rfcomm0
+```
+
+Real output of `send encode:STAND_UP` (exit code 0):
+
+```text
+Command: STAND_UP
+Bytes sent: 13 49 04
+Transport: offline simulator (SimulatedLink)
+Reply frame: 15
+Reply: InternalWriteOk
+Meaning: the module accepted the I2C register write
+Session: RobotSession[writes=1, okReplies=1, errReplies=0]
+Caveat: The two reply types (20, InternalWriteErr, and 21, InternalWriteOk) and their one-byte frames come from docs/research/bluetooth-chunks.md. These frames have not been seen on a real robot. A reply carries no address and no register, so the PC can only pair it with a write if the link is strictly serialised, one write at a time. That pairing rule is our reading, not a documented fact.
+Simulator caveat: This simulator encodes our reading of the protocol and has never been compared with a real robot.
+```
+
+`send hex:13 49 04` matches catalog command `STAND_UP` and prints the same
+output.
+
+Real output of `send hex:13 49 04 --fail` (exit code 1):
+
+```text
+Command: STAND_UP
+Bytes sent: 13 49 04
+Transport: offline simulator (SimulatedLink)
+Reply frame: 14
+Reply: InternalWriteErr
+Meaning: the module refused the I2C register write; the frame does not say why the write failed
+Session: RobotSession[writes=1, okReplies=0, errReplies=1]
+Caveat: The two reply types (20, InternalWriteErr, and 21, InternalWriteOk) and their one-byte frames come from docs/research/bluetooth-chunks.md. These frames have not been seen on a real robot. A reply carries no address and no register, so the PC can only pair it with a write if the link is strictly serialised, one write at a time. That pairing rule is our reading, not a documented fact.
+Simulator caveat: This simulator encodes our reading of the protocol and has never been compared with a real robot.
+```
+
+With `--port`, output has the same shape and the transport line reads
+`Transport: serial device <path> (must already be paired and bound by the operating system)`.
+`--fail` is rejected with exit code 2 when used together with `--port`.
+
+Exit codes for `send`: 0 accepted, 1 refused or protocol or I/O error, 2 wrong
+command-line usage.
+
 ## Commands
 
 These are the eight commands from the table in
@@ -152,12 +252,14 @@ java -cp build/classes idroid.control.Main decode 13 41 01
 
 `decode` accepts spaced bytes (`13 41 01`), one quoted string (`"13 41 01"`),
 comma-separated bytes (`13,41,01`), `0x` prefixes (`0x13 0x41 0x01`), or
-contiguous hex digits (`134101`). Hex digits are case-insensitive.
+contiguous hex digits (`134101`). Hex digits are case-insensitive. `reply` and
+the `hex:` part of `send` accept the same forms.
 
 Exit codes:
 
 - `0`: success.
-- `1`: invalid frame, invalid hexadecimal input, or unknown command.
+- `1`: invalid frame, invalid hexadecimal input, unknown command, refused write,
+  or protocol or I/O error.
 - `2`: wrong command-line usage.
 
 Errors go to standard error and name the problem. For example:
@@ -178,15 +280,16 @@ java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 
 The tests cover the eight commands and their confidence, register limits
 (0-31), address limits (0-6), a wrong type byte, frames that are too short or
-too long, the encode/decode round-trip, malformed command-line input, and the
-`InternalWriteOk` and `InternalWriteErr` reply frames.
+too long, the encode/decode round-trip, malformed command-line input, the
+`InternalWriteOk` and `InternalWriteErr` reply frames, the offline simulator,
+`StreamLink` over byte-array streams, `RobotSession`, and the `send` mode.
 
 ## Layout
 
 ```text
 control/pc/
   README.md
-  src/idroid/control/   protocol model, command catalog, hex parser, CLI
+  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, session, CLI
   test/idroid/control/  dependency-free test runner
 ```
 

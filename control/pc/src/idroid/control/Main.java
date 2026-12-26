@@ -1,7 +1,10 @@
 package idroid.control;
 
+import java.io.IOException;
 import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -12,11 +15,16 @@ public final class Main {
                     + "  encode <command-name>   show the frame bytes and confidence of a documented command\n"
                     + "  decode <hex bytes>      explain an InternalWrite1 frame field by field\n"
                     + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
+                    + "  send <command>          send one write through the simulator or --port, and read the reply\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
                     + "  decode \"13 41 01\"\n"
-                    + "  reply 15\n";
+                    + "  reply 15\n"
+                    + "  send encode:STAND_UP\n"
+                    + "  send hex:13 49 04\n"
+                    + "  send hex:13 49 04 --fail\n"
+                    + "  send hex:13 49 04 --port /dev/rfcomm0\n";
 
     private Main() {
     }
@@ -84,9 +92,128 @@ public final class Main {
                 return 1;
             }
         }
-        err.println("Error: unknown mode: " + mode + " (expected encode, decode, or reply)");
+        if ("send".equals(mode)) {
+            return runSend(args, out, err);
+        }
+        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, or send)");
         printUsage(err);
         return 2;
+    }
+
+    private static int runSend(String[] args, PrintStream out, PrintStream err) {
+        if (args.length < 2) {
+            err.println("Error: send needs a command, for example: send encode:STAND_UP or send hex:13 49 04");
+            printUsage(err);
+            return 2;
+        }
+        String spec = args[1];
+        boolean hexMode;
+        String firstValue;
+        if (spec.startsWith("encode:")) {
+            hexMode = false;
+            firstValue = spec.substring("encode:".length());
+        } else if (spec.startsWith("hex:")) {
+            hexMode = true;
+            firstValue = spec.substring("hex:".length());
+        } else {
+            err.println("Error: send needs encode:<command-name> or hex:<bytes>, got: " + spec);
+            printUsage(err);
+            return 2;
+        }
+        if (firstValue.isEmpty()) {
+            err.println("Error: send needs a value after " + (hexMode ? "hex:" : "encode:"));
+            printUsage(err);
+            return 2;
+        }
+        List<String> hexTokens = new ArrayList<>();
+        if (hexMode) {
+            hexTokens.add(firstValue);
+        }
+        String port = null;
+        boolean fail = false;
+        for (int i = 2; i < args.length; i++) {
+            String arg = args[i];
+            if ("--port".equals(arg)) {
+                if (port != null) {
+                    err.println("Error: --port given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+                port = args[++i];
+                if (port.isEmpty() || port.startsWith("--")) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if ("--fail".equals(arg)) {
+                fail = true;
+            } else if (arg.startsWith("--")) {
+                err.println("Error: unknown send option: " + arg);
+                printUsage(err);
+                return 2;
+            } else if (hexMode) {
+                hexTokens.add(arg);
+            } else {
+                err.println("Error: encode: takes a command name and no extra argument: " + arg);
+                printUsage(err);
+                return 2;
+            }
+        }
+        if (fail && port != null) {
+            err.println("Error: --fail only works with the offline simulator and cannot be used with --port.");
+            printUsage(err);
+            return 2;
+        }
+        InternalWrite1 frame;
+        String commandName;
+        try {
+            if (hexMode) {
+                byte[] raw = Hex.parse(hexTokens.toArray(new String[0]));
+                frame = InternalWrite1.decode(raw);
+                Optional<Command> match = CommandCatalog.findByFrame(raw);
+                commandName = match.isPresent()
+                        ? match.get().name()
+                        : "none (valid InternalWrite1 frame, not one of the eight documented commands)";
+            } else {
+                Command command = CommandCatalog.requireByName(firstValue);
+                frame = command.frame();
+                commandName = command.name();
+            }
+        } catch (ProtocolException e) {
+            err.println("Error: " + e.getMessage());
+            return 1;
+        }
+        Link link;
+        if (port != null) {
+            try {
+                link = StreamLink.openSerial(port);
+            } catch (IOException e) {
+                err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
+                return 1;
+            }
+        } else {
+            SimulatedLink simulator = new SimulatedLink();
+            if (fail) {
+                simulator.failNext();
+            }
+            link = simulator;
+        }
+        try {
+            RobotSession session = new RobotSession(link);
+            InternalWriteReply reply = session.write(frame);
+            out.print(formatSend(commandName, frame.encode(), reply, session, port));
+            return reply.ok() ? 0 : 1;
+        } catch (ProtocolException e) {
+            err.println("Error: " + e.getMessage());
+            return 1;
+        } finally {
+            link.close();
+        }
     }
 
     private static void printUsage(PrintStream err) {
@@ -150,6 +277,33 @@ public final class Main {
             sb.append("Failure reason: the frame does not say why the write failed.\n");
         }
         sb.append("Caveat: ").append(InternalWriteReply.CAVEAT).append('\n');
+        return sb.toString();
+    }
+
+    private static String formatSend(String commandName, byte[] sent, InternalWriteReply reply,
+                                     RobotSession session, String port) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Command: ").append(commandName).append('\n');
+        sb.append("Bytes sent: ").append(Hex.format(sent)).append('\n');
+        if (port == null) {
+            sb.append("Transport: offline simulator (SimulatedLink)\n");
+        } else {
+            sb.append("Transport: serial device ").append(port)
+                    .append(" (must already be paired and bound by the operating system)\n");
+        }
+        sb.append("Reply frame: ").append(Hex.format(reply.encode())).append('\n');
+        sb.append("Reply: ").append(reply.ok() ? "InternalWriteOk" : "InternalWriteErr").append('\n');
+        if (reply.ok()) {
+            sb.append("Meaning: the module accepted the I2C register write\n");
+        } else {
+            sb.append("Meaning: the module refused the I2C register write; "
+                    + "the frame does not say why the write failed\n");
+        }
+        sb.append("Session: ").append(session).append('\n');
+        sb.append("Caveat: ").append(InternalWriteReply.CAVEAT).append('\n');
+        if (port == null) {
+            sb.append("Simulator caveat: ").append(SimulatedLink.CAVEAT).append('\n');
+        }
         return sb.toString();
     }
 
