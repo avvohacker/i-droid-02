@@ -10,7 +10,7 @@ Measures on this page: 2 with source (fonte), 0 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
-This document records the status of all 48 checks in `check_all.sh` as of this session.
+This document records the status of all 49 checks in `check_all.sh` as of this session.
 
 ## Check Summary
 
@@ -19,7 +19,7 @@ This document records the status of all 48 checks in `check_all.sh` as of this s
 - **Repaired this week**: 12 rows changed from `needs datasheet of` to `matches` in measure-provenance.md
 
 ## Check-by-Check Status
-### Checks run: 48 passed, 0 failed, 0 not run (of 48)
+### Checks run: 48 passed, 0 failed, 0 not run (of 49)
 
 1. **Check search index freshness** - PASS
 2. **Check source marks are up to date** - PASS

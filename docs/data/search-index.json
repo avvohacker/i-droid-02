@@ -618,7 +618,7 @@
   {
     "page": "check-report.html",
     "title": "Check Report - i-Droid 02",
-    "text": "Measures on this page: 2 with source (fonte), 0 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This document records the status of all 48 checks in check_all.sh as of this session.",
+    "text": "Measures on this page: 2 with source (fonte), 0 without source (senza fonte). Source marks are generated from the measures register (measures.json); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte). This document records the status of all 49 checks in check_all.sh as of this session.",
     "anchor": "check-report-i-droid-02",
     "area": "ricerca",
     "page_title": "Check report"
@@ -641,9 +641,9 @@
   },
   {
     "page": "check-report.html",
-    "title": "Checks run: 48 passed, 0 failed, 0 not run (of 48)",
+    "title": "Checks run: 48 passed, 0 failed, 0 not run (of 49)",
     "text": "1. **Check search index freshness** - PASS 2. **Check source marks are up to date** - PASS 3. **Check source marks verifier test** - PASS 4. **Check page census agrees with fascicolo sheets** - PASS 5. **Check page census verifier test** - PASS 6. **Check status.md is up to date** - PASS 7. **Check llms.txt is up to date** - PASS 8. **Check gaps.md is up to date** - PASS 9. **Check gap audit is up to date** - PASS 10. **Check consistency.md is up to date** - PASS 11. **Check citation completeness** - PASS 12. **Check slide citations name a slide number** - PASS 13. **Check self-referential counts agree with held data** - PASS 14. **Check measures match Markdown tables** - PASS 15. **Check measure pages** - PASS 16. **Check measures.json is up to date** - PASS 17. **Check source files are recorded** - PASS 18. **Check source files registry matches the files** - PASS 19. **Check source files verifier test** - PASS 20. **Check ctl tool tests** - PASS 21. **Check protocol docs** - PASS 22. **Check footnotes against their sources** - PASS 23. **Check footnotes verifier test** - PASS 24. **Check prose claims against the registries** - PASS 25. **Check prose claims verifier test** - PASS 26. **Check source markers on numeric claims** - PASS 27. **Check assembly.md is up to date** - PASS 28. **Check measure.md is up to date** - PASS 29. **Check measurement-form.md is up to date** - PASS 30. **Check bench-sheet.html is up to date** - PASS 31. **Check work-graph.md is up to date** - PASS 32. **Check measure-component links** - PASS 33. **Check measure values** - PASS 34. **Check measures are defensible** - PASS 35. **Check manual is grounded** - PASS 36. **Validate CITATION.cff** - PASS 37. **Check cite.md exists and is linked** - PASS 38. **Check links** - PASS 39. **Check health** - PASS 40. **Check generated files are reproducible** - PASS 41. **Check check-report.md is up to date** - PASS 42. **Check site numbers match the repository** - PASS 43. **Check changelog is reproducible** - PASS 44. **Validate Markdown front matter and links** - PASS 45. **Check colour contrast** - PASS 46. **Check sitemap is up to date** - PASS 47. **Check llms.txt and robots.txt exist** - PASS 48. **Check print stylesheet is published** - PASS",
-    "anchor": "checks-run-48-passed-0-failed-0-not-run-of-48",
+    "anchor": "checks-run-48-passed-0-failed-0-not-run-of-49",
     "area": "ricerca",
     "page_title": "Check report"
   },

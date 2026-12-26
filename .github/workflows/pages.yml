@@ -31,6 +31,12 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install Python dependencies
         run: python3 -m pip install --quiet -r requirements.txt
 
@@ -96,6 +102,9 @@ jobs:
 
       - name: Check ctl tool tests
         run: python3 -m unittest tools.test_ctl
+
+      - name: Check control/pc Java tests
+        run: cd control/pc && mkdir -p build/classes build/test-classes && javac --release 17 -d build/classes src/idroid/control/*.java && javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*.java && java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 
       - name: Check protocol docs
         run: python3 tools/check_protocol_docs.py
