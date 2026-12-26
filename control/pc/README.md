@@ -157,8 +157,20 @@ Caveat: The two reply types (20, InternalWriteErr, and 21, InternalWriteOk) and 
 Simulator caveat: This simulator encodes our reading of the protocol and has never been compared with a real robot.
 ```
 
-`send hex:13 49 04` matches catalog command `STAND_UP` and prints the same
-output.
+Real output of `send hex:13 49 04` (exit code 0, matches catalog command
+`STAND_UP`):
+
+```text
+Command: STAND_UP
+Bytes sent: 13 49 04
+Transport: offline simulator (SimulatedLink)
+Reply frame: 15
+Reply: InternalWriteOk
+Meaning: the module accepted the I2C register write
+Session: RobotSession[writes=1, okReplies=1, errReplies=0]
+Caveat: The two reply types (20, InternalWriteErr, and 21, InternalWriteOk) and their one-byte frames come from docs/research/bluetooth-chunks.md. These frames have not been seen on a real robot. A reply carries no address and no register, so the PC can only pair it with a write if the link is strictly serialised, one write at a time. That pairing rule is our reading, not a documented fact.
+Simulator caveat: This simulator encodes our reading of the protocol and has never been compared with a real robot.
+```
 
 Real output of `send hex:13 49 04 --fail` (exit code 1):
 
