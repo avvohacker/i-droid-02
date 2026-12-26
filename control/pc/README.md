@@ -42,6 +42,45 @@ The encoder validates the register index (0-31), the module address (0-6), and
 the value (0-255). Invalid input is rejected with an error message, and the
 command line prints no partial result.
 
+## Reply frames: `InternalWriteOk` and `InternalWriteErr`
+
+Each `InternalWrite1` write gets one reply frame from the robot to the PC. The
+reply is exactly 1 byte and carries no address, register index, value, or
+error code:
+
+| Type | Hex | Direction | Length | Meaning |
+|------|-----|-----------|--------|---------|
+| `InternalWriteOk` (21) | `15` | UP, robot to PC | 1 byte | the module accepted the I2C register write |
+| `InternalWriteErr` (20) | `14` | UP, robot to PC | 1 byte | the module refused the I2C register write |
+
+Type 19 (`13`, `InternalWrite1`) is a command from the PC, not a reply. The
+`reply` mode accepts the same hex forms as `decode`:
+
+```sh
+java -cp build/classes idroid.control.Main reply 15
+```
+
+Example output:
+
+```text
+Frame: 15
+Valid InternalWriteOk reply frame.
+  Byte 0: 0x15 (21) = ChunkType InternalWriteOk
+Direction: robot to PC (UP)
+Meaning: the module accepted the I2C register write
+Fields: none; a reply carries no address, no register index, no value, and no error code
+Caveat: The two reply types (20, InternalWriteErr, and 21, InternalWriteOk) and their one-byte frames come from docs/research/bluetooth-chunks.md. These frames have not been seen on a real robot. A reply carries no address and no register, so the PC can only pair it with a write if the link is strictly serialised, one write at a time. That pairing rule is our reading, not a documented fact.
+```
+
+For `14` (`InternalWriteErr`) the output also has a line saying that the frame
+does not say why the write failed.
+
+Caveat: the two types and their one-byte frames come from
+`docs/research/bluetooth-chunks.md`. The frames have not been seen on a real
+robot. Because a reply carries no address and no register, the PC can only
+pair it with a write if the link is strictly serialised, one write at a time.
+That pairing rule is our reading, not a documented fact.
+
 ## Commands
 
 These are the eight commands from the table in
@@ -139,7 +178,8 @@ java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 
 The tests cover the eight commands and their confidence, register limits
 (0-31), address limits (0-6), a wrong type byte, frames that are too short or
-too long, the encode/decode round-trip, and malformed command-line input.
+too long, the encode/decode round-trip, malformed command-line input, and the
+`InternalWriteOk` and `InternalWriteErr` reply frames.
 
 ## Layout
 

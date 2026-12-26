@@ -5,16 +5,18 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Optional;
 
-/** Command-line entry point for encoding and decoding InternalWrite1 frames. */
+/** Command-line entry point for encoding commands and decoding InternalWrite1 and reply frames. */
 public final class Main {
     private static final String USAGE =
             "Usage:\n"
                     + "  encode <command-name>   show the frame bytes and confidence of a documented command\n"
                     + "  decode <hex bytes>      explain an InternalWrite1 frame field by field\n"
+                    + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
-                    + "  decode \"13 41 01\"\n";
+                    + "  decode \"13 41 01\"\n"
+                    + "  reply 15\n";
 
     private Main() {
     }
@@ -65,7 +67,24 @@ public final class Main {
                 return 1;
             }
         }
-        err.println("Error: unknown mode: " + mode);
+        if ("reply".equals(mode)) {
+            if (args.length < 2) {
+                err.println("Error: reply needs hexadecimal bytes, for example: reply 15");
+                printUsage(err);
+                return 2;
+            }
+            try {
+                String[] hexArgs = Arrays.copyOfRange(args, 1, args.length);
+                byte[] raw = Hex.parse(hexArgs);
+                InternalWriteReply frame = InternalWriteReply.decode(raw);
+                out.print(formatReply(frame, raw));
+                return 0;
+            } catch (ProtocolException e) {
+                err.println("Error: " + e.getMessage());
+                return 1;
+            }
+        }
+        err.println("Error: unknown mode: " + mode + " (expected encode, decode, or reply)");
         printUsage(err);
         return 2;
     }
@@ -111,6 +130,26 @@ public final class Main {
         } else {
             sb.append("Catalog command: none (valid frame, but not one of the eight documented commands)\n");
         }
+        return sb.toString();
+    }
+
+    private static String formatReply(InternalWriteReply frame, byte[] raw) {
+        int type = raw[0] & 0xFF;
+        String name = frame.ok() ? "InternalWriteOk" : "InternalWriteErr";
+        StringBuilder sb = new StringBuilder();
+        sb.append("Frame: ").append(Hex.format(raw)).append('\n');
+        sb.append("Valid ").append(name).append(" reply frame.\n");
+        sb.append(String.format(Locale.ROOT,
+                "  Byte 0: 0x%02X (%d) = ChunkType %s\n", type, type, name));
+        sb.append("Direction: robot to PC (UP)\n");
+        sb.append("Meaning: ").append(frame.ok()
+                ? "the module accepted the I2C register write"
+                : "the module refused the I2C register write").append('\n');
+        sb.append("Fields: none; a reply carries no address, no register index, no value, and no error code\n");
+        if (!frame.ok()) {
+            sb.append("Failure reason: the frame does not say why the write failed.\n");
+        }
+        sb.append("Caveat: ").append(InternalWriteReply.CAVEAT).append('\n');
         return sb.toString();
     }
 

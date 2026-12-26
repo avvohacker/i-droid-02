@@ -38,6 +38,14 @@ public final class ProtocolTest {
         test("CLI decode explains fields and matches commands", ProtocolTest::testCliDecode);
         test("CLI rejects malformed input without partial output", ProtocolTest::testCliErrors);
         test("hex input parsing", ProtocolTest::testHexParsing);
+        test("InternalWriteOk reply 15 decodes and re-encodes to 15", ProtocolTest::testReplyOk);
+        test("InternalWriteErr reply 14 decodes and re-encodes to 14", ProtocolTest::testReplyErr);
+        test("type 19 (13 41 01) is rejected as a command, not a reply", ProtocolTest::testReplyRejectsCommandType);
+        test("two-byte reply (15 00) is rejected as too long", ProtocolTest::testReplyTooLong);
+        test("empty reply input is rejected as too short", ProtocolTest::testReplyTooShort);
+        test("CLI reply 15 exits 0 and names InternalWriteOk", ProtocolTest::testCliReplyOk);
+        test("CLI reply 14 exits 0 and names InternalWriteErr", ProtocolTest::testCliReplyErr);
+        test("CLI reply 13 exits 1 and names the type it got", ProtocolTest::testCliReplyRejectsCommand);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -306,6 +314,118 @@ public final class ProtocolTest {
         check(Arrays.equals(new byte[] {0x13, (byte) 0xAB, 0x0F}, Hex.parse("13 ab 0f")),
                 "lowercase digits");
         equal("13 AB 0F", Hex.format(Hex.parse("13 ab 0f")), "format uppercase");
+    }
+
+    private static void testReplyOk() {
+        equal(21, InternalWriteReply.CHUNK_TYPE_OK, "CHUNK_TYPE_OK constant");
+        equal(1, InternalWriteReply.FRAME_LENGTH, "FRAME_LENGTH constant");
+        InternalWriteReply reply = InternalWriteReply.decode(bytes("15"));
+        check(reply.ok(), "reply 15 must be InternalWriteOk");
+        equal("15", Hex.format(reply.encode()), "InternalWriteOk re-encoded bytes");
+        equal(reply, InternalWriteReply.decode(bytes("15")), "InternalWriteOk equals");
+        equal(reply.hashCode(), InternalWriteReply.decode(bytes("15")).hashCode(),
+                "InternalWriteOk hashCode");
+        check(reply.toString().contains("InternalWriteOk"), "InternalWriteOk toString: " + reply);
+        check(InternalWriteReply.CAVEAT.contains("docs/research/bluetooth-chunks.md"),
+                "reply caveat names the source document");
+        check(InternalWriteReply.CAVEAT.contains("not been seen on a real robot"),
+                "reply caveat says the frames were not seen on a real robot");
+        check(InternalWriteReply.CAVEAT.contains("no address and no register"),
+                "reply caveat says a reply has no address and no register");
+        check(InternalWriteReply.CAVEAT.contains("strictly serialised"),
+                "reply caveat states the serialised link condition");
+        check(InternalWriteReply.CAVEAT.contains("our reading, not a documented fact"),
+                "reply caveat marks the pairing rule as our reading");
+    }
+
+    private static void testReplyErr() {
+        equal(20, InternalWriteReply.CHUNK_TYPE_ERR, "CHUNK_TYPE_ERR constant");
+        InternalWriteReply reply = InternalWriteReply.decode(bytes("14"));
+        check(!reply.ok(), "reply 14 must be InternalWriteErr");
+        equal("14", Hex.format(reply.encode()), "InternalWriteErr re-encoded bytes");
+        equal(reply, InternalWriteReply.decode(bytes("14")), "InternalWriteErr equals");
+        equal(reply.hashCode(), InternalWriteReply.decode(bytes("14")).hashCode(),
+                "InternalWriteErr hashCode");
+        check(reply.toString().contains("InternalWriteErr"), "InternalWriteErr toString: " + reply);
+    }
+
+    private static void testReplyRejectsCommandType() {
+        ProtocolException command = expectThrows(ProtocolException.class,
+                () -> InternalWriteReply.decode(bytes("13 41 01")), "type 19 frame");
+        check(command.getMessage().contains("got 19"), command.getMessage());
+        check(command.getMessage().contains("0x13"), command.getMessage());
+        check(command.getMessage().contains("only the two reply types are accepted here"),
+                command.getMessage());
+        check(command.getMessage().contains("command from the PC, not a reply"), command.getMessage());
+
+        ProtocolException single = expectThrows(ProtocolException.class,
+                () -> InternalWriteReply.decode(bytes("13")), "single type 19 frame");
+        check(single.getMessage().contains("not a reply"), single.getMessage());
+    }
+
+    private static void testReplyTooLong() {
+        ProtocolException tooLong = expectThrows(ProtocolException.class,
+                () -> InternalWriteReply.decode(bytes("15 00")), "two-byte reply");
+        check(tooLong.getMessage().contains("too long"), tooLong.getMessage());
+        check(tooLong.getMessage().contains("got 2"), tooLong.getMessage());
+        check(tooLong.getMessage().contains("15 00"), tooLong.getMessage());
+    }
+
+    private static void testReplyTooShort() {
+        ProtocolException empty = expectThrows(ProtocolException.class,
+                () -> InternalWriteReply.decode(new byte[0]), "empty reply");
+        check(empty.getMessage().contains("too short"), empty.getMessage());
+        check(empty.getMessage().contains("got 0"), empty.getMessage());
+        ProtocolException nullFrame = expectThrows(ProtocolException.class,
+                () -> InternalWriteReply.decode(null), "null reply");
+        check(nullFrame.getMessage().contains("null"), nullFrame.getMessage());
+    }
+
+    private static void testCliReplyOk() {
+        Result result = runCli("reply", "15");
+        equal(0, result.code, "CLI reply 15 exit code");
+        equal("", result.err, "CLI reply 15 stderr");
+        check(result.out.contains("InternalWriteOk"), "CLI reply 15 names InternalWriteOk: " + result.out);
+        check(result.out.contains("Frame: 15"), "CLI reply 15 shows the frame: " + result.out);
+        check(result.out.contains("robot to PC"), "CLI reply 15 shows the direction: " + result.out);
+        check(result.out.contains("the module accepted the I2C register write"),
+                "CLI reply 15 shows the meaning: " + result.out);
+        check(result.out.contains(InternalWriteReply.CAVEAT), "CLI reply 15 shows the caveat");
+        check(!result.out.contains("does not say why the write failed"),
+                "CLI reply 15 must not show the error failure line");
+        check(runCli("other", "x").err.contains("encode") , "unknown mode names encode");
+        check(runCli("other", "x").err.contains("decode"), "unknown mode names decode");
+        check(runCli("other", "x").err.contains("reply"), "unknown mode names reply");
+    }
+
+    private static void testCliReplyErr() {
+        Result result = runCli("reply", "14");
+        equal(0, result.code, "CLI reply 14 exit code");
+        equal("", result.err, "CLI reply 14 stderr");
+        check(result.out.contains("InternalWriteErr"), "CLI reply 14 names InternalWriteErr: " + result.out);
+        check(result.out.contains("Frame: 14"), "CLI reply 14 shows the frame: " + result.out);
+        check(result.out.contains("robot to PC"), "CLI reply 14 shows the direction: " + result.out);
+        check(result.out.contains("the module refused the I2C register write"),
+                "CLI reply 14 shows the meaning: " + result.out);
+        check(result.out.contains("the frame does not say why the write failed"),
+                "CLI reply 14 says the frame does not give the failure reason: " + result.out);
+        check(result.out.contains(InternalWriteReply.CAVEAT), "CLI reply 14 shows the caveat");
+    }
+
+    private static void testCliReplyRejectsCommand() {
+        Result result = runCli("reply", "13");
+        equal(1, result.code, "CLI reply 13 exit code");
+        equal("", result.out, "CLI reply 13 stdout");
+        check(result.err.contains("got 19"), "CLI reply 13 stderr names decimal type 19: " + result.err);
+        check(result.err.contains("0x13"), "CLI reply 13 stderr names hex type 0x13: " + result.err);
+        check(result.err.contains("command from the PC, not a reply"),
+                "CLI reply 13 stderr says type 19 is a command, not a reply: " + result.err);
+        Result missing = runCli("reply");
+        equal(2, missing.code, "reply without bytes exit code");
+        check(missing.err.contains("reply needs hexadecimal bytes"),
+                "reply without bytes shows the reply usage: " + missing.err);
+        check(missing.err.contains("reply <hex bytes>"),
+                "usage lists the reply mode: " + missing.err);
     }
 
     private static void assertCliRejected(String[] args, String expectedText, String what) {
