@@ -366,6 +366,7 @@ address at start and one line per request:
 
 ```text
 Listening on http://127.0.0.1:8080
+GET / -> 200
 GET /api/health -> 200
 GET /api/commands -> 200
 POST /api/send -> 200
@@ -373,8 +374,44 @@ POST /api/send -> 200
 
 The server is single-threaded: `HttpServer` uses its default single dispatcher
 thread and the handler is `synchronized`, so requests are handled one at a
-time and two requests never interleave on the link. All responses are JSON with
-`Content-Type: application/json`.
+time and two requests never interleave on the link. API responses are JSON
+(JavaScript Object Notation) with `Content-Type: application/json`; `GET /`
+returns the HTML page with `Content-Type: text/html; charset=utf-8`.
+
+### The page: `GET /`
+
+Open `http://127.0.0.1:8080/` in a browser on the same machine after starting
+`serve`. If `--port` uses another port, open the address the server prints.
+This is a plain test surface, not a finished product. The page is one
+self-contained HTML (Hypertext Markup Language) document: all CSS (Cascading
+Style Sheets) and JavaScript are inline, and it loads no external resource,
+font, image or web address.
+
+What each control does:
+
+- The status line at the top loads `GET /api/health` and shows the mode
+  (`simulator` or `serial`) and the frame count (`main`). It refreshes after
+  every send.
+- The command buttons are created at load time from `GET /api/commands`: one
+  button for each of the eight commands, showing the command name and its
+  three frame bytes. Pressing one sends `POST /api/send` with
+  `{"command":"<command-name>"}`.
+- The raw hex (hexadecimal) text field and the `Send hex frame` button send
+  `POST /api/send` with `{"hex":"<value>"}`. They accept the same hex forms as
+  the rest of the tool. Pressing Enter in the field also sends.
+- The result log appends one line for each send: time, command (or `raw hex`),
+  the frame sent and the reply (`ok 21`, `err 20` or `timeout`). A rejected
+  request appends an error line.
+- The `Clear log` button clears the result log.
+- The layout is one column with large tap targets for a narrow phone screen.
+  The page works with no network access beyond the local bridge.
+
+The page is local only. The server binds to `127.0.0.1` only and has no
+authentication. It is not a security boundary: any local process or user on
+the same machine can send commands while the server runs. Do not expose the
+page or the bridge through a proxy, tunnel or port forward. Without `--serial`,
+the page sends to the offline simulator; with `--serial`, the same
+real-hardware caveats apply.
 
 ### `GET /api/health`
 
@@ -484,17 +521,19 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The tests cover the eight commands and their confidence, register limits
-(0-31), address limits (0-6), a wrong type byte, frames that are too short or
-too long, the encode/decode round-trip, malformed command-line input, the
-`InternalWriteOk` and `InternalWriteErr` reply frames, the offline simulator,
-`StreamLink` over byte-array streams, `RobotSession`, the `send` mode, the
-`run` script runner (clean run, Err stop, `--keep-going`, comments and blank
-lines, malformed line, timeout, and the CLI file mode), and the local HTTP
-bridge on a loopback ephemeral port with the simulator (`serve` usage, health,
-command list, send by command and hex, unknown command, two-byte hex, robot
-Err, bad JSON, wrong methods, and a clean stop). No test opens a serial device
-or contacts a real robot.
+The test runner has 45 checks. It covers the eight commands and their
+confidence, register limits (0-31), address limits (0-6), a wrong type byte,
+frames that are too short or too long, the encode/decode round-trip,
+malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
+reply frames, the offline simulator, `StreamLink` over byte-array streams,
+`RobotSession`, the `send` mode, the `run` script runner (clean run, Err stop,
+`--keep-going`, comments and blank lines, malformed line, timeout, and the CLI
+file mode), and the local HTTP bridge on a loopback ephemeral port with the
+simulator (`serve` usage, health, command list, send by command and hex,
+unknown command, two-byte hex, robot Err, bad JSON, wrong methods, and a clean
+stop), and the HTML page at `GET /` (200 with `text/html; charset=utf-8`, no
+`http://` or `https://` in the body, and the log and hex field ids used by the
+inline script). No test opens a serial device or contacts a real robot.
 
 ## Layout
 

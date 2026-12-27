@@ -24,11 +24,13 @@ import java.util.concurrent.CountDownLatch;
  * synchronized handler, so requests are handled one at a time and two requests
  * never interleave on the link.</p>
  *
- * <p>Endpoints, all with {@code Content-Type: application/json}:
- * {@code GET /api/health}, {@code GET /api/commands} and
- * {@code POST /api/send}. Requests from a non-loopback address get HTTP 403.
- * Bad JSON, an unknown command, a frame that is not three bytes and a wrong
- * method get HTTP 400 with an error object and send no frame.</p>
+ * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
+ * JavaScript and no external resources. API responses use
+ * {@code Content-Type: application/json}: {@code GET /api/health},
+ * {@code GET /api/commands} and {@code POST /api/send}. Requests from a
+ * non-loopback address get HTTP 403. Bad JSON, an unknown command, a frame
+ * that is not three bytes and a wrong method get HTTP 400 with an error
+ * object and send no frame.</p>
  *
  * <p>There is no authentication. The bridge is a local convenience, not a
  * security boundary.</p>
@@ -38,6 +40,218 @@ public final class HttpBridge {
     public static final String LOOPBACK_ADDRESS = "127.0.0.1";
     public static final String MODE_SIMULATOR = "simulator";
     public static final String MODE_SERIAL = "serial";
+    private static final String JSON_CONTENT_TYPE = "application/json";
+    private static final String HTML_CONTENT_TYPE = "text/html; charset=utf-8";
+    private static final String PAGE_HTML = """
+            <!DOCTYPE html>
+            <html lang='en'>
+            <head>
+            <meta charset='utf-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1'>
+            <title>i-Droid 02 control bridge - test surface</title>
+            <style>
+            * { box-sizing: border-box; }
+            body { margin: 0; background: #f4f4f4; color: #111; font: 1rem/1.4 system-ui, Arial, sans-serif; }
+            main { max-width: 40rem; margin: 0 auto; padding: 0.75rem; }
+            h1 { font-size: 1.3rem; margin: 0.25rem 0 0.5rem; }
+            h2 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+            .note { color: #333; font-size: 0.9rem; }
+            .status { margin: 0.25rem 0; padding: 0.6rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; font-weight: 700; }
+            .commands { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+            button { display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font: inherit; cursor: pointer; }
+            button:disabled { opacity: 0.55; cursor: wait; }
+            button.secondary { background: #e6e6e6; }
+            .command-button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; text-align: left; }
+            .command-name { font-weight: 700; }
+            .command-frame { font-family: monospace; font-size: 0.9rem; }
+            label { display: block; margin: 0.25rem 0; font-weight: 700; }
+            #hex-frame { display: block; width: 100%; min-height: 3rem; margin: 0.25rem 0 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font-family: monospace; font-size: 1rem; }
+            .error { color: #9b0000; font-weight: 700; }
+            .log-head { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1.25rem; }
+            .log-head h2 { margin: 0; }
+            .log { list-style: none; margin: 0.5rem 0 0; padding: 0; border: 1px solid #777; border-radius: 0.35rem; background: #fff; min-height: 4rem; font-family: monospace; }
+            .log:empty::before { content: 'No results yet.'; display: block; padding: 0.65rem; color: #555; font-family: sans-serif; }
+            .log li { padding: 0.5rem 0.65rem; border-bottom: 1px solid #ccc; font-size: 0.9rem; overflow-wrap: anywhere; }
+            .log li:last-child { border-bottom: 0; }
+            </style>
+            </head>
+            <body>
+            <main>
+            <h1>i-Droid 02 control bridge</h1>
+            <p class='note'>Test surface for local use only. No authentication.</p>
+            <section>
+            <h2>Status</h2>
+            <p id='status' class='status' role='status' aria-live='polite'>Loading bridge status...</p>
+            </section>
+            <section>
+            <h2>Commands</h2>
+            <div id='commands' class='commands'></div>
+            <p id='commands-error' class='error' role='alert' hidden></p>
+            </section>
+            <section>
+            <h2>Raw hex frame</h2>
+            <label for='hex-frame'>Three hex bytes, for example 13 41 01</label>
+            <input id='hex-frame' name='hex-frame' type='text' inputmode='text' autocomplete='off' spellcheck='false' placeholder='13 41 01'>
+            <button id='hex-send' type='button' class='secondary'>Send hex frame</button>
+            <p class='note'>Spaced, comma-separated, 0x-prefixed or contiguous bytes are accepted.</p>
+            </section>
+            <section>
+            <div class='log-head'>
+            <h2>Result log</h2>
+            <button id='log-clear' type='button' class='secondary'>Clear log</button>
+            </div>
+            <ul id='log' class='log' aria-live='polite' aria-label='Result log'></ul>
+            </section>
+            </main>
+            <script>
+            (function () {
+              'use strict';
+
+              var statusEl = document.getElementById('status');
+              var commandsEl = document.getElementById('commands');
+              var commandsError = document.getElementById('commands-error');
+              var hexInput = document.getElementById('hex-frame');
+              var hexSend = document.getElementById('hex-send');
+              var logEl = document.getElementById('log');
+              var clearButton = document.getElementById('log-clear');
+              var commandButtons = [];
+              var busy = false;
+
+              function setBusy(value) {
+                busy = value;
+                hexSend.disabled = value;
+                for (var i = 0; i < commandButtons.length; i++) {
+                  commandButtons[i].disabled = value;
+                }
+              }
+
+              function addLog(command, sent, reply) {
+                var item = document.createElement('li');
+                item.textContent = new Date().toLocaleTimeString()
+                  + ' | ' + command + ' | sent: ' + sent + ' | reply: ' + reply;
+                logEl.appendChild(item);
+              }
+
+              async function refreshHealth() {
+                try {
+                  var response = await fetch('/api/health', { cache: 'no-store' });
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  var health = await response.json();
+                  statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main;
+                } catch (err) {
+                  statusEl.textContent = 'Health error: ' + err.message;
+                }
+              }
+
+              function replyText(data) {
+                if (data.status === 'ok' || data.status === 'err') {
+                  return data.status + (data.reply ? ' ' + data.reply : '');
+                }
+                if (data.status === 'timeout') {
+                  return 'timeout';
+                }
+                return data.status || 'unknown';
+              }
+
+              async function sendFrame(payload, commandLabel) {
+                if (busy) {
+                  return;
+                }
+                setBusy(true);
+                try {
+                  var response = await fetch('/api/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                  });
+                  var text = await response.text();
+                  var data = null;
+                  try {
+                    data = JSON.parse(text);
+                  } catch (parseError) {
+                    data = null;
+                  }
+                  if (!response.ok) {
+                    var errorMessage = data && data.error ? data.error : 'HTTP ' + response.status;
+                    addLog(commandLabel, '-', 'error: ' + errorMessage);
+                  } else if (data && typeof data === 'object') {
+                    addLog(commandLabel, data.sent || '-', replyText(data));
+                  } else {
+                    addLog(commandLabel, '-', 'error: bad response');
+                  }
+                } catch (err) {
+                  addLog(commandLabel, '-', 'error: ' + err.message);
+                } finally {
+                  await refreshHealth();
+                  setBusy(false);
+                }
+              }
+
+              function makeCommandButton(command) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'command-button';
+                button.disabled = busy;
+                var name = document.createElement('span');
+                name.className = 'command-name';
+                name.textContent = command.name;
+                var frame = document.createElement('span');
+                frame.className = 'command-frame';
+                frame.textContent = command.frame;
+                button.appendChild(name);
+                button.appendChild(frame);
+                button.addEventListener('click', function () {
+                  sendFrame({ command: command.name }, command.name);
+                });
+                commandButtons.push(button);
+                return button;
+              }
+
+              async function loadCommands() {
+                commandsError.hidden = true;
+                commandsError.textContent = '';
+                commandsEl.textContent = '';
+                commandButtons = [];
+                try {
+                  var response = await fetch('/api/commands', { cache: 'no-store' });
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  var commands = await response.json();
+                  if (!Array.isArray(commands)) {
+                    throw new Error('commands is not a list');
+                  }
+                  for (var i = 0; i < commands.length; i++) {
+                    commandsEl.appendChild(makeCommandButton(commands[i]));
+                  }
+                } catch (err) {
+                  commandsError.hidden = false;
+                  commandsError.textContent = 'Cannot load commands: ' + err.message;
+                }
+              }
+
+              hexSend.addEventListener('click', function () {
+                sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
+              });
+              hexInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' && !busy) {
+                  event.preventDefault();
+                  sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
+                }
+              });
+              clearButton.addEventListener('click', function () {
+                logEl.textContent = '';
+              });
+
+              refreshHealth();
+              loadCommands();
+            })();
+            </script>
+            </body>
+            </html>
+            """;
 
     private final HttpServer server;
     private final Link link;
@@ -161,7 +375,7 @@ public final class HttpBridge {
         try {
             log.println(method + " " + path + " -> " + response.status);
             log.flush();
-            respond(exchange, response.status, response.json);
+            respond(exchange, response);
         } finally {
             exchange.close();
         }
@@ -171,6 +385,12 @@ public final class HttpBridge {
         InetAddress remote = exchange.getRemoteAddress().getAddress();
         if (remote == null || !remote.isLoopbackAddress()) {
             return new Response(403, errorJson("requests must come from the loopback interface"));
+        }
+        if ("/".equals(path)) {
+            if (!"GET".equals(method)) {
+                return new Response(400, errorJson("wrong method for /: " + method + "; expected GET"));
+            }
+            return new Response(200, HTML_CONTENT_TYPE, PAGE_HTML);
         }
         if ("/api/health".equals(path)) {
             if (!"GET".equals(method)) {
@@ -256,10 +476,10 @@ public final class HttpBridge {
         return "[" + String.join(",", entries) + "]";
     }
 
-    private static void respond(HttpExchange exchange, int status, String json) throws IOException {
-        byte[] payload = json.getBytes(StandardCharsets.UTF_8);
-        exchange.getResponseHeaders().set("Content-Type", "application/json");
-        exchange.sendResponseHeaders(status, payload.length);
+    private static void respond(HttpExchange exchange, Response response) throws IOException {
+        byte[] payload = response.body.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", response.contentType);
+        exchange.sendResponseHeaders(response.status, payload.length);
         try (OutputStream out = exchange.getResponseBody()) {
             out.write(payload);
         }
@@ -319,11 +539,17 @@ public final class HttpBridge {
 
     private static final class Response {
         final int status;
-        final String json;
+        final String contentType;
+        final String body;
 
         Response(int status, String json) {
+            this(status, JSON_CONTENT_TYPE, json);
+        }
+
+        Response(int status, String contentType, String body) {
             this.status = status;
-            this.json = json;
+            this.contentType = contentType;
+            this.body = body;
         }
     }
 

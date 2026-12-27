@@ -101,6 +101,9 @@ public final class ProtocolTest {
         test("HTTP bridge rejects bad JSON and wrong methods with 400",
                 ProtocolTest::testBridgeBadJsonAndWrongMethod);
         test("HTTP bridge stops cleanly", ProtocolTest::testBridgeStopsCleanly);
+        test("HTTP bridge page returns self-contained HTML", ProtocolTest::testBridgePage);
+        test("HTTP bridge page carries the log and hex ids used by its script",
+                ProtocolTest::testBridgePageIds);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1115,6 +1118,51 @@ public final class ProtocolTest {
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
                     "health main count after rejected requests");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgePage() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            equal(200, page.status, "page status");
+            equal("text/html; charset=utf-8", page.contentType, "page content type");
+            check(page.body.startsWith("<!DOCTYPE html>"), "page doctype");
+            check(page.body.contains("<style>"), "page has inline style");
+            check(page.body.contains("<script>"), "page has inline script");
+            check(!page.body.contains("http://"), "page must not contain http://");
+            check(!page.body.contains("https://"), "page must not contain https://");
+            check(!page.body.contains("<link"), "page must not contain link elements");
+            check(!page.body.contains("<img"), "page must not contain image elements");
+            check(!page.body.contains("url("), "page must not contain CSS url()");
+            HttpResult wrongMethod = httpRequest(port, "POST", "/", "{}");
+            equal(400, wrongMethod.status, "page wrong method status");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgePageIds() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            HttpResult page = httpRequest(bridge.port(), "GET", "/", null);
+            equal(200, page.status, "page status for ids");
+            check(page.body.contains("<ul id='log'"), "page must carry the log container id");
+            check(page.body.contains("<input id='hex-frame'"), "page must carry the hex input id");
+            check(page.body.contains("<button id='hex-send'"), "page must carry the hex send id");
+            check(page.body.contains("<button id='log-clear'"), "page must carry the clear log id");
+            check(page.body.contains("getElementById('log')"), "page script must use the log id");
+            check(page.body.contains("getElementById('hex-frame')"),
+                    "page script must use the hex frame id");
         } finally {
             bridge.stop();
             simulator.close();
