@@ -125,7 +125,7 @@ the operating system driver and on the robot being paired and in range.
 ### Offline simulator
 
 Without `--port`, `send` and `run` use `SimulatedLink`, a deterministic fake
-robot. A type 19 frame with an internal address 0-6 gets `InternalWriteOk`; a
+robot. `serve` also uses `SimulatedLink` when `--serial` is absent. A type 19 frame with an internal address 0-6 gets `InternalWriteOk`; a
 type 19 frame with an internal address above 6 gets `InternalWriteErr`; any
 other chunk type is rejected because the simulator answers only command
 frames. `send --fail` makes exactly the next reply `InternalWriteErr`, then
@@ -230,7 +230,8 @@ The page gives these details:
 ## Build and run
 
 Requirements: JDK 17 or newer (`java` and `javac` on `PATH`). No external
-libraries are needed.
+libraries are needed. The HTTP bridge uses `com.sun.net.httpserver.HttpServer`
+from the JDK module `jdk.httpserver`.
 
 From `control/pc`:
 
@@ -340,6 +341,139 @@ The simulator caveat applies to every run without `--port`: this simulator
 encodes our reading of the protocol and has never been compared with a real
 robot. A real serial run has not been tested on hardware.
 
+## Local HTTP bridge: `serve`
+
+`serve` starts a local HTTP server on `127.0.0.1` only, so a browser or a
+phone on the same machine can send commands without a serial terminal. It uses
+`com.sun.net.httpserver.HttpServer` from the JDK module `jdk.httpserver`; no
+external libraries are needed. Without `--serial` it uses the offline
+simulator (`SimulatedLink`). With `--serial <device>` it uses that serial
+device through `StreamLink.openSerial`, with the same pairing and binding
+requirement as `send --port`.
+
+From `control/pc` after compiling:
+
+```sh
+java -cp build/classes idroid.control.Main serve
+java -cp build/classes idroid.control.Main serve --port 8080
+java -cp build/classes idroid.control.Main serve --port 8080 --serial /dev/rfcomm0
+```
+
+`--port <tcp-port>` sets the TCP port (default `8080`; `0` asks the operating
+system for a free port and prints the actual port). `--serial <device>` selects
+the serial device instead of the simulator. The server prints the listening
+address at start and one line per request:
+
+```text
+Listening on http://127.0.0.1:8080
+GET /api/health -> 200
+GET /api/commands -> 200
+POST /api/send -> 200
+```
+
+The server is single-threaded: `HttpServer` uses its default single dispatcher
+thread and the handler is `synchronized`, so requests are handled one at a
+time and two requests never interleave on the link. All responses are JSON with
+`Content-Type: application/json`.
+
+### `GET /api/health`
+
+```sh
+curl -s http://127.0.0.1:8080/api/health
+```
+
+Exact output on a fresh simulator server:
+
+```json
+{"ok":true,"mode":"simulator","main":0}
+```
+
+`mode` is `simulator` or `serial`. `main` is the number of valid frames the
+bridge has sent since it started; it goes up for each send the bridge
+attempts, including an `err` or `timeout` reply.
+
+### `GET /api/commands`
+
+```sh
+curl -s http://127.0.0.1:8080/api/commands
+```
+
+Exact output:
+
+```json
+[{"name":"GO_FORWARD","frame":"13 41 01","module":"Base"},{"name":"STAND_UP","frame":"13 49 04","module":"Base"},{"name":"SIT_DOWN","frame":"13 49 08","module":"Base"},{"name":"HEAD_PAN_LEFT","frame":"13 24 01","module":"Head"},{"name":"HEAD_PAN_RIGHT","frame":"13 23 01","module":"Head"},{"name":"HEAD_TILT_UP","frame":"13 21 01","module":"Head"},{"name":"HEAD_TILT_DOWN","frame":"13 22 01","module":"Head"},{"name":"ARM_MOVE","frame":"13 81 01","module":"Arms"}]
+```
+
+Frames use the same uppercase, space-separated hex format as the rest of the
+tool.
+
+### `POST /api/send`
+
+Send a catalog command:
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' -d '{"command":"GO_FORWARD"}' http://127.0.0.1:8080/api/send
+```
+
+Exact output:
+
+```json
+{"sent":"13 41 01","reply":"21","status":"ok"}
+```
+
+Send a raw three-byte `InternalWrite1` frame in hex:
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' -d '{"hex":"13 49 04"}' http://127.0.0.1:8080/api/send
+```
+
+Exact output:
+
+```json
+{"sent":"13 49 04","reply":"21","status":"ok"}
+```
+
+The request body must contain exactly one of `command` or `hex`. `sent` is
+the frame in uppercase, space-separated hex. `reply` is `21` for
+`InternalWriteOk`, `20` for `InternalWriteErr`, or an empty string on timeout.
+`status` is `ok`, `err` or `timeout`.
+
+- An `InternalWriteOk` reply returns HTTP 200 with `"status":"ok"`.
+- An `InternalWriteErr` reply returns HTTP 200 with `"status":"err"`, because
+  the bridge worked even though the robot refused the write.
+- A read timeout returns HTTP 200 with `"reply":""` and `"status":"timeout"`.
+- Bad JSON, an unknown command, a frame that is not three bytes, a wrong
+  method or a body that is not exactly one of `command` or `hex` returns HTTP
+  400 with `{"error":"..."}` and sends no frame.
+
+For example, an unknown command returns HTTP 400:
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' -d '{"command":"NOPE"}' http://127.0.0.1:8080/api/send
+```
+
+Exact output:
+
+```json
+{"error":"unknown command: NOPE; available commands: GO_FORWARD, STAND_UP, SIT_DOWN, HEAD_PAN_LEFT, HEAD_PAN_RIGHT, HEAD_TILT_UP, HEAD_TILT_DOWN, ARM_MOVE"}
+```
+
+### Security and scope
+
+- The server binds to `127.0.0.1` only. It refuses requests whose remote
+  address is not the loopback interface with HTTP 403.
+- There is no authentication. Any local process or user on the same machine
+  can send commands to the robot while the server runs.
+- The bridge is a local convenience, not a security boundary. Do not expose it
+  through a proxy, tunnel or port forward to another machine. It uses no TLS.
+- Without `--serial`, every command goes to the offline simulator, which
+  encodes our reading of the protocol and has never been compared with a real
+  robot. With `--serial`, the same real-hardware caveats as `send` apply: the
+  serial device must already be paired and bound, and the bridge has not been
+  tried on real hardware.
+- `serve` runs until stopped (Ctrl+C). A bind failure or serial open failure
+  exits with code 1; wrong usage exits with code 2.
+
 ## Tests
 
 From `control/pc`:
@@ -354,16 +488,20 @@ The tests cover the eight commands and their confidence, register limits
 (0-31), address limits (0-6), a wrong type byte, frames that are too short or
 too long, the encode/decode round-trip, malformed command-line input, the
 `InternalWriteOk` and `InternalWriteErr` reply frames, the offline simulator,
-`StreamLink` over byte-array streams, `RobotSession`, the `send` mode, and the
+`StreamLink` over byte-array streams, `RobotSession`, the `send` mode, the
 `run` script runner (clean run, Err stop, `--keep-going`, comments and blank
-lines, malformed line, timeout, and the CLI file mode).
+lines, malformed line, timeout, and the CLI file mode), and the local HTTP
+bridge on a loopback ephemeral port with the simulator (`serve` usage, health,
+command list, send by command and hex, unknown command, two-byte hex, robot
+Err, bad JSON, wrong methods, and a clean stop). No test opens a serial device
+or contacts a real robot.
 
 ## Layout
 
 ```text
 control/pc/
   README.md
-  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, session, CLI
+  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, HTTP bridge, session, CLI
   test/idroid/control/  dependency-free test runner
 ```
 

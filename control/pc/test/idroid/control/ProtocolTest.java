@@ -3,7 +3,13 @@ package idroid.control;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.PrintStream;
+import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +31,17 @@ public final class ProtocolTest {
             {"HEAD_TILT_DOWN", "13 22 01", "Medium", "Head", "2", "1"},
             {"ARM_MOVE", "13 81 01", "Low", "Arms", "1", "1"},
     };
+
+    private static final String EXPECTED_COMMANDS_JSON = "["
+            + "{\"name\":\"GO_FORWARD\",\"frame\":\"13 41 01\",\"module\":\"Base\"},"
+            + "{\"name\":\"STAND_UP\",\"frame\":\"13 49 04\",\"module\":\"Base\"},"
+            + "{\"name\":\"SIT_DOWN\",\"frame\":\"13 49 08\",\"module\":\"Base\"},"
+            + "{\"name\":\"HEAD_PAN_LEFT\",\"frame\":\"13 24 01\",\"module\":\"Head\"},"
+            + "{\"name\":\"HEAD_PAN_RIGHT\",\"frame\":\"13 23 01\",\"module\":\"Head\"},"
+            + "{\"name\":\"HEAD_TILT_UP\",\"frame\":\"13 21 01\",\"module\":\"Head\"},"
+            + "{\"name\":\"HEAD_TILT_DOWN\",\"frame\":\"13 22 01\",\"module\":\"Head\"},"
+            + "{\"name\":\"ARM_MOVE\",\"frame\":\"13 81 01\",\"module\":\"Arms\"}"
+            + "]";
 
     private static int passed;
     private static int failed;
@@ -72,6 +89,18 @@ public final class ProtocolTest {
         test("runner reports a timeout and stops or continues with --keep-going",
                 ProtocolTest::testRunnerTimeout);
         test("CLI run plays a script file with the offline simulator", ProtocolTest::testCliRun);
+        test("CLI serve rejects bad usage", ProtocolTest::testCliServeUsage);
+        test("HTTP bridge health reports simulator mode and logs the request", ProtocolTest::testBridgeHealth);
+        test("HTTP bridge command list returns the eight commands", ProtocolTest::testBridgeCommands);
+        test("HTTP bridge good send returns the sent frame and reply 21", ProtocolTest::testBridgeSendOk);
+        test("HTTP bridge rejects an unknown command with 400 and sends no frame",
+                ProtocolTest::testBridgeUnknownCommand);
+        test("HTTP bridge rejects a two-byte hex frame with 400 and sends no frame",
+                ProtocolTest::testBridgeShortHex);
+        test("HTTP bridge returns 200 with status err for a robot error reply", ProtocolTest::testBridgeRobotErr);
+        test("HTTP bridge rejects bad JSON and wrong methods with 400",
+                ProtocolTest::testBridgeBadJsonAndWrongMethod);
+        test("HTTP bridge stops cleanly", ProtocolTest::testBridgeStopsCleanly);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -883,6 +912,303 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testCliServeUsage() {
+        Result badPort = runCli("serve", "--port", "not-a-number");
+        equal(2, badPort.code, "serve bad port exit code");
+        equal("", badPort.out, "serve bad port stdout");
+        check(badPort.err.contains("numeric TCP port"), "serve bad port message: " + badPort.err);
+
+        Result outOfRange = runCli("serve", "--port", "70000");
+        equal(2, outOfRange.code, "serve out of range port exit code");
+        check(outOfRange.err.contains("out of range (0-65535)"),
+                "serve out of range port message: " + outOfRange.err);
+
+        Result missingPort = runCli("serve", "--port");
+        equal(2, missingPort.code, "serve missing port value exit code");
+        check(missingPort.err.contains("--port needs a TCP port"),
+                "serve missing port value message: " + missingPort.err);
+
+        Result missingSerial = runCli("serve", "--serial");
+        equal(2, missingSerial.code, "serve missing serial value exit code");
+        check(missingSerial.err.contains("--serial needs a device path"),
+                "serve missing serial value message: " + missingSerial.err);
+
+        Result unknownOption = runCli("serve", "--bogus");
+        equal(2, unknownOption.code, "serve unknown option exit code");
+        check(unknownOption.err.contains("unknown serve option: --bogus"),
+                "serve unknown option message: " + unknownOption.err);
+
+        Result positional = runCli("serve", "extra");
+        equal(2, positional.code, "serve positional exit code");
+        check(positional.err.contains("serve takes no positional arguments"),
+                "serve positional message: " + positional.err);
+
+        Result unknownMode = runCli("other", "x");
+        check(unknownMode.err.contains("serve"),
+                "unknown mode message names serve: " + unknownMode.err);
+    }
+
+    private static void testBridgeHealth() {
+        SimulatedLink simulator = new SimulatedLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "health status");
+            equal("application/json", health.contentType, "health content type");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body, "health body");
+            String logs = logBytes.toString(StandardCharsets.UTF_8);
+            check(logs.contains("Listening on http://127.0.0.1:" + port),
+                    "listening log: " + logs);
+            check(logs.contains("GET /api/health -> 200"), "request log: " + logs);
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeCommands() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            HttpResult result = httpRequest(bridge.port(), "GET", "/api/commands", null);
+            equal(200, result.status, "commands status");
+            equal("application/json", result.contentType, "commands content type");
+            equal(EXPECTED_COMMANDS_JSON, result.body, "commands body");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeSendOk() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult commandSend = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+            equal(200, commandSend.status, "command send status");
+            equal("application/json", commandSend.contentType, "command send content type");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}",
+                    commandSend.body, "command send body");
+
+            HttpResult hexSend = httpRequest(port, "POST", "/api/send", "{\"hex\":\"13 49 04\"}");
+            equal(200, hexSend.status, "hex send status");
+            equal("{\"sent\":\"13 49 04\",\"reply\":\"21\",\"status\":\"ok\"}",
+                    hexSend.body, "hex send body");
+
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2}", health.body,
+                    "health main count after two sends");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeUnknownCommand() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult result = httpRequest(port, "POST", "/api/send", "{\"command\":\"NOT_A_COMMAND\"}");
+            equal(400, result.status, "unknown command status");
+            equal("application/json", result.contentType, "unknown command content type");
+            check(result.body.startsWith("{\"error\":"), "unknown command error body: " + result.body);
+            check(result.body.contains("unknown command: NOT_A_COMMAND"),
+                    "unknown command error message: " + result.body);
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after rejected command");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeShortHex() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult result = httpRequest(port, "POST", "/api/send", "{\"hex\":\"13 41\"}");
+            equal(400, result.status, "short hex status");
+            equal("application/json", result.contentType, "short hex content type");
+            check(result.body.startsWith("{\"error\":"), "short hex error body: " + result.body);
+            check(result.body.contains("too short"), "short hex error message: " + result.body);
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after short hex");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRobotErr() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            simulator.failNext();
+            int port = bridge.port();
+            HttpResult result = httpRequest(port, "POST", "/api/send", "{\"hex\":\"13 49 04\"}");
+            equal(200, result.status, "robot err status");
+            equal("application/json", result.contentType, "robot err content type");
+            equal("{\"sent\":\"13 49 04\",\"reply\":\"20\",\"status\":\"err\"}",
+                    result.body, "robot err body");
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1}", health.body,
+                    "health main count after robot err");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeBadJsonAndWrongMethod() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult badJson = httpRequest(port, "POST", "/api/send", "{\"command\":");
+            equal(400, badJson.status, "bad JSON status");
+            equal("application/json", badJson.contentType, "bad JSON content type");
+            check(badJson.body.startsWith("{\"error\":"), "bad JSON error body: " + badJson.body);
+            check(badJson.body.contains("bad JSON"), "bad JSON error message: " + badJson.body);
+
+            HttpResult empty = httpRequest(port, "POST", "/api/send", "{}");
+            equal(400, empty.status, "empty body status");
+            check(empty.body.contains("exactly one of command or hex"),
+                    "empty body error message: " + empty.body);
+
+            HttpResult both = httpRequest(port, "POST", "/api/send",
+                    "{\"command\":\"GO_FORWARD\",\"hex\":\"13 41 01\"}");
+            equal(400, both.status, "both command and hex status");
+            check(both.body.contains("exactly one of command or hex"),
+                    "both fields error message: " + both.body);
+
+            HttpResult wrongSend = httpRequest(port, "GET", "/api/send", null);
+            equal(400, wrongSend.status, "wrong send method status");
+            check(wrongSend.body.contains("wrong method for /api/send"),
+                    "wrong send method message: " + wrongSend.body);
+            HttpResult wrongHealth = httpRequest(port, "POST", "/api/health", "{}");
+            equal(400, wrongHealth.status, "wrong health method status");
+            check(wrongHealth.body.contains("wrong method for /api/health"),
+                    "wrong health method message: " + wrongHealth.body);
+            HttpResult wrongCommands = httpRequest(port, "POST", "/api/commands", "{}");
+            equal(400, wrongCommands.status, "wrong commands method status");
+            check(wrongCommands.body.contains("wrong method for /api/commands"),
+                    "wrong commands method message: " + wrongCommands.body);
+
+            HttpResult notFound = httpRequest(port, "GET", "/api/nope", null);
+            equal(404, notFound.status, "unknown path status");
+            check(notFound.body.startsWith("{\"error\":"), "unknown path error body: " + notFound.body);
+
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after rejected requests");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeStopsCleanly() {
+        SimulatedLink simulator = new SimulatedLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        int port = bridge.port();
+        try {
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "health before stop");
+            bridge.stop();
+            bridge.stop();
+            boolean closed = false;
+            for (int attempt = 0; attempt < 40; attempt++) {
+                if (!canConnect(port)) {
+                    closed = true;
+                    break;
+                }
+                try {
+                    Thread.sleep(25L);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+            check(closed, "port " + port + " still accepts connections after stop");
+            String logs = logBytes.toString(StandardCharsets.UTF_8);
+            check(logs.contains("Listening on http://127.0.0.1:" + port),
+                    "listening log: " + logs);
+            check(logs.contains("GET /api/health -> 200"), "request log: " + logs);
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static HttpBridge startBridge(SimulatedLink simulator, PrintStream log) {
+        try {
+            HttpBridge bridge = new HttpBridge(simulator, HttpBridge.MODE_SIMULATOR, 0, log);
+            bridge.start();
+            return bridge;
+        } catch (IOException e) {
+            throw new AssertionError("cannot start HTTP bridge: " + e, e);
+        }
+    }
+
+    private static HttpResult httpRequest(int port, String method, String path, String body) {
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) URI.create("http://127.0.0.1:" + port + path).toURL().openConnection();
+            connection.setRequestMethod(method);
+            connection.setConnectTimeout(3000);
+            connection.setReadTimeout(5000);
+            connection.setInstanceFollowRedirects(false);
+            if (body != null) {
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json");
+                try (OutputStream out = connection.getOutputStream()) {
+                    out.write(body.getBytes(StandardCharsets.UTF_8));
+                }
+            }
+            int status = connection.getResponseCode();
+            String contentType = connection.getContentType();
+            InputStream in = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
+            String response = "";
+            if (in != null) {
+                try (InputStream stream = in) {
+                    response = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                }
+            }
+            return new HttpResult(status, contentType, response);
+        } catch (IOException e) {
+            throw new AssertionError("HTTP request failed: " + method + " " + path + ": " + e, e);
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private static boolean canConnect(int port) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress("127.0.0.1", port), 300);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     private static ScriptOutcome runScriptLines(List<String> lines, RobotSession session, boolean keepGoing) {
         ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
         ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
@@ -984,6 +1310,18 @@ public final class ProtocolTest {
             this.result = result;
             this.out = out;
             this.err = err;
+        }
+    }
+
+    private static final class HttpResult {
+        final int status;
+        final String contentType;
+        final String body;
+
+        HttpResult(int status, String contentType, String body) {
+            this.status = status;
+            this.contentType = contentType;
+            this.body = body;
         }
     }
 }

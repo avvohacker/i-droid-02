@@ -21,6 +21,7 @@ public final class Main {
                     + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
                     + "  send <command>          send one write through the simulator or --port, and read the reply\n"
                     + "  run <script-file>       send each command or raw hex frame in a script, one per line\n"
+                    + "  serve [--port <tcp-port>] [--serial <device>]  start the local HTTP bridge on 127.0.0.1\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -32,7 +33,10 @@ public final class Main {
                     + "  send hex:13 49 04 --port /dev/rfcomm0\n"
                     + "  run script.txt\n"
                     + "  run script.txt --keep-going\n"
-                    + "  run script.txt --port /dev/rfcomm0\n";
+                    + "  run script.txt --port /dev/rfcomm0\n"
+                    + "  serve\n"
+                    + "  serve --port 8080\n"
+                    + "  serve --port 8080 --serial /dev/rfcomm0\n";
 
     private Main() {
     }
@@ -106,7 +110,10 @@ public final class Main {
         if ("run".equals(mode)) {
             return runScriptMode(args, out, err);
         }
-        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, send, or run)");
+        if ("serve".equals(mode)) {
+            return runServeMode(args, out, err);
+        }
+        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, send, run, or serve)");
         printUsage(err);
         return 2;
     }
@@ -293,6 +300,96 @@ public final class Main {
             return result.clean() ? 0 : 1;
         } finally {
             link.close();
+        }
+    }
+
+    private static int runServeMode(String[] args, PrintStream out, PrintStream err) {
+        int tcpPort = HttpBridge.DEFAULT_PORT;
+        String serial = null;
+        boolean portSeen = false;
+        for (int i = 1; i < args.length; i++) {
+            String arg = args[i];
+            if ("--port".equals(arg)) {
+                if (portSeen) {
+                    err.println("Error: --port given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --port needs a TCP port, for example: --port 8080");
+                    printUsage(err);
+                    return 2;
+                }
+                String value = args[++i];
+                try {
+                    tcpPort = Integer.parseInt(value);
+                } catch (NumberFormatException e) {
+                    err.println("Error: --port needs a numeric TCP port (0-65535), got: " + value);
+                    printUsage(err);
+                    return 2;
+                }
+                if (tcpPort < 0 || tcpPort > 65535) {
+                    err.println("Error: --port out of range (0-65535): " + tcpPort);
+                    printUsage(err);
+                    return 2;
+                }
+                portSeen = true;
+            } else if ("--serial".equals(arg)) {
+                if (serial != null) {
+                    err.println("Error: --serial given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --serial needs a device path, for example: --serial /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+                serial = args[++i];
+                if (serial.isEmpty() || serial.startsWith("--")) {
+                    err.println("Error: --serial needs a device path, for example: --serial /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if (arg.startsWith("--")) {
+                err.println("Error: unknown serve option: " + arg);
+                printUsage(err);
+                return 2;
+            } else {
+                err.println("Error: serve takes no positional arguments, got: " + arg);
+                printUsage(err);
+                return 2;
+            }
+        }
+        Link link;
+        if (serial != null) {
+            try {
+                link = StreamLink.openSerial(serial);
+            } catch (IOException e) {
+                err.println("Error: cannot open serial device " + serial + ": " + e.getMessage());
+                return 1;
+            }
+        } else {
+            link = new SimulatedLink();
+        }
+        HttpBridge bridge;
+        try {
+            bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
+                    : HttpBridge.MODE_SERIAL, tcpPort, out);
+        } catch (IOException e) {
+            err.println("Error: cannot start HTTP server on " + HttpBridge.LOOPBACK_ADDRESS
+                    + ":" + tcpPort + ": " + e.getMessage());
+            return 1;
+        }
+        Runtime.getRuntime().addShutdownHook(new Thread(bridge::stop, "idroid-http-bridge-stop"));
+        bridge.start();
+        try {
+            bridge.await();
+            return 0;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            bridge.stop();
+            return 0;
         }
     }
 
