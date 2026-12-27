@@ -80,6 +80,17 @@ public final class ScriptRunner {
      */
     public static Result runLines(List<String> lines, RobotSession session, boolean keepGoing,
                                   PrintStream out, PrintStream err) {
+        return runLines(lines, session, keepGoing, out, err, 0);
+    }
+
+    /**
+     * Runs one parsed script with an optional pause between frames. The pause
+     * is applied before every frame after the first one. A negative delay is
+     * rejected. The caller owns the session, its link, and the streams; this
+     * method does not open or close a device.
+     */
+    public static Result runLines(List<String> lines, RobotSession session, boolean keepGoing,
+                                  PrintStream out, PrintStream err, long delayMillis) {
         if (lines == null) {
             throw new ProtocolException("script lines must not be null");
         }
@@ -92,11 +103,15 @@ public final class ScriptRunner {
         if (err == null) {
             throw new ProtocolException("error stream must not be null");
         }
+        if (delayMillis < 0) {
+            throw new ProtocolException("delay between frames must be 0 or more");
+        }
         long sent = 0;
         long ok = 0;
         long errCount = 0;
         long timedOut = 0;
         boolean stopped = false;
+        boolean sentAny = false;
         for (int index = 0; index < lines.size(); index++) {
             int lineNumber = index + 1;
             String raw = lines.get(index);
@@ -117,8 +132,19 @@ public final class ScriptRunner {
                 stopped = true;
                 break;
             }
+            if (sentAny && delayMillis > 0) {
+                try {
+                    Thread.sleep(delayMillis);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    err.println("Error: interrupted while waiting between frames");
+                    stopped = true;
+                    break;
+                }
+            }
             String sentHex = Hex.format(frame.encode());
             sent++;
+            sentAny = true;
             try {
                 InternalWriteReply reply = session.write(frame);
                 if (reply.ok()) {

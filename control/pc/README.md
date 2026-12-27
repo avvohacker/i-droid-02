@@ -369,7 +369,9 @@ Listening on http://127.0.0.1:8080
 GET / -> 200
 GET /api/health -> 200
 GET /api/commands -> 200
+GET /api/scripts -> 200
 POST /api/send -> 200
+POST /api/run -> 200
 ```
 
 The server is single-threaded: `HttpServer` uses its default single dispatcher
@@ -391,17 +393,26 @@ What each control does:
 
 - The status line at the top loads `GET /api/health` and shows the mode
   (`simulator` or `serial`) and the frame count (`main`). It refreshes after
-  every send.
+  every send or routine run.
 - The command buttons are created at load time from `GET /api/commands`: one
   button for each of the eight commands, showing the command name and its
   three frame bytes. Pressing one sends `POST /api/send` with
   `{"command":"<command-name>"}`.
+- The routine buttons are created at load time from `GET /api/scripts`: one
+  button for each routine file in the `scripts/` folder next to `control/pc`
+  (the repository root `scripts/` folder when you start `serve` from
+  `control/pc`). Pressing one sends `POST /api/run` with
+  `{"name":"<file-name>"}` and uses the default pause of 300 ms between
+  frames. The example `scripts/demo.txt` plays `STAND_UP`, `HEAD_PAN_LEFT`,
+  `HEAD_PAN_RIGHT`, `SIT_DOWN`.
 - The raw hex (hexadecimal) text field and the `Send hex frame` button send
   `POST /api/send` with `{"hex":"<value>"}`. They accept the same hex forms as
   the rest of the tool. Pressing Enter in the field also sends.
 - The result log appends one line for each send: time, command (or `raw hex`),
-  the frame sent and the reply (`ok 21`, `err 20` or `timeout`). A rejected
-  request appends an error line.
+  the frame sent and the reply (`ok 21`, `err 20` or `timeout`). A routine run
+  appends time, `routine <name>`, and the result
+  `frames: N | sent: N | failed: N | status: ok|failed`. A rejected request
+  appends an error line.
 - The `Clear log` button clears the result log.
 - The layout is one column with large tap targets for a narrow phone screen.
   The page works with no network access beyond the local bridge.
@@ -427,7 +438,8 @@ Exact output on a fresh simulator server:
 
 `mode` is `simulator` or `serial`. `main` is the number of valid frames the
 bridge has sent since it started; it goes up for each send the bridge
-attempts, including an `err` or `timeout` reply.
+attempts, including an `err` or `timeout` reply, and for each frame sent by a
+routine run.
 
 ### `GET /api/commands`
 
@@ -443,6 +455,72 @@ Exact output:
 
 Frames use the same uppercase, space-separated hex format as the rest of the
 tool.
+
+### `GET /api/scripts`
+
+```sh
+curl -s http://127.0.0.1:8080/api/scripts
+```
+
+Exact output with the example routine:
+
+```json
+["demo.txt"]
+```
+
+This returns the sorted JSON list of routine file names in the `scripts/`
+folder next to `control/pc` (repository root). The bridge looks for that
+folder from its working directory as `scripts`, then `../scripts`, then
+`../../scripts`; when started from `control/pc`, the last one is the repository
+root `scripts/` folder. Only regular files inside that folder are listed;
+symbolic links that point outside the folder are skipped. If the folder is
+missing or cannot be read, the list is empty. A routine name is the exact file
+name, including the extension.
+
+### Routines folder and `POST /api/run`
+
+Routines are plain-text script files in `scripts/` next to `control/pc`, one
+frame per line in the format `ScriptRunner` parses for `run`: a catalog
+command name or a raw `InternalWrite1` frame in hex. Blank lines and lines
+starting with `#` are ignored. The repository includes `scripts/demo.txt` with
+four lines:
+
+```text
+STAND_UP
+HEAD_PAN_LEFT
+HEAD_PAN_RIGHT
+SIT_DOWN
+```
+
+Play the example routine with the default pause of 300 ms between frames:
+
+```sh
+curl -s -X POST -H 'Content-Type: application/json' -d '{"name":"demo.txt"}' http://127.0.0.1:8080/api/run
+```
+
+Exact output:
+
+```json
+{"name":"demo.txt","frames":4,"sent":4,"failed":0,"status":"ok"}
+```
+
+`delayMs` is optional: an integer number of milliseconds from 0 to 5000,
+default 300. The pause is between frames, so a four-frame routine has three
+pauses. The body must contain `name` as a string and may contain `delayMs` as
+an integer; any other field or type returns HTTP 400. A name with `..`, `/` or
+`\`, an empty name, an unknown name, or a resolved path that leaves `scripts/`
+(including through a symbolic link) returns HTTP 400 before the bridge reads a
+file or sends a frame. Bad JSON returns HTTP 400 too.
+
+The bridge runs the routine through the existing `ScriptRunner` on the same
+link and with the same one-request-at-a-time guard as `/api/send`. It stops at
+the first `InternalWriteErr` reply, timeout or malformed line. `frames` is the
+number of nonblank, non-comment script lines; `sent` is the number of frames
+sent; `failed` is the number of Err replies and timeouts, or 1 when the runner
+stops with no reply error; `status` is `ok` when the run finishes cleanly and
+`failed` otherwise. A valid run returns HTTP 200 even when `status` is
+`failed`, because the bridge worked. `main` in `/api/health` goes up by
+`sent`.
 
 ### `POST /api/send`
 
@@ -501,6 +579,8 @@ Exact output:
   address is not the loopback interface with HTTP 403.
 - There is no authentication. Any local process or user on the same machine
   can send commands to the robot while the server runs.
+- The routine endpoints read only regular files inside the local `scripts/`
+  folder. The client supplies a file name, never a path.
 - The bridge is a local convenience, not a security boundary. Do not expose it
   through a proxy, tunnel or port forward to another machine. It uses no TLS.
 - Without `--serial`, every command goes to the offline simulator, which
@@ -521,7 +601,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 45 checks. It covers the eight commands and their
+The test runner has 50 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -530,14 +610,17 @@ reply frames, the offline simulator, `StreamLink` over byte-array streams,
 `--keep-going`, comments and blank lines, malformed line, timeout, and the CLI
 file mode), and the local HTTP bridge on a loopback ephemeral port with the
 simulator (`serve` usage, health, command list, send by command and hex,
-unknown command, two-byte hex, robot Err, bad JSON, wrong methods, and a clean
-stop), and the HTML page at `GET /` (200 with `text/html; charset=utf-8`, no
-`http://` or `https://` in the body, and the log and hex field ids used by the
-inline script). No test opens a serial device or contacts a real robot.
+unknown command, two-byte hex, robot Err, bad JSON, wrong methods, routine
+listing and run, unknown routine, bad routine name, bad routine JSON, bad
+`delayMs`, and a clean stop), and the HTML page at `GET /` (200 with
+`text/html; charset=utf-8`, no `http://` or `https://` in the body, and the
+log, routines and hex field ids used by the inline script). No test opens a
+serial device or contacts a real robot.
 
 ## Layout
 
 ```text
+scripts/demo.txt        example routine played by serve and POST /api/run
 control/pc/
   README.md
   src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, HTTP bridge, session, CLI

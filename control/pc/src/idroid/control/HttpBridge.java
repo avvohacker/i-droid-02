@@ -9,7 +9,12 @@ import java.io.PrintStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -27,9 +32,10 @@ import java.util.concurrent.CountDownLatch;
  * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
  * JavaScript and no external resources. API responses use
  * {@code Content-Type: application/json}: {@code GET /api/health},
- * {@code GET /api/commands} and {@code POST /api/send}. Requests from a
- * non-loopback address get HTTP 403. Bad JSON, an unknown command, a frame
- * that is not three bytes and a wrong method get HTTP 400 with an error
+ * {@code GET /api/commands}, {@code GET /api/scripts}, {@code POST /api/send}
+ * and {@code POST /api/run}. Requests from a non-loopback address get HTTP
+ * 403. Bad JSON, an unknown command, a frame that is not three bytes, a bad
+ * routine name, a bad delay and a wrong method get HTTP 400 with an error
  * object and send no frame.</p>
  *
  * <p>There is no authentication. The bridge is a local convenience, not a
@@ -42,6 +48,9 @@ public final class HttpBridge {
     public static final String MODE_SERIAL = "serial";
     private static final String JSON_CONTENT_TYPE = "application/json";
     private static final String HTML_CONTENT_TYPE = "text/html; charset=utf-8";
+    private static final long DEFAULT_ROUTINE_DELAY_MS = 300;
+    private static final long MIN_ROUTINE_DELAY_MS = 0;
+    private static final long MAX_ROUTINE_DELAY_MS = 5000;
     private static final String PAGE_HTML = """
             <!DOCTYPE html>
             <html lang='en'>
@@ -89,6 +98,12 @@ public final class HttpBridge {
             <p id='commands-error' class='error' role='alert' hidden></p>
             </section>
             <section>
+            <h2>Routines</h2>
+            <div id='routines' class='commands'></div>
+            <p id='routines-error' class='error' role='alert' hidden></p>
+            <p class='note'>Routines are script files in the scripts folder next to control/pc.</p>
+            </section>
+            <section>
             <h2>Raw hex frame</h2>
             <label for='hex-frame'>Three hex bytes, for example 13 41 01</label>
             <input id='hex-frame' name='hex-frame' type='text' inputmode='text' autocomplete='off' spellcheck='false' placeholder='13 41 01'>
@@ -114,7 +129,10 @@ public final class HttpBridge {
               var hexSend = document.getElementById('hex-send');
               var logEl = document.getElementById('log');
               var clearButton = document.getElementById('log-clear');
+              var routinesEl = document.getElementById('routines');
+              var routinesError = document.getElementById('routines-error');
               var commandButtons = [];
+              var routineButtons = [];
               var busy = false;
 
               function setBusy(value) {
@@ -122,6 +140,9 @@ public final class HttpBridge {
                 hexSend.disabled = value;
                 for (var i = 0; i < commandButtons.length; i++) {
                   commandButtons[i].disabled = value;
+                }
+                for (var j = 0; j < routineButtons.length; j++) {
+                  routineButtons[j].disabled = value;
                 }
               }
 
@@ -232,6 +253,95 @@ public final class HttpBridge {
                 }
               }
 
+              function addRoutineLog(routineName, resultText) {
+                var item = document.createElement('li');
+                item.textContent = new Date().toLocaleTimeString()
+                  + ' | routine ' + routineName + ' | ' + resultText;
+                logEl.appendChild(item);
+              }
+
+              function routineResultText(data) {
+                return 'frames: ' + data.frames + ' | sent: ' + data.sent
+                  + ' | failed: ' + data.failed + ' | status: ' + data.status;
+              }
+
+              async function sendRoutine(routineName) {
+                if (busy) {
+                  return;
+                }
+                setBusy(true);
+                try {
+                  var response = await fetch('/api/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: routineName })
+                  });
+                  var text = await response.text();
+                  var data = null;
+                  try {
+                    data = JSON.parse(text);
+                  } catch (parseError) {
+                    data = null;
+                  }
+                  if (!response.ok) {
+                    var errorMessage = data && data.error ? data.error : 'HTTP ' + response.status;
+                    addRoutineLog(routineName, 'error: ' + errorMessage);
+                  } else if (data && typeof data === 'object') {
+                    addRoutineLog(routineName, routineResultText(data));
+                  } else {
+                    addRoutineLog(routineName, 'error: bad response');
+                  }
+                } catch (err) {
+                  addRoutineLog(routineName, 'error: ' + err.message);
+                } finally {
+                  await refreshHealth();
+                  setBusy(false);
+                }
+              }
+
+              function makeRoutineButton(routineName) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'command-button';
+                button.disabled = busy;
+                var name = document.createElement('span');
+                name.className = 'command-name';
+                name.textContent = routineName;
+                var note = document.createElement('span');
+                note.className = 'command-frame';
+                note.textContent = 'run routine';
+                button.appendChild(name);
+                button.appendChild(note);
+                button.addEventListener('click', function () {
+                  sendRoutine(routineName);
+                });
+                routineButtons.push(button);
+                return button;
+              }
+
+              async function loadRoutines() {
+                routinesError.hidden = true;
+                routinesError.textContent = '';
+                routinesEl.textContent = '';
+                routineButtons = [];
+                try {
+                  var response = await fetch('/api/scripts', { cache: 'no-store' });
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  var routines = await response.json();
+                  if (!Array.isArray(routines)) {
+                    throw new Error('routines is not a list');
+                  }
+                  for (var i = 0; i < routines.length; i++) {
+                    routinesEl.appendChild(makeRoutineButton(routines[i]));
+                  }
+                } catch (err) {
+                  routinesError.hidden = false;
+                  routinesError.textContent = 'Cannot load routines: ' + err.message;
+                }
+              }
+
               hexSend.addEventListener('click', function () {
                 sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
               });
@@ -247,6 +357,7 @@ public final class HttpBridge {
 
               refreshHealth();
               loadCommands();
+              loadRoutines();
             })();
             </script>
             </body>
@@ -258,6 +369,7 @@ public final class HttpBridge {
     private final RobotSession session;
     private final String mode;
     private final PrintStream log;
+    private final Path scriptsDir;
     private final CountDownLatch stopped = new CountDownLatch(1);
     private long framesSent;
     private boolean started;
@@ -268,6 +380,15 @@ public final class HttpBridge {
      * free port. On failure, the supplied link is closed.
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir());
+    }
+
+    /**
+     * Creates a bridge on 127.0.0.1 with an explicit routines directory.
+     * Relative paths are resolved against the current working directory.
+     * On failure, the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -279,6 +400,9 @@ public final class HttpBridge {
         }
         if (log == null) {
             throw new ProtocolException("log stream must not be null");
+        }
+        if (scriptsDir == null) {
+            throw new ProtocolException("scripts directory must not be null");
         }
         HttpServer created;
         try {
@@ -292,6 +416,7 @@ public final class HttpBridge {
         this.session = new RobotSession(link);
         this.mode = mode;
         this.log = log;
+        this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
         this.server.createContext("/", this::handle);
         this.server.setExecutor(null);
     }
@@ -310,6 +435,23 @@ public final class HttpBridge {
             serialLink.close();
             throw e;
         }
+    }
+
+    private static Path defaultScriptsDir() {
+        Path cwd = Path.of("").toAbsolutePath().normalize();
+        Path candidate = cwd.resolve("scripts").normalize();
+        if (Files.isDirectory(candidate)) {
+            return candidate;
+        }
+        candidate = cwd.resolve("..").resolve("scripts").normalize();
+        if (Files.isDirectory(candidate)) {
+            return candidate;
+        }
+        candidate = cwd.resolve("..").resolve("..").resolve("scripts").normalize();
+        if (Files.isDirectory(candidate)) {
+            return candidate;
+        }
+        return cwd.resolve("scripts").normalize();
     }
 
     /** Returns the bound TCP port, including an ephemeral port chosen for port 0. */
@@ -404,11 +546,23 @@ public final class HttpBridge {
             }
             return new Response(200, commandsJson());
         }
+        if ("/api/scripts".equals(path)) {
+            if (!"GET".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/scripts: " + method + "; expected GET"));
+            }
+            return new Response(200, scriptsJson());
+        }
         if ("/api/send".equals(path)) {
             if (!"POST".equals(method)) {
                 return new Response(400, errorJson("wrong method for /api/send: " + method + "; expected POST"));
             }
             return handleSend(exchange);
+        }
+        if ("/api/run".equals(path)) {
+            if (!"POST".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/run: " + method + "; expected POST"));
+            }
+            return handleRun(exchange);
         }
         return new Response(404, errorJson("not found: " + path));
     }
@@ -460,6 +614,140 @@ public final class HttpBridge {
         } catch (ProtocolException e) {
             return new Response(500, errorJson(e.getMessage()));
         }
+    }
+
+    private Response handleRun(HttpExchange exchange) throws IOException {
+        String body;
+        try (InputStream in = exchange.getRequestBody()) {
+            body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        Map<String, Object> fields;
+        try {
+            fields = parseJsonObjectWithValues(body);
+        } catch (ProtocolException e) {
+            return new Response(400, errorJson("bad JSON: " + e.getMessage()));
+        }
+        for (String key : fields.keySet()) {
+            if (!"name".equals(key) && !"delayMs".equals(key)) {
+                return new Response(400, errorJson("unknown field: " + key));
+            }
+        }
+        Object nameValue = fields.get("name");
+        if (!(nameValue instanceof String)) {
+            return new Response(400, errorJson("name must be a string"));
+        }
+        String name = (String) nameValue;
+        long delayMs = DEFAULT_ROUTINE_DELAY_MS;
+        Object delayValue = fields.get("delayMs");
+        if (delayValue != null) {
+            if (!(delayValue instanceof Long)) {
+                return new Response(400, errorJson("delayMs must be an integer number"));
+            }
+            delayMs = (Long) delayValue;
+            if (delayMs < MIN_ROUTINE_DELAY_MS || delayMs > MAX_ROUTINE_DELAY_MS) {
+                return new Response(400, errorJson("delayMs must be between "
+                        + MIN_ROUTINE_DELAY_MS + " and " + MAX_ROUTINE_DELAY_MS));
+            }
+        }
+        Path routine;
+        try {
+            routine = resolveRoutine(name);
+        } catch (ProtocolException e) {
+            return new Response(400, errorJson(e.getMessage()));
+        }
+        List<String> lines;
+        try {
+            lines = Files.readAllLines(routine, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return new Response(500, errorJson("cannot read routine " + name + ": " + e.getMessage()));
+        }
+        int frames = 0;
+        for (String line : lines) {
+            if (line == null) {
+                continue;
+            }
+            String trimmed = line.trim();
+            if (!trimmed.isEmpty() && !trimmed.startsWith("#")) {
+                frames++;
+            }
+        }
+        ScriptRunner.Result result;
+        PrintStream sink = new PrintStream(OutputStream.nullOutputStream(), false, StandardCharsets.UTF_8);
+        try {
+            result = ScriptRunner.runLines(lines, session, false, sink, sink, delayMs);
+        } catch (ProtocolException e) {
+            return new Response(500, errorJson(e.getMessage()));
+        }
+        framesSent += result.sent();
+        long failed = result.err() + result.timedOut();
+        if (result.stopped() && failed == 0) {
+            failed = 1;
+        }
+        String status = result.clean() ? "ok" : "failed";
+        return new Response(200, "{\"name\":" + quote(name)
+                + ",\"frames\":" + frames
+                + ",\"sent\":" + result.sent()
+                + ",\"failed\":" + failed
+                + ",\"status\":" + quote(status) + "}");
+    }
+
+    private Path resolveRoutine(String name) throws ProtocolException {
+        if (name == null || name.isEmpty()) {
+            throw new ProtocolException("routine name must not be empty");
+        }
+        if (name.contains("..") || name.indexOf('/') >= 0 || name.indexOf('\\') >= 0) {
+            throw new ProtocolException("invalid routine name: " + name);
+        }
+        Path candidate;
+        try {
+            candidate = scriptsDir.resolve(name).normalize();
+        } catch (InvalidPathException e) {
+            throw new ProtocolException("invalid routine name: " + name);
+        }
+        if (!candidate.startsWith(scriptsDir) || candidate.equals(scriptsDir)) {
+            throw new ProtocolException("invalid routine name: " + name);
+        }
+        if (!Files.isRegularFile(candidate)) {
+            throw new ProtocolException("unknown routine: " + name);
+        }
+        try {
+            Path realDir = scriptsDir.toRealPath();
+            Path realFile = candidate.toRealPath();
+            if (!realFile.startsWith(realDir) || realFile.equals(realDir)) {
+                throw new ProtocolException("invalid routine name: " + name);
+            }
+        } catch (IOException e) {
+            throw new ProtocolException("unknown routine: " + name);
+        }
+        return candidate;
+    }
+
+    private String scriptsJson() {
+        List<String> names = new ArrayList<>();
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(scriptsDir)) {
+            Path realDir = scriptsDir.toRealPath();
+            for (Path entry : entries) {
+                if (!Files.isRegularFile(entry)) {
+                    continue;
+                }
+                try {
+                    if (!entry.toRealPath().startsWith(realDir)) {
+                        continue;
+                    }
+                } catch (IOException e) {
+                    continue;
+                }
+                names.add(entry.getFileName().toString());
+            }
+        } catch (IOException | RuntimeException e) {
+            return "[]";
+        }
+        Collections.sort(names);
+        List<String> quoted = new ArrayList<>();
+        for (String name : names) {
+            quoted.add(quote(name));
+        }
+        return "[" + String.join(",", quoted) + "]";
     }
 
     private String healthJson() {
@@ -537,6 +825,16 @@ public final class HttpBridge {
         return fields;
     }
 
+    private static Map<String, Object> parseJsonObjectWithValues(String text) {
+        JsonParser parser = new JsonParser(text);
+        Map<String, Object> fields = parser.parseObjectWithValues();
+        parser.skipWhitespace();
+        if (!parser.atEnd()) {
+            throw new ProtocolException("unexpected trailing characters");
+        }
+        return fields;
+    }
+
     private static final class Response {
         final int status;
         final String contentType;
@@ -598,6 +896,89 @@ public final class HttpBridge {
                 throw new ProtocolException("expected ',' or '}' at position " + pos);
             }
             return fields;
+        }
+
+        Map<String, Object> parseObjectWithValues() {
+            skipWhitespace();
+            expect('{');
+            Map<String, Object> fields = new LinkedHashMap<>();
+            skipWhitespace();
+            if (peek('}')) {
+                pos++;
+                return fields;
+            }
+            while (true) {
+                skipWhitespace();
+                String key = parseString();
+                skipWhitespace();
+                expect(':');
+                skipWhitespace();
+                Object value = parseValue();
+                if (fields.put(key, value) != null) {
+                    throw new ProtocolException("duplicate field: " + key);
+                }
+                skipWhitespace();
+                if (peek(',')) {
+                    pos++;
+                    continue;
+                }
+                if (peek('}')) {
+                    pos++;
+                    break;
+                }
+                throw new ProtocolException("expected ',' or '}' at position " + pos);
+            }
+            return fields;
+        }
+
+        Object parseValue() {
+            skipWhitespace();
+            if (peek('"')) {
+                return parseString();
+            }
+            if (peek('-') || (pos < text.length() && isDigit(text.charAt(pos)))) {
+                return parseInteger();
+            }
+            throw new ProtocolException("value must be a JSON string or integer");
+        }
+
+        Long parseInteger() {
+            int start = pos;
+            if (peek('-')) {
+                pos++;
+            }
+            if (pos >= text.length()) {
+                throw new ProtocolException("unterminated number");
+            }
+            char first = text.charAt(pos);
+            if (first == '0') {
+                pos++;
+                if (pos < text.length() && isDigit(text.charAt(pos))) {
+                    throw new ProtocolException("leading zero in number");
+                }
+            } else if (first >= '1' && first <= '9') {
+                pos++;
+                while (pos < text.length() && isDigit(text.charAt(pos))) {
+                    pos++;
+                }
+            } else {
+                throw new ProtocolException("invalid number at position " + pos);
+            }
+            if (pos < text.length()) {
+                char next = text.charAt(pos);
+                if (next == '.' || next == 'e' || next == 'E') {
+                    throw new ProtocolException("delayMs must be an integer");
+                }
+            }
+            try {
+                return Long.valueOf(text.substring(start, pos));
+            } catch (NumberFormatException e) {
+                throw new ProtocolException("number out of range");
+            }
+        }
+
+        private static boolean isDigit(char c) {
+            return c >= '0' && c <= '9';
         }
 
         String parseString() {

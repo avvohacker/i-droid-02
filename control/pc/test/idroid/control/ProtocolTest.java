@@ -104,6 +104,16 @@ public final class ProtocolTest {
         test("HTTP bridge page returns self-contained HTML", ProtocolTest::testBridgePage);
         test("HTTP bridge page carries the log and hex ids used by its script",
                 ProtocolTest::testBridgePageIds);
+        test("HTTP bridge run runs the demo routine and lists scripts",
+                ProtocolTest::testBridgeRunHappyPath);
+        test("HTTP bridge run rejects an unknown routine with 400",
+                ProtocolTest::testBridgeRunUnknown);
+        test("HTTP bridge run rejects a name with .. or a path separator with 400",
+                ProtocolTest::testBridgeRunBadName);
+        test("HTTP bridge run rejects a bad JSON body with 400",
+                ProtocolTest::testBridgeRunBadJson);
+        test("HTTP bridge run rejects a bad delayMs with 400",
+                ProtocolTest::testBridgeRunBadDelay);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1141,6 +1151,8 @@ public final class ProtocolTest {
             check(!page.body.contains("<link"), "page must not contain link elements");
             check(!page.body.contains("<img"), "page must not contain image elements");
             check(!page.body.contains("url("), "page must not contain CSS url()");
+            check(page.body.contains("/api/scripts"), "page must reference /api/scripts");
+            check(page.body.contains("/api/run"), "page must reference /api/run");
             HttpResult wrongMethod = httpRequest(port, "POST", "/", "{}");
             equal(400, wrongMethod.status, "page wrong method status");
         } finally {
@@ -1163,6 +1175,134 @@ public final class ProtocolTest {
             check(page.body.contains("getElementById('log')"), "page script must use the log id");
             check(page.body.contains("getElementById('hex-frame')"),
                     "page script must use the hex frame id");
+            check(page.body.contains("<div id='routines'"), "page must carry the routines container id");
+            check(page.body.contains("getElementById('routines')"),
+                    "page script must use the routines container id");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRunHappyPath() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult scripts = httpRequest(port, "GET", "/api/scripts", null);
+            equal(200, scripts.status, "scripts status");
+            equal("application/json", scripts.contentType, "scripts content type");
+            equal("[\"demo.txt\"]", scripts.body, "scripts body");
+
+            HttpResult run = httpRequest(port, "POST", "/api/run", "{\"name\":\"demo.txt\"}");
+            equal(200, run.status, "run status");
+            equal("application/json", run.contentType, "run content type");
+            equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":4,\"failed\":0,\"status\":\"ok\"}",
+                    run.body, "run body");
+
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4}", health.body,
+                    "health main count after run");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRunUnknown() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult result = httpRequest(port, "POST", "/api/run", "{\"name\":\"missing.txt\"}");
+            equal(400, result.status, "unknown routine status");
+            equal("application/json", result.contentType, "unknown routine content type");
+            check(result.body.startsWith("{\"error\":"), "unknown routine error body: " + result.body);
+            check(result.body.contains("unknown routine: missing.txt"),
+                    "unknown routine error message: " + result.body);
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after unknown routine");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRunBadName() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            String[] names = {"../demo.txt", "sub/demo.txt", ".."};
+            for (String name : names) {
+                HttpResult result = httpRequest(port, "POST", "/api/run",
+                        "{\"name\":\"" + name + "\"}");
+                equal(400, result.status, "bad routine name status for " + name);
+                check(result.body.startsWith("{\"error\":"),
+                        "bad routine name error body for " + name + ": " + result.body);
+                check(result.body.contains("invalid routine name"),
+                        "bad routine name error message for " + name + ": " + result.body);
+            }
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after bad routine names");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRunBadJson() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            String[] bodies = {"{\"name\":", "not json", "{}"};
+            for (String body : bodies) {
+                HttpResult result = httpRequest(port, "POST", "/api/run", body);
+                equal(400, result.status, "bad run JSON status for " + body);
+                equal("application/json", result.contentType, "bad run JSON content type");
+                check(result.body.startsWith("{\"error\":"),
+                        "bad run JSON error body for " + body + ": " + result.body);
+            }
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after bad run JSON");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeRunBadDelay() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            String[] bodies = {
+                    "{\"name\":\"demo.txt\",\"delayMs\":-1}",
+                    "{\"name\":\"demo.txt\",\"delayMs\":5001}",
+                    "{\"name\":\"demo.txt\",\"delayMs\":\"300\"}",
+                    "{\"name\":\"demo.txt\",\"delayMs\":1.5}"
+            };
+            for (String body : bodies) {
+                HttpResult result = httpRequest(port, "POST", "/api/run", body);
+                equal(400, result.status, "bad delayMs status for " + body);
+                equal("application/json", result.contentType, "bad delayMs content type");
+                check(result.body.startsWith("{\"error\":"),
+                        "bad delayMs error body for " + body + ": " + result.body);
+                check(result.body.contains("delayMs"),
+                        "bad delayMs error message for " + body + ": " + result.body);
+            }
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "health main count after bad delayMs");
         } finally {
             bridge.stop();
             simulator.close();
