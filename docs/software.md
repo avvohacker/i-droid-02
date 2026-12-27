@@ -46,6 +46,8 @@ This section is our own assessment, not a statement from the fascicoli. Where it
 - Community replacement software exists (level L4): Palingenesis published PC and Android control software, plus IR remote control support, under GPL-3.0, but the repository we retrieved contains compiled binaries only, with no visible source code [15][16]. We have not tested it.
 - A practical path today is to keep the original media, run the PC software in a period-correct Windows environment or virtual machine, and use a compatible Bluetooth adapter; for the phone side, an old compatible handset or the community software may be the only options. This is our assessment, not a verified procedure.
 
+We also wrote our own small Java control tool in `control/pc`. It is not the original De Agostini software, and its safety on real hardware is untested. See [PC control (Java)](software/control-pc.html) for what it does today, how to run it, and what has not been tried on a real robot.
+
 ## Compatibility
 
 See [software/compatibility.md](software/compatibility.html).

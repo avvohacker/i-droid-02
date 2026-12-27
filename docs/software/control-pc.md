@@ -1,0 +1,172 @@
+---
+layout: default
+title: PC control (Java)
+---
+
+# PC control (Java)
+
+
+Measures on this page: 0 with source (fonte), 6 without source (senza fonte).
+
+Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
+
+This page describes our own tool in `control/pc`. It is our work, not the original De Agostini I-Droid01 PC Control software, and it is not a replacement for it. Its safety on real hardware is untested: do not connect it to a robot and assume that a command will be safe.
+
+The tool works only on the frame format documented in our research corpus ([Bluetooth chunks](../research/bluetooth-chunks.html), [Command codes](../research/command-codes.html)). The frame format, the module addresses and the eight commands come from those documents and from our reading of them. The tool adds no new protocol facts.
+
+## What it does today
+
+`control/pc` is a small Java command-line tool. It has no external libraries. It does three things: it encodes and decodes frames in software, it sends one write frame and reads one reply frame through a link, and it runs against an offline fake robot when no serial device is given.
+
+### Frame: `InternalWrite1`
+
+`InternalWrite1` is ChunkType 19 (hex `13`). The frame is exactly 3 bytes senza fonte:
+
+| Byte | Field | Meaning |
+|------|-------|---------|
+| 0 | `ChunkType` | Always 19 (`0x13`), `InternalWrite1` |
+| 1 | `(InternalAddress << 5) \| RegisterIndex` | Bits 5-7 are the module address (0-6); bits 0-4 are the register index (0-31) |
+| 2 | `RegisterValue1` | One byte of data (0-255) |
+
+Module addresses used by the tool:
+
+| InternalAddress | Module |
+|-----------------|--------|
+| 0 | Brain |
+| 1 | Head |
+| 2 | Base |
+| 3 | Voice/Motherboard |
+| 4 | Arms |
+| 5 | Hand |
+| 6 | URC |
+
+`InternalWrite1.decode` validates the whole frame before it returns any field. It rejects a null frame, a frame that is too short or too long, a byte 0 that is not 19, and address bits equal to 7 (outside 0-6). The constructor and `InternalWrite1.of` validate the module address (0-6), the register index (0-31) and the value (0-255). Invalid input throws `ProtocolException`, and the command line prints no partial result.
+
+### Replies: `InternalWriteOk` and `InternalWriteErr`
+
+A reply frame is exactly 1 byte senza fonte:
+
+| Type | Hex | Direction | Meaning in the tool |
+|------|-----|-----------|---------------------|
+| `InternalWriteOk` (21) | `15` | robot to PC (UP) | the module accepted the I2C register write |
+| `InternalWriteErr` (20) | `14` | robot to PC (UP) | the module refused the I2C register write |
+
+A reply carries no address, no register index, no value and no error code. `InternalWriteErr` does not say why the write failed. Type 19 (`13`) is a command from the PC, not a reply, and `InternalWriteReply.decode` rejects it.
+
+### Eight commands
+
+These are the eight commands in the catalog. No other command is defined.
+
+| Command | Frame bytes (hex) | Module (address) | Register | Value | Confidence |
+|---------|-------------------|------------------|----------|-------|------------|
+| `GO_FORWARD` | `13 41 01` | Base (2) | 1 | `0x01` (slow forward) | Medium |
+| `STAND_UP` | `13 49 04` | Base (2) | 9 | 4 (Alza/raise) | Medium |
+| `SIT_DOWN` | `13 49 08` | Base (2) | 9 | 8 (Abbassa/lower) | Medium |
+| `HEAD_PAN_LEFT` | `13 24 01` | Head (1) | 4 | 1 | Medium |
+| `HEAD_PAN_RIGHT` | `13 23 01` | Head (1) | 3 | 1 | Medium |
+| `HEAD_TILT_UP` | `13 21 01` | Head (1) | 1 | 1 | Medium |
+| `HEAD_TILT_DOWN` | `13 22 01` | Head (1) | 2 | 1 | Medium |
+| `ARM_MOVE` | `13 81 01` | Arms (4) | 1 | `0x01` (raise, no displacement) | Low |
+
+Every command output shows its confidence and the command caveat. `ARM_MOVE` is Low confidence. The command text says that the frame format and the register index come from the source, that the value is the minimum of the documented range, and that these commands have not been tested on a real robot.
+
+### Links, simulator and session
+
+- `Link` is the interface for one frame out and one reply frame back. Exchanges are strictly serialised, one call in flight at a time. A `Link` must be safe to close twice and must reject a null or empty frame.
+- `SimulatedLink` is the offline fake robot. It answers a type 19 frame with an internal address 0-6 with `InternalWriteOk`, a type 19 frame with an internal address above 6 with `InternalWriteErr`, and rejects any other chunk type. `failNext()` makes exactly the next reply `InternalWriteErr`; normal behaviour resumes after that. It rejects null and empty frames and can be closed.
+- `StreamLink` implements `Link` over plain `java.io` input and output streams. It writes and flushes one frame, then waits for one reply byte. The default read deadline is 2000 ms senza fonte (`StreamLink.DEFAULT_TIMEOUT_MILLIS`). On timeout it throws `ProtocolException` naming the bytes sent and the milliseconds waited. It rejects a null, empty or oversized frame (longer than 3 bytes senza fonte). If one read returns more than one byte, byte 0 is the reply for that exchange and the extra bytes stay in an internal pending buffer for the next exchanges. `exchange` and `close` are `synchronized`; closing twice is safe. `StreamLink.openSerial(devicePath)` opens the path with `FileInputStream` and `FileOutputStream` only.
+- `RobotSession` holds one `Link`. `write(InternalWrite1)` is `synchronized`: it encodes the command, exchanges the frame, decodes the reply, and counts one write and one ok or err reply after a valid decode. It returns the decoded reply. An `IOException` becomes a `ProtocolException` whose message names the command bytes. It also exposes the counters and a `toString` summary.
+- The CLI (`idroid.control.Main`) has four modes: `encode`, `decode`, `reply` and `send`. Exit code 0 means success, 1 means invalid input, unknown command, refused write, or protocol or I/O error, and 2 means wrong command-line usage.
+
+## How to use it today
+
+This is our own tool, not the original De Agostini software. No part of it has reached a real robot in our tests.
+
+### 1. Build with JDK 17
+
+Install JDK 17 or newer, with `java` and `javac` on `PATH`. No external libraries are needed. From the repository root:
+
+```sh
+cd control/pc
+mkdir -p build/classes
+javac --release 17 -d build/classes src/idroid/control/*.java
+```
+
+### 2. Use the four CLI modes
+
+Run each command from `control/pc` with `java -cp build/classes idroid.control.Main`:
+
+```sh
+java -cp build/classes idroid.control.Main encode GO_FORWARD
+java -cp build/classes idroid.control.Main decode 13 41 01
+java -cp build/classes idroid.control.Main reply 15
+java -cp build/classes idroid.control.Main send encode:STAND_UP
+```
+
+- `encode <command-name>` shows the frame bytes and the confidence of one documented command.
+- `decode <hex bytes>` explains an `InternalWrite1` frame field by field. It names the module, register index, value, and the catalog command when the bytes match one of the eight commands.
+- `reply <hex bytes>` explains an `InternalWriteOk` or `InternalWriteErr` reply frame and prints the reply caveat.
+- `send <command>` sends one write through the offline simulator or a serial device and reads one reply. The command takes `encode:<command-name>` or `hex:<bytes>`. It prints the command name, the bytes sent, the transport, the reply frame and type, the meaning, the session counters, and the caveats.
+
+`decode`, `reply` and the `hex:` part of `send` accept spaced bytes (`13 41 01`), one quoted string (`"13 41 01"`), comma-separated bytes (`13,41,01`), `0x` prefixes (`0x13 0x41 0x01`), or contiguous hex digits (`134101`). Hex digits are case-insensitive.
+
+### 3. Use the offline simulator
+
+Without `--port`, `send` uses `SimulatedLink`. It needs no Bluetooth adapter and no serial port. For example:
+
+```sh
+java -cp build/classes idroid.control.Main send encode:STAND_UP
+java -cp build/classes idroid.control.Main send hex:13 49 04 --fail
+```
+
+The first example prints `Transport: offline simulator (SimulatedLink)`, an `InternalWriteOk` reply for `STAND_UP`, and `writes=1, okReplies=1, errReplies=0`. The second adds `--fail`, gets one `InternalWriteErr` reply, and exits with code 1. `--fail` is rejected with exit code 2 when it is used together with `--port`.
+
+### 4. Real hardware requirements
+
+To use `--port`, the Bluetooth device must already be paired and exposed by the operating system as a serial RFCOMM device. The Java code does not discover devices, pair, configure Bluetooth, or check that the other end is an i-Droid 01 or understands chunk type 19. It only opens the device path with plain `java.io`.
+
+Linux: bind an already paired Bluetooth address to RFCOMM channel 0. This creates `/dev/rfcomm0`:
+
+```sh
+sudo rfcomm bind 0 <BD_ADDR> 1
+```
+
+Release it when done with `sudo rfcomm release 0`.
+
+macOS: pair the robot in System Settings > Bluetooth. The paired serial device appears as `/dev/tty.*`; pass that path to `--port`.
+
+Then pass the path to `send`:
+
+```sh
+java -cp build/classes idroid.control.Main send hex:13 49 04 --port /dev/rfcomm0
+```
+
+The transport line then reads `Transport: serial device <path> (must already be paired and bound by the operating system)`. If the device cannot be opened, the tool prints an error and exits with code 1. The serial device path is the only Bluetooth integration; it depends on the operating system driver and on the robot being paired and in range.
+
+### 5. Run the Java tests
+
+From `control/pc`:
+
+```sh
+mkdir -p build/test-classes
+javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*.java
+java -cp build/classes:build/test-classes idroid.control.ProtocolTest
+```
+
+The test runner has 27 checks and needs no external library. The tests use in-memory byte streams, the offline simulator and small fake `Link` implementations. No test opens a serial device, uses the network, or contacts a real robot.
+
+## What has NOT been tried on a real robot
+
+Nothing in `control/pc` has been tested on real hardware. Every statement below comes only from the fascicoli, from our reading of them, or from the offline simulator and the tests. The tool has never sent a frame to a real robot, and no real robot has ever sent a reply to it.
+
+- The `InternalWrite1` frame format: type 19, exactly 3 bytes senza fonte, the bit split in byte 1, the module address range 0-6, the register index range 0-31 and the value range 0-255. These come from the protocol and I2C documents in the corpus. The tool implements and validates them, but they have not been observed on hardware.
+- The module address mapping 0-6 (Brain, Head, Base, Voice/Motherboard, Arms, Hand, URC). It comes from the documents. It has not been checked against a real robot.
+- The eight commands and their bytes. The frames and confidence come from the command documents and our choices for values. The command output itself says that these commands have not been tested on a real robot.
+- The reply frames `InternalWriteOk` (21, `15`) and `InternalWriteErr` (20, `14`), their one-byte length, their direction and their meaning. They come from the Bluetooth chunk document. These frames have not been seen on a real robot. The rule that one reply can be paired with one write only through strict serialisation is our reading, not a documented fact; it has not been tested on hardware.
+- The `SimulatedLink` behaviour: Ok for address 0-6, Err above 6, rejection of other chunk types, and the forced error from `failNext()`. This simulator encodes our reading of the protocol and has never been compared with a real robot. `failNext()` is a test feature, not robot behaviour.
+- The serial transport: `StreamLink`, `StreamLink.openSerial`, the `--port` option, the Linux `rfcomm bind` command, `/dev/rfcomm0`, and the macOS `/dev/tty.*` path. The tests exercise `StreamLink` only over byte-array streams. They do not open a real RFCOMM device, pair a Bluetooth adapter, or use a real OS driver. The 2000 ms senza fonte deadline, timeout message, serialisation and extra-byte buffering are tested only with in-memory streams; their behaviour on a real Bluetooth link is untested.
+- The `RobotSession` counters and its error handling. They are tested with the simulator, byte-array streams and fake `Link` objects only. They have not been tested with real replies from a real robot.
+- What a real robot does when it receives these frames: whether it accepts chunk type 19, whether it answers with type 20 or 21, how long it takes, what happens on a malformed or partial reply, and whether a register write has the expected effect. All of this is unknown to us.
+- Safety on real hardware. A write can change a register on a module, and we do not know the effect on a real robot. The tool has no hardware safety checks. Treat it as untested on hardware and do not run it against a robot without your own bench checks.
+
+`control/pc` is our own control tool. It is not the original De Agostini PC Control software, and its safety on real hardware is untested.

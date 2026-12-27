@@ -205,6 +205,10 @@
       "fonte": 1,
       "senza fonte": 0
     },
+    "docs/software/control-pc.md": {
+      "fonte": 0,
+      "senza fonte": 6
+    },
     "docs/sources.md": {
       "fonte": 28,
       "senza fonte": 10
@@ -222,6 +226,6 @@
       "senza fonte": 1
     }
   },
-  "pages_touched": 55,
-  "senza fonte": 109
+  "pages_touched": 56,
+  "senza fonte": 115
 }

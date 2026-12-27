@@ -79,6 +79,7 @@ The full research corpus — module cards, measurements, bill of materials, benc
 - [Troubleshooting](troubleshooting.html)
 - [Software](software.html)
 - [Software compatibility](software/compatibility.html)
+- [PC control (Java)](software/control-pc.html)
 - [Coverage](coverage.html)
 - [Reading path](path.html)
 - [Programming](programming.html)
