@@ -1,0 +1,169 @@
+package idroid.control;
+
+import java.io.PrintStream;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+/**
+ * Plays a plain-text script of commands and raw frames through a
+ * {@link RobotSession}.
+ *
+ * <p>Script format: one entry per line. Leading and trailing whitespace is
+ * removed. Blank lines and lines starting with {@code #} are ignored. Every
+ * other line is either one of the eight catalog command names (case-sensitive)
+ * or a raw {@link InternalWrite1} frame in hexadecimal, using the same forms as
+ * {@link Hex#parse} (for example {@code 13 41 01}, {@code 13,41,01},
+ * {@code 0x13 0x41 0x01} or {@code 134101}). Inline comments are not supported.
+ * A malformed line stops the run before it is sent, even with
+ * {@code keepGoing}.</p>
+ *
+ * <p>Output: one line per sent frame, {@code Line N: sent XX XX XX -> Ok 21},
+ * {@code -> Err 20} or {@code -> timeout}, where N is the 1-based line number
+ * in the script, then one summary line
+ * {@code Summary: sent=..., ok=..., err=..., timed out=...}.</p>
+ *
+ * <p>By default the runner stops at the first Err reply or timeout. With
+ * {@code keepGoing} it continues to the end. The runner never opens a device
+ * itself; the caller supplies the {@link RobotSession} and its {@link Link}.</p>
+ */
+public final class ScriptRunner {
+    private ScriptRunner() {
+    }
+
+    /** Result of one script run. */
+    public static final class Result {
+        private final long sent;
+        private final long ok;
+        private final long err;
+        private final long timedOut;
+        private final boolean stopped;
+
+        private Result(long sent, long ok, long err, long timedOut, boolean stopped) {
+            this.sent = sent;
+            this.ok = ok;
+            this.err = err;
+            this.timedOut = timedOut;
+            this.stopped = stopped;
+        }
+
+        public long sent() {
+            return sent;
+        }
+
+        public long ok() {
+            return ok;
+        }
+
+        public long err() {
+            return err;
+        }
+
+        public long timedOut() {
+            return timedOut;
+        }
+
+        /** True when the run stopped before the end of the script. */
+        public boolean stopped() {
+            return stopped;
+        }
+
+        /** True when every step was sent and got an Ok reply. */
+        public boolean clean() {
+            return !stopped && err == 0 && timedOut == 0 && ok == sent;
+        }
+    }
+
+    /**
+     * Runs one parsed script. The caller owns the session, its link, and the
+     * streams; this method does not open or close a device.
+     */
+    public static Result runLines(List<String> lines, RobotSession session, boolean keepGoing,
+                                  PrintStream out, PrintStream err) {
+        if (lines == null) {
+            throw new ProtocolException("script lines must not be null");
+        }
+        if (session == null) {
+            throw new ProtocolException("session must not be null");
+        }
+        if (out == null) {
+            throw new ProtocolException("output stream must not be null");
+        }
+        if (err == null) {
+            throw new ProtocolException("error stream must not be null");
+        }
+        long sent = 0;
+        long ok = 0;
+        long errCount = 0;
+        long timedOut = 0;
+        boolean stopped = false;
+        for (int index = 0; index < lines.size(); index++) {
+            int lineNumber = index + 1;
+            String raw = lines.get(index);
+            if (raw == null) {
+                err.println("Error: line " + lineNumber + ": null line");
+                stopped = true;
+                break;
+            }
+            String line = raw.trim();
+            if (line.isEmpty() || line.startsWith("#")) {
+                continue;
+            }
+            InternalWrite1 frame;
+            try {
+                frame = parseLine(line);
+            } catch (ProtocolException e) {
+                err.println("Error: line " + lineNumber + ": " + e.getMessage());
+                stopped = true;
+                break;
+            }
+            String sentHex = Hex.format(frame.encode());
+            sent++;
+            try {
+                InternalWriteReply reply = session.write(frame);
+                if (reply.ok()) {
+                    ok++;
+                    out.println("Line " + lineNumber + ": sent " + sentHex + " -> Ok "
+                            + InternalWriteReply.CHUNK_TYPE_OK);
+                } else {
+                    errCount++;
+                    out.println("Line " + lineNumber + ": sent " + sentHex + " -> Err "
+                            + InternalWriteReply.CHUNK_TYPE_ERR);
+                    if (!keepGoing) {
+                        stopped = true;
+                        break;
+                    }
+                }
+            } catch (LinkTimeoutException e) {
+                timedOut++;
+                out.println("Line " + lineNumber + ": sent " + sentHex + " -> timeout");
+                if (!keepGoing) {
+                    stopped = true;
+                    break;
+                }
+            } catch (ProtocolException e) {
+                err.println("Error: line " + lineNumber + ": " + e.getMessage());
+                stopped = true;
+                break;
+            }
+        }
+        out.println(String.format(Locale.ROOT,
+                "Summary: sent=%d, ok=%d, err=%d, timed out=%d",
+                sent, ok, errCount, timedOut));
+        return new Result(sent, ok, errCount, timedOut, stopped);
+    }
+
+    private static InternalWrite1 parseLine(String line) {
+        Optional<Command> command = CommandCatalog.findByName(line);
+        if (command.isPresent()) {
+            return command.get().frame();
+        }
+        try {
+            byte[] raw = Hex.parse(line);
+            return InternalWrite1.decode(raw);
+        } catch (ProtocolException e) {
+            throw new ProtocolException(
+                    "neither a catalog command nor a valid InternalWrite1 hex frame: " + e.getMessage());
+        }
+    }
+}

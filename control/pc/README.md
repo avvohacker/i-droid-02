@@ -124,12 +124,12 @@ the operating system driver and on the robot being paired and in range.
 
 ### Offline simulator
 
-Without `--port`, `send` uses `SimulatedLink`, a deterministic fake robot. A
-type 19 frame with an internal address 0-6 gets `InternalWriteOk`; a type 19
-frame with an internal address above 6 gets `InternalWriteErr`; any other
-chunk type is rejected because the simulator answers only command frames.
-`--fail` makes exactly the next reply `InternalWriteErr`, then normal
-behaviour resumes.
+Without `--port`, `send` and `run` use `SimulatedLink`, a deterministic fake
+robot. A type 19 frame with an internal address 0-6 gets `InternalWriteOk`; a
+type 19 frame with an internal address above 6 gets `InternalWriteErr`; any
+other chunk type is rejected because the simulator answers only command
+frames. `send --fail` makes exactly the next reply `InternalWriteErr`, then
+normal behaviour resumes.
 
 Caveat: this simulator encodes our reading of the protocol and has never been
 compared with a real robot.
@@ -271,7 +271,7 @@ Exit codes:
 
 - `0`: success.
 - `1`: invalid frame, invalid hexadecimal input, unknown command, refused write,
-  or protocol or I/O error.
+  a stopped or malformed script run, or protocol or I/O error.
 - `2`: wrong command-line usage.
 
 Errors go to standard error and name the problem. For example:
@@ -279,6 +279,66 @@ Errors go to standard error and name the problem. For example:
 ```text
 Error: frame too short: InternalWrite1 needs exactly 3 bytes, got 2 (13 41)
 ```
+
+## Script runner: `run`
+
+`run` plays a plain-text script through the same `RobotSession`/`Link` loop as
+`send`. Without `--port` it uses the offline simulator (`SimulatedLink`). With
+`--port <path>` it uses `StreamLink.openSerial(path)`, with the same pairing
+and binding requirement as `send`.
+
+Script format, one entry per line:
+
+- Leading and trailing whitespace is removed.
+- Blank lines and lines starting with `#` are ignored.
+- Every other line is one of the eight catalog command names (case-sensitive,
+  for example `STAND_UP`) or a raw `InternalWrite1` frame in hexadecimal, using
+  the same forms as `decode` (for example `13 41 01`, `13,41,01`,
+  `0x13 0x41 0x01`, or `134101`).
+- Inline comments are not supported. A malformed line stops the run before it
+  is sent, with an error naming the line number, and exits with code 1 even
+  when `--keep-going` is given.
+
+`run` prints one line per sent frame: the 1-based script line number, the
+frame bytes sent in hex, and the reply (`Ok 21`, `Err 20`, or `timeout`). It
+ends with one summary line with the counts sent, ok, err and timed out. By
+default it stops at the first `InternalWriteErr` reply or timeout;
+`--keep-going` continues to the end. The exit code is 0 only when every step
+got `InternalWriteOk`; an Err reply, timeout, protocol error or malformed line
+exits 1.
+
+Example script `script.txt`:
+
+```text
+# stand up, then move forward
+STAND_UP
+13 41 01
+```
+
+Run it against the offline simulator, from `control/pc` after compiling:
+
+```sh
+java -cp build/classes idroid.control.Main run script.txt
+```
+
+Exact console output of this simulator run (exit code 0):
+
+```text
+Line 2: sent 13 49 04 -> Ok 21
+Line 3: sent 13 41 01 -> Ok 21
+Summary: sent=2, ok=2, err=0, timed out=0
+```
+
+Against a paired serial device, with or without `--keep-going`:
+
+```sh
+java -cp build/classes idroid.control.Main run script.txt --port /dev/rfcomm0
+java -cp build/classes idroid.control.Main run script.txt --keep-going --port /dev/rfcomm0
+```
+
+The simulator caveat applies to every run without `--port`: this simulator
+encodes our reading of the protocol and has never been compared with a real
+robot. A real serial run has not been tested on hardware.
 
 ## Tests
 
@@ -294,14 +354,16 @@ The tests cover the eight commands and their confidence, register limits
 (0-31), address limits (0-6), a wrong type byte, frames that are too short or
 too long, the encode/decode round-trip, malformed command-line input, the
 `InternalWriteOk` and `InternalWriteErr` reply frames, the offline simulator,
-`StreamLink` over byte-array streams, `RobotSession`, and the `send` mode.
+`StreamLink` over byte-array streams, `RobotSession`, the `send` mode, and the
+`run` script runner (clean run, Err stop, `--keep-going`, comments and blank
+lines, malformed line, timeout, and the CLI file mode).
 
 ## Layout
 
 ```text
 control/pc/
   README.md
-  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, session, CLI
+  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, session, CLI
   test/idroid/control/  dependency-free test runner
 ```
 

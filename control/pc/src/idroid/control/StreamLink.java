@@ -13,8 +13,8 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>The default read deadline is 2000 ms. A frame is written and flushed, then
  * the link waits until one reply byte arrives or the deadline passes. On
- * timeout it throws {@link ProtocolException} naming the bytes sent and the
- * milliseconds waited.</p>
+ * timeout it throws {@link LinkTimeoutException} (a {@link ProtocolException})
+ * naming the bytes sent and the milliseconds waited.</p>
  *
  * <p>Extra bytes rule: if one read returns more than one byte, byte 0 is the
  * reply for this exchange and the remaining bytes stay in an internal pending
@@ -167,8 +167,8 @@ public final class StreamLink implements Link {
         return new byte[] {buffered[0]};
     }
 
-    private ProtocolException timeout(byte[] frame) {
-        return new ProtocolException("timeout: no reply after waiting " + timeoutMillis
+    private LinkTimeoutException timeout(byte[] frame) {
+        return new LinkTimeoutException("timeout: no reply after waiting " + timeoutMillis
                 + " ms; sent " + Hex.format(frame));
     }
 }

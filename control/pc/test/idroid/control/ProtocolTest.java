@@ -5,8 +5,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -60,6 +63,15 @@ public final class ProtocolTest {
         test("RobotSession counts one write and one ok reply and rejects a bad frame",
                 ProtocolTest::testRobotSession);
         test("CLI send runs the offline simulator and rejects --fail with --port", ProtocolTest::testCliSend);
+        test("runner plays a clean simulator script", ProtocolTest::testRunnerCleanRun);
+        test("runner stops at an Err reply from the simulator", ProtocolTest::testRunnerStopsOnErr);
+        test("runner with --keep-going continues past an Err reply from the simulator",
+                ProtocolTest::testRunnerKeepGoing);
+        test("runner ignores comments and blank lines", ProtocolTest::testRunnerCommentsAndBlankLines);
+        test("runner rejects a malformed line and stops", ProtocolTest::testRunnerMalformedLine);
+        test("runner reports a timeout and stops or continues with --keep-going",
+                ProtocolTest::testRunnerTimeout);
+        test("CLI run plays a script file with the offline simulator", ProtocolTest::testCliRun);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -674,6 +686,215 @@ public final class ProtocolTest {
         check(unknownMode.err.contains("send"), "unknown mode message names send: " + unknownMode.err);
     }
 
+    private static void testRunnerCleanRun() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            RobotSession session = new RobotSession(simulator);
+            ScriptOutcome run = runScriptLines(List.of("GO_FORWARD", "13 49 04"), session, false);
+            equal(2L, run.result.sent(), "clean sent");
+            equal(2L, run.result.ok(), "clean ok");
+            equal(0L, run.result.err(), "clean err");
+            equal(0L, run.result.timedOut(), "clean timed out");
+            check(!run.result.stopped(), "clean run must not stop early");
+            check(run.result.clean(), "clean run must be clean");
+            equal("Line 1: sent 13 41 01 -> Ok 21\n"
+                            + "Line 2: sent 13 49 04 -> Ok 21\n"
+                            + "Summary: sent=2, ok=2, err=0, timed out=0\n",
+                    run.out, "clean runner output");
+            equal("", run.err, "clean runner stderr");
+        } finally {
+            simulator.close();
+        }
+    }
+
+    private static void testRunnerStopsOnErr() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            simulator.failNext();
+            RobotSession session = new RobotSession(simulator);
+            ScriptOutcome run = runScriptLines(List.of("STAND_UP", "GO_FORWARD"), session, false);
+            equal(1L, run.result.sent(), "err stop sent");
+            equal(0L, run.result.ok(), "err stop ok");
+            equal(1L, run.result.err(), "err stop err");
+            equal(0L, run.result.timedOut(), "err stop timed out");
+            check(run.result.stopped(), "err stop must mark the run stopped");
+            check(!run.result.clean(), "err stop must not be clean");
+            equal("Line 1: sent 13 49 04 -> Err 20\n"
+                            + "Summary: sent=1, ok=0, err=1, timed out=0\n",
+                    run.out, "err stop runner output");
+            equal("", run.err, "err stop runner stderr");
+        } finally {
+            simulator.close();
+        }
+    }
+
+    private static void testRunnerKeepGoing() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            simulator.failNext();
+            RobotSession session = new RobotSession(simulator);
+            ScriptOutcome run = runScriptLines(List.of("STAND_UP", "GO_FORWARD"), session, true);
+            equal(2L, run.result.sent(), "keep-going sent");
+            equal(1L, run.result.ok(), "keep-going ok");
+            equal(1L, run.result.err(), "keep-going err");
+            equal(0L, run.result.timedOut(), "keep-going timed out");
+            check(!run.result.stopped(), "keep-going must reach the end");
+            check(!run.result.clean(), "keep-going run with an Err must not be clean");
+            equal("Line 1: sent 13 49 04 -> Err 20\n"
+                            + "Line 2: sent 13 41 01 -> Ok 21\n"
+                            + "Summary: sent=2, ok=1, err=1, timed out=0\n",
+                    run.out, "keep-going runner output");
+            equal("", run.err, "keep-going runner stderr");
+        } finally {
+            simulator.close();
+        }
+    }
+
+    private static void testRunnerCommentsAndBlankLines() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            RobotSession session = new RobotSession(simulator);
+            ScriptOutcome run = runScriptLines(
+                    List.of("# start", "", "   ", "  # indented comment", "GO_FORWARD", "13 49 04"),
+                    session, false);
+            equal(2L, run.result.sent(), "comments sent");
+            equal(2L, run.result.ok(), "comments ok");
+            equal(0L, run.result.err(), "comments err");
+            equal(0L, run.result.timedOut(), "comments timed out");
+            check(run.result.clean(), "comments run must be clean");
+            equal("Line 5: sent 13 41 01 -> Ok 21\n"
+                            + "Line 6: sent 13 49 04 -> Ok 21\n"
+                            + "Summary: sent=2, ok=2, err=0, timed out=0\n",
+                    run.out, "comments runner output");
+            equal("", run.err, "comments runner stderr");
+        } finally {
+            simulator.close();
+        }
+    }
+
+    private static void testRunnerMalformedLine() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            RobotSession session = new RobotSession(simulator);
+            ScriptOutcome run = runScriptLines(
+                    List.of("GO_FORWARD", "NOT A FRAME", "STAND_UP"), session, true);
+            equal(1L, run.result.sent(), "malformed sent");
+            equal(1L, run.result.ok(), "malformed ok");
+            equal(0L, run.result.err(), "malformed err");
+            equal(0L, run.result.timedOut(), "malformed timed out");
+            check(run.result.stopped(), "malformed line must stop the run");
+            check(!run.result.clean(), "malformed run must not be clean");
+            equal("Line 1: sent 13 41 01 -> Ok 21\n"
+                            + "Summary: sent=1, ok=1, err=0, timed out=0\n",
+                    run.out, "malformed runner output");
+            check(run.err.contains("line 2"), "malformed stderr names line 2: " + run.err);
+            check(run.err.contains("neither a catalog command nor a valid InternalWrite1 hex frame"),
+                    "malformed stderr names the line problem: " + run.err);
+        } finally {
+            simulator.close();
+        }
+    }
+
+    private static void testRunnerTimeout() {
+        StreamLink link = new StreamLink(new ByteArrayInputStream(new byte[0]),
+                new ByteArrayOutputStream(), 20L);
+        try {
+            RobotSession session = new RobotSession(link);
+            ScriptOutcome stop = runScriptLines(List.of("GO_FORWARD", "STAND_UP"), session, false);
+            equal(1L, stop.result.sent(), "timeout stop sent");
+            equal(0L, stop.result.ok(), "timeout stop ok");
+            equal(0L, stop.result.err(), "timeout stop err");
+            equal(1L, stop.result.timedOut(), "timeout stop timed out");
+            check(stop.result.stopped(), "timeout stop must stop the run");
+            check(!stop.result.clean(), "timeout stop must not be clean");
+            equal("Line 1: sent 13 41 01 -> timeout\n"
+                            + "Summary: sent=1, ok=0, err=0, timed out=1\n",
+                    stop.out, "timeout stop runner output");
+            equal("", stop.err, "timeout stop runner stderr");
+
+            ScriptOutcome keep = runScriptLines(List.of("GO_FORWARD", "STAND_UP"), session, true);
+            equal(2L, keep.result.sent(), "timeout keep sent");
+            equal(0L, keep.result.ok(), "timeout keep ok");
+            equal(0L, keep.result.err(), "timeout keep err");
+            equal(2L, keep.result.timedOut(), "timeout keep timed out");
+            check(!keep.result.stopped(), "timeout keep must reach the end");
+            check(!keep.result.clean(), "timeout keep must not be clean");
+            equal("Line 1: sent 13 41 01 -> timeout\n"
+                            + "Line 2: sent 13 49 04 -> timeout\n"
+                            + "Summary: sent=2, ok=0, err=0, timed out=2\n",
+                    keep.out, "timeout keep runner output");
+            equal("", keep.err, "timeout keep runner stderr");
+        } finally {
+            link.close();
+        }
+    }
+
+    private static void testCliRun() {
+        Path script = null;
+        try {
+            script = Files.createTempFile("idroid-run-", ".txt");
+            Files.writeString(script, "# demo script\nSTAND_UP\n\n13 41 01\n", StandardCharsets.UTF_8);
+            Result ok = runCli("run", script.toString());
+            equal(0, ok.code, "CLI run exit code");
+            equal("", ok.err, "CLI run stderr");
+            equal("Line 2: sent 13 49 04 -> Ok 21\n"
+                            + "Line 4: sent 13 41 01 -> Ok 21\n"
+                            + "Summary: sent=2, ok=2, err=0, timed out=0\n",
+                    ok.out, "CLI run output");
+
+            Result missing = runCli("run");
+            equal(2, missing.code, "CLI run without file exit code");
+            equal("", missing.out, "CLI run without file stdout");
+            check(missing.err.contains("run needs a script file"),
+                    "CLI run without file message: " + missing.err);
+
+            Path missingPath = script.resolveSibling(script.getFileName().toString() + ".missing");
+            Result unreadable = runCli("run", missingPath.toString());
+            equal(1, unreadable.code, "CLI run missing file exit code");
+            equal("", unreadable.out, "CLI run missing file stdout");
+            check(unreadable.err.contains("cannot read script file"),
+                    "CLI run missing file message: " + unreadable.err);
+
+            Result duplicate = runCli("run", script.toString(), script.toString());
+            equal(2, duplicate.code, "CLI run two files exit code");
+            check(duplicate.err.contains("run takes exactly one script file"),
+                    "CLI run two files message: " + duplicate.err);
+            Result unknownOption = runCli("run", script.toString(), "--bogus");
+            equal(2, unknownOption.code, "CLI run unknown option exit code");
+            check(unknownOption.err.contains("unknown run option: --bogus"),
+                    "CLI run unknown option message: " + unknownOption.err);
+            Result missingPort = runCli("run", script.toString(), "--port");
+            equal(2, missingPort.code, "CLI run missing --port value exit code");
+            check(missingPort.err.contains("--port needs a device path"),
+                    "CLI run missing --port value message: " + missingPort.err);
+            Result unknownMode = runCli("other", "x");
+            check(unknownMode.err.contains("run"),
+                    "unknown mode message names run: " + unknownMode.err);
+        } catch (IOException e) {
+            throw new AssertionError("temp script I/O failed: " + e, e);
+        } finally {
+            if (script != null) {
+                try {
+                    Files.deleteIfExists(script);
+                } catch (IOException ignored) {
+                    // Test cleanup is best effort.
+                }
+            }
+        }
+    }
+
+    private static ScriptOutcome runScriptLines(List<String> lines, RobotSession session, boolean keepGoing) {
+        ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+        ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+        PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+        PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+        ScriptRunner.Result result = ScriptRunner.runLines(lines, session, keepGoing, out, err);
+        out.flush();
+        err.flush();
+        return new ScriptOutcome(result, outBytes.toString(StandardCharsets.UTF_8),
+                errBytes.toString(StandardCharsets.UTF_8));
+    }
+
     private static byte[] exchange(Link link, byte[] frame) {
         try {
             return link.exchange(frame);
@@ -749,6 +970,18 @@ public final class ProtocolTest {
 
         Result(int code, String out, String err) {
             this.code = code;
+            this.out = out;
+            this.err = err;
+        }
+    }
+
+    private static final class ScriptOutcome {
+        final ScriptRunner.Result result;
+        final String out;
+        final String err;
+
+        ScriptOutcome(ScriptRunner.Result result, String out, String err) {
+            this.result = result;
             this.out = out;
             this.err = err;
         }

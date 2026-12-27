@@ -2,6 +2,10 @@ package idroid.control;
 
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -16,6 +20,7 @@ public final class Main {
                     + "  decode <hex bytes>      explain an InternalWrite1 frame field by field\n"
                     + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
                     + "  send <command>          send one write through the simulator or --port, and read the reply\n"
+                    + "  run <script-file>       send each command or raw hex frame in a script, one per line\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -24,7 +29,10 @@ public final class Main {
                     + "  send encode:STAND_UP\n"
                     + "  send hex:13 49 04\n"
                     + "  send hex:13 49 04 --fail\n"
-                    + "  send hex:13 49 04 --port /dev/rfcomm0\n";
+                    + "  send hex:13 49 04 --port /dev/rfcomm0\n"
+                    + "  run script.txt\n"
+                    + "  run script.txt --keep-going\n"
+                    + "  run script.txt --port /dev/rfcomm0\n";
 
     private Main() {
     }
@@ -95,7 +103,10 @@ public final class Main {
         if ("send".equals(mode)) {
             return runSend(args, out, err);
         }
-        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, or send)");
+        if ("run".equals(mode)) {
+            return runScriptMode(args, out, err);
+        }
+        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, send, or run)");
         printUsage(err);
         return 2;
     }
@@ -211,6 +222,75 @@ public final class Main {
         } catch (ProtocolException e) {
             err.println("Error: " + e.getMessage());
             return 1;
+        } finally {
+            link.close();
+        }
+    }
+
+    private static int runScriptMode(String[] args, PrintStream out, PrintStream err) {
+        String file = null;
+        String port = null;
+        boolean keepGoing = false;
+        for (int i = 1; i < args.length; i++) {
+            String arg = args[i];
+            if ("--keep-going".equals(arg)) {
+                keepGoing = true;
+            } else if ("--port".equals(arg)) {
+                if (port != null) {
+                    err.println("Error: --port given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+                port = args[++i];
+                if (port.isEmpty() || port.startsWith("--")) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if (arg.startsWith("--")) {
+                err.println("Error: unknown run option: " + arg);
+                printUsage(err);
+                return 2;
+            } else if (file == null) {
+                file = arg;
+            } else {
+                err.println("Error: run takes exactly one script file.");
+                printUsage(err);
+                return 2;
+            }
+        }
+        if (file == null) {
+            err.println("Error: run needs a script file, for example: run script.txt");
+            printUsage(err);
+            return 2;
+        }
+        List<String> lines;
+        try {
+            lines = Files.readAllLines(Path.of(file), StandardCharsets.UTF_8);
+        } catch (IOException | InvalidPathException e) {
+            err.println("Error: cannot read script file " + file + ": " + e.getMessage());
+            return 1;
+        }
+        Link link;
+        if (port != null) {
+            try {
+                link = StreamLink.openSerial(port);
+            } catch (IOException e) {
+                err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
+                return 1;
+            }
+        } else {
+            link = new SimulatedLink();
+        }
+        try {
+            RobotSession session = new RobotSession(link);
+            ScriptRunner.Result result = ScriptRunner.runLines(lines, session, keepGoing, out, err);
+            return result.clean() ? 0 : 1;
         } finally {
             link.close();
         }

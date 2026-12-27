@@ -16,7 +16,7 @@ The tool works only on the frame format documented in our research corpus ([Blue
 
 ## What it does today
 
-`control/pc` is a small Java command-line tool. It has no external libraries. It does three things: it encodes and decodes frames in software, it sends one write frame and reads one reply frame through a link, and it runs against an offline fake robot when no serial device is given.
+`control/pc` is a small Java command-line tool. It has no external libraries. It encodes and decodes frames in software, it sends one write frame and reads one reply frame through a link, and it can play a plain-text script of frames with `run`. It runs against an offline fake robot when no serial device is given.
 
 ### Frame: `InternalWrite1`
 
@@ -76,7 +76,8 @@ Every command output shows its confidence and the command caveat. `ARM_MOVE` is 
 - `SimulatedLink` is the offline fake robot. It answers a type 19 frame with an internal address 0-6 with `InternalWriteOk`, a type 19 frame with an internal address above 6 with `InternalWriteErr`, and rejects any other chunk type. `failNext()` makes exactly the next reply `InternalWriteErr`; normal behaviour resumes after that. It rejects null and empty frames and can be closed.
 - `StreamLink` implements `Link` over plain `java.io` input and output streams. It writes and flushes one frame, then waits for one reply byte. The default read deadline is 2000 ms senza fonte (`StreamLink.DEFAULT_TIMEOUT_MILLIS`). On timeout it throws `ProtocolException` naming the bytes sent and the milliseconds waited. It rejects a null, empty or oversized frame (longer than 3 bytes senza fonte). If one read returns more than one byte, byte 0 is the reply for that exchange and the extra bytes stay in an internal pending buffer for the next exchanges. `exchange` and `close` are `synchronized`; closing twice is safe. `StreamLink.openSerial(devicePath)` opens the path with `FileInputStream` and `FileOutputStream` only.
 - `RobotSession` holds one `Link`. `write(InternalWrite1)` is `synchronized`: it encodes the command, exchanges the frame, decodes the reply, and counts one write and one ok or err reply after a valid decode. It returns the decoded reply. An `IOException` becomes a `ProtocolException` whose message names the command bytes. It also exposes the counters and a `toString` summary.
-- The CLI (`idroid.control.Main`) has four modes: `encode`, `decode`, `reply` and `send`. Exit code 0 means success, 1 means invalid input, unknown command, refused write, or protocol or I/O error, and 2 means wrong command-line usage.
+- `ScriptRunner` plays a plain-text script through a `RobotSession`. Each script line is a catalog command name or a raw `InternalWrite1` frame in hex; blank lines and lines starting with `#` are ignored. It prints one line per step with the line number, the frame sent and the reply (`Ok 21`, `Err 20` or `timeout`), then one summary line with the counts sent, ok, err and timed out. By default it stops at the first `InternalWriteErr` or timeout; `--keep-going` continues to the end. A malformed line stops the run with an error, even with `--keep-going`.
+- The CLI (`idroid.control.Main`) has five modes: `encode`, `decode`, `reply`, `send` and `run`. Exit code 0 means success, 1 means invalid input, unknown command, refused write, stopped or malformed script run, or protocol or I/O error, and 2 means wrong command-line usage.
 
 ## How to use it today
 
@@ -92,7 +93,7 @@ mkdir -p build/classes
 javac --release 17 -d build/classes src/idroid/control/*.java
 ```
 
-### 2. Use the four CLI modes
+### 2. Use the five CLI modes
 
 Run each command from `control/pc` with `java -cp build/classes idroid.control.Main`:
 
@@ -101,18 +102,20 @@ java -cp build/classes idroid.control.Main encode GO_FORWARD
 java -cp build/classes idroid.control.Main decode 13 41 01
 java -cp build/classes idroid.control.Main reply 15
 java -cp build/classes idroid.control.Main send encode:STAND_UP
+java -cp build/classes idroid.control.Main run script.txt
 ```
 
 - `encode <command-name>` shows the frame bytes and the confidence of one documented command.
 - `decode <hex bytes>` explains an `InternalWrite1` frame field by field. It names the module, register index, value, and the catalog command when the bytes match one of the eight commands.
 - `reply <hex bytes>` explains an `InternalWriteOk` or `InternalWriteErr` reply frame and prints the reply caveat.
 - `send <command>` sends one write through the offline simulator or a serial device and reads one reply. The command takes `encode:<command-name>` or `hex:<bytes>`. It prints the command name, the bytes sent, the transport, the reply frame and type, the meaning, the session counters, and the caveats.
+- `run <script-file>` reads a plain-text script, one entry per line. Each entry is one of the eight catalog command names or a raw `InternalWrite1` frame in hex. Blank lines and lines starting with `#` are ignored. It prints one line per step with the script line number, the frame sent and the reply (`Ok 21`, `Err 20` or `timeout`), then a summary line with the counts sent, ok, err and timed out. It stops at the first Err reply or timeout unless `--keep-going` is given. `--port <path>` uses the serial device instead of the offline simulator.
 
 `decode`, `reply` and the `hex:` part of `send` accept spaced bytes (`13 41 01`), one quoted string (`"13 41 01"`), comma-separated bytes (`13,41,01`), `0x` prefixes (`0x13 0x41 0x01`), or contiguous hex digits (`134101`). Hex digits are case-insensitive.
 
 ### 3. Use the offline simulator
 
-Without `--port`, `send` uses `SimulatedLink`. It needs no Bluetooth adapter and no serial port. For example:
+Without `--port`, `send` and `run` use `SimulatedLink`. They need no Bluetooth adapter and no serial port. For example:
 
 ```sh
 java -cp build/classes idroid.control.Main send encode:STAND_UP
@@ -135,13 +138,14 @@ Release it when done with `sudo rfcomm release 0`.
 
 macOS: pair the robot in System Settings > Bluetooth. The paired serial device appears as `/dev/tty.*`; pass that path to `--port`.
 
-Then pass the path to `send`:
+Then pass the path to `send` or `run`:
 
 ```sh
 java -cp build/classes idroid.control.Main send hex:13 49 04 --port /dev/rfcomm0
+java -cp build/classes idroid.control.Main run script.txt --port /dev/rfcomm0
 ```
 
-The transport line then reads `Transport: serial device <path> (must already be paired and bound by the operating system)`. If the device cannot be opened, the tool prints an error and exits with code 1. The serial device path is the only Bluetooth integration; it depends on the operating system driver and on the robot being paired and in range.
+The `send` transport line then reads `Transport: serial device <path> (must already be paired and bound by the operating system)`. If the device cannot be opened, the tool prints an error and exits with code 1. The serial device path is the only Bluetooth integration; it depends on the operating system driver and on the robot being paired and in range.
 
 ### 5. Run the Java tests
 
@@ -153,7 +157,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 27 checks and needs no external library. The tests use in-memory byte streams, the offline simulator and small fake `Link` implementations. No test opens a serial device, uses the network, or contacts a real robot.
+The test runner has 34 checks and needs no external library. The tests use in-memory byte streams, the offline simulator and small fake `Link` implementations. No test opens a serial device, uses the network, or contacts a real robot.
 
 ## What has NOT been tried on a real robot
 
@@ -166,6 +170,7 @@ Nothing in `control/pc` has been tested on real hardware. Every statement below 
 - The `SimulatedLink` behaviour: Ok for address 0-6, Err above 6, rejection of other chunk types, and the forced error from `failNext()`. This simulator encodes our reading of the protocol and has never been compared with a real robot. `failNext()` is a test feature, not robot behaviour.
 - The serial transport: `StreamLink`, `StreamLink.openSerial`, the `--port` option, the Linux `rfcomm bind` command, `/dev/rfcomm0`, and the macOS `/dev/tty.*` path. The tests exercise `StreamLink` only over byte-array streams. They do not open a real RFCOMM device, pair a Bluetooth adapter, or use a real OS driver. The 2000 ms senza fonte deadline, timeout message, serialisation and extra-byte buffering are tested only with in-memory streams; their behaviour on a real Bluetooth link is untested.
 - The `RobotSession` counters and its error handling. They are tested with the simulator, byte-array streams and fake `Link` objects only. They have not been tested with real replies from a real robot.
+- The script runner: `run`, `--keep-going`, `--port`, the script file format, and its timeout handling. `run` is tested only with `SimulatedLink` and in-memory `StreamLink` streams. No test or real run has sent a script to a real robot. Stopping on a real Err or timeout, continuing after one with `--keep-going`, and running a script over a real RFCOMM device are untested on hardware.
 - What a real robot does when it receives these frames: whether it accepts chunk type 19, whether it answers with type 20 or 21, how long it takes, what happens on a malformed or partial reply, and whether a register write has the expected effect. All of this is unknown to us.
 - Safety on real hardware. A write can change a register on a module, and we do not know the effect on a real robot. The tool has no hardware safety checks. Treat it as untested on hardware and do not run it against a robot without your own bench checks.
 
