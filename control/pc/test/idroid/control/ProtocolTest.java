@@ -15,6 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -131,6 +132,18 @@ public final class ProtocolTest {
                 ProtocolTest::testBridgeLogLimit);
         test("HTTP bridge serve logs sends and routines and shows them on the page",
                 ProtocolTest::testBridgeLogServeAndPage);
+        test("replay sends recorded bytes in log order", ProtocolTest::testReplaySendsInOrder);
+        test("replay --from and --to select an inclusive matching range",
+                ProtocolTest::testReplayRange);
+        test("replay skips malformed lines and range counts only matching entries",
+                ProtocolTest::testReplaySkipsMalformed);
+        test("replay stops at the first failure unless --keep-going is given",
+                ProtocolTest::testReplayKeepGoing);
+        test("replay --dry-run prints commands, sends nothing and opens no link",
+                ProtocolTest::testReplayDryRun);
+        test("replay --delay-ms pauses between commands", ProtocolTest::testReplayDelay);
+        test("replay rejects bad options, missing files and out-of-range bounds",
+                ProtocolTest::testReplayCliErrors);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1818,6 +1831,488 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testReplaySendsInOrder() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-order-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry("GO_FORWARD", "134101") + "\n"
+                            + replayEntry(null, "134904") + "\n"
+                            + replayEntry("SIT_DOWN", "134908") + "\n",
+                    StandardCharsets.UTF_8);
+            List<String> lines = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            ReplayRunner.ParsedLog parsed = ReplayRunner.parseLines(lines, err);
+            equal(3, parsed.entries().size(), "parsed entries");
+            equal(0L, parsed.skipped(), "parsed skipped");
+            equal(1, parsed.entries().get(0).entryNumber(), "first entry number");
+            equal(1, parsed.entries().get(0).lineNumber(), "first line number");
+            equal("GO_FORWARD", parsed.entries().get(0).commandName(), "first command name");
+            check(parsed.entries().get(1).commandName() == null, "raw entry has no command name");
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no warnings on a valid log");
+            List<ReplayRunner.Entry> selected = ReplayRunner.select(parsed, null, null);
+            RecordingLink link = new RecordingLink();
+            try {
+                RobotSession session = new RobotSession(link);
+                ReplayRunner.Result result = ReplayRunner.replay(selected, parsed.skipped(), session,
+                        0, false, false, out, err);
+                equal(3L, result.matched(), "replay matched");
+                equal(3L, result.sent(), "replay sent");
+                equal(0L, result.skipped(), "replay skipped");
+                equal(0L, result.failed(), "replay failed");
+                check(result.clean(), "clean replay");
+                check(!result.stopped(), "replay must not stop");
+            } finally {
+                link.close();
+            }
+            List<String> sentHex = new ArrayList<>();
+            for (byte[] frame : link.frames()) {
+                sentHex.add(Hex.format(frame));
+            }
+            equal(List.of("13 41 01", "13 49 04", "13 49 08"), sentHex,
+                    "sent bytes must match the log order");
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "replay stderr must be empty");
+            String stdout = outBytes.toString(StandardCharsets.UTF_8);
+            check(stdout.contains("Line 1: sent 13 41 01 -> Ok 21"), "first replay line: " + stdout);
+            check(stdout.contains("Line 2: sent 13 49 04 -> Ok 21"), "second replay line: " + stdout);
+            check(stdout.contains("Line 3: sent 13 49 08 -> Ok 21"), "third replay line: " + stdout);
+            check(stdout.contains("Summary: matched=3, sent=3, skipped=0, failed=0"),
+                    "replay summary: " + stdout);
+        } catch (IOException e) {
+            throw new AssertionError("replay order temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplayRange() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-range-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry("GO_FORWARD", "134101") + "\n"
+                            + replayEntry("STAND_UP", "134904") + "\n"
+                            + replayEntry("SIT_DOWN", "134908") + "\n"
+                            + replayEntry("HEAD_PAN_LEFT", "132401") + "\n",
+                    StandardCharsets.UTF_8);
+            Result middle = runCli("replay", "--log", logFile.toString(),
+                    "--from", "2", "--to", "3", "--delay-ms", "0");
+            equal(0, middle.code, "middle range exit code");
+            equal("", middle.err, "middle range stderr");
+            check(middle.out.contains("Line 2: sent 13 49 04 -> Ok 21"),
+                    "range must include first bound: " + middle.out);
+            check(middle.out.contains("Line 3: sent 13 49 08 -> Ok 21"),
+                    "range must include last bound: " + middle.out);
+            check(!middle.out.contains("13 41 01"), "range must exclude entry before --from");
+            check(!middle.out.contains("13 24 01"), "range must exclude entry after --to");
+            check(middle.out.contains("Summary: matched=2, sent=2, skipped=0, failed=0"),
+                    "middle range summary: " + middle.out);
+
+            Result fromOnly = runCli("replay", "--log", logFile.toString(), "--from", "2");
+            equal(0, fromOnly.code, "from-only exit code");
+            check(fromOnly.out.contains("Line 2: sent 13 49 04 -> Ok 21"),
+                    "from-only includes entry 2: " + fromOnly.out);
+            check(fromOnly.out.contains("Line 4: sent 13 24 01 -> Ok 21"),
+                    "from-only --to defaults to the last entry: " + fromOnly.out);
+            check(!fromOnly.out.contains("13 41 01"), "from-only excludes entry 1");
+            check(fromOnly.out.contains("Summary: matched=3, sent=3, skipped=0, failed=0"),
+                    "from-only summary: " + fromOnly.out);
+
+            Result toOnly = runCli("replay", "--log", logFile.toString(), "--to", "1");
+            equal(0, toOnly.code, "to-only exit code");
+            check(toOnly.out.contains("Line 1: sent 13 41 01 -> Ok 21"),
+                    "to-only includes entry 1: " + toOnly.out);
+            check(!toOnly.out.contains("13 49 04"), "to-only excludes entry 2");
+            check(toOnly.out.contains("Summary: matched=1, sent=1, skipped=0, failed=0"),
+                    "to-only summary: " + toOnly.out);
+
+            Result full = runCli("replay", "--log", logFile.toString(), "--from", "1", "--to", "4");
+            equal(0, full.code, "full range exit code");
+            check(full.out.contains("Line 4: sent 13 24 01 -> Ok 21"),
+                    "full range includes entry 4: " + full.out);
+            check(full.out.contains("Summary: matched=4, sent=4, skipped=0, failed=0"),
+                    "full range summary: " + full.out);
+        } catch (IOException e) {
+            throw new AssertionError("replay range temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplaySkipsMalformed() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-malformed-");
+            Path logFile = dir.resolve("mixed.jsonl");
+            Files.writeString(logFile,
+                    replayEntry("GO_FORWARD", "134101") + "\n"
+                            + "this is not json\n"
+                            + "{\"timestamp\":\"2026-12-28T12:00:00.000Z\"}\n"
+                            + replayEntry(null, "13e101") + "\n"
+                            + replayEntry(null, "134904") + "\n"
+                            + "{\"bytes\":134101}\n"
+                            + replayEntry("SIT_DOWN", "134908") + "\n",
+                    StandardCharsets.UTF_8);
+            Result ranged = runCli("replay", "--log", logFile.toString(), "--from", "2", "--to", "3");
+            equal(0, ranged.code, "ranged malformed exit code");
+            equal(4, countOccurrences(ranged.err, "Warning:"),
+                    "one warning per bad line: " + ranged.err);
+            check(ranged.err.contains("Warning: line 2: skipped: not valid JSON"),
+                    "line 2 warning: " + ranged.err);
+            check(ranged.err.contains("Warning: line 3: skipped: missing \"bytes\" field"),
+                    "line 3 warning: " + ranged.err);
+            check(ranged.err.contains("Warning: line 4: skipped: bytes failed validation"),
+                    "line 4 warning: " + ranged.err);
+            check(ranged.err.contains("Warning: line 6: skipped: \"bytes\" field is not a string"),
+                    "line 6 warning: " + ranged.err);
+            check(ranged.out.contains("Line 5: sent 13 49 04 -> Ok 21"),
+                    "entry 2 must be line 5: " + ranged.out);
+            check(ranged.out.contains("Line 7: sent 13 49 08 -> Ok 21"),
+                    "entry 3 must be line 7: " + ranged.out);
+            check(!ranged.out.contains("13 41 01"), "range must exclude entry 1");
+            check(ranged.out.contains("Summary: matched=2, sent=2, skipped=4, failed=0"),
+                    "ranged malformed summary: " + ranged.out);
+
+            Result all = runCli("replay", "--log", logFile.toString());
+            equal(0, all.code, "all malformed exit code");
+            equal(4, countOccurrences(all.err, "Warning:"),
+                    "all run gives one warning per bad line: " + all.err);
+            check(all.out.contains("Line 1: sent 13 41 01 -> Ok 21"),
+                    "all run sends entry 1: " + all.out);
+            check(all.out.contains("Line 5: sent 13 49 04 -> Ok 21"),
+                    "all run sends entry 2: " + all.out);
+            check(all.out.contains("Line 7: sent 13 49 08 -> Ok 21"),
+                    "all run sends entry 3: " + all.out);
+            check(all.out.contains("Summary: matched=3, sent=3, skipped=4, failed=0"),
+                    "all malformed summary: " + all.out);
+        } catch (IOException e) {
+            throw new AssertionError("replay malformed temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplayKeepGoing() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-failure-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry(null, "134101") + "\n"
+                            + replayEntry(null, "134904") + "\n"
+                            + replayEntry(null, "134908") + "\n",
+                    StandardCharsets.UTF_8);
+            List<String> lines = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            PrintStream quietErr = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            ReplayRunner.ParsedLog parsed = ReplayRunner.parseLines(lines, quietErr);
+            List<ReplayRunner.Entry> selected = ReplayRunner.select(parsed, null, null);
+
+            ByteArrayOutputStream stopOutBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream stopErrBytes = new ByteArrayOutputStream();
+            PrintStream stopOut = new PrintStream(stopOutBytes, true, StandardCharsets.UTF_8);
+            PrintStream stopErr = new PrintStream(stopErrBytes, true, StandardCharsets.UTF_8);
+            RecordingLink stopLink = new RecordingLink();
+            stopLink.failNext();
+            try {
+                RobotSession session = new RobotSession(stopLink);
+                ReplayRunner.Result result = ReplayRunner.replay(selected, parsed.skipped(), session,
+                        0, false, false, stopOut, stopErr);
+                equal(3L, result.matched(), "stop matched");
+                equal(1L, result.sent(), "stop sent");
+                equal(1L, result.failed(), "stop failed");
+                check(result.stopped(), "replay must stop at the first failure");
+                check(!result.clean(), "stopped replay is not clean");
+            } finally {
+                stopLink.close();
+            }
+            equal(1, stopLink.frames().size(), "stop must send only the first frame");
+            equal("", stopErrBytes.toString(StandardCharsets.UTF_8), "stop stderr");
+            String stopText = stopOutBytes.toString(StandardCharsets.UTF_8);
+            check(stopText.contains("Line 1: sent 13 41 01 -> Err 20"),
+                    "stop prints Err on the first line: " + stopText);
+            check(!stopText.contains("Line 2:"), "stop must not send the second entry: " + stopText);
+            check(stopText.contains("Summary: matched=3, sent=1, skipped=0, failed=1"),
+                    "stop summary: " + stopText);
+
+            ByteArrayOutputStream keepOutBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream keepErrBytes = new ByteArrayOutputStream();
+            PrintStream keepOut = new PrintStream(keepOutBytes, true, StandardCharsets.UTF_8);
+            PrintStream keepErr = new PrintStream(keepErrBytes, true, StandardCharsets.UTF_8);
+            RecordingLink keepLink = new RecordingLink();
+            keepLink.failNext();
+            try {
+                RobotSession session = new RobotSession(keepLink);
+                ReplayRunner.Result result = ReplayRunner.replay(selected, parsed.skipped(), session,
+                        0, true, false, keepOut, keepErr);
+                equal(3L, result.matched(), "keep-going matched");
+                equal(3L, result.sent(), "keep-going sent");
+                equal(1L, result.failed(), "keep-going failed");
+                check(!result.stopped(), "keep-going must not stop");
+                check(!result.clean(), "replay with a failed send is not clean");
+            } finally {
+                keepLink.close();
+            }
+            equal(3, keepLink.frames().size(), "keep-going sends all frames");
+            equal("", keepErrBytes.toString(StandardCharsets.UTF_8), "keep-going stderr");
+            String keepText = keepOutBytes.toString(StandardCharsets.UTF_8);
+            check(keepText.contains("Line 1: sent 13 41 01 -> Err 20"),
+                    "keep-going first line: " + keepText);
+            check(keepText.contains("Line 2: sent 13 49 04 -> Ok 21"),
+                    "keep-going second line: " + keepText);
+            check(keepText.contains("Line 3: sent 13 49 08 -> Ok 21"),
+                    "keep-going third line: " + keepText);
+            check(keepText.contains("Summary: matched=3, sent=3, skipped=0, failed=1"),
+                    "keep-going summary: " + keepText);
+        } catch (IOException e) {
+            throw new AssertionError("replay failure temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplayDryRun() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-dry-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry("GO_FORWARD", "134101") + "\n"
+                            + replayEntry(null, "134904") + "\n",
+                    StandardCharsets.UTF_8);
+            Path device = dir.resolve("serial-device");
+            Files.writeString(device, "device data", StandardCharsets.UTF_8);
+            Result dry = runCli("replay", "--log", logFile.toString(), "--dry-run",
+                    "--port", device.toString());
+            equal(0, dry.code, "dry-run exit code");
+            equal("", dry.err, "dry-run stderr");
+            check(dry.out.contains("Line 1: would send 13 41 01"),
+                    "dry-run first line: " + dry.out);
+            check(dry.out.contains("Line 2: would send 13 49 04"),
+                    "dry-run second line: " + dry.out);
+            check(!dry.out.contains("-> Ok"), "dry-run must not report sent replies: " + dry.out);
+            check(dry.out.contains("Summary: matched=2, sent=0, skipped=0, failed=0"),
+                    "dry-run summary: " + dry.out);
+            equal("device data", Files.readString(device, StandardCharsets.UTF_8),
+                    "dry-run must not open the serial device");
+
+            Result missingDevice = runCli("replay", "--log", logFile.toString(), "--dry-run",
+                    "--port", dir.resolve("missing-tty").toString());
+            equal(0, missingDevice.code, "dry-run must not open a missing device");
+            equal("", missingDevice.err, "dry-run missing device stderr");
+
+            PrintStream quietErr = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            ReplayRunner.ParsedLog parsed = ReplayRunner.parseLines(
+                    Files.readAllLines(logFile, StandardCharsets.UTF_8), quietErr);
+            ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            ReplayRunner.Result result = ReplayRunner.replay(
+                    ReplayRunner.select(parsed, null, null), parsed.skipped(), null,
+                    0, false, true, out, err);
+            equal(2L, result.matched(), "dry-run matched");
+            equal(0L, result.sent(), "dry-run sent");
+            equal(0L, result.failed(), "dry-run failed");
+            check(result.clean(), "dry-run result is clean");
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "runner dry-run stderr");
+            String runnerText = outBytes.toString(StandardCharsets.UTF_8);
+            check(runnerText.contains("Line 1: would send 13 41 01"),
+                    "runner dry-run prints entry 1: " + runnerText);
+            check(runnerText.contains("Summary: matched=2, sent=0, skipped=0, failed=0"),
+                    "runner dry-run summary: " + runnerText);
+
+            Result realMissing = runCli("replay", "--log", logFile.toString(),
+                    "--port", dir.resolve("missing-tty").toString());
+            equal(1, realMissing.code, "non-dry-run missing device exit code");
+            check(realMissing.err.contains("cannot open serial device"),
+                    "non-dry-run missing device error: " + realMissing.err);
+        } catch (IOException e) {
+            throw new AssertionError("replay dry-run temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplayDelay() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-delay-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry(null, "134101") + "\n"
+                            + replayEntry(null, "134904") + "\n"
+                            + replayEntry(null, "134908") + "\n",
+                    StandardCharsets.UTF_8);
+            PrintStream quietErr = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            ReplayRunner.ParsedLog parsed = ReplayRunner.parseLines(
+                    Files.readAllLines(logFile, StandardCharsets.UTF_8), quietErr);
+            ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            RecordingLink link = new RecordingLink();
+            ReplayRunner.Result result;
+            long start = System.nanoTime();
+            try {
+                RobotSession session = new RobotSession(link);
+                result = ReplayRunner.replay(ReplayRunner.select(parsed, null, null),
+                        parsed.skipped(), session, 60L, false, false, out, err);
+            } finally {
+                link.close();
+            }
+            long elapsedMillis = (System.nanoTime() - start) / 1_000_000L;
+            equal(3L, result.sent(), "delay sent");
+            equal(0L, result.failed(), "delay failed");
+            check(elapsedMillis >= 90L,
+                    "two 60 ms pauses should take at least 90 ms, took " + elapsedMillis + " ms");
+            equal(3, link.frames().size(), "delay sends all frames");
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "delay stderr");
+        } catch (IOException e) {
+            throw new AssertionError("replay delay temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testReplayCliErrors() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-replay-errors-");
+            Path logFile = dir.resolve("commands.jsonl");
+            Files.writeString(logFile,
+                    replayEntry(null, "134101") + "\n"
+                            + replayEntry(null, "134904") + "\n",
+                    StandardCharsets.UTF_8);
+            String logPath = logFile.toString();
+
+            Result noArgs = runCli("replay");
+            equal(2, noArgs.code, "replay without --log exit code");
+            equal("", noArgs.out, "replay without --log stdout");
+            check(noArgs.err.contains("replay needs --log"),
+                    "replay without --log message: " + noArgs.err);
+            check(noArgs.err.contains("Usage:"), "replay without --log shows usage");
+
+            Result dryNoLog = runCli("replay", "--dry-run");
+            equal(2, dryNoLog.code, "replay dry-run without --log exit code");
+            check(dryNoLog.err.contains("replay needs --log"),
+                    "replay dry-run without --log message: " + dryNoLog.err);
+
+            Result missingFile = runCli("replay", "--log", dir.resolve("missing.jsonl").toString());
+            equal(1, missingFile.code, "missing log file exit code");
+            equal("", missingFile.out, "missing log file stdout");
+            check(missingFile.err.contains("cannot read log file"),
+                    "missing log file message: " + missingFile.err);
+            check(missingFile.err.contains("missing.jsonl"),
+                    "missing log file message names the path: " + missingFile.err);
+
+            Result missingLogValue = runCli("replay", "--log");
+            equal(2, missingLogValue.code, "missing --log value exit code");
+            check(missingLogValue.err.contains("--log needs a file path"),
+                    "missing --log value message: " + missingLogValue.err);
+
+            Result duplicateLog = runCli("replay", "--log", logPath, "--log", logPath);
+            equal(2, duplicateLog.code, "duplicate --log exit code");
+            check(duplicateLog.err.contains("--log given more than once"),
+                    "duplicate --log message: " + duplicateLog.err);
+
+            Result missingPortValue = runCli("replay", "--log", logPath, "--port");
+            equal(2, missingPortValue.code, "missing --port value exit code");
+            check(missingPortValue.err.contains("--port needs a device path"),
+                    "missing --port value message: " + missingPortValue.err);
+
+            Result missingFromValue = runCli("replay", "--log", logPath, "--from");
+            equal(2, missingFromValue.code, "missing --from value exit code");
+            check(missingFromValue.err.contains("--from needs a positive integer"),
+                    "missing --from value message: " + missingFromValue.err);
+
+            Result missingToValue = runCli("replay", "--log", logPath, "--to");
+            equal(2, missingToValue.code, "missing --to value exit code");
+            check(missingToValue.err.contains("--to needs a positive integer"),
+                    "missing --to value message: " + missingToValue.err);
+
+            Result missingDelayValue = runCli("replay", "--log", logPath, "--delay-ms");
+            equal(2, missingDelayValue.code, "missing --delay-ms value exit code");
+            check(missingDelayValue.err.contains("--delay-ms needs an integer from 0 to 5000"),
+                    "missing --delay-ms value message: " + missingDelayValue.err);
+
+            Result duplicateFrom = runCli("replay", "--log", logPath,
+                    "--from", "1", "--from", "2");
+            equal(2, duplicateFrom.code, "duplicate --from exit code");
+            check(duplicateFrom.err.contains("--from given more than once"),
+                    "duplicate --from message: " + duplicateFrom.err);
+
+            String[][] badOptions = {
+                    {"--from", "0"},
+                    {"--from", "abc"},
+                    {"--to", "0"},
+                    {"--to", "abc"},
+                    {"--delay-ms", "-1"},
+                    {"--delay-ms", "5001"},
+                    {"--delay-ms", "abc"},
+                    {"--bogus"},
+                    {"extra"}
+            };
+            for (String[] extra : badOptions) {
+                List<String> argList = new ArrayList<>();
+                argList.add("replay");
+                argList.add("--log");
+                argList.add(logPath);
+                argList.addAll(Arrays.asList(extra));
+                Result rejected = runCli(argList.toArray(new String[0]));
+                String what = "replay " + String.join(" ", extra);
+                equal(2, rejected.code, what + " exit code");
+                equal("", rejected.out, what + " stdout");
+                check(rejected.err.startsWith("Error:"), what + " stderr: " + rejected.err);
+            }
+
+            Result badDelayRange = runCli("replay", "--log", logPath, "--delay-ms", "5001");
+            check(badDelayRange.err.contains("between 0 and 5000"),
+                    "delay range message: " + badDelayRange.err);
+            Result zeroFrom = runCli("replay", "--log", logPath, "--from", "0");
+            check(zeroFrom.err.contains("must be 1 or more"),
+                    "zero --from message: " + zeroFrom.err);
+
+            Result fromOutOfRange = runCli("replay", "--log", logPath, "--from", "5");
+            equal(1, fromOutOfRange.code, "out-of-range --from exit code");
+            equal("", fromOutOfRange.out, "out-of-range --from stdout");
+            check(fromOutOfRange.err.contains("out of range"),
+                    "out-of-range --from message: " + fromOutOfRange.err);
+            check(fromOutOfRange.err.contains("2 matching entries"),
+                    "out-of-range --from names entry count: " + fromOutOfRange.err);
+
+            Result toOutOfRange = runCli("replay", "--log", logPath, "--to", "5");
+            equal(1, toOutOfRange.code, "out-of-range --to exit code");
+            equal("", toOutOfRange.out, "out-of-range --to stdout");
+            check(toOutOfRange.err.contains("out of range"),
+                    "out-of-range --to message: " + toOutOfRange.err);
+
+            Result reversed = runCli("replay", "--log", logPath, "--from", "2", "--to", "1");
+            equal(1, reversed.code, "reversed range exit code");
+            equal("", reversed.out, "reversed range stdout");
+            check(reversed.err.contains("after --to"),
+                    "reversed range message: " + reversed.err);
+
+            Result unknownMode = runCli("other", "x");
+            check(unknownMode.err.contains("replay"),
+                    "unknown mode message names replay: " + unknownMode.err);
+        } catch (IOException e) {
+            throw new AssertionError("replay CLI errors temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static String replayEntry(String command, String bytes) {
+        return "{\"timestamp\":\"2026-12-28T12:00:00.000Z\""
+                + (command == null ? "" : ",\"command\":\"" + command + "\"")
+                + ",\"bytes\":\"" + bytes + "\",\"reply\":\"15\"}";
+    }
+
     private static HttpBridge startBridge(SimulatedLink simulator, PrintStream log) {
         return startBridge((Link) simulator, log, null);
     }
@@ -2035,6 +2530,30 @@ public final class ProtocolTest {
                     + " but got " + thrown, thrown);
         }
         throw new AssertionError(what + ": expected " + type.getSimpleName() + " but nothing was thrown");
+    }
+
+    private static final class RecordingLink implements Link {
+        private final SimulatedLink simulator = new SimulatedLink();
+        private final List<byte[]> frames = new ArrayList<>();
+
+        @Override
+        public byte[] exchange(byte[] frame) throws IOException {
+            frames.add(frame == null ? null : frame.clone());
+            return simulator.exchange(frame);
+        }
+
+        @Override
+        public void close() {
+            simulator.close();
+        }
+
+        void failNext() {
+            simulator.failNext();
+        }
+
+        List<byte[]> frames() {
+            return frames;
+        }
     }
 
     private static final class Result {

@@ -23,6 +23,8 @@ public final class Main {
                     + "  run <script-file> [--keep-going] [--port <device>] [--log <file>]\n"
                     + "                          send each command or raw hex frame in a script, one per line\n"
                     + "  serve [--port <tcp-port>] [--serial <device>] [--log <file>]  start the local HTTP bridge on 127.0.0.1\n"
+                    + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>]\n"
+                    + "                          send the commands recorded in a JSON Lines command log again\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -39,7 +41,10 @@ public final class Main {
                     + "  serve\n"
                     + "  serve --port 8080\n"
                     + "  serve --port 8080 --serial /dev/rfcomm0\n"
-                    + "  serve --port 8080 --log control-log.jsonl\n";
+                    + "  serve --port 8080 --log control-log.jsonl\n"
+                    + "  replay --log control-log.jsonl\n"
+                    + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
+                    + "  replay --log control-log.jsonl --dry-run\n";
 
     private Main() {
     }
@@ -113,10 +118,14 @@ public final class Main {
         if ("run".equals(mode)) {
             return runScriptMode(args, out, err);
         }
+        if ("replay".equals(mode)) {
+            return runReplayMode(args, out, err);
+        }
         if ("serve".equals(mode)) {
             return runServeMode(args, out, err);
         }
-        err.println("Error: unknown mode: " + mode + " (expected encode, decode, reply, send, run, or serve)");
+        err.println("Error: unknown mode: " + mode
+                + " (expected encode, decode, reply, send, run, replay, or serve)");
         printUsage(err);
         return 2;
     }
@@ -328,6 +337,213 @@ public final class Main {
         try {
             RobotSession session = new RobotSession(link, commandLog);
             ScriptRunner.Result result = ScriptRunner.runLines(lines, session, keepGoing, out, err);
+            return result.clean() ? 0 : 1;
+        } finally {
+            link.close();
+        }
+    }
+
+    private static int runReplayMode(String[] args, PrintStream out, PrintStream err) {
+        String logFile = null;
+        String port = null;
+        Integer from = null;
+        Integer to = null;
+        Long delayMs = null;
+        boolean dryRun = false;
+        boolean keepGoing = false;
+        for (int i = 1; i < args.length; i++) {
+            String arg = args[i];
+            if ("--dry-run".equals(arg)) {
+                dryRun = true;
+            } else if ("--keep-going".equals(arg)) {
+                keepGoing = true;
+            } else if ("--log".equals(arg)) {
+                if (logFile != null) {
+                    err.println("Error: --log given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
+                logFile = args[++i];
+                if (logFile.isEmpty() || logFile.startsWith("--")) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if ("--port".equals(arg)) {
+                if (port != null) {
+                    err.println("Error: --port given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+                port = args[++i];
+                if (port.isEmpty() || port.startsWith("--")) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if ("--from".equals(arg)) {
+                if (from != null) {
+                    err.println("Error: --from given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --from needs a positive integer, for example: --from 2");
+                    printUsage(err);
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty() || value.startsWith("--")) {
+                    err.println("Error: --from needs a positive integer, for example: --from 2");
+                    printUsage(err);
+                    return 2;
+                }
+                int parsed;
+                try {
+                    parsed = Integer.parseInt(value);
+                } catch (NumberFormatException e) {
+                    err.println("Error: --from needs a positive integer, got: " + value);
+                    printUsage(err);
+                    return 2;
+                }
+                if (parsed < 1) {
+                    err.println("Error: --from must be 1 or more, got: " + parsed);
+                    printUsage(err);
+                    return 2;
+                }
+                from = parsed;
+            } else if ("--to".equals(arg)) {
+                if (to != null) {
+                    err.println("Error: --to given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --to needs a positive integer, for example: --to 3");
+                    printUsage(err);
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty() || value.startsWith("--")) {
+                    err.println("Error: --to needs a positive integer, for example: --to 3");
+                    printUsage(err);
+                    return 2;
+                }
+                int parsed;
+                try {
+                    parsed = Integer.parseInt(value);
+                } catch (NumberFormatException e) {
+                    err.println("Error: --to needs a positive integer, got: " + value);
+                    printUsage(err);
+                    return 2;
+                }
+                if (parsed < 1) {
+                    err.println("Error: --to must be 1 or more, got: " + parsed);
+                    printUsage(err);
+                    return 2;
+                }
+                to = parsed;
+            } else if ("--delay-ms".equals(arg)) {
+                if (delayMs != null) {
+                    err.println("Error: --delay-ms given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --delay-ms needs an integer from 0 to "
+                            + ReplayRunner.MAX_DELAY_MILLIS + ", for example: --delay-ms 300");
+                    printUsage(err);
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty() || value.startsWith("--")) {
+                    err.println("Error: --delay-ms needs an integer from 0 to "
+                            + ReplayRunner.MAX_DELAY_MILLIS + ", for example: --delay-ms 300");
+                    printUsage(err);
+                    return 2;
+                }
+                long parsed;
+                try {
+                    parsed = Long.parseLong(value);
+                } catch (NumberFormatException e) {
+                    err.println("Error: --delay-ms needs an integer from 0 to "
+                            + ReplayRunner.MAX_DELAY_MILLIS + ", got: " + value);
+                    printUsage(err);
+                    return 2;
+                }
+                if (parsed < 0 || parsed > ReplayRunner.MAX_DELAY_MILLIS) {
+                    err.println("Error: --delay-ms must be between 0 and "
+                            + ReplayRunner.MAX_DELAY_MILLIS + ", got: " + parsed);
+                    printUsage(err);
+                    return 2;
+                }
+                delayMs = parsed;
+            } else if (arg.startsWith("--")) {
+                err.println("Error: unknown replay option: " + arg);
+                printUsage(err);
+                return 2;
+            } else {
+                err.println("Error: replay takes no positional arguments, got: " + arg);
+                printUsage(err);
+                return 2;
+            }
+        }
+        if (logFile == null) {
+            err.println("Error: replay needs --log <file>, for example: replay --log control-log.jsonl");
+            printUsage(err);
+            return 2;
+        }
+        List<String> lines;
+        try {
+            lines = Files.readAllLines(Path.of(logFile), StandardCharsets.UTF_8);
+        } catch (IOException | InvalidPathException e) {
+            String message = e.getMessage();
+            err.println("Error: cannot read log file " + logFile + ": "
+                    + (message == null || message.isEmpty() ? e.getClass().getSimpleName() : message));
+            return 1;
+        }
+        ReplayRunner.ParsedLog parsed = ReplayRunner.parseLines(lines, err);
+        List<ReplayRunner.Entry> selected;
+        try {
+            selected = ReplayRunner.select(parsed, from, to);
+        } catch (ProtocolException e) {
+            err.println("Error: " + e.getMessage());
+            return 1;
+        }
+        long delay = delayMs == null ? 0L : delayMs;
+        if (dryRun || selected.isEmpty()) {
+            ReplayRunner.Result result = ReplayRunner.replay(selected, parsed.skipped(), null,
+                    delay, keepGoing, dryRun, out, err);
+            if (dryRun) {
+                return 0;
+            }
+            return result.clean() ? 0 : 1;
+        }
+        Link link;
+        if (port != null) {
+            try {
+                link = StreamLink.openSerial(port);
+            } catch (IOException e) {
+                err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
+                return 1;
+            }
+        } else {
+            link = new SimulatedLink();
+        }
+        try {
+            RobotSession session = new RobotSession(link);
+            ReplayRunner.Result result = ReplayRunner.replay(selected, parsed.skipped(), session,
+                    delay, keepGoing, false, out, err);
             return result.clean() ? 0 : 1;
         } finally {
             link.close();
