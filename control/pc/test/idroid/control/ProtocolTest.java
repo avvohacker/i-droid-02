@@ -13,11 +13,14 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /** Dependency-free tests for the PC control protocol core and CLI. */
 public final class ProtocolTest {
@@ -114,6 +117,20 @@ public final class ProtocolTest {
                 ProtocolTest::testBridgeRunBadJson);
         test("HTTP bridge run rejects a bad delayMs with 400",
                 ProtocolTest::testBridgeRunBadDelay);
+        test("command log writes ordered JSON Lines with lowercase bytes and UTC timestamps",
+                ProtocolTest::testCommandLogEntries);
+        test("command log records the error message for a failed command",
+                ProtocolTest::testCommandLogErrorOutcome);
+        test("command log write failure warns once and does not abort commands",
+                ProtocolTest::testCommandLogWriteFailure);
+        test("CLI run --log appends across two sessions and no log option writes no file",
+                ProtocolTest::testCliRunLogAppend);
+        test("HTTP bridge /api/log returns 404 when the log is off",
+                ProtocolTest::testBridgeLogOff);
+        test("HTTP bridge /api/log applies limit, default 50 and maximum 500",
+                ProtocolTest::testBridgeLogLimit);
+        test("HTTP bridge serve logs sends and routines and shows them on the page",
+                ProtocolTest::testBridgeLogServeAndPage);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1344,13 +1361,556 @@ public final class ProtocolTest {
         }
     }
 
-    private static HttpBridge startBridge(SimulatedLink simulator, PrintStream log) {
+    private static void testCommandLogEntries() {
+        Path dir = null;
         try {
-            HttpBridge bridge = new HttpBridge(simulator, HttpBridge.MODE_SIMULATOR, 0, log);
+            dir = Files.createTempDirectory("idroid-command-log-");
+            Path logFile = dir.resolve("nested").resolve("logs").resolve("commands.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            equal(0, commandLog.lastEntries(50).size(), "missing log file has no entries");
+            SimulatedLink simulator = new SimulatedLink();
+            try {
+                RobotSession session = new RobotSession(simulator, commandLog);
+                InternalWriteReply first = session.write(
+                        CommandCatalog.requireByName("GO_FORWARD").frame(), "GO_FORWARD");
+                check(first.ok(), "first logged reply must be ok");
+                simulator.failNext();
+                InternalWriteReply second = session.write(
+                        CommandCatalog.requireByName("STAND_UP").frame(), "STAND_UP");
+                check(!second.ok(), "second logged reply must be err");
+                InternalWriteReply raw = session.write(InternalWrite1.decode(bytes("13 40 01")), null);
+                check(raw.ok(), "raw frame reply must be ok");
+                InternalWriteReply letters = session.write(InternalWrite1.decode(bytes("13 DF FF")), null);
+                check(letters.ok(), "hex letter frame reply must be ok");
+            } finally {
+                simulator.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no log warning on writable path");
+            check(Files.isRegularFile(logFile), "log file and parent directories must exist");
+            List<String> lines = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            equal(4, lines.size(), "number of log lines");
+            String first = lines.get(0);
+            String second = lines.get(1);
+            String third = lines.get(2);
+            String fourth = lines.get(3);
+            check(first.startsWith("{\"timestamp\":\""), "first line shape: " + first);
+            equal("GO_FORWARD", jsonField(first, "command"), "first command");
+            equal("134101", jsonField(first, "bytes"), "first bytes");
+            equal("15", jsonField(first, "reply"), "first reply");
+            check(jsonField(first, "error") == null, "first entry must not have an error: " + first);
+            equal("STAND_UP", jsonField(second, "command"), "second command");
+            equal("134904", jsonField(second, "bytes"), "second bytes");
+            equal("14", jsonField(second, "reply"), "second reply (robot err)");
+            check(jsonField(third, "command") == null, "raw hex entry has no command field: " + third);
+            equal("134001", jsonField(third, "bytes"), "third bytes");
+            equal("15", jsonField(third, "reply"), "third reply");
+            check(jsonField(fourth, "command") == null, "second raw hex entry has no command field: " + fourth);
+            equal("13dfff", jsonField(fourth, "bytes"), "bytes use lowercase hex");
+            equal("15", jsonField(fourth, "reply"), "fourth reply");
+            Instant previous = null;
+            for (String line : lines) {
+                String timestamp = jsonField(line, "timestamp");
+                check(timestamp != null, "missing timestamp: " + line);
+                check(timestamp.matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z"),
+                        "timestamp must be UTC ISO-8601 with milliseconds: " + timestamp);
+                Instant parsed = Instant.parse(timestamp);
+                check(parsed.toString().endsWith("Z"), "timestamp must be UTC: " + timestamp);
+                if (previous != null) {
+                    check(!parsed.isBefore(previous), "timestamps must not go backwards");
+                }
+                previous = parsed;
+            }
+            List<String> lastTwo = commandLog.lastEntries(2);
+            equal(2, lastTwo.size(), "lastEntries(2) size");
+            equal(third, lastTwo.get(0), "lastEntries(2) first");
+            equal(fourth, lastTwo.get(1), "lastEntries(2) second");
+            equal(0, commandLog.lastEntries(0).size(), "lastEntries(0) size");
+        } catch (IOException e) {
+            throw new AssertionError("command log temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testCommandLogErrorOutcome() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-command-log-error-");
+            Path logFile = dir.resolve("errors.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            Link ioFailure = new Link() {
+                @Override
+                public byte[] exchange(byte[] frame) throws IOException {
+                    throw new IOException("port closed");
+                }
+
+                @Override
+                public void close() {
+                }
+            };
+            RobotSession ioSession = new RobotSession(ioFailure, commandLog);
+            ProtocolException wrapped = expectThrows(ProtocolException.class,
+                    () -> ioSession.write(CommandCatalog.requireByName("GO_FORWARD").frame(), "GO_FORWARD"),
+                    "failed I/O command");
+            check(wrapped.getMessage().contains("port closed"),
+                    "I/O error message: " + wrapped.getMessage());
+            StreamLink timeoutLink = new StreamLink(
+                    new ByteArrayInputStream(new byte[0]), new ByteArrayOutputStream(), 20L);
+            try {
+                RobotSession timeoutSession = new RobotSession(timeoutLink, commandLog);
+                ProtocolException timeout = expectThrows(ProtocolException.class,
+                        () -> timeoutSession.write(
+                                CommandCatalog.requireByName("STAND_UP").frame(), "STAND_UP"),
+                        "timed out command");
+                check(timeout.getMessage().contains("timeout"),
+                        "timeout error message: " + timeout.getMessage());
+            } finally {
+                timeoutLink.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no log warning on error entries");
+            List<String> lines = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            equal(2, lines.size(), "error log line count");
+            String first = lines.get(0);
+            equal("GO_FORWARD", jsonField(first, "command"), "failed command name");
+            equal("134101", jsonField(first, "bytes"), "failed command bytes");
+            check(jsonField(first, "reply") == null, "failed command must not have a reply: " + first);
+            String firstError = jsonField(first, "error");
+            check(firstError != null && firstError.contains("port closed"),
+                    "failed command error must contain the cause: " + first);
+            check(firstError.contains("13 41 01"), "failed command error names the bytes: " + first);
+            String second = lines.get(1);
+            equal("STAND_UP", jsonField(second, "command"), "timed out command name");
+            equal("134904", jsonField(second, "bytes"), "timed out command bytes");
+            String secondError = jsonField(second, "error");
+            check(secondError != null && secondError.contains("timeout"),
+                    "timed out command error must contain timeout: " + second);
+            check(secondError.contains("20 ms"), "timed out command error names the deadline: " + second);
+        } catch (IOException e) {
+            throw new AssertionError("command log error temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testCommandLogWriteFailure() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-command-log-fail-");
+            Path blocker = dir.resolve("blocker");
+            Files.writeString(blocker, "not a directory", StandardCharsets.UTF_8);
+            Path logFile = blocker.resolve("commands.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            SimulatedLink simulator = new SimulatedLink();
+            try {
+                RobotSession session = new RobotSession(simulator, commandLog);
+                InternalWriteReply first = session.write(
+                        CommandCatalog.requireByName("GO_FORWARD").frame(), "GO_FORWARD");
+                check(first.ok(), "first command must still succeed when log write fails");
+                InternalWriteReply second = session.write(
+                        CommandCatalog.requireByName("STAND_UP").frame(), "STAND_UP");
+                check(second.ok(), "second command must still succeed when log write fails");
+                equal(2L, session.writes(), "session continues after a log write failure");
+            } finally {
+                simulator.close();
+            }
+            String warning = errBytes.toString(StandardCharsets.UTF_8);
+            equal(1, countOccurrences(warning, "cannot write command log"),
+                    "log write warning must appear once: " + warning);
+            check(warning.contains(logFile.toAbsolutePath().normalize().toString()),
+                    "warning must name the log path: " + warning);
+            check(!Files.exists(logFile), "failed log path must not create a file");
+        } catch (IOException e) {
+            throw new AssertionError("command log failure temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testCliRunLogAppend() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-cli-log-");
+            Path script = dir.resolve("script.txt");
+            Files.writeString(script, "# first session\nGO_FORWARD\n13 49 04\n", StandardCharsets.UTF_8);
+            Path logFile = dir.resolve("logs").resolve("commands.jsonl");
+            Result first = runCli("run", script.toString(), "--log", logFile.toString());
+            equal(0, first.code, "CLI run with log exit code");
+            equal("", first.err, "CLI run with log stderr");
+            check(first.out.contains("Line 2: sent 13 41 01 -> Ok 21"),
+                    "CLI run with log output: " + first.out);
+            List<String> afterFirst = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            equal(2, afterFirst.size(), "first session log lines");
+            equal("GO_FORWARD", jsonField(afterFirst.get(0), "command"), "first session command");
+            equal("134101", jsonField(afterFirst.get(0), "bytes"), "first session bytes");
+            equal("15", jsonField(afterFirst.get(0), "reply"), "first session reply");
+            check(jsonField(afterFirst.get(1), "command") == null, "raw hex line has no command");
+            equal("134904", jsonField(afterFirst.get(1), "bytes"), "raw hex line bytes");
+            equal("15", jsonField(afterFirst.get(1), "reply"), "raw hex line reply");
+
+            Path script2 = dir.resolve("script2.txt");
+            Files.writeString(script2, "STAND_UP\n", StandardCharsets.UTF_8);
+            Result second = runCli("run", "--log", logFile.toString(), script2.toString());
+            equal(0, second.code, "second CLI run with log exit code");
+            equal("", second.err, "second CLI run with log stderr");
+            List<String> afterSecond = Files.readAllLines(logFile, StandardCharsets.UTF_8);
+            equal(3, afterSecond.size(), "log file is appended across two sessions");
+            equal(afterFirst.get(0), afterSecond.get(0), "first session first line kept");
+            equal(afterFirst.get(1), afterSecond.get(1), "first session second line kept");
+            equal("STAND_UP", jsonField(afterSecond.get(2), "command"), "second session command");
+            equal("134904", jsonField(afterSecond.get(2), "bytes"), "second session bytes");
+
+            Path noLogDir = Files.createDirectory(dir.resolve("nolog"));
+            Path noLogScript = noLogDir.resolve("script.txt");
+            Files.writeString(noLogScript, "GO_FORWARD\n", StandardCharsets.UTF_8);
+            Result plain = runCli("run", noLogScript.toString());
+            equal(0, plain.code, "CLI run without log exit code");
+            equal("", plain.err, "CLI run without log stderr");
+            try (Stream<Path> listed = Files.list(noLogDir)) {
+                equal(1L, listed.count(), "run without --log must write no file");
+            }
+
+            Result missingValue = runCli("run", script.toString(), "--log");
+            equal(2, missingValue.code, "run --log missing value exit code");
+            check(missingValue.err.contains("--log needs a file path"),
+                    "run --log missing value message: " + missingValue.err);
+            Result duplicate = runCli("run", script.toString(), "--log", logFile.toString(),
+                    "--log", logFile.toString());
+            equal(2, duplicate.code, "run duplicate --log exit code");
+            check(duplicate.err.contains("--log given more than once"),
+                    "run duplicate --log message: " + duplicate.err);
+
+            Path blocker = dir.resolve("blocker-file");
+            Files.writeString(blocker, "not a directory", StandardCharsets.UTF_8);
+            Result unwritable = runCli("run", noLogScript.toString(), "--log",
+                    blocker.resolve("log.jsonl").toString());
+            equal(0, unwritable.code, "CLI run continues when log write fails");
+            check(unwritable.out.contains("Line 1: sent 13 41 01 -> Ok 21"),
+                    "CLI run still sends command after log write failure: " + unwritable.out);
+            check(countOccurrences(unwritable.err, "cannot write command log") == 1,
+                    "CLI run warns once on stderr: " + unwritable.err);
+        } catch (IOException e) {
+            throw new AssertionError("CLI log temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testBridgeLogOff() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult result = httpRequest(port, "GET", "/api/log", null);
+            equal(404, result.status, "log off status");
+            equal("application/json", result.contentType, "log off content type");
+            equal("{\"error\":\"command log is off\"}", result.body, "log off body");
+            HttpResult limited = httpRequest(port, "GET", "/api/log?limit=10", null);
+            equal(404, limited.status, "log off status with limit");
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            check(page.body.contains("Command log is off."), "page says the command log is off");
+            check(page.body.contains("<ul id='command-log' class='log' hidden"),
+                    "page hides the empty command log list when log is off");
+            check(!page.body.contains("__COMMAND_LOG_"), "page has no unreplaced command log placeholders");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeLogLimit() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-bridge-log-limit-");
+            Path logFile = dir.resolve("seed.jsonl");
+            StringBuilder seeded = new StringBuilder();
+            for (int i = 0; i < 510; i++) {
+                seeded.append(seedEntry(i)).append('\n');
+            }
+            Files.writeString(logFile, seeded.toString(), StandardCharsets.UTF_8);
+            SimulatedLink simulator = new SimulatedLink();
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            HttpBridge bridge = startBridge(simulator, log, commandLog);
+            try {
+                int port = bridge.port();
+                HttpResult defaultValue = httpRequest(port, "GET", "/api/log", null);
+                equal(200, defaultValue.status, "default limit status");
+                equal("application/json", defaultValue.contentType, "default limit content type");
+                equal(50, countOccurrences(defaultValue.body, "\"timestamp\""), "default limit is 50");
+                check(defaultValue.body.startsWith("[" + seedEntry(460) + ","),
+                        "default limit starts at entry 460: " + defaultValue.body);
+                check(defaultValue.body.endsWith("," + seedEntry(509) + "]"),
+                        "default limit ends at entry 509");
+                check(!defaultValue.body.contains("\"seq\":\"459\""),
+                        "default limit excludes older entries");
+
+                HttpResult lastTwo = httpRequest(port, "GET", "/api/log?limit=2", null);
+                equal(200, lastTwo.status, "limit 2 status");
+                equal("[" + seedEntry(508) + "," + seedEntry(509) + "]", lastTwo.body, "limit 2 body");
+
+                HttpResult capped = httpRequest(port, "GET", "/api/log?limit=900", null);
+                equal(200, capped.status, "large limit status");
+                equal(500, countOccurrences(capped.body, "\"timestamp\""), "limit is capped at 500");
+                check(capped.body.startsWith("[" + seedEntry(10) + ","),
+                        "capped result starts at entry 10");
+                check(capped.body.endsWith("," + seedEntry(509) + "]"),
+                        "capped result ends at entry 509");
+                check(!capped.body.contains("\"seq\":\"9\""), "capped result drops entry 9");
+
+                HttpResult zero = httpRequest(port, "GET", "/api/log?limit=0", null);
+                equal(200, zero.status, "limit 0 status");
+                equal("[]", zero.body, "limit 0 returns an empty array");
+
+                HttpResult bad = httpRequest(port, "GET", "/api/log?limit=abc", null);
+                equal(400, bad.status, "bad limit status");
+                check(bad.body.startsWith("{\"error\":\""), "bad limit error body: " + bad.body);
+                HttpResult negative = httpRequest(port, "GET", "/api/log?limit=-1", null);
+                equal(400, negative.status, "negative limit status");
+                HttpResult empty = httpRequest(port, "GET", "/api/log?limit=", null);
+                equal(400, empty.status, "empty limit status");
+                HttpResult duplicate = httpRequest(port, "GET", "/api/log?limit=1&limit=2", null);
+                equal(400, duplicate.status, "duplicate limit status");
+                HttpResult wrongMethod = httpRequest(port, "POST", "/api/log?limit=2", "{}");
+                equal(400, wrongMethod.status, "wrong log method status");
+                check(wrongMethod.body.contains("wrong method for /api/log"),
+                        "wrong log method message: " + wrongMethod.body);
+
+                String manual = "{\"timestamp\":\"2026-12-28T00:00:00.000Z\",\"command\":\"MANUAL\","
+                        + "\"bytes\":\"13aaff\",\"reply\":\"15\"}";
+                Files.writeString(logFile, manual + "\n", StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+                HttpResult appended = httpRequest(port, "GET", "/api/log?limit=1", null);
+                equal(200, appended.status, "manual append status");
+                equal("[" + manual + "]", appended.body, "log endpoint reads back from the file");
+            } finally {
+                bridge.stop();
+                simulator.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no warning when log is readable");
+        } catch (IOException e) {
+            throw new AssertionError("bridge log limit temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static String seedEntry(int index) {
+        return "{\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"bytes\":\"134101\","
+                + "\"reply\":\"15\",\"seq\":\"" + index + "\"}";
+    }
+
+    private static void testBridgeLogServeAndPage() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-bridge-serve-log-");
+            Path logFile = dir.resolve("serve-log.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            SimulatedLink simulator = new SimulatedLink();
+            PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            HttpBridge bridge = startBridge(simulator, log, commandLog);
+            try {
+                int port = bridge.port();
+                HttpResult emptyLog = httpRequest(port, "GET", "/api/log", null);
+                equal(200, emptyLog.status, "fresh log status");
+                equal("[]", emptyLog.body, "fresh log body");
+
+                HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+                equal(200, send.status, "send status with log");
+                HttpResult hex = httpRequest(port, "POST", "/api/send", "{\"hex\":\"13 49 04\"}");
+                equal(200, hex.status, "hex send status with log");
+                HttpResult run = httpRequest(port, "POST", "/api/run",
+                        "{\"name\":\"demo.txt\",\"delayMs\":0}");
+                equal(200, run.status, "routine run status with log");
+
+                HttpResult logResult = httpRequest(port, "GET", "/api/log", null);
+                equal(200, logResult.status, "log after sends status");
+                equal(6, countOccurrences(logResult.body, "\"timestamp\""), "six logged frames");
+                equal(6, Files.readAllLines(logFile, StandardCharsets.UTF_8).size(),
+                        "six lines in log file");
+                check(logResult.body.contains(
+                        "\"command\":\"GO_FORWARD\",\"bytes\":\"134101\",\"reply\":\"15\""),
+                        "command send logged: " + logResult.body);
+                check(logResult.body.contains("\"bytes\":\"134904\",\"reply\":\"15\""),
+                        "hex send logged: " + logResult.body);
+                check(logResult.body.contains(
+                        "\"command\":\"SIT_DOWN\",\"bytes\":\"134908\",\"reply\":\"15\""),
+                        "routine last frame logged: " + logResult.body);
+
+                HttpResult lastTwo = httpRequest(port, "GET", "/api/log?limit=2", null);
+                equal(2, countOccurrences(lastTwo.body, "\"timestamp\""), "limit 2 on live log");
+                check(lastTwo.body.contains("\"command\":\"HEAD_PAN_RIGHT\""),
+                        "limit 2 first is HEAD_PAN_RIGHT: " + lastTwo.body);
+                check(lastTwo.body.contains("\"command\":\"SIT_DOWN\""),
+                        "limit 2 second is SIT_DOWN: " + lastTwo.body);
+                check(!lastTwo.body.contains("GO_FORWARD"), "limit 2 excludes the first send");
+
+                HttpResult page = httpRequest(port, "GET", "/", null);
+                equal(200, page.status, "page with log status");
+                check(page.body.contains("<ul id='command-log'"),
+                        "page carries the command log list");
+                check(page.body.contains("getElementById('command-log')"),
+                        "page script uses the command log id");
+                check(page.body.contains("getElementById('command-log-note')"),
+                        "page script uses the command log note id");
+                check(page.body.contains("/api/log?limit=50"), "page script refreshes /api/log");
+                check(page.body.contains("SIT_DOWN | 134908 | reply 15"),
+                        "page renders the last log entry");
+                check(!page.body.contains("__COMMAND_LOG_"),
+                        "page has no unreplaced command log placeholders");
+            } finally {
+                bridge.stop();
+                simulator.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no command log warnings during serve");
+
+            Path failLog = dir.resolve("bridge-error.jsonl");
+            CommandLog failCommandLog = new CommandLog(failLog, err);
+            Link failingLink = new Link() {
+                @Override
+                public byte[] exchange(byte[] frame) throws IOException {
+                    throw new IOException("port closed");
+                }
+
+                @Override
+                public void close() {
+                }
+            };
+            PrintStream failBridgeLog = new PrintStream(
+                    new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            HttpBridge failBridge = startBridge(failingLink, failBridgeLog, failCommandLog);
+            try {
+                int port = failBridge.port();
+                HttpResult failed = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}");
+                equal(500, failed.status, "failed send status with log");
+                check(failed.body.contains("port closed"), "failed send body: " + failed.body);
+                HttpResult entries = httpRequest(port, "GET", "/api/log", null);
+                equal(200, entries.status, "log after failed send status");
+                equal(1, countOccurrences(entries.body, "\"timestamp\""),
+                        "failed send logged one entry");
+            } finally {
+                failBridge.stop();
+            }
+            List<String> errorLines = Files.readAllLines(failLog, StandardCharsets.UTF_8);
+            equal(1, errorLines.size(), "failed send wrote one log line");
+            String errorLine = errorLines.get(0);
+            equal("GO_FORWARD", jsonField(errorLine, "command"), "failed send command field");
+            equal("134101", jsonField(errorLine, "bytes"), "failed send bytes field");
+            check(jsonField(errorLine, "reply") == null,
+                    "failed send must not have a reply field: " + errorLine);
+            String errorMessage = jsonField(errorLine, "error");
+            check(errorMessage != null && errorMessage.contains("port closed"),
+                    "failed send error message: " + errorLine);
+        } catch (IOException e) {
+            throw new AssertionError("bridge serve log temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static HttpBridge startBridge(SimulatedLink simulator, PrintStream log) {
+        return startBridge((Link) simulator, log, null);
+    }
+
+    private static HttpBridge startBridge(Link link, PrintStream log, CommandLog commandLog) {
+        try {
+            HttpBridge bridge = new HttpBridge(link, HttpBridge.MODE_SIMULATOR, 0, log, commandLog);
             bridge.start();
             return bridge;
         } catch (IOException e) {
             throw new AssertionError("cannot start HTTP bridge: " + e, e);
+        }
+    }
+
+    private static String jsonField(String line, String field) {
+        String key = "\"" + field + "\":";
+        int start = line.indexOf(key);
+        if (start < 0) {
+            return null;
+        }
+        int pos = start + key.length();
+        if (pos >= line.length() || line.charAt(pos) != '"') {
+            return null;
+        }
+        pos++;
+        StringBuilder sb = new StringBuilder();
+        while (pos < line.length()) {
+            char c = line.charAt(pos++);
+            if (c == '"') {
+                return sb.toString();
+            }
+            if (c == '\\' && pos < line.length()) {
+                char escape = line.charAt(pos++);
+                switch (escape) {
+                    case 'n':
+                        sb.append('\n');
+                        break;
+                    case 'r':
+                        sb.append('\r');
+                        break;
+                    case 't':
+                        sb.append('\t');
+                        break;
+                    case 'b':
+                        sb.append('\b');
+                        break;
+                    case 'f':
+                        sb.append('\f');
+                        break;
+                    case 'u':
+                        if (pos + 4 <= line.length()) {
+                            sb.append((char) Integer.parseInt(line.substring(pos, pos + 4), 16));
+                            pos += 4;
+                        }
+                        break;
+                    default:
+                        sb.append(escape);
+                        break;
+                }
+            } else {
+                sb.append(c);
+            }
+        }
+        return null;
+    }
+
+    private static int countOccurrences(String text, String needle) {
+        int count = 0;
+        int from = 0;
+        while (true) {
+            int at = text.indexOf(needle, from);
+            if (at < 0) {
+                return count;
+            }
+            count++;
+            from = at + needle.length();
+        }
+    }
+
+    private static void deleteTree(Path root) {
+        if (root == null) {
+            return;
+        }
+        try (Stream<Path> paths = Files.walk(root)) {
+            paths.sorted(java.util.Comparator.reverseOrder()).forEach(path -> {
+                try {
+                    Files.deleteIfExists(path);
+                } catch (IOException ignored) {
+                    // Best-effort cleanup of temporary test files.
+                }
+            });
+        } catch (IOException ignored) {
+            // Best-effort cleanup of temporary test files.
         }
     }
 

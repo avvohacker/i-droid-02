@@ -32,11 +32,12 @@ import java.util.concurrent.CountDownLatch;
  * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
  * JavaScript and no external resources. API responses use
  * {@code Content-Type: application/json}: {@code GET /api/health},
- * {@code GET /api/commands}, {@code GET /api/scripts}, {@code POST /api/send}
- * and {@code POST /api/run}. Requests from a non-loopback address get HTTP
- * 403. Bad JSON, an unknown command, a frame that is not three bytes, a bad
- * routine name, a bad delay and a wrong method get HTTP 400 with an error
- * object and send no frame.</p>
+ * {@code GET /api/commands}, {@code GET /api/scripts}, {@code GET /api/log},
+ * {@code POST /api/send} and {@code POST /api/run}. Requests from a
+ * non-loopback address get HTTP 403. Bad JSON, an unknown command, a frame
+ * that is not three bytes, a bad routine name, a bad delay, a bad log limit
+ * and a wrong method get HTTP 400 with an error object and send no frame.
+ * {@code GET /api/log} answers HTTP 404 when no command log is configured.</p>
  *
  * <p>There is no authentication. The bridge is a local convenience, not a
  * security boundary.</p>
@@ -82,6 +83,7 @@ public final class HttpBridge {
             .log:empty::before { content: 'No results yet.'; display: block; padding: 0.65rem; color: #555; font-family: sans-serif; }
             .log li { padding: 0.5rem 0.65rem; border-bottom: 1px solid #ccc; font-size: 0.9rem; overflow-wrap: anywhere; }
             .log li:last-child { border-bottom: 0; }
+            #command-log:empty::before { content: none; }
             </style>
             </head>
             <body>
@@ -117,6 +119,11 @@ public final class HttpBridge {
             </div>
             <ul id='log' class='log' aria-live='polite' aria-label='Result log'></ul>
             </section>
+            <section>
+            <h2>Command log</h2>
+            <p id='command-log-note' class='note'>__COMMAND_LOG_NOTE__</p>
+            <ul id='command-log' class='log'__COMMAND_LOG_HIDDEN__ aria-live='polite' aria-label='Command log'>__COMMAND_LOG_ENTRIES__</ul>
+            </section>
             </main>
             <script>
             (function () {
@@ -131,6 +138,8 @@ public final class HttpBridge {
               var clearButton = document.getElementById('log-clear');
               var routinesEl = document.getElementById('routines');
               var routinesError = document.getElementById('routines-error');
+              var commandLogEl = document.getElementById('command-log');
+              var commandLogNote = document.getElementById('command-log-note');
               var commandButtons = [];
               var routineButtons = [];
               var busy = false;
@@ -163,6 +172,51 @@ public final class HttpBridge {
                   statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main;
                 } catch (err) {
                   statusEl.textContent = 'Health error: ' + err.message;
+                }
+              }
+
+              function commandLogLine(entry) {
+                entry = entry || {};
+                var line = String(entry.timestamp || '') + ' | '
+                  + (entry.command ? entry.command : 'raw hex') + ' | '
+                  + String(entry.bytes || '') + ' | ';
+                if (entry.reply) {
+                  return line + 'reply ' + entry.reply;
+                }
+                if (entry.error) {
+                  return line + 'error: ' + entry.error;
+                }
+                return line + 'no outcome';
+              }
+
+              async function refreshCommandLog() {
+                try {
+                  var response = await fetch('/api/log?limit=50', { cache: 'no-store' });
+                  if (response.status === 404) {
+                    commandLogEl.textContent = '';
+                    commandLogEl.hidden = true;
+                    commandLogNote.textContent = 'Command log is off.';
+                    return;
+                  }
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  var entries = await response.json();
+                  if (!Array.isArray(entries)) {
+                    throw new Error('log is not a list');
+                  }
+                  commandLogEl.textContent = '';
+                  commandLogEl.hidden = false;
+                  for (var i = 0; i < entries.length; i++) {
+                    var item = document.createElement('li');
+                    item.textContent = commandLogLine(entries[i]);
+                    commandLogEl.appendChild(item);
+                  }
+                  commandLogNote.textContent = entries.length === 0
+                    ? 'No commands logged yet.'
+                    : 'Last ' + entries.length + ' entries from the command log.';
+                } catch (err) {
+                  commandLogNote.textContent = 'Command log error: ' + err.message;
                 }
               }
 
@@ -206,6 +260,7 @@ public final class HttpBridge {
                   addLog(commandLabel, '-', 'error: ' + err.message);
                 } finally {
                   await refreshHealth();
+                  await refreshCommandLog();
                   setBusy(false);
                 }
               }
@@ -295,6 +350,7 @@ public final class HttpBridge {
                   addRoutineLog(routineName, 'error: ' + err.message);
                 } finally {
                   await refreshHealth();
+                  await refreshCommandLog();
                   setBusy(false);
                 }
               }
@@ -358,6 +414,7 @@ public final class HttpBridge {
               refreshHealth();
               loadCommands();
               loadRoutines();
+              refreshCommandLog();
             })();
             </script>
             </body>
@@ -369,6 +426,7 @@ public final class HttpBridge {
     private final RobotSession session;
     private final String mode;
     private final PrintStream log;
+    private final CommandLog commandLog;
     private final Path scriptsDir;
     private final CountDownLatch stopped = new CountDownLatch(1);
     private long framesSent;
@@ -380,7 +438,12 @@ public final class HttpBridge {
      * free port. On failure, the supplied link is closed.
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log) throws IOException {
-        this(link, mode, port, log, defaultScriptsDir());
+        this(link, mode, port, log, defaultScriptsDir(), null);
+    }
+
+    /** Creates a bridge on 127.0.0.1 with an optional command log. */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog);
     }
 
     /**
@@ -389,6 +452,17 @@ public final class HttpBridge {
      * On failure, the supplied link is closed.
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir) throws IOException {
+        this(link, mode, port, log, scriptsDir, null);
+    }
+
+    /**
+     * Creates a bridge on 127.0.0.1 with an explicit routines directory and an
+     * optional command log. A null command log turns logging off. Relative
+     * paths are resolved against the current working directory. On failure,
+     * the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -413,9 +487,10 @@ public final class HttpBridge {
         }
         this.server = created;
         this.link = link;
-        this.session = new RobotSession(link);
+        this.session = new RobotSession(link, commandLog);
         this.mode = mode;
         this.log = log;
+        this.commandLog = commandLog;
         this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
         this.server.createContext("/", this::handle);
         this.server.setExecutor(null);
@@ -532,7 +607,7 @@ public final class HttpBridge {
             if (!"GET".equals(method)) {
                 return new Response(400, errorJson("wrong method for /: " + method + "; expected GET"));
             }
-            return new Response(200, HTML_CONTENT_TYPE, PAGE_HTML);
+            return new Response(200, HTML_CONTENT_TYPE, pageHtml());
         }
         if ("/api/health".equals(path)) {
             if (!"GET".equals(method)) {
@@ -551,6 +626,12 @@ public final class HttpBridge {
                 return new Response(400, errorJson("wrong method for /api/scripts: " + method + "; expected GET"));
             }
             return new Response(200, scriptsJson());
+        }
+        if ("/api/log".equals(path)) {
+            if (!"GET".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/log: " + method + "; expected GET"));
+            }
+            return handleLog(exchange);
         }
         if ("/api/send".equals(path)) {
             if (!"POST".equals(method)) {
@@ -601,7 +682,7 @@ public final class HttpBridge {
         String sentHex = Hex.format(frame.encode());
         framesSent++;
         try {
-            InternalWriteReply reply = session.write(frame);
+            InternalWriteReply reply = session.write(frame, command);
             String replyCode = String.valueOf(reply.ok()
                     ? InternalWriteReply.CHUNK_TYPE_OK : InternalWriteReply.CHUNK_TYPE_ERR);
             String status = reply.ok() ? "ok" : "err";
@@ -720,6 +801,133 @@ public final class HttpBridge {
             throw new ProtocolException("unknown routine: " + name);
         }
         return candidate;
+    }
+
+    private Response handleLog(HttpExchange exchange) {
+        if (commandLog == null) {
+            return new Response(404, errorJson("command log is off"));
+        }
+        int limit = CommandLog.DEFAULT_LIMIT;
+        boolean limitSeen = false;
+        String query = exchange.getRequestURI().getRawQuery();
+        if (query != null && !query.isEmpty()) {
+            for (String part : query.split("&")) {
+                if (part.isEmpty()) {
+                    continue;
+                }
+                int equals = part.indexOf('=');
+                String key = equals >= 0 ? part.substring(0, equals) : part;
+                String value = equals >= 0 ? part.substring(equals + 1) : "";
+                if (!"limit".equals(key)) {
+                    continue;
+                }
+                if (limitSeen) {
+                    return new Response(400, errorJson("limit given more than once"));
+                }
+                limitSeen = true;
+                if (value.isEmpty()) {
+                    return new Response(400, errorJson("limit must be a non-negative integer"));
+                }
+                try {
+                    limit = Integer.parseInt(value);
+                } catch (NumberFormatException e) {
+                    return new Response(400, errorJson("limit must be a non-negative integer"));
+                }
+                if (limit < 0) {
+                    return new Response(400, errorJson("limit must be a non-negative integer"));
+                }
+                if (limit > CommandLog.MAX_LIMIT) {
+                    limit = CommandLog.MAX_LIMIT;
+                }
+            }
+        }
+        try {
+            List<String> entries = commandLog.lastEntries(limit);
+            return new Response(200, "[" + String.join(",", entries) + "]");
+        } catch (IOException | RuntimeException e) {
+            String message = e.getMessage();
+            return new Response(500, errorJson("cannot read command log: "
+                    + (message == null || message.isEmpty() ? e.getClass().getSimpleName() : message)));
+        }
+    }
+
+    private String pageHtml() {
+        List<String> entries = new ArrayList<>();
+        String note;
+        if (commandLog == null) {
+            note = "Command log is off.";
+        } else {
+            try {
+                entries = commandLog.lastEntries(CommandLog.DEFAULT_LIMIT);
+                note = entries.isEmpty()
+                        ? "No commands logged yet."
+                        : "Last " + entries.size() + " entries from the command log.";
+            } catch (IOException | RuntimeException e) {
+                String message = e.getMessage();
+                note = "Cannot read command log: "
+                        + (message == null || message.isEmpty() ? e.getClass().getSimpleName() : message);
+            }
+        }
+        StringBuilder items = new StringBuilder();
+        for (String line : entries) {
+            items.append("<li>").append(escapeHtml(formatLogLine(line))).append("</li>");
+        }
+        return PAGE_HTML
+                .replace("__COMMAND_LOG_HIDDEN__", commandLog == null ? " hidden" : "")
+                .replace("__COMMAND_LOG_NOTE__", escapeHtml(note))
+                .replace("__COMMAND_LOG_ENTRIES__", items.toString());
+    }
+
+    private static String formatLogLine(String jsonLine) {
+        try {
+            Map<String, String> fields = parseJsonObject(jsonLine);
+            StringBuilder sb = new StringBuilder();
+            sb.append(fields.getOrDefault("timestamp", "")).append(" | ");
+            String command = fields.get("command");
+            sb.append(command == null || command.isEmpty() ? "raw hex" : command).append(" | ");
+            sb.append(fields.getOrDefault("bytes", ""));
+            String reply = fields.get("reply");
+            String error = fields.get("error");
+            if (reply != null) {
+                sb.append(" | reply ").append(reply);
+            } else if (error != null) {
+                sb.append(" | error: ").append(error);
+            }
+            return sb.toString();
+        } catch (ProtocolException e) {
+            return jsonLine;
+        }
+    }
+
+    private static String escapeHtml(String value) {
+        if (value == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '&':
+                    sb.append("&amp;");
+                    break;
+                case '<':
+                    sb.append("&lt;");
+                    break;
+                case '>':
+                    sb.append("&gt;");
+                    break;
+                case '"':
+                    sb.append("&quot;");
+                    break;
+                case '\'':
+                    sb.append("&#39;");
+                    break;
+                default:
+                    sb.append(c);
+                    break;
+            }
+        }
+        return sb.toString();
     }
 
     private String scriptsJson() {

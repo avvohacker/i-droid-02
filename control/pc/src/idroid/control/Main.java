@@ -20,8 +20,9 @@ public final class Main {
                     + "  decode <hex bytes>      explain an InternalWrite1 frame field by field\n"
                     + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
                     + "  send <command>          send one write through the simulator or --port, and read the reply\n"
-                    + "  run <script-file>       send each command or raw hex frame in a script, one per line\n"
-                    + "  serve [--port <tcp-port>] [--serial <device>]  start the local HTTP bridge on 127.0.0.1\n"
+                    + "  run <script-file> [--keep-going] [--port <device>] [--log <file>]\n"
+                    + "                          send each command or raw hex frame in a script, one per line\n"
+                    + "  serve [--port <tcp-port>] [--serial <device>] [--log <file>]  start the local HTTP bridge on 127.0.0.1\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -34,9 +35,11 @@ public final class Main {
                     + "  run script.txt\n"
                     + "  run script.txt --keep-going\n"
                     + "  run script.txt --port /dev/rfcomm0\n"
+                    + "  run script.txt --log control-log.jsonl\n"
                     + "  serve\n"
                     + "  serve --port 8080\n"
-                    + "  serve --port 8080 --serial /dev/rfcomm0\n";
+                    + "  serve --port 8080 --serial /dev/rfcomm0\n"
+                    + "  serve --port 8080 --log control-log.jsonl\n";
 
     private Main() {
     }
@@ -237,11 +240,29 @@ public final class Main {
     private static int runScriptMode(String[] args, PrintStream out, PrintStream err) {
         String file = null;
         String port = null;
+        String logFile = null;
         boolean keepGoing = false;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--keep-going".equals(arg)) {
                 keepGoing = true;
+            } else if ("--log".equals(arg)) {
+                if (logFile != null) {
+                    err.println("Error: --log given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
+                logFile = args[++i];
+                if (logFile.isEmpty() || logFile.startsWith("--")) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
             } else if ("--port".equals(arg)) {
                 if (port != null) {
                     err.println("Error: --port given more than once.");
@@ -283,6 +304,16 @@ public final class Main {
             err.println("Error: cannot read script file " + file + ": " + e.getMessage());
             return 1;
         }
+        CommandLog commandLog = null;
+        if (logFile != null) {
+            try {
+                commandLog = new CommandLog(Path.of(logFile), err);
+            } catch (InvalidPathException e) {
+                err.println("Error: invalid --log file path: " + logFile);
+                printUsage(err);
+                return 2;
+            }
+        }
         Link link;
         if (port != null) {
             try {
@@ -295,7 +326,7 @@ public final class Main {
             link = new SimulatedLink();
         }
         try {
-            RobotSession session = new RobotSession(link);
+            RobotSession session = new RobotSession(link, commandLog);
             ScriptRunner.Result result = ScriptRunner.runLines(lines, session, keepGoing, out, err);
             return result.clean() ? 0 : 1;
         } finally {
@@ -306,6 +337,7 @@ public final class Main {
     private static int runServeMode(String[] args, PrintStream out, PrintStream err) {
         int tcpPort = HttpBridge.DEFAULT_PORT;
         String serial = null;
+        String logFile = null;
         boolean portSeen = false;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
@@ -351,12 +383,39 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--log".equals(arg)) {
+                if (logFile != null) {
+                    err.println("Error: --log given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
+                logFile = args[++i];
+                if (logFile.isEmpty() || logFile.startsWith("--")) {
+                    err.println("Error: --log needs a file path, for example: --log control-log.jsonl");
+                    printUsage(err);
+                    return 2;
+                }
             } else if (arg.startsWith("--")) {
                 err.println("Error: unknown serve option: " + arg);
                 printUsage(err);
                 return 2;
             } else {
                 err.println("Error: serve takes no positional arguments, got: " + arg);
+                printUsage(err);
+                return 2;
+            }
+        }
+        CommandLog commandLog = null;
+        if (logFile != null) {
+            try {
+                commandLog = new CommandLog(Path.of(logFile), err);
+            } catch (InvalidPathException e) {
+                err.println("Error: invalid --log file path: " + logFile);
                 printUsage(err);
                 return 2;
             }
@@ -375,7 +434,7 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog);
         } catch (IOException e) {
             err.println("Error: cannot start HTTP server on " + HttpBridge.LOOPBACK_ADDRESS
                     + ":" + tcpPort + ": " + e.getMessage());

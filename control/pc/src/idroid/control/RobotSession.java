@@ -9,15 +9,23 @@ import java.util.Locale;
  */
 public final class RobotSession {
     private final Link link;
+    private final CommandLog commandLog;
     private long writes;
     private long okReplies;
     private long errReplies;
 
+    /** Creates a session without a command log. */
     public RobotSession(Link link) {
+        this(link, null);
+    }
+
+    /** Creates a session with an optional command log; null turns logging off. */
+    public RobotSession(Link link, CommandLog commandLog) {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
         this.link = link;
+        this.commandLog = commandLog;
     }
 
     /**
@@ -25,6 +33,16 @@ public final class RobotSession {
      * two writes can never overlap on the link.
      */
     public synchronized InternalWriteReply write(InternalWrite1 cmd) {
+        return write(cmd, null);
+    }
+
+    /**
+     * Sends one command and returns its reply. The command name is optional;
+     * pass null for a raw hex frame. When a command log is configured, the
+     * sent bytes and the outcome are recorded and no log failure aborts the
+     * command.
+     */
+    public synchronized InternalWriteReply write(InternalWrite1 cmd, String commandName) {
         if (cmd == null) {
             throw new ProtocolException("command must not be null");
         }
@@ -33,17 +51,42 @@ public final class RobotSession {
         try {
             raw = link.exchange(frame);
         } catch (IOException e) {
-            throw new ProtocolException("I/O error while sending command bytes "
-                    + Hex.format(frame) + ": " + e.getMessage());
+            String message = "I/O error while sending command bytes "
+                    + Hex.format(frame) + ": " + e.getMessage();
+            if (commandLog != null) {
+                commandLog.recordError(commandName, frame, message);
+            }
+            throw new ProtocolException(message);
+        } catch (RuntimeException e) {
+            if (commandLog != null) {
+                commandLog.recordError(commandName, frame, describe(e));
+            }
+            throw e;
         }
-        InternalWriteReply reply = InternalWriteReply.decode(raw);
+        InternalWriteReply reply;
+        try {
+            reply = InternalWriteReply.decode(raw);
+        } catch (RuntimeException e) {
+            if (commandLog != null) {
+                commandLog.recordError(commandName, frame, describe(e));
+            }
+            throw e;
+        }
         writes++;
         if (reply.ok()) {
             okReplies++;
         } else {
             errReplies++;
         }
+        if (commandLog != null) {
+            commandLog.recordReply(commandName, frame, reply);
+        }
         return reply;
+    }
+
+    private static String describe(Throwable error) {
+        String message = error.getMessage();
+        return message == null || message.isEmpty() ? error.getClass().getSimpleName() : message;
     }
 
     public synchronized long writes() {

@@ -125,8 +125,11 @@ public final class ScriptRunner {
                 continue;
             }
             InternalWrite1 frame;
+            String commandName;
             try {
-                frame = parseLine(line);
+                Optional<Command> command = CommandCatalog.findByName(line);
+                commandName = command.isPresent() ? command.get().name() : null;
+                frame = command.isPresent() ? command.get().frame() : parseLine(line);
             } catch (ProtocolException e) {
                 err.println("Error: line " + lineNumber + ": " + e.getMessage());
                 stopped = true;
@@ -146,7 +149,7 @@ public final class ScriptRunner {
             sent++;
             sentAny = true;
             try {
-                InternalWriteReply reply = session.write(frame);
+                InternalWriteReply reply = session.write(frame, commandName);
                 if (reply.ok()) {
                     ok++;
                     out.println("Line " + lineNumber + ": sent " + sentHex + " -> Ok "
