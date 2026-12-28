@@ -106,6 +106,9 @@ jobs:
       - name: Check control/pc Java tests
         run: cd control/pc && mkdir -p build/classes build/test-classes && javac --release 17 -d build/classes src/idroid/control/*.java && javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*.java && java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 
+      - name: Check control/pc build script
+        run: bash tools/build_control.sh
+
       - name: Check protocol docs
         run: python3 tools/check_protocol_docs.py
 

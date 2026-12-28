@@ -86,17 +86,36 @@ This is our own tool, not the original De Agostini software. No part of it has r
 
 ### 1. Build with JDK 17
 
-Install JDK 17 or newer, with `java` and `javac` on `PATH`. No external libraries are needed. From the repository root:
+JDK 17 or newer is the only requirement. It supplies `java`, `javac` and `jar`, and no external libraries are needed. From the repository root, build and smoke-test the tool with one command:
 
 ```sh
-cd control/pc
-mkdir -p build/classes
-javac --release 17 -d build/classes src/idroid/control/*.java
+bash tools/build_control.sh
 ```
+
+The script does this work:
+
+- It prints the output of `java -version` and `javac -version`. It stops with a clear error when `javac` is missing or older than 17, when `java` is missing or older than 17, or when `jar` is missing.
+- It compiles `control/pc/src/idroid/control/*.java` into `control/pc/build/classes` with `javac --release 17`. This is the source layout in `control/pc`.
+- It packages `control/pc/build/idroid-control.jar` with the manifest entry `Main-Class: idroid.control.Main`.
+- It runs `java -jar control/pc/build/idroid-control.jar encode GO_FORWARD` and checks that the output shows `Bytes: 13 41 01`.
+- It runs `java -jar control/pc/build/idroid-control.jar decode 13 41 01` and checks that the output shows `Frame: 13 41 01`. If a smoke run prints different output, the script exits with a non-zero code and shows the wrong output.
+
+The script runs these commands from the repository root:
+
+```sh
+javac --release 17 -d control/pc/build/classes control/pc/src/idroid/control/*.java
+jar --create --file control/pc/build/idroid-control.jar --main-class idroid.control.Main -C control/pc/build/classes .
+java -jar control/pc/build/idroid-control.jar encode GO_FORWARD
+java -jar control/pc/build/idroid-control.jar decode 13 41 01
+```
+
+The jar contains the compiled `idroid.control` classes from the `src/idroid/control` layout (including inner classes) and `META-INF/MANIFEST.MF` with `Main-Class: idroid.control.Main`. It contains no test classes, source files or external libraries. The jar is built locally and never committed: `control/pc/build/` is in `.gitignore`, so the classes and the jar stay out of Git.
+
+For Windows and macOS shells: the script is a Bash script. On macOS, run `bash tools/build_control.sh` in Terminal. On Windows, run it in Git Bash or WSL. In `cmd.exe` or PowerShell, run the `javac`, `jar` and `java` commands above directly with Windows paths.
 
 ### 2. Use the six CLI modes
 
-Run each command from `control/pc` with `java -cp build/classes idroid.control.Main`:
+Run each command from `control/pc` with `java -cp build/classes idroid.control.Main` (or, after `bash tools/build_control.sh`, from the repository root with `java -jar control/pc/build/idroid-control.jar`):
 
 ```sh
 java -cp build/classes idroid.control.Main encode GO_FORWARD
