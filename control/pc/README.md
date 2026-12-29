@@ -383,11 +383,12 @@ POST /api/send -> 200
 POST /api/run -> 200
 ```
 
-The server is single-threaded: `HttpServer` uses its default single dispatcher
-thread and the handler is `synchronized`, so requests are handled one at a
-time and two requests never interleave on the link. API responses are JSON
-(JavaScript Object Notation) with `Content-Type: application/json`; `GET /`
-returns the HTML page with `Content-Type: text/html; charset=utf-8`.
+The server uses a worker thread pool so `/api/halt`, `/api/resume`,
+`/api/health` and the read-only endpoints answer while a routine runs. Link
+operations are still serialized with a lock, so two writes never interleave on
+the link. API responses are JSON (JavaScript Object Notation) with
+`Content-Type: application/json`; `GET /` returns the HTML page with
+`Content-Type: text/html; charset=utf-8`.
 
 ### The page: `GET /`
 
@@ -401,8 +402,16 @@ font, image or web address.
 What each control does:
 
 - The status line at the top loads `GET /api/health` and shows the mode
-  (`simulator` or `serial`) and the frame count (`main`). It refreshes after
-  every send or routine run.
+  (`simulator` or `serial`), the frame count (`main`), the halted state and the
+  running routine when there is one. It refreshes after every send or routine
+  run and is polled about once per second, so a halt started in another tab
+  appears on the page.
+- A full-width STOP button stays visible at the top. One tap calls
+  `POST /api/halt`. While the bridge is halted the page shows that state
+  clearly and greys out the command, routine and hex controls. A Resume button
+  appears while halted; the first tap only arms it and a second tap confirms
+  and calls `POST /api/resume`. A frame already written to the link cannot be
+  recalled, and a moving robot still needs the power switch as its panic stop.
 - The command buttons are created at load time from `GET /api/commands`: one
   button for each of the eight commands, showing the command name and its
   three frame bytes. Pressing one sends `POST /api/send` with
@@ -420,8 +429,9 @@ What each control does:
 - The result log appends one line for each send: time, command (or `raw hex`),
   the frame sent and the reply (`ok 21`, `err 20` or `timeout`). A routine run
   appends time, `routine <name>`, and the result
-  `frames: N | sent: N | failed: N | status: ok|failed`. A rejected request
-  appends an error line.
+  `frames: N | sent: N | failed: N | status: ok|failed`, with
+  `| stopped: true` added when a halt ended the routine early. A rejected
+  request appends an error line.
 - The `Clear log` button clears the result log.
 - When a token is configured, the first API call gets HTTP 401 and the page
   shows a password-type token field. The page keeps the token in a JavaScript
@@ -450,13 +460,14 @@ curl -s http://127.0.0.1:8080/api/health
 Exact output on a fresh simulator server:
 
 ```json
-{"ok":true,"mode":"simulator","main":0}
+{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null}
 ```
 
 `mode` is `simulator` or `serial`. `main` is the number of valid frames the
 bridge has sent since it started; it goes up for each send the bridge
 attempts, including an `err` or `timeout` reply, and for each frame sent by a
-routine run.
+routine run. `halted` is `true` while the bridge is halted. `running` is the
+name of the routine currently running, or `null` when no routine is running.
 
 ### `GET /api/commands`
 
@@ -537,7 +548,54 @@ sent; `failed` is the number of Err replies and timeouts, or 1 when the runner
 stops with no reply error; `status` is `ok` when the run finishes cleanly and
 `failed` otherwise. A valid run returns HTTP 200 even when `status` is
 `failed`, because the bridge worked. `main` in `/api/health` goes up by
-`sent`.
+`sent`. When `POST /api/halt` stops the routine before its next frame, the
+response keeps these fields and adds `"stopped":true`; a frame already being
+written finishes normally and is not interrupted.
+
+### `POST /api/halt` and `POST /api/resume`
+
+Halt the bridge and ask a running routine to stop before its next frame:
+
+```sh
+curl -s -X POST http://127.0.0.1:8080/api/halt
+```
+
+Exact output:
+
+```json
+{"status":"halted"}
+```
+
+`POST /api/halt` takes no body and answers HTTP 200 even when no routine is
+running. It enters the halted state and sets the cooperative stop flag checked
+by `ScriptRunner` before every frame; the pause between frames is split into
+steps of at most 100 ms so a stop during a pause acts quickly. The stop does
+not interrupt a frame already being written to the link and cannot recall it.
+
+Resume the bridge:
+
+```sh
+curl -s -X POST http://127.0.0.1:8080/api/resume
+```
+
+Exact output:
+
+```json
+{"status":"ok"}
+```
+
+`POST /api/resume` takes no body, clears the halted state and answers HTTP 200.
+Nothing else re-arms the bridge: only `/api/resume` clears the halted state.
+
+While halted, `POST /api/send` and `POST /api/run` answer HTTP 409 with
+`{"error":"halted"}`, send no frame and write no command-log line.
+`GET /api/health`, `GET /api/commands`, `GET /api/scripts`, `GET /api/log` and
+`GET /` keep working. When a token is configured, both endpoints require
+`X-Auth-Token` like the other `/api/` endpoints and answer HTTP 401 without
+it.
+
+The emergency stop only blocks future frames from the bridge. A panic stop of
+a moving robot is still the power switch.
 
 ### `POST /api/send`
 
@@ -622,21 +680,25 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 50 checks. It covers the eight commands and their
+The test runner has 77 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
 reply frames, the offline simulator, `StreamLink` over byte-array streams,
 `RobotSession`, the `send` mode, the `run` script runner (clean run, Err stop,
-`--keep-going`, comments and blank lines, malformed line, timeout, and the CLI
-file mode), and the local HTTP bridge on a loopback ephemeral port with the
-simulator (`serve` usage, health, command list, send by command and hex,
-unknown command, two-byte hex, robot Err, bad JSON, wrong methods, routine
-listing and run, unknown routine, bad routine name, bad routine JSON, bad
-`delayMs`, and a clean stop), and the HTML page at `GET /` (200 with
+`--keep-going`, comments and blank lines, malformed line, timeout, cooperative
+stop flag before a frame and during a pause, and the CLI file mode), and the
+local HTTP bridge on a loopback ephemeral port with the simulator (`serve`
+usage, health including `halted` and `running`, command list, send by command
+and hex, unknown command, two-byte hex, robot Err, bad JSON, wrong methods,
+routine listing and run, unknown routine, bad routine name, bad routine JSON,
+bad `delayMs`, clean stop, halt during a slow fake-link routine stopping
+before the next frame with `stopped:true`, send and run blocked while halted
+with no log line, resume making send work again, halt with nothing running,
+the new endpoints with token auth, and the HTML page at `GET /` with 200,
 `text/html; charset=utf-8`, no `http://` or `https://` in the body, and the
-log, routines and hex field ids used by the inline script). No test opens a
-serial device or contacts a real robot.
+log, routines, hex, STOP and Resume ids used by the inline script). No test
+opens a serial device or contacts a real robot.
 
 ## Layout
 

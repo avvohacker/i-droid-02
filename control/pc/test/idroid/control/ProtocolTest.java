@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
@@ -97,6 +98,8 @@ public final class ProtocolTest {
         test("runner rejects a malformed line and stops", ProtocolTest::testRunnerMalformedLine);
         test("runner reports a timeout and stops or continues with --keep-going",
                 ProtocolTest::testRunnerTimeout);
+        test("runner cooperative stop flag stops before a frame and during a pause",
+                ProtocolTest::testRunnerCooperativeStop);
         test("CLI run plays a script file with the offline simulator", ProtocolTest::testCliRun);
         test("CLI serve rejects bad usage", ProtocolTest::testCliServeUsage);
         test("HTTP bridge health reports simulator mode and logs the request", ProtocolTest::testBridgeHealth);
@@ -113,6 +116,12 @@ public final class ProtocolTest {
         test("HTTP bridge page returns self-contained HTML", ProtocolTest::testBridgePage);
         test("HTTP bridge page carries the log and hex ids used by its script",
                 ProtocolTest::testBridgePageIds);
+        test("HTTP bridge halt during a routine stops before the next frame",
+                ProtocolTest::testBridgeHaltDuringRoutine);
+        test("HTTP bridge halted state blocks send and run without a log line",
+                ProtocolTest::testBridgeHaltedBlocksSendAndRun);
+        test("HTTP bridge page carries STOP and Resume controls",
+                ProtocolTest::testBridgeHaltPage);
         test("HTTP bridge run runs the demo routine and lists scripts",
                 ProtocolTest::testBridgeRunHappyPath);
         test("HTTP bridge run rejects an unknown routine with 400",
@@ -141,6 +150,8 @@ public final class ProtocolTest {
                 ProtocolTest::testBridgeNoTokenWarning);
         test("HTTP bridge token protects every API endpoint with 401",
                 ProtocolTest::testBridgeTokenAuth);
+        test("HTTP bridge halt and resume require the token and only resume re-arms",
+                ProtocolTest::testBridgeHaltToken);
         test("HTTP bridge 401 with token writes no CommandLog entry",
                 ProtocolTest::testBridgeTokenNoLogOn401);
         test("HTTP bridge token comparison accepts only the exact token",
@@ -922,6 +933,66 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testRunnerCooperativeStop() {
+        SimulatedLink simulator = new SimulatedLink();
+        try {
+            RobotSession session = new RobotSession(simulator);
+            ScriptRunner.StopFlag beforeFlag = new ScriptRunner.StopFlag();
+            beforeFlag.requestStop();
+            ByteArrayOutputStream beforeOutBytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream beforeErrBytes = new ByteArrayOutputStream();
+            PrintStream beforeOut = new PrintStream(beforeOutBytes, true, StandardCharsets.UTF_8);
+            PrintStream beforeErr = new PrintStream(beforeErrBytes, true, StandardCharsets.UTF_8);
+            ScriptRunner.Result before = ScriptRunner.runLines(
+                    List.of("GO_FORWARD", "STAND_UP"), session, false,
+                    beforeOut, beforeErr, 0, beforeFlag);
+            beforeOut.flush();
+            beforeErr.flush();
+            equal(0L, before.sent(), "stop before first frame sent");
+            check(before.stopped(), "stop before first frame marks stopped");
+            check(before.stopRequested(), "stop before first frame records stop request");
+            check(!before.clean(), "stop before first frame is not clean");
+            equal(0L, session.writes(), "stop before first frame sends no frame");
+            equal("Summary: sent=0, ok=0, err=0, timed out=0\n",
+                    beforeOutBytes.toString(StandardCharsets.UTF_8), "stop before summary");
+            equal("", beforeErrBytes.toString(StandardCharsets.UTF_8), "stop before stderr");
+
+            ScriptRunner.StopFlag pauseFlag = new ScriptRunner.StopFlag();
+            Thread stopper = new Thread(() -> {
+                try {
+                    Thread.sleep(60L);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+                pauseFlag.requestStop();
+            }, "idroid-script-stop-test");
+            stopper.setDaemon(true);
+            stopper.start();
+            long started = System.nanoTime();
+            ScriptOutcome paused = runScriptLinesWithStop(
+                    List.of("GO_FORWARD", "STAND_UP", "SIT_DOWN"),
+                    session, false, 2000L, pauseFlag);
+            long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started);
+            joinQuietly(stopper, 2000L);
+            equal(1L, paused.result.sent(), "stop during pause sent");
+            equal(1L, paused.result.ok(), "stop during pause ok");
+            equal(0L, paused.result.err(), "stop during pause err");
+            equal(0L, paused.result.timedOut(), "stop during pause timed out");
+            check(paused.result.stopped(), "stop during pause marks stopped");
+            check(paused.result.stopRequested(), "stop during pause records stop request");
+            check(!paused.result.clean(), "stop during pause is not clean");
+            check(elapsedMillis < 1000L,
+                    "stop during a 2000 ms pause must act quickly, took " + elapsedMillis + " ms");
+            equal("Line 1: sent 13 41 01 -> Ok 21\n"
+                            + "Summary: sent=1, ok=1, err=0, timed out=0\n",
+                    paused.out, "stop during pause output");
+            equal("", paused.err, "stop during pause stderr");
+        } finally {
+            simulator.close();
+        }
+    }
+
     private static void testCliRun() {
         Path script = null;
         try {
@@ -1037,7 +1108,7 @@ public final class ProtocolTest {
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "health status");
             equal("application/json", health.contentType, "health content type");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body, "health body");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body, "health body");
             String logs = logBytes.toString(StandardCharsets.UTF_8);
             check(logs.contains("Listening on http://127.0.0.1:" + port),
                     "listening log: " + logs);
@@ -1081,7 +1152,7 @@ public final class ProtocolTest {
                     hexSend.body, "hex send body");
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2,\"halted\":false,\"running\":null}", health.body,
                     "health main count after two sends");
         } finally {
             bridge.stop();
@@ -1102,7 +1173,7 @@ public final class ProtocolTest {
             check(result.body.contains("unknown command: NOT_A_COMMAND"),
                     "unknown command error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after rejected command");
         } finally {
             bridge.stop();
@@ -1122,7 +1193,7 @@ public final class ProtocolTest {
             check(result.body.startsWith("{\"error\":"), "short hex error body: " + result.body);
             check(result.body.contains("too short"), "short hex error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after short hex");
         } finally {
             bridge.stop();
@@ -1143,7 +1214,7 @@ public final class ProtocolTest {
             equal("{\"sent\":\"13 49 04\",\"reply\":\"20\",\"status\":\"err\"}",
                     result.body, "robot err body");
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null}", health.body,
                     "health main count after robot err");
         } finally {
             bridge.stop();
@@ -1192,7 +1263,7 @@ public final class ProtocolTest {
             check(notFound.body.startsWith("{\"error\":"), "unknown path error body: " + notFound.body);
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after rejected requests");
         } finally {
             bridge.stop();
@@ -1250,6 +1321,212 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testBridgeHaltDuringRoutine() {
+        SlowLink slow = new SlowLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(slow, log, null);
+        Thread runThread = null;
+        final HttpResult[] runResult = new HttpResult[1];
+        final Throwable[] runError = new Throwable[1];
+        try {
+            int port = bridge.port();
+            runThread = new Thread(() -> {
+                try {
+                    runResult[0] = httpRequest(port, "POST", "/api/run",
+                            "{\"name\":\"demo.txt\",\"delayMs\":0}");
+                } catch (Throwable error) {
+                    runError[0] = error;
+                }
+            }, "idroid-halt-run-test");
+            runThread.setDaemon(true);
+            runThread.start();
+            boolean reachedSlowLink;
+            try {
+                reachedSlowLink = slow.firstFrameStarted.await(5L, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("interrupted while waiting for the slow link", e);
+            }
+            check(reachedSlowLink, "routine did not reach the slow link");
+
+            HttpResult runningHealth = httpRequest(port, "GET", "/api/health", null);
+            equal(200, runningHealth.status, "health while routine runs status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\"}",
+                    runningHealth.body, "health while routine runs body");
+
+            HttpResult halt = httpRequest(port, "POST", "/api/halt", null);
+            equal(200, halt.status, "halt during routine status");
+            equal("application/json", halt.contentType, "halt during routine content type");
+            equal("{\"status\":\"halted\"}", halt.body, "halt during routine body");
+
+            HttpResult haltedHealth = httpRequest(port, "GET", "/api/health", null);
+            equal(200, haltedHealth.status, "health during halted routine status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":\"demo.txt\"}",
+                    haltedHealth.body, "health during halted routine body");
+
+            HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
+            equal(200, commands.status, "commands while halted status");
+            equal(EXPECTED_COMMANDS_JSON, commands.body, "commands while halted body");
+            HttpResult scripts = httpRequest(port, "GET", "/api/scripts", null);
+            equal(200, scripts.status, "scripts while halted status");
+            equal("[\"demo.txt\"]", scripts.body, "scripts while halted body");
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            equal(200, page.status, "page while halted status");
+            check(!page.body.contains("__COMMAND_LOG_"), "page served while halted");
+
+            slow.releaseFirst();
+            joinQuietly(runThread, 5000L);
+            check(!runThread.isAlive(), "routine run request did not finish after first frame");
+            check(runError[0] == null, "routine run request failed: " + runError[0]);
+            check(runResult[0] != null, "routine run request gave no result");
+            equal(200, runResult[0].status, "stopped run status");
+            equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":1,\"failed\":1,\"status\":\"failed\",\"stopped\":true}",
+                    runResult[0].body, "stopped run body");
+            equal(1, slow.frames().size(), "stop must happen before the next frame");
+            equal("13 49 04", Hex.format(slow.frames().get(0)), "first frame finished normally");
+
+            HttpResult afterRun = httpRequest(port, "GET", "/api/health", null);
+            equal(200, afterRun.status, "health after stopped routine status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":true,\"running\":null}",
+                    afterRun.body, "health after stopped routine body");
+
+            HttpResult resume = httpRequest(port, "POST", "/api/resume", null);
+            equal(200, resume.status, "resume status");
+            equal("{\"status\":\"ok\"}", resume.body, "resume body");
+            HttpResult resumedHealth = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null}",
+                    resumedHealth.body, "health after resume body");
+            HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+            equal(200, send.status, "send after resume status");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
+                    "send after resume body");
+        } finally {
+            slow.releaseFirst();
+            if (runThread != null) {
+                joinQuietly(runThread, 5000L);
+            }
+            bridge.stop();
+            slow.close();
+        }
+    }
+
+    private static void testBridgeHaltedBlocksSendAndRun() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-bridge-halt-log-");
+            Path logFile = dir.resolve("commands.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            SimulatedLink simulator = new SimulatedLink();
+            PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            HttpBridge bridge = startBridge(simulator, log, commandLog);
+            try {
+                int port = bridge.port();
+                HttpResult halt = httpRequest(port, "POST", "/api/halt", null);
+                equal(200, halt.status, "halt with nothing running status");
+                equal("application/json", halt.contentType, "halt content type");
+                equal("{\"status\":\"halted\"}", halt.body, "halt with nothing running body");
+
+                HttpResult health = httpRequest(port, "GET", "/api/health", null);
+                equal(200, health.status, "health while halted status");
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null}",
+                        health.body, "health while halted body");
+                HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
+                equal(200, commands.status, "commands while halted status");
+                equal(EXPECTED_COMMANDS_JSON, commands.body, "commands while halted body");
+                HttpResult scripts = httpRequest(port, "GET", "/api/scripts", null);
+                equal(200, scripts.status, "scripts while halted status");
+                equal("[\"demo.txt\"]", scripts.body, "scripts while halted body");
+                HttpResult logEntries = httpRequest(port, "GET", "/api/log", null);
+                equal(200, logEntries.status, "log while halted status");
+                equal("[]", logEntries.body, "log while halted body");
+                HttpResult page = httpRequest(port, "GET", "/", null);
+                equal(200, page.status, "page while halted status");
+                check(page.body.contains("<button id='stop-button'"), "page while halted has STOP");
+
+                HttpResult send = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}");
+                equal(409, send.status, "send while halted status");
+                equal("application/json", send.contentType, "send while halted content type");
+                equal("{\"error\":\"halted\"}", send.body, "send while halted body");
+                HttpResult run = httpRequest(port, "POST", "/api/run",
+                        "{\"name\":\"demo.txt\",\"delayMs\":0}");
+                equal(409, run.status, "run while halted status");
+                equal("application/json", run.contentType, "run while halted content type");
+                equal("{\"error\":\"halted\"}", run.body, "run while halted body");
+
+                check(commandLog.lastEntries(50).isEmpty(),
+                        "halted send and run must not append to CommandLog");
+                check(!Files.exists(logFile) || Files.readAllLines(logFile, StandardCharsets.UTF_8).isEmpty(),
+                        "halted send and run must not write a log file line");
+                HttpResult stillHalted = httpRequest(port, "GET", "/api/health", null);
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null}",
+                        stillHalted.body, "GET requests must not re-arm the bridge");
+
+                HttpResult resume = httpRequest(port, "POST", "/api/resume", null);
+                equal(200, resume.status, "resume status");
+                equal("application/json", resume.contentType, "resume content type");
+                equal("{\"status\":\"ok\"}", resume.body, "resume body");
+                HttpResult resumed = httpRequest(port, "GET", "/api/health", null);
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}",
+                        resumed.body, "health after resume");
+
+                HttpResult sendOk = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}");
+                equal(200, sendOk.status, "send after resume status");
+                equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}",
+                        sendOk.body, "send after resume body");
+                equal(1, commandLog.lastEntries(50).size(), "resumed send appends one log entry");
+                equal(1, Files.readAllLines(logFile, StandardCharsets.UTF_8).size(),
+                        "resumed send writes one log file line");
+                HttpResult afterSend = httpRequest(port, "GET", "/api/health", null);
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null}",
+                        afterSend.body, "health after resumed send");
+            } finally {
+                bridge.stop();
+                simulator.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no command log warnings during halt test");
+        } catch (IOException e) {
+            throw new AssertionError("halt log temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testBridgeHaltPage() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            HttpResult page = httpRequest(bridge.port(), "GET", "/", null);
+            equal(200, page.status, "page status for halt controls");
+            check(page.body.contains("<button id='stop-button'"), "page carries STOP button id");
+            check(page.body.contains("<button id='resume-button'"), "page carries Resume button id");
+            check(page.body.contains(">STOP</button>"), "page labels the STOP button");
+            check(page.body.contains(">Resume</button>"), "page labels the Resume button");
+            check(page.body.contains("getElementById('stop-button')"), "page script uses the STOP id");
+            check(page.body.contains("getElementById('resume-button')"), "page script uses the Resume id");
+            check(page.body.contains("/api/halt"), "page script calls /api/halt");
+            check(page.body.contains("/api/resume"), "page script calls /api/resume");
+            check(page.body.contains("position: sticky"), "STOP bar stays visible at the top");
+            check(page.body.contains("min-height: 4.5rem"), "STOP has a large tap target");
+            check(page.body.contains("setInterval("), "page polls health state");
+            check(page.body.contains("Tap again to confirm Resume"),
+                    "Resume needs a second confirming tap");
+            check(page.body.contains("disabled = busy || bridgeHalted"),
+                    "command, routine and hex controls grey out while halted");
+            check(page.body.contains("cannot recall a frame already written to the link"),
+                    "page states the stop limit");
+            check(page.body.contains("power switch"),
+                    "page names the power switch for a moving robot");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
     private static void testBridgeRunHappyPath() {
         SimulatedLink simulator = new SimulatedLink();
         PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
@@ -1268,7 +1545,7 @@ public final class ProtocolTest {
                     run.body, "run body");
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null}", health.body,
                     "health main count after run");
         } finally {
             bridge.stop();
@@ -1289,7 +1566,7 @@ public final class ProtocolTest {
             check(result.body.contains("unknown routine: missing.txt"),
                     "unknown routine error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after unknown routine");
         } finally {
             bridge.stop();
@@ -1314,7 +1591,7 @@ public final class ProtocolTest {
                         "bad routine name error message for " + name + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after bad routine names");
         } finally {
             bridge.stop();
@@ -1337,7 +1614,7 @@ public final class ProtocolTest {
                         "bad run JSON error body for " + body + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after bad run JSON");
         } finally {
             bridge.stop();
@@ -1367,7 +1644,7 @@ public final class ProtocolTest {
                         "bad delayMs error message for " + body + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "health main count after bad delayMs");
         } finally {
             bridge.stop();
@@ -1876,7 +2153,7 @@ public final class ProtocolTest {
             int port = bridge.port();
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "no-token health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "no-token health body");
             HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
             equal(200, commands.status, "no-token commands status");
@@ -1912,7 +2189,9 @@ public final class ProtocolTest {
                     {"GET", "/api/scripts", null},
                     {"GET", "/api/log", null},
                     {"POST", "/api/send", "{\"command\":\"GO_FORWARD\"}"},
-                    {"POST", "/api/run", "{\"name\":\"demo.txt\",\"delayMs\":0}"}
+                    {"POST", "/api/run", "{\"name\":\"demo.txt\",\"delayMs\":0}"},
+                    {"POST", "/api/halt", null},
+                    {"POST", "/api/resume", null}
             };
             for (String[] endpoint : endpoints) {
                 HttpResult missing = httpRequest(port, endpoint[0], endpoint[1], endpoint[2]);
@@ -1930,7 +2209,7 @@ public final class ProtocolTest {
             }
             HttpResult stillZero = httpRequest(port, "GET", "/api/health", null, token);
             equal(200, stillZero.status, "health with token status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", stillZero.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", stillZero.body,
                     "unauthorized requests must not send frames");
             HttpResult commands = httpRequest(port, "GET", "/api/commands", null, token);
             equal(200, commands.status, "commands with token status");
@@ -1952,7 +2231,7 @@ public final class ProtocolTest {
             equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":4,\"failed\":0,\"status\":\"ok\"}",
                     run.body, "run with token body");
             HttpResult after = httpRequest(port, "GET", "/api/health", null, token);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":5}", after.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":5,\"halted\":false,\"running\":null}", after.body,
                     "health after authorized sends");
             HttpResult wrongMethod = httpRequest(port, "GET", "/api/send", null);
             equal(401, wrongMethod.status, "wrong method without token gets 401 first");
@@ -1962,6 +2241,60 @@ public final class ProtocolTest {
         }
         String logs = logBytes.toString(StandardCharsets.UTF_8);
         check(!logs.contains("Warning:"), "token configured must not warn: " + logs);
+    }
+
+    private static void testBridgeHaltToken() {
+        String token = "halt-secret";
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log, null, token);
+        try {
+            int port = bridge.port();
+            HttpResult noHalt = httpRequest(port, "POST", "/api/halt", null);
+            equal(401, noHalt.status, "halt without token status");
+            equal("{\"error\":\"unauthorized\"}", noHalt.body, "halt without token body");
+            HttpResult noResume = httpRequest(port, "POST", "/api/resume", null);
+            equal(401, noResume.status, "resume without token status");
+            equal("{\"error\":\"unauthorized\"}", noResume.body, "resume without token body");
+            HttpResult healthBefore = httpRequest(port, "GET", "/api/health", null, token);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}",
+                    healthBefore.body, "unauthorized halt must not halt");
+
+            HttpResult halt = httpRequest(port, "POST", "/api/halt", null, token);
+            equal(200, halt.status, "authorized halt status");
+            equal("{\"status\":\"halted\"}", halt.body, "authorized halt body");
+            HttpResult sendNoToken = httpRequest(port, "POST", "/api/send",
+                    "{\"command\":\"GO_FORWARD\"}");
+            equal(401, sendNoToken.status, "send without token while halted status");
+            equal("{\"error\":\"unauthorized\"}", sendNoToken.body,
+                    "send without token while halted body");
+            HttpResult sendWhileHalted = httpRequest(port, "POST", "/api/send",
+                    "{\"command\":\"GO_FORWARD\"}", token);
+            equal(409, sendWhileHalted.status, "authorized send while halted status");
+            equal("{\"error\":\"halted\"}", sendWhileHalted.body,
+                    "authorized send while halted body");
+
+            HttpResult wrongResume = httpRequest(port, "POST", "/api/resume", null, "wrong-token");
+            equal(401, wrongResume.status, "resume with wrong token status");
+            HttpResult stillHalted = httpRequest(port, "GET", "/api/health", null, token);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null}",
+                    stillHalted.body, "wrong token resume must not re-arm");
+
+            HttpResult resume = httpRequest(port, "POST", "/api/resume", null, token);
+            equal(200, resume.status, "authorized resume status");
+            equal("{\"status\":\"ok\"}", resume.body, "authorized resume body");
+            HttpResult healthAfter = httpRequest(port, "GET", "/api/health", null, token);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}",
+                    healthAfter.body, "authorized resume clears halted");
+            HttpResult send = httpRequest(port, "POST", "/api/send",
+                    "{\"command\":\"GO_FORWARD\"}", token);
+            equal(200, send.status, "authorized send after resume status");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}",
+                    send.body, "authorized send after resume body");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
     }
 
     private static void testBridgeTokenNoLogOn401() {
@@ -1993,7 +2326,7 @@ public final class ProtocolTest {
                 check(!Files.exists(logFile) || Files.readAllLines(logFile, StandardCharsets.UTF_8).isEmpty(),
                         "401 must not write a line to the log file");
                 HttpResult health = httpRequest(port, "GET", "/api/health", null, token);
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                         "401 must not send frames");
                 HttpResult emptyLog = httpRequest(port, "GET", "/api/log", null, token);
                 equal(200, emptyLog.status, "authorized log status");
@@ -2075,7 +2408,7 @@ public final class ProtocolTest {
             equal(401, wrong.status, "CLI token wrong header status");
             HttpResult ok = httpRequest(port, "GET", "/api/health", null, "cli-secret");
             equal(200, ok.status, "CLI token correct header status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", ok.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", ok.body,
                     "CLI token health body");
             check(!serve.out().contains("Warning:"), "token set must not warn on stdout: " + serve.out());
             check(!serve.err().contains("Warning:"), "token set must not warn on stderr: " + serve.err());
@@ -2092,7 +2425,7 @@ public final class ProtocolTest {
             int port = serve.port;
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "no-token CLI health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", health.body,
                     "no-token CLI health body");
             HttpResult page = httpRequest(port, "GET", "/", null);
             equal(200, page.status, "no-token CLI page status");
@@ -2117,7 +2450,7 @@ public final class ProtocolTest {
             equal(401, missing.status, "env token missing header status");
             HttpResult ok = httpRequest(envOnly.port, "GET", "/api/health", null, "env-secret");
             equal(200, ok.status, "env token health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", ok.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null}", ok.body,
                     "env token health body");
         } finally {
             envOnly.stop();
@@ -2925,6 +3258,21 @@ public final class ProtocolTest {
                 errBytes.toString(StandardCharsets.UTF_8));
     }
 
+    private static ScriptOutcome runScriptLinesWithStop(List<String> lines, RobotSession session,
+                                                        boolean keepGoing, long delayMillis,
+                                                        ScriptRunner.StopFlag stopFlag) {
+        ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+        ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+        PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+        PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+        ScriptRunner.Result result = ScriptRunner.runLines(
+                lines, session, keepGoing, out, err, delayMillis, stopFlag);
+        out.flush();
+        err.flush();
+        return new ScriptOutcome(result, outBytes.toString(StandardCharsets.UTF_8),
+                errBytes.toString(StandardCharsets.UTF_8));
+    }
+
     private static byte[] exchange(Link link, byte[] frame) {
         try {
             return link.exchange(frame);
@@ -3010,6 +3358,44 @@ public final class ProtocolTest {
 
         void failNext() {
             simulator.failNext();
+        }
+
+        List<byte[]> frames() {
+            return frames;
+        }
+    }
+
+    private static final class SlowLink implements Link {
+        private final SimulatedLink simulator = new SimulatedLink();
+        private final List<byte[]> frames = new ArrayList<>();
+        final CountDownLatch firstFrameStarted = new CountDownLatch(1);
+        private final CountDownLatch releaseFirstFrame = new CountDownLatch(1);
+
+        @Override
+        public byte[] exchange(byte[] frame) throws IOException {
+            frames.add(frame == null ? null : frame.clone());
+            if (frames.size() == 1) {
+                firstFrameStarted.countDown();
+                try {
+                    if (!releaseFirstFrame.await(5L, TimeUnit.SECONDS)) {
+                        throw new IOException("slow link release timed out");
+                    }
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("slow link interrupted", e);
+                }
+            }
+            return simulator.exchange(frame);
+        }
+
+        @Override
+        public void close() {
+            releaseFirstFrame.countDown();
+            simulator.close();
+        }
+
+        void releaseFirst() {
+            releaseFirstFrame.countDown();
         }
 
         List<byte[]> frames() {

@@ -31,6 +31,25 @@ public final class ScriptRunner {
     private ScriptRunner() {
     }
 
+    /**
+     * Cooperative stop flag shared with another thread. Calling
+     * {@link #requestStop()} asks a running script to end before its next
+     * frame, including during the pause between frames.
+     */
+    public static final class StopFlag {
+        private volatile boolean stopRequested;
+
+        /** Requests that a running script stop as soon as it can. */
+        public void requestStop() {
+            stopRequested = true;
+        }
+
+        /** True after {@link #requestStop()} has been called. */
+        public boolean isStopRequested() {
+            return stopRequested;
+        }
+    }
+
     /** Result of one script run. */
     public static final class Result {
         private final long sent;
@@ -38,13 +57,16 @@ public final class ScriptRunner {
         private final long err;
         private final long timedOut;
         private final boolean stopped;
+        private final boolean stopRequested;
 
-        private Result(long sent, long ok, long err, long timedOut, boolean stopped) {
+        private Result(long sent, long ok, long err, long timedOut, boolean stopped,
+                       boolean stopRequested) {
             this.sent = sent;
             this.ok = ok;
             this.err = err;
             this.timedOut = timedOut;
             this.stopped = stopped;
+            this.stopRequested = stopRequested;
         }
 
         public long sent() {
@@ -66,6 +88,11 @@ public final class ScriptRunner {
         /** True when the run stopped before the end of the script. */
         public boolean stopped() {
             return stopped;
+        }
+
+        /** True when a cooperative stop request caused the run to end early. */
+        public boolean stopRequested() {
+            return stopRequested;
         }
 
         /** True when every step was sent and got an Ok reply. */
@@ -91,6 +118,20 @@ public final class ScriptRunner {
      */
     public static Result runLines(List<String> lines, RobotSession session, boolean keepGoing,
                                   PrintStream out, PrintStream err, long delayMillis) {
+        return runLines(lines, session, keepGoing, out, err, delayMillis, null);
+    }
+
+    /**
+     * Runs one parsed script with a cooperative stop flag. The pause between
+     * frames is split into steps of at most 100 ms so a stop request during a
+     * pause acts quickly. The stop flag is checked before every frame; a frame
+     * already being written finishes normally and no later frame is started.
+     * A null flag turns cooperative stop off. The caller owns the session, its
+     * link, and the streams; this method does not open or close a device.
+     */
+    public static Result runLines(List<String> lines, RobotSession session, boolean keepGoing,
+                                  PrintStream out, PrintStream err, long delayMillis,
+                                  StopFlag stopFlag) {
         if (lines == null) {
             throw new ProtocolException("script lines must not be null");
         }
@@ -111,7 +152,9 @@ public final class ScriptRunner {
         long errCount = 0;
         long timedOut = 0;
         boolean stopped = false;
+        boolean stopRequested = false;
         boolean sentAny = false;
+        frameLoop:
         for (int index = 0; index < lines.size(); index++) {
             int lineNumber = index + 1;
             String raw = lines.get(index);
@@ -123,6 +166,11 @@ public final class ScriptRunner {
             String line = raw.trim();
             if (line.isEmpty() || line.startsWith("#")) {
                 continue;
+            }
+            if (stopFlag != null && stopFlag.isStopRequested()) {
+                stopped = true;
+                stopRequested = true;
+                break;
             }
             InternalWrite1 frame;
             String commandName;
@@ -136,14 +184,29 @@ public final class ScriptRunner {
                 break;
             }
             if (sentAny && delayMillis > 0) {
-                try {
-                    Thread.sleep(delayMillis);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    err.println("Error: interrupted while waiting between frames");
-                    stopped = true;
-                    break;
+                long remaining = delayMillis;
+                while (remaining > 0) {
+                    if (stopFlag != null && stopFlag.isStopRequested()) {
+                        stopped = true;
+                        stopRequested = true;
+                        break frameLoop;
+                    }
+                    long step = Math.min(100L, remaining);
+                    try {
+                        Thread.sleep(step);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        err.println("Error: interrupted while waiting between frames");
+                        stopped = true;
+                        break frameLoop;
+                    }
+                    remaining -= step;
                 }
+            }
+            if (stopFlag != null && stopFlag.isStopRequested()) {
+                stopped = true;
+                stopRequested = true;
+                break;
             }
             String sentHex = Hex.format(frame.encode());
             sent++;
@@ -179,7 +242,7 @@ public final class ScriptRunner {
         out.println(String.format(Locale.ROOT,
                 "Summary: sent=%d, ok=%d, err=%d, timed out=%d",
                 sent, ok, errCount, timedOut));
-        return new Result(sent, ok, errCount, timedOut, stopped);
+        return new Result(sent, ok, errCount, timedOut, stopped, stopRequested);
     }
 
     private static InternalWrite1 parseLine(String line) {

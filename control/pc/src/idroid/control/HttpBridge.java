@@ -20,26 +20,32 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Local HTTP bridge for a {@link RobotSession}.
  *
  * <p>The server binds to 127.0.0.1 only and uses only the JDK module
- * {@code jdk.httpserver}. It uses the default {@link HttpServer} executor and a
- * synchronized handler, so requests are handled one at a time and two requests
- * never interleave on the link.</p>
+ * {@code jdk.httpserver}. It uses a cached worker pool so halt, resume, health
+ * and the read-only endpoints answer while a routine runs. Link operations
+ * are still serialized, so two requests never interleave on the link.</p>
  *
  * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
  * JavaScript and no external resources. API responses use
  * {@code Content-Type: application/json}: {@code GET /api/health},
  * {@code GET /api/commands}, {@code GET /api/scripts}, {@code GET /api/log},
- * {@code POST /api/send} and {@code POST /api/run}. Requests from a
- * non-loopback address get HTTP 403. Bad JSON, an unknown command, a frame
- * that is not three bytes, a bad routine name, a bad delay, a bad log limit
- * and a wrong method get HTTP 400 with an error object and send no frame.
- * {@code GET /api/log} answers HTTP 404 when no command log is configured.
- * When a token is configured, every {@code /api/} request must carry it in
- * the {@code X-Auth-Token} header or gets HTTP 401 with
+ * {@code POST /api/send}, {@code POST /api/run}, {@code POST /api/halt} and
+ * {@code POST /api/resume}. Requests from a non-loopback address get HTTP
+ * 403. Bad JSON, an unknown command, a frame that is not three bytes, a bad
+ * routine name, a bad delay, a bad log limit and a wrong method get HTTP 400
+ * with an error object and send no frame. {@code GET /api/log} answers HTTP
+ * 404 when no command log is configured. {@code POST /api/halt} enters the
+ * halted state and asks a running routine to stop before its next frame;
+ * while halted {@code POST /api/send} and {@code POST /api/run} answer HTTP
+ * 409 with {@code {"error":"halted"}}. Only {@code POST /api/resume} clears
+ * the halted state. When a token is configured, every {@code /api/} request
+ * must carry it in the {@code X-Auth-Token} header or gets HTTP 401 with
  * {@code {"error":"unauthorized"}}. {@code GET /} never needs the token.</p>
  *
  * <p>The token is optional and is not a security boundary: the bridge is a
@@ -73,8 +79,15 @@ public final class HttpBridge {
             .status { margin: 0.25rem 0; padding: 0.6rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; font-weight: 700; }
             .commands { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
             button { display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font: inherit; cursor: pointer; }
-            button:disabled { opacity: 0.55; cursor: wait; }
+            button:disabled { opacity: 0.55; cursor: not-allowed; }
             button.secondary { background: #e6e6e6; }
+            [hidden] { display: none !important; }
+            .emergency-bar { position: sticky; top: 0; z-index: 10; margin: 0 -0.75rem 0.5rem; padding: 0.5rem 0.75rem; background: #f4f4f4; border-bottom: 1px solid #333; }
+            .stop-button { min-height: 4.5rem; margin: 0; background: #9b0000; color: #fff; border: 2px solid #111; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em; }
+            .stop-button:active { background: #6f0000; }
+            .resume-button { margin-top: 0.5rem; background: #fff3cd; color: #111; border: 2px solid #111; font-weight: 700; }
+            .halt-banner { margin: 0.5rem 0 0; padding: 0.65rem 0.75rem; border: 2px solid #9b0000; border-radius: 0.35rem; background: #ffe5e5; color: #111; font-weight: 700; }
+            input:disabled { background: #ddd; color: #555; opacity: 0.75; cursor: not-allowed; }
             .command-button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; text-align: left; }
             .command-name { font-weight: 700; }
             .command-frame { font-family: monospace; font-size: 0.9rem; }
@@ -92,8 +105,17 @@ public final class HttpBridge {
             </head>
             <body>
             <main>
+            <div class='emergency-bar'>
+            <button id='stop-button' type='button' class='stop-button' aria-label='Emergency stop'>STOP</button>
+            <button id='resume-button' type='button' class='resume-button' hidden>Resume</button>
+            <p id='halt-banner' class='halt-banner' role='alert' hidden>Bridge halted. Commands, routines and raw hex are blocked. Tap Resume twice to re-arm the bridge.</p>
+            </div>
             <h1>i-Droid 02 control bridge</h1>
             <p class='note'>Test surface for local use only. The bridge listens on 127.0.0.1 only.</p>
+            <section>
+            <h2>Emergency stop</h2>
+            <p class='note'>STOP halts the bridge and asks a running routine to stop before its next frame. It cannot recall a frame already written to the link. While halted, commands, routines and raw hex are blocked until Resume is confirmed twice. For a moving robot, the emergency stop is still the power switch.</p>
+            </section>
             <section>
             <h2>Access and token</h2>
             <p class='note'>The token is optional. Any local process can read the environment variable IDROID_TOKEN. It is not protection against a local attacker with the same user account.</p>
@@ -160,10 +182,15 @@ public final class HttpBridge {
               var tokenInput = document.getElementById('auth-token');
               var tokenSubmit = document.getElementById('auth-submit');
               var authError = document.getElementById('auth-error');
+              var stopButton = document.getElementById('stop-button');
+              var resumeButton = document.getElementById('resume-button');
+              var haltBanner = document.getElementById('halt-banner');
               var authToken = '';
               var commandButtons = [];
               var routineButtons = [];
               var busy = false;
+              var bridgeHalted = false;
+              var resumeArmed = false;
 
               function showTokenPrompt() {
                 var wasHidden = authSection.hidden;
@@ -206,15 +233,32 @@ public final class HttpBridge {
                 return response;
               }
 
-              function setBusy(value) {
-                busy = value;
-                hexSend.disabled = value;
+              function updateControls() {
+                var disabled = busy || bridgeHalted;
+                hexInput.disabled = disabled;
+                hexSend.disabled = disabled;
                 for (var i = 0; i < commandButtons.length; i++) {
-                  commandButtons[i].disabled = value;
+                  commandButtons[i].disabled = disabled;
                 }
                 for (var j = 0; j < routineButtons.length; j++) {
-                  routineButtons[j].disabled = value;
+                  routineButtons[j].disabled = disabled;
                 }
+              }
+
+              function setBusy(value) {
+                busy = value;
+                updateControls();
+              }
+
+              function applyHaltedState(halted) {
+                if (halted !== bridgeHalted) {
+                  bridgeHalted = halted;
+                  resumeArmed = false;
+                  resumeButton.textContent = 'Resume';
+                }
+                haltBanner.hidden = !bridgeHalted;
+                resumeButton.hidden = !bridgeHalted;
+                updateControls();
               }
 
               function addLog(command, sent, reply) {
@@ -231,7 +275,11 @@ public final class HttpBridge {
                     throw new Error('HTTP ' + response.status);
                   }
                   var health = await response.json();
-                  statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main;
+                  var halted = health.halted === true;
+                  applyHaltedState(halted);
+                  var running = health.running ? ' | Running: ' + health.running : '';
+                  statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main
+                    + (halted ? ' | HALTED' : '') + running;
                   return true;
                 } catch (err) {
                   statusEl.textContent = 'Health error: ' + err.message;
@@ -295,7 +343,7 @@ public final class HttpBridge {
               }
 
               async function sendFrame(payload, commandLabel) {
-                if (busy) {
+                if (busy || bridgeHalted) {
                   return;
                 }
                 setBusy(true);
@@ -333,7 +381,7 @@ public final class HttpBridge {
                 var button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'command-button';
-                button.disabled = busy;
+                button.disabled = busy || bridgeHalted;
                 var name = document.createElement('span');
                 name.className = 'command-name';
                 name.textContent = command.name;
@@ -381,11 +429,12 @@ public final class HttpBridge {
 
               function routineResultText(data) {
                 return 'frames: ' + data.frames + ' | sent: ' + data.sent
-                  + ' | failed: ' + data.failed + ' | status: ' + data.status;
+                  + ' | failed: ' + data.failed + ' | status: ' + data.status
+                  + (data.stopped ? ' | stopped: true' : '');
               }
 
               async function sendRoutine(routineName) {
-                if (busy) {
+                if (busy || bridgeHalted) {
                   return;
                 }
                 setBusy(true);
@@ -423,7 +472,7 @@ public final class HttpBridge {
                 var button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'command-button';
-                button.disabled = busy;
+                button.disabled = busy || bridgeHalted;
                 var name = document.createElement('span');
                 name.className = 'command-name';
                 name.textContent = routineName;
@@ -485,6 +534,46 @@ public final class HttpBridge {
                 await refreshCommandLog();
               }
 
+              async function emergencyStop() {
+                try {
+                  var response = await apiFetch('/api/halt', { method: 'POST' });
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  await refreshHealth();
+                } catch (err) {
+                  statusEl.textContent = 'Halt error: ' + err.message;
+                }
+              }
+
+              async function resumeBridge() {
+                if (!bridgeHalted) {
+                  return;
+                }
+                if (!resumeArmed) {
+                  resumeArmed = true;
+                  resumeButton.textContent = 'Tap again to confirm Resume';
+                  return;
+                }
+                resumeArmed = false;
+                resumeButton.textContent = 'Resume';
+                try {
+                  var response = await apiFetch('/api/resume', { method: 'POST' });
+                  if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                  }
+                  await refreshHealth();
+                } catch (err) {
+                  statusEl.textContent = 'Resume error: ' + err.message;
+                }
+              }
+
+              stopButton.addEventListener('click', function () {
+                emergencyStop();
+              });
+              resumeButton.addEventListener('click', function () {
+                resumeBridge();
+              });
               tokenSubmit.addEventListener('click', function () {
                 applyToken();
               });
@@ -498,7 +587,7 @@ public final class HttpBridge {
                 sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
               });
               hexInput.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' && !busy) {
+                if (event.key === 'Enter' && !busy && !bridgeHalted) {
                   event.preventDefault();
                   sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
                 }
@@ -511,6 +600,9 @@ public final class HttpBridge {
               loadCommands();
               loadRoutines();
               refreshCommandLog();
+              setInterval(function () {
+                refreshHealth();
+              }, 1000);
             })();
             </script>
             </body>
@@ -526,10 +618,16 @@ public final class HttpBridge {
     private final CommandLog commandLog;
     private final Path scriptsDir;
     private final String token;
+    private final ExecutorService executor;
+    private final Object stateLock = new Object();
+    private final Object linkLock = new Object();
     private final CountDownLatch stopped = new CountDownLatch(1);
-    private long framesSent;
+    private volatile long framesSent;
     private boolean started;
     private boolean stopRequested;
+    private boolean halted;
+    private String runningRoutine;
+    private ScriptRunner.StopFlag activeStop;
 
     /**
      * Creates a bridge on 127.0.0.1. Port 0 lets the operating system pick a
@@ -626,8 +724,13 @@ public final class HttpBridge {
         this.commandLog = commandLog;
         this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
         this.token = token == null || token.isEmpty() ? null : token;
+        this.executor = Executors.newCachedThreadPool(runnable -> {
+            Thread thread = new Thread(runnable, "idroid-http-bridge");
+            thread.setDaemon(true);
+            return thread;
+        });
         this.server.createContext("/", this::handle);
-        this.server.setExecutor(null);
+        this.server.setExecutor(this.executor);
     }
 
     /** Creates a bridge backed by the offline simulator. */
@@ -705,6 +808,7 @@ public final class HttpBridge {
             }
         }
         if (signal) {
+            executor.shutdownNow();
             stopped.countDown();
         }
     }
@@ -714,7 +818,7 @@ public final class HttpBridge {
         stopped.await();
     }
 
-    private synchronized void handle(HttpExchange exchange) throws IOException {
+    private void handle(HttpExchange exchange) throws IOException {
         String method = exchange.getRequestMethod();
         String path = exchange.getRequestURI().getPath();
         Response response;
@@ -749,6 +853,18 @@ public final class HttpBridge {
         }
         if (token != null && path.startsWith("/api/") && !authorized(exchange)) {
             return new Response(401, JSON_CONTENT_TYPE, errorJson("unauthorized"));
+        }
+        if ("/api/halt".equals(path)) {
+            if (!"POST".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/halt: " + method + "; expected POST"));
+            }
+            return handleHalt();
+        }
+        if ("/api/resume".equals(path)) {
+            if (!"POST".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/resume: " + method + "; expected POST"));
+            }
+            return handleResume();
         }
         if ("/api/health".equals(path)) {
             if (!"GET".equals(method)) {
@@ -811,7 +927,37 @@ public final class HttpBridge {
         return diff == 0;
     }
 
+    private Response handleHalt() {
+        synchronized (stateLock) {
+            halted = true;
+            if (activeStop != null) {
+                activeStop.requestStop();
+            }
+        }
+        return new Response(200, "{\"status\":\"halted\"}");
+    }
+
+    private Response handleResume() {
+        synchronized (stateLock) {
+            halted = false;
+        }
+        return new Response(200, "{\"status\":\"ok\"}");
+    }
+
+    private boolean isHalted() {
+        synchronized (stateLock) {
+            return halted;
+        }
+    }
+
+    private static Response haltedConflict() {
+        return new Response(409, errorJson("halted"));
+    }
+
     private Response handleSend(HttpExchange exchange) throws IOException {
+        if (isHalted()) {
+            return haltedConflict();
+        }
         String body;
         try (InputStream in = exchange.getRequestBody()) {
             body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
@@ -843,24 +989,32 @@ public final class HttpBridge {
             return new Response(400, errorJson(e.getMessage()));
         }
         String sentHex = Hex.format(frame.encode());
-        framesSent++;
-        try {
-            InternalWriteReply reply = session.write(frame, command);
-            String replyCode = String.valueOf(reply.ok()
-                    ? InternalWriteReply.CHUNK_TYPE_OK : InternalWriteReply.CHUNK_TYPE_ERR);
-            String status = reply.ok() ? "ok" : "err";
-            return new Response(200, "{\"sent\":" + quote(sentHex)
-                    + ",\"reply\":" + quote(replyCode)
-                    + ",\"status\":" + quote(status) + "}");
-        } catch (LinkTimeoutException e) {
-            return new Response(200, "{\"sent\":" + quote(sentHex)
-                    + ",\"reply\":\"\",\"status\":\"timeout\"}");
-        } catch (ProtocolException e) {
-            return new Response(500, errorJson(e.getMessage()));
+        synchronized (linkLock) {
+            if (isHalted()) {
+                return haltedConflict();
+            }
+            framesSent++;
+            try {
+                InternalWriteReply reply = session.write(frame, command);
+                String replyCode = String.valueOf(reply.ok()
+                        ? InternalWriteReply.CHUNK_TYPE_OK : InternalWriteReply.CHUNK_TYPE_ERR);
+                String status = reply.ok() ? "ok" : "err";
+                return new Response(200, "{\"sent\":" + quote(sentHex)
+                        + ",\"reply\":" + quote(replyCode)
+                        + ",\"status\":" + quote(status) + "}");
+            } catch (LinkTimeoutException e) {
+                return new Response(200, "{\"sent\":" + quote(sentHex)
+                        + ",\"reply\":\"\",\"status\":\"timeout\"}");
+            } catch (ProtocolException e) {
+                return new Response(500, errorJson(e.getMessage()));
+            }
         }
     }
 
     private Response handleRun(HttpExchange exchange) throws IOException {
+        if (isHalted()) {
+            return haltedConflict();
+        }
         String body;
         try (InputStream in = exchange.getRequestBody()) {
             body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
@@ -915,24 +1069,44 @@ public final class HttpBridge {
                 frames++;
             }
         }
-        ScriptRunner.Result result;
         PrintStream sink = new PrintStream(OutputStream.nullOutputStream(), false, StandardCharsets.UTF_8);
-        try {
-            result = ScriptRunner.runLines(lines, session, false, sink, sink, delayMs);
-        } catch (ProtocolException e) {
-            return new Response(500, errorJson(e.getMessage()));
+        ScriptRunner.StopFlag stopFlag = new ScriptRunner.StopFlag();
+        synchronized (linkLock) {
+            synchronized (stateLock) {
+                if (halted) {
+                    return haltedConflict();
+                }
+                runningRoutine = name;
+                activeStop = stopFlag;
+            }
+            try {
+                ScriptRunner.Result result;
+                try {
+                    result = ScriptRunner.runLines(lines, session, false, sink, sink, delayMs, stopFlag);
+                } catch (ProtocolException e) {
+                    return new Response(500, errorJson(e.getMessage()));
+                }
+                framesSent += result.sent();
+                long failed = result.err() + result.timedOut();
+                if (result.stopped() && failed == 0) {
+                    failed = 1;
+                }
+                String status = result.clean() ? "ok" : "failed";
+                String stoppedField = result.stopRequested() ? ",\"stopped\":true" : "";
+                return new Response(200, "{\"name\":" + quote(name)
+                        + ",\"frames\":" + frames
+                        + ",\"sent\":" + result.sent()
+                        + ",\"failed\":" + failed
+                        + ",\"status\":" + quote(status) + stoppedField + "}");
+            } finally {
+                synchronized (stateLock) {
+                    if (activeStop == stopFlag) {
+                        activeStop = null;
+                        runningRoutine = null;
+                    }
+                }
+            }
         }
-        framesSent += result.sent();
-        long failed = result.err() + result.timedOut();
-        if (result.stopped() && failed == 0) {
-            failed = 1;
-        }
-        String status = result.clean() ? "ok" : "failed";
-        return new Response(200, "{\"name\":" + quote(name)
-                + ",\"frames\":" + frames
-                + ",\"sent\":" + result.sent()
-                + ",\"failed\":" + failed
-                + ",\"status\":" + quote(status) + "}");
     }
 
     private Path resolveRoutine(String name) throws ProtocolException {
@@ -1122,7 +1296,15 @@ public final class HttpBridge {
     }
 
     private String healthJson() {
-        return "{\"ok\":true,\"mode\":" + quote(mode) + ",\"main\":" + framesSent + "}";
+        boolean isHalted;
+        String running;
+        synchronized (stateLock) {
+            isHalted = halted;
+            running = runningRoutine;
+        }
+        return "{\"ok\":true,\"mode\":" + quote(mode) + ",\"main\":" + framesSent
+                + ",\"halted\":" + isHalted
+                + ",\"running\":" + (running == null ? "null" : quote(running)) + "}";
     }
 
     private String commandsJson() {
