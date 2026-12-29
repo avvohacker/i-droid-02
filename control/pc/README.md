@@ -351,12 +351,21 @@ simulator (`SimulatedLink`). With `--serial <device>` it uses that serial
 device through `StreamLink.openSerial`, with the same pairing and binding
 requirement as `send --port`.
 
+An optional shared-secret token turns on the `X-Auth-Token` check on every
+`/api/` request. Pass `--token <value>` or set the environment variable
+`IDROID_TOKEN`; `--token` wins when both are set. Without either the bridge
+stays open as before and prints one warning line at startup. With a token, a
+missing or wrong `X-Auth-Token` header gets HTTP 401 with
+`{"error":"unauthorized"}` and sends nothing. `GET /` stays open, and the
+page asks for the token in a password-type field when an API call gets 401.
+
 From `control/pc` after compiling:
 
 ```sh
 java -cp build/classes idroid.control.Main serve
 java -cp build/classes idroid.control.Main serve --port 8080
 java -cp build/classes idroid.control.Main serve --port 8080 --serial /dev/rfcomm0
+java -cp build/classes idroid.control.Main serve --port 8080 --token my-token
 ```
 
 `--port <tcp-port>` sets the TCP port (default `8080`; `0` asks the operating
@@ -414,13 +423,21 @@ What each control does:
   `frames: N | sent: N | failed: N | status: ok|failed`. A rejected request
   appends an error line.
 - The `Clear log` button clears the result log.
+- When a token is configured, the first API call gets HTTP 401 and the page
+  shows a password-type token field. The page keeps the token in a JavaScript
+  variable in memory only, clears the field after use, and sends
+  `X-Auth-Token` on every API call. It never puts the token in the URL or in
+  the page source.
 - The layout is one column with large tap targets for a narrow phone screen.
   The page works with no network access beyond the local bridge.
 
-The page is local only. The server binds to `127.0.0.1` only and has no
-authentication. It is not a security boundary: any local process or user on
-the same machine can send commands while the server runs. Do not expose the
-page or the bridge through a proxy, tunnel or port forward. Without `--serial`,
+The page is local only. The server binds to `127.0.0.1` only. The token is
+optional: without `--token` or `IDROID_TOKEN` any local process or user on the
+same machine can send commands while the server runs. Any local process can
+read the environment variable `IDROID_TOKEN`, and the token is not protection
+against a local attacker with the same user account; it is not a security
+boundary. Do not expose the page or the bridge through a proxy, tunnel or port
+forward. Without `--serial`,
 the page sends to the offline simulator; with `--serial`, the same
 real-hardware caveats apply.
 
@@ -577,8 +594,12 @@ Exact output:
 
 - The server binds to `127.0.0.1` only. It refuses requests whose remote
   address is not the loopback interface with HTTP 403.
-- There is no authentication. Any local process or user on the same machine
-  can send commands to the robot while the server runs.
+- Authentication is an optional shared-secret token with `--token <value>` or
+  `IDROID_TOKEN`; without it any local process or user on the same machine can
+  send commands while the server runs. With a token, every API request needs
+  `X-Auth-Token` and a missing or wrong header gets HTTP 401. Any local process
+  can read `IDROID_TOKEN`, and the token is not protection against a local
+  attacker with the same user account.
 - The routine endpoints read only regular files inside the local `scripts/`
   folder. The client supplies a file name, never a path.
 - The bridge is a local convenience, not a security boundary. Do not expose it

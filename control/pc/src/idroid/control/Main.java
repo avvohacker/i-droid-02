@@ -22,7 +22,7 @@ public final class Main {
                     + "  send <command>          send one write through the simulator or --port, and read the reply\n"
                     + "  run <script-file> [--keep-going] [--port <device>] [--log <file>]\n"
                     + "                          send each command or raw hex frame in a script, one per line\n"
-                    + "  serve [--port <tcp-port>] [--serial <device>] [--log <file>]  start the local HTTP bridge on 127.0.0.1\n"
+                    + "  serve [--port <tcp-port>] [--serial <device>] [--log <file>] [--token <value>]  start the local HTTP bridge on 127.0.0.1\n"
                     + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
                     + "Examples:\n"
@@ -42,6 +42,7 @@ public final class Main {
                     + "  serve --port 8080\n"
                     + "  serve --port 8080 --serial /dev/rfcomm0\n"
                     + "  serve --port 8080 --log control-log.jsonl\n"
+                    + "  serve --port 8080 --token my-token\n"
                     + "  replay --log control-log.jsonl\n"
                     + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
                     + "  replay --log control-log.jsonl --dry-run\n";
@@ -554,7 +555,9 @@ public final class Main {
         int tcpPort = HttpBridge.DEFAULT_PORT;
         String serial = null;
         String logFile = null;
+        String tokenArg = null;
         boolean portSeen = false;
+        boolean tokenSeen = false;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--port".equals(arg)) {
@@ -616,6 +619,24 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--token".equals(arg)) {
+                if (tokenSeen) {
+                    err.println("Error: --token given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --token needs a value, for example: --token my-token");
+                    printUsage(err);
+                    return 2;
+                }
+                tokenArg = args[++i];
+                if (tokenArg.isEmpty() || tokenArg.startsWith("--")) {
+                    err.println("Error: --token needs a value, for example: --token my-token");
+                    printUsage(err);
+                    return 2;
+                }
+                tokenSeen = true;
             } else if (arg.startsWith("--")) {
                 err.println("Error: unknown serve option: " + arg);
                 printUsage(err);
@@ -624,6 +645,13 @@ public final class Main {
                 err.println("Error: serve takes no positional arguments, got: " + arg);
                 printUsage(err);
                 return 2;
+            }
+        }
+        String token = tokenArg;
+        if (!tokenSeen) {
+            String envToken = System.getenv("IDROID_TOKEN");
+            if (envToken != null && !envToken.isEmpty()) {
+                token = envToken;
             }
         }
         CommandLog commandLog = null;
@@ -650,7 +678,7 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err);
         } catch (IOException e) {
             err.println("Error: cannot start HTTP server on " + HttpBridge.LOOPBACK_ADDRESS
                     + ":" + tcpPort + ": " + e.getMessage());

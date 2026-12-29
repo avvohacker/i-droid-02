@@ -1,9 +1,11 @@
 package idroid.control;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintStream;
 import java.net.HttpURLConnection;
@@ -21,6 +23,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 /** Dependency-free tests for the PC control protocol core and CLI. */
@@ -132,6 +137,22 @@ public final class ProtocolTest {
                 ProtocolTest::testBridgeLogLimit);
         test("HTTP bridge serve logs sends and routines and shows them on the page",
                 ProtocolTest::testBridgeLogServeAndPage);
+        test("HTTP bridge without a token works as before and warns once at startup",
+                ProtocolTest::testBridgeNoTokenWarning);
+        test("HTTP bridge token protects every API endpoint with 401",
+                ProtocolTest::testBridgeTokenAuth);
+        test("HTTP bridge 401 with token writes no CommandLog entry",
+                ProtocolTest::testBridgeTokenNoLogOn401);
+        test("HTTP bridge token comparison accepts only the exact token",
+                ProtocolTest::testTokenCompare);
+        test("HTTP bridge page asks for a token and never embeds it",
+                ProtocolTest::testBridgeTokenPage);
+        test("CLI serve validates --token and accepts it without a warning",
+                ProtocolTest::testCliServeTokenRuntime);
+        test("CLI serve warns once without a token and still works",
+                ProtocolTest::testCliServeNoTokenRuntime);
+        test("CLI serve reads IDROID_TOKEN and lets --token override it",
+                ProtocolTest::testCliServeEnvToken);
         test("replay sends recorded bytes in log order", ProtocolTest::testReplaySendsInOrder);
         test("replay --from and --to select an inclusive matching range",
                 ProtocolTest::testReplayRange);
@@ -975,6 +996,21 @@ public final class ProtocolTest {
         equal(2, missingSerial.code, "serve missing serial value exit code");
         check(missingSerial.err.contains("--serial needs a device path"),
                 "serve missing serial value message: " + missingSerial.err);
+
+        Result missingToken = runCli("serve", "--token");
+        equal(2, missingToken.code, "serve missing token value exit code");
+        check(missingToken.err.contains("--token needs a value"),
+                "serve missing token value message: " + missingToken.err);
+
+        Result emptyToken = runCli("serve", "--token", "");
+        equal(2, emptyToken.code, "serve empty token exit code");
+        check(emptyToken.err.contains("--token needs a value"),
+                "serve empty token message: " + emptyToken.err);
+
+        Result duplicateToken = runCli("serve", "--token", "one", "--token", "two");
+        equal(2, duplicateToken.code, "serve duplicate token exit code");
+        check(duplicateToken.err.contains("--token given more than once"),
+                "serve duplicate token message: " + duplicateToken.err);
 
         Result unknownOption = runCli("serve", "--bogus");
         equal(2, unknownOption.code, "serve unknown option exit code");
@@ -1831,6 +1867,275 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testBridgeNoTokenWarning() {
+        SimulatedLink simulator = new SimulatedLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "no-token health status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "no-token health body");
+            HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
+            equal(200, commands.status, "no-token commands status");
+            equal(EXPECTED_COMMANDS_JSON, commands.body, "no-token commands body");
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            equal(200, page.status, "no-token page status");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+        String logs = logBytes.toString(StandardCharsets.UTF_8);
+        equal(1, countOccurrences(logs, "Warning:"), "one startup warning: " + logs);
+        check(logs.contains("no --token or IDROID_TOKEN set"),
+                "startup warning names --token and IDROID_TOKEN: " + logs);
+        check(logs.contains("no authentication"),
+                "startup warning names missing authentication: " + logs);
+    }
+
+    private static void testBridgeTokenAuth() {
+        String token = "s3cret-token";
+        SimulatedLink simulator = new SimulatedLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log, null, token);
+        try {
+            int port = bridge.port();
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            equal(200, page.status, "page still answers without a token");
+            check(!page.body.contains(token), "page source must not contain the token");
+            String[][] endpoints = {
+                    {"GET", "/api/health", null},
+                    {"GET", "/api/commands", null},
+                    {"GET", "/api/scripts", null},
+                    {"GET", "/api/log", null},
+                    {"POST", "/api/send", "{\"command\":\"GO_FORWARD\"}"},
+                    {"POST", "/api/run", "{\"name\":\"demo.txt\",\"delayMs\":0}"}
+            };
+            for (String[] endpoint : endpoints) {
+                HttpResult missing = httpRequest(port, endpoint[0], endpoint[1], endpoint[2]);
+                equal(401, missing.status, "missing token status for " + endpoint[1]);
+                equal("application/json", missing.contentType,
+                        "missing token content type for " + endpoint[1]);
+                equal("{\"error\":\"unauthorized\"}", missing.body,
+                        "missing token body for " + endpoint[1]);
+                HttpResult wrong = httpRequest(port, endpoint[0], endpoint[1], endpoint[2], "wrong-token");
+                equal(401, wrong.status, "wrong token status for " + endpoint[1]);
+                equal("application/json", wrong.contentType,
+                        "wrong token content type for " + endpoint[1]);
+                equal("{\"error\":\"unauthorized\"}", wrong.body,
+                        "wrong token body for " + endpoint[1]);
+            }
+            HttpResult stillZero = httpRequest(port, "GET", "/api/health", null, token);
+            equal(200, stillZero.status, "health with token status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", stillZero.body,
+                    "unauthorized requests must not send frames");
+            HttpResult commands = httpRequest(port, "GET", "/api/commands", null, token);
+            equal(200, commands.status, "commands with token status");
+            equal(EXPECTED_COMMANDS_JSON, commands.body, "commands with token body");
+            HttpResult scripts = httpRequest(port, "GET", "/api/scripts", null, token);
+            equal(200, scripts.status, "scripts with token status");
+            equal("[\"demo.txt\"]", scripts.body, "scripts with token body");
+            HttpResult logOff = httpRequest(port, "GET", "/api/log", null, token);
+            equal(404, logOff.status, "authorized log with log off status");
+            equal("{\"error\":\"command log is off\"}", logOff.body,
+                    "authorized log with log off body");
+            HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}", token);
+            equal(200, send.status, "send with token status");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
+                    "send with token body");
+            HttpResult run = httpRequest(port, "POST", "/api/run",
+                    "{\"name\":\"demo.txt\",\"delayMs\":0}", token);
+            equal(200, run.status, "run with token status");
+            equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":4,\"failed\":0,\"status\":\"ok\"}",
+                    run.body, "run with token body");
+            HttpResult after = httpRequest(port, "GET", "/api/health", null, token);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":5}", after.body,
+                    "health after authorized sends");
+            HttpResult wrongMethod = httpRequest(port, "GET", "/api/send", null);
+            equal(401, wrongMethod.status, "wrong method without token gets 401 first");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+        String logs = logBytes.toString(StandardCharsets.UTF_8);
+        check(!logs.contains("Warning:"), "token configured must not warn: " + logs);
+    }
+
+    private static void testBridgeTokenNoLogOn401() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-bridge-token-log-");
+            Path logFile = dir.resolve("commands.jsonl");
+            ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+            PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+            CommandLog commandLog = new CommandLog(logFile, err);
+            SimulatedLink simulator = new SimulatedLink();
+            PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            String token = "log-secret";
+            HttpBridge bridge = startBridge(simulator, log, commandLog, token);
+            try {
+                int port = bridge.port();
+                HttpResult sendNoHeader = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}");
+                equal(401, sendNoHeader.status, "send without token status");
+                HttpResult sendWrong = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}", "wrong");
+                equal(401, sendWrong.status, "send with wrong token status");
+                HttpResult runNoHeader = httpRequest(port, "POST", "/api/run",
+                        "{\"name\":\"demo.txt\",\"delayMs\":0}");
+                equal(401, runNoHeader.status, "run without token status");
+                HttpResult logNoHeader = httpRequest(port, "GET", "/api/log", null);
+                equal(401, logNoHeader.status, "log without token status");
+                check(commandLog.lastEntries(50).isEmpty(), "401 must not append to CommandLog");
+                check(!Files.exists(logFile) || Files.readAllLines(logFile, StandardCharsets.UTF_8).isEmpty(),
+                        "401 must not write a line to the log file");
+                HttpResult health = httpRequest(port, "GET", "/api/health", null, token);
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                        "401 must not send frames");
+                HttpResult emptyLog = httpRequest(port, "GET", "/api/log", null, token);
+                equal(200, emptyLog.status, "authorized log status");
+                equal("[]", emptyLog.body, "authorized empty log body");
+                HttpResult send = httpRequest(port, "POST", "/api/send",
+                        "{\"command\":\"GO_FORWARD\"}", token);
+                equal(200, send.status, "authorized send status");
+                HttpResult logWrong = httpRequest(port, "GET", "/api/log", null, "wrong");
+                equal(401, logWrong.status, "log with wrong token status");
+                HttpResult logOk = httpRequest(port, "GET", "/api/log", null, token);
+                equal(200, logOk.status, "log after authorized send status");
+                equal(1, countOccurrences(logOk.body, "\"timestamp\""), "one logged frame");
+                equal(1, Files.readAllLines(logFile, StandardCharsets.UTF_8).size(),
+                        "one line in log file");
+                check(logOk.body.contains("\"command\":\"GO_FORWARD\""),
+                        "logged command: " + logOk.body);
+            } finally {
+                bridge.stop();
+                simulator.close();
+            }
+            equal("", errBytes.toString(StandardCharsets.UTF_8), "no command log warnings during token test");
+        } catch (IOException e) {
+            throw new AssertionError("token log temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testTokenCompare() {
+        check(HttpBridge.tokensEqual("secret", "secret"), "identical tokens match");
+        check(!HttpBridge.tokensEqual("secret", "secreX"), "last byte mismatch");
+        check(!HttpBridge.tokensEqual("secret", "xecret"), "first byte mismatch");
+        check(!HttpBridge.tokensEqual("secret", "secret1"), "longer provided token");
+        check(!HttpBridge.tokensEqual("secret", "secre"), "shorter provided token");
+        check(!HttpBridge.tokensEqual(null, "secret"), "null expected token");
+        check(!HttpBridge.tokensEqual("secret", null), "null provided token");
+    }
+
+    private static void testBridgeTokenPage() {
+        String token = "page-secret-99";
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log, null, token);
+        try {
+            HttpResult page = httpRequest(bridge.port(), "GET", "/", null);
+            equal(200, page.status, "page status with token configured");
+            equal("text/html; charset=utf-8", page.contentType, "page content type with token");
+            check(!page.body.contains(token), "page source must not contain the configured token");
+            check(page.body.contains("id='auth-section' hidden"), "token field starts hidden");
+            check(page.body.contains("id='auth-token' name='auth-token' type='password'"),
+                    "page has a password-type token field");
+            check(page.body.contains("X-Auth-Token"), "page script sends X-Auth-Token");
+            check(page.body.contains("response.status === 401"), "page reacts to HTTP 401");
+            check(page.body.contains("var authToken = '';"), "page keeps the token in a JS variable");
+            check(!page.body.contains("localStorage"), "page must not use localStorage");
+            check(!page.body.contains("sessionStorage"), "page must not use sessionStorage");
+            check(!page.body.contains("document.cookie"), "page must not use cookies");
+            check(!page.body.contains("?token="), "page must not put the token in the URL");
+            check(page.body.contains("127.0.0.1"), "page states loopback only");
+            check(page.body.contains("token is optional"), "page states the token is optional");
+            check(page.body.contains("Any local process can read the environment variable IDROID_TOKEN"),
+                    "page states local processes can read IDROID_TOKEN");
+            check(page.body.contains("same user account"), "page states token limits");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testCliServeTokenRuntime() {
+        ServeThread serve = startServeThread("--token", "cli-secret");
+        int code = -1;
+        try {
+            int port = serve.port;
+            HttpResult missing = httpRequest(port, "GET", "/api/health", null);
+            equal(401, missing.status, "CLI token missing header status");
+            equal("{\"error\":\"unauthorized\"}", missing.body, "CLI token missing header body");
+            HttpResult wrong = httpRequest(port, "GET", "/api/health", null, "wrong");
+            equal(401, wrong.status, "CLI token wrong header status");
+            HttpResult ok = httpRequest(port, "GET", "/api/health", null, "cli-secret");
+            equal(200, ok.status, "CLI token correct header status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", ok.body,
+                    "CLI token health body");
+            check(!serve.out().contains("Warning:"), "token set must not warn on stdout: " + serve.out());
+            check(!serve.err().contains("Warning:"), "token set must not warn on stderr: " + serve.err());
+        } finally {
+            code = serve.stop();
+        }
+        equal(0, code, "token serve CLI exit code");
+    }
+
+    private static void testCliServeNoTokenRuntime() {
+        ServeThread serve = startServeThread();
+        int code = -1;
+        try {
+            int port = serve.port;
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "no-token CLI health status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", health.body,
+                    "no-token CLI health body");
+            HttpResult page = httpRequest(port, "GET", "/", null);
+            equal(200, page.status, "no-token CLI page status");
+            check(!serve.out().contains("Warning:"),
+                    "startup warning goes to stderr, not stdout: " + serve.out());
+            equal(1, countOccurrences(serve.err(), "Warning:"),
+                    "one startup warning on stderr: " + serve.err());
+            check(serve.err().contains("no authentication"),
+                    "startup warning names missing authentication: " + serve.err());
+        } finally {
+            code = serve.stop();
+        }
+        equal(0, code, "no-token serve CLI exit code");
+    }
+
+    private static void testCliServeEnvToken() {
+        ServeProcess envOnly = startServeProcess("env-secret");
+        try {
+            check(!envOnly.output().contains("Warning:"),
+                    "env token must suppress the warning: " + envOnly.output());
+            HttpResult missing = httpRequest(envOnly.port, "GET", "/api/health", null);
+            equal(401, missing.status, "env token missing header status");
+            HttpResult ok = httpRequest(envOnly.port, "GET", "/api/health", null, "env-secret");
+            equal(200, ok.status, "env token health status");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0}", ok.body,
+                    "env token health body");
+        } finally {
+            envOnly.stop();
+        }
+
+        ServeProcess override = startServeProcess("env-secret", "--token", "cli-secret");
+        try {
+            check(!override.output().contains("Warning:"),
+                    "CLI token must suppress the warning: " + override.output());
+            HttpResult cliOk = httpRequest(override.port, "GET", "/api/health", null, "cli-secret");
+            equal(200, cliOk.status, "CLI token overrides env token");
+            HttpResult envWrong = httpRequest(override.port, "GET", "/api/health", null, "env-secret");
+            equal(401, envWrong.status, "env token is rejected when --token is given");
+        } finally {
+            override.stop();
+        }
+    }
+
     private static void testReplaySendsInOrder() {
         Path dir = null;
         try {
@@ -2318,13 +2623,162 @@ public final class ProtocolTest {
     }
 
     private static HttpBridge startBridge(Link link, PrintStream log, CommandLog commandLog) {
+        return startBridge(link, log, commandLog, null);
+    }
+
+    private static HttpBridge startBridge(Link link, PrintStream log, CommandLog commandLog, String token) {
         try {
-            HttpBridge bridge = new HttpBridge(link, HttpBridge.MODE_SIMULATOR, 0, log, commandLog);
+            HttpBridge bridge = new HttpBridge(link, HttpBridge.MODE_SIMULATOR, 0, log, commandLog, token);
             bridge.start();
             return bridge;
         } catch (IOException e) {
             throw new AssertionError("cannot start HTTP bridge: " + e, e);
         }
+    }
+
+    private static int waitForPort(ByteArrayOutputStream outBytes, Thread thread) {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10L);
+        String prefix = "Listening on http://127.0.0.1:";
+        while (System.nanoTime() < deadline) {
+            String text = outBytes.toString(StandardCharsets.UTF_8);
+            int at = text.indexOf(prefix);
+            if (at >= 0) {
+                int start = at + prefix.length();
+                int end = start;
+                while (end < text.length() && Character.isDigit(text.charAt(end))) {
+                    end++;
+                }
+                if (end > start) {
+                    return Integer.parseInt(text.substring(start, end));
+                }
+            }
+            if (!thread.isAlive()) {
+                break;
+            }
+            try {
+                Thread.sleep(20L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        return -1;
+    }
+
+    private static ServeThread startServeThread(String... extraArgs) {
+        ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
+        ByteArrayOutputStream errBytes = new ByteArrayOutputStream();
+        PrintStream out = new PrintStream(outBytes, true, StandardCharsets.UTF_8);
+        PrintStream err = new PrintStream(errBytes, true, StandardCharsets.UTF_8);
+        List<String> args = new ArrayList<>();
+        args.add("serve");
+        args.add("--port");
+        args.add("0");
+        args.addAll(Arrays.asList(extraArgs));
+        int[] code = {Integer.MIN_VALUE};
+        Thread thread = new Thread(() -> {
+            code[0] = Main.run(args.toArray(new String[0]), out, err);
+        }, "idroid-serve-cli-test");
+        thread.setDaemon(true);
+        thread.start();
+        int port = waitForPort(outBytes, thread);
+        if (port < 0) {
+            thread.interrupt();
+            joinQuietly(thread, 5000L);
+            throw new AssertionError("serve CLI did not start on an ephemeral port; out="
+                    + outBytes.toString(StandardCharsets.UTF_8)
+                    + " err=" + errBytes.toString(StandardCharsets.UTF_8));
+        }
+        return new ServeThread(thread, outBytes, errBytes, port, code);
+    }
+
+    private static void joinQuietly(Thread thread, long millis) {
+        try {
+            thread.join(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static String synchronizedText(StringBuilder builder) {
+        synchronized (builder) {
+            return builder.toString();
+        }
+    }
+
+    private static ServeProcess startServeProcess(String envToken, String... extraArgs) {
+        List<String> command = new ArrayList<>();
+        command.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
+        command.add("-cp");
+        command.add(System.getProperty("java.class.path"));
+        command.add("idroid.control.Main");
+        command.add("serve");
+        command.add("--port");
+        command.add("0");
+        command.addAll(Arrays.asList(extraArgs));
+        ProcessBuilder builder = new ProcessBuilder(command);
+        if (envToken == null) {
+            builder.environment().remove("IDROID_TOKEN");
+        } else {
+            builder.environment().put("IDROID_TOKEN", envToken);
+        }
+        builder.redirectErrorStream(true);
+        Process process;
+        try {
+            process = builder.start();
+        } catch (IOException e) {
+            throw new AssertionError("cannot start serve process: " + e, e);
+        }
+        StringBuilder outputBuffer = new StringBuilder();
+        BlockingQueue<String> lines = new LinkedBlockingQueue<>();
+        Thread reader = new Thread(() -> {
+            try (BufferedReader in = new BufferedReader(
+                    new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = in.readLine()) != null) {
+                    synchronized (outputBuffer) {
+                        outputBuffer.append(line).append('\n');
+                    }
+                    lines.add(line);
+                }
+            } catch (IOException ignored) {
+                // The process was stopped during cleanup.
+            }
+        }, "idroid-serve-process-reader");
+        reader.setDaemon(true);
+        reader.start();
+        int port = -1;
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15L);
+        String prefix = "Listening on http://127.0.0.1:";
+        try {
+            while (System.nanoTime() < deadline) {
+                String line = lines.poll(250L, TimeUnit.MILLISECONDS);
+                if (line == null) {
+                    if (!process.isAlive()) {
+                        break;
+                    }
+                    continue;
+                }
+                if (line.startsWith(prefix)) {
+                    String rest = line.substring(prefix.length());
+                    int end = 0;
+                    while (end < rest.length() && Character.isDigit(rest.charAt(end))) {
+                        end++;
+                    }
+                    if (end > 0) {
+                        port = Integer.parseInt(rest.substring(0, end));
+                        break;
+                    }
+                }
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (port < 0) {
+            process.destroyForcibly();
+            throw new AssertionError("serve process did not start; output=" + synchronizedText(outputBuffer));
+        }
+        return new ServeProcess(process, outputBuffer, port);
     }
 
     private static String jsonField(String line, String field) {
@@ -2410,6 +2864,10 @@ public final class ProtocolTest {
     }
 
     private static HttpResult httpRequest(int port, String method, String path, String body) {
+        return httpRequest(port, method, path, body, null);
+    }
+
+    private static HttpResult httpRequest(int port, String method, String path, String body, String token) {
         HttpURLConnection connection = null;
         try {
             connection = (HttpURLConnection) URI.create("http://127.0.0.1:" + port + path).toURL().openConnection();
@@ -2417,6 +2875,9 @@ public final class ProtocolTest {
             connection.setConnectTimeout(3000);
             connection.setReadTimeout(5000);
             connection.setInstanceFollowRedirects(false);
+            if (token != null) {
+                connection.setRequestProperty("X-Auth-Token", token);
+            }
             if (body != null) {
                 connection.setDoOutput(true);
                 connection.setRequestProperty("Content-Type", "application/json");
@@ -2553,6 +3014,67 @@ public final class ProtocolTest {
 
         List<byte[]> frames() {
             return frames;
+        }
+    }
+
+    private static final class ServeThread {
+        final Thread thread;
+        final ByteArrayOutputStream outBytes;
+        final ByteArrayOutputStream errBytes;
+        final int port;
+        final int[] code;
+
+        ServeThread(Thread thread, ByteArrayOutputStream outBytes, ByteArrayOutputStream errBytes,
+                    int port, int[] code) {
+            this.thread = thread;
+            this.outBytes = outBytes;
+            this.errBytes = errBytes;
+            this.port = port;
+            this.code = code;
+        }
+
+        String out() {
+            return outBytes.toString(StandardCharsets.UTF_8);
+        }
+
+        String err() {
+            return errBytes.toString(StandardCharsets.UTF_8);
+        }
+
+        int stop() {
+            thread.interrupt();
+            joinQuietly(thread, 5000L);
+            check(!thread.isAlive(), "serve CLI thread did not stop");
+            return code[0];
+        }
+    }
+
+    private static final class ServeProcess {
+        final Process process;
+        final StringBuilder outputBuffer;
+        final int port;
+
+        ServeProcess(Process process, StringBuilder outputBuffer, int port) {
+            this.process = process;
+            this.outputBuffer = outputBuffer;
+            this.port = port;
+        }
+
+        String output() {
+            return synchronizedText(outputBuffer);
+        }
+
+        void stop() {
+            process.destroy();
+            try {
+                if (!process.waitFor(5L, TimeUnit.SECONDS)) {
+                    process.destroyForcibly();
+                    process.waitFor(5L, TimeUnit.SECONDS);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                process.destroyForcibly();
+            }
         }
     }
 

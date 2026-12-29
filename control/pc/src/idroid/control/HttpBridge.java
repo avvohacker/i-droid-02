@@ -37,10 +37,14 @@ import java.util.concurrent.CountDownLatch;
  * non-loopback address get HTTP 403. Bad JSON, an unknown command, a frame
  * that is not three bytes, a bad routine name, a bad delay, a bad log limit
  * and a wrong method get HTTP 400 with an error object and send no frame.
- * {@code GET /api/log} answers HTTP 404 when no command log is configured.</p>
+ * {@code GET /api/log} answers HTTP 404 when no command log is configured.
+ * When a token is configured, every {@code /api/} request must carry it in
+ * the {@code X-Auth-Token} header or gets HTTP 401 with
+ * {@code {"error":"unauthorized"}}. {@code GET /} never needs the token.</p>
  *
- * <p>There is no authentication. The bridge is a local convenience, not a
- * security boundary.</p>
+ * <p>The token is optional and is not a security boundary: the bridge is a
+ * local convenience, and any local process can read the environment variable
+ * {@code IDROID_TOKEN}.</p>
  */
 public final class HttpBridge {
     public static final int DEFAULT_PORT = 8080;
@@ -75,7 +79,7 @@ public final class HttpBridge {
             .command-name { font-weight: 700; }
             .command-frame { font-family: monospace; font-size: 0.9rem; }
             label { display: block; margin: 0.25rem 0; font-weight: 700; }
-            #hex-frame { display: block; width: 100%; min-height: 3rem; margin: 0.25rem 0 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font-family: monospace; font-size: 1rem; }
+            #hex-frame, #auth-token { display: block; width: 100%; min-height: 3rem; margin: 0.25rem 0 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font-family: monospace; font-size: 1rem; }
             .error { color: #9b0000; font-weight: 700; }
             .log-head { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1.25rem; }
             .log-head h2 { margin: 0; }
@@ -89,7 +93,19 @@ public final class HttpBridge {
             <body>
             <main>
             <h1>i-Droid 02 control bridge</h1>
-            <p class='note'>Test surface for local use only. No authentication.</p>
+            <p class='note'>Test surface for local use only. The bridge listens on 127.0.0.1 only.</p>
+            <section>
+            <h2>Access and token</h2>
+            <p class='note'>The token is optional. Any local process can read the environment variable IDROID_TOKEN. It is not protection against a local attacker with the same user account.</p>
+            </section>
+            <section id='auth-section' hidden>
+            <h2>Access token</h2>
+            <p class='note'>This bridge requires a token. Enter it below; the token stays in this tab's memory only.</p>
+            <label for='auth-token'>Token</label>
+            <input id='auth-token' name='auth-token' type='password' autocomplete='off' spellcheck='false'>
+            <button id='auth-submit' type='button' class='secondary'>Use token</button>
+            <p id='auth-error' class='error' role='alert' hidden></p>
+            </section>
             <section>
             <h2>Status</h2>
             <p id='status' class='status' role='status' aria-live='polite'>Loading bridge status...</p>
@@ -140,9 +156,55 @@ public final class HttpBridge {
               var routinesError = document.getElementById('routines-error');
               var commandLogEl = document.getElementById('command-log');
               var commandLogNote = document.getElementById('command-log-note');
+              var authSection = document.getElementById('auth-section');
+              var tokenInput = document.getElementById('auth-token');
+              var tokenSubmit = document.getElementById('auth-submit');
+              var authError = document.getElementById('auth-error');
+              var authToken = '';
               var commandButtons = [];
               var routineButtons = [];
               var busy = false;
+
+              function showTokenPrompt() {
+                var wasHidden = authSection.hidden;
+                authSection.hidden = false;
+                if (wasHidden) {
+                  tokenInput.focus();
+                }
+              }
+
+              function showAuthError(message) {
+                authError.hidden = false;
+                authError.textContent = message;
+              }
+
+              async function apiFetch(url, options) {
+                options = options || {};
+                var headers = {};
+                if (options.headers) {
+                  for (var name in options.headers) {
+                    if (Object.prototype.hasOwnProperty.call(options.headers, name)) {
+                      headers[name] = options.headers[name];
+                    }
+                  }
+                }
+                if (authToken) {
+                  headers['X-Auth-Token'] = authToken;
+                }
+                var init = {
+                  method: options.method || 'GET',
+                  headers: headers,
+                  cache: 'no-store'
+                };
+                if (options.body !== undefined) {
+                  init.body = options.body;
+                }
+                var response = await fetch(url, init);
+                if (response.status === 401) {
+                  showTokenPrompt();
+                }
+                return response;
+              }
 
               function setBusy(value) {
                 busy = value;
@@ -164,14 +226,16 @@ public final class HttpBridge {
 
               async function refreshHealth() {
                 try {
-                  var response = await fetch('/api/health', { cache: 'no-store' });
+                  var response = await apiFetch('/api/health');
                   if (!response.ok) {
                     throw new Error('HTTP ' + response.status);
                   }
                   var health = await response.json();
                   statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main;
+                  return true;
                 } catch (err) {
                   statusEl.textContent = 'Health error: ' + err.message;
+                  return false;
                 }
               }
 
@@ -191,7 +255,7 @@ public final class HttpBridge {
 
               async function refreshCommandLog() {
                 try {
-                  var response = await fetch('/api/log?limit=50', { cache: 'no-store' });
+                  var response = await apiFetch('/api/log?limit=50');
                   if (response.status === 404) {
                     commandLogEl.textContent = '';
                     commandLogEl.hidden = true;
@@ -236,7 +300,7 @@ public final class HttpBridge {
                 }
                 setBusy(true);
                 try {
-                  var response = await fetch('/api/send', {
+                  var response = await apiFetch('/api/send', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -291,7 +355,7 @@ public final class HttpBridge {
                 commandsEl.textContent = '';
                 commandButtons = [];
                 try {
-                  var response = await fetch('/api/commands', { cache: 'no-store' });
+                  var response = await apiFetch('/api/commands');
                   if (!response.ok) {
                     throw new Error('HTTP ' + response.status);
                   }
@@ -326,7 +390,7 @@ public final class HttpBridge {
                 }
                 setBusy(true);
                 try {
-                  var response = await fetch('/api/run', {
+                  var response = await apiFetch('/api/run', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name: routineName })
@@ -381,7 +445,7 @@ public final class HttpBridge {
                 routinesEl.textContent = '';
                 routineButtons = [];
                 try {
-                  var response = await fetch('/api/scripts', { cache: 'no-store' });
+                  var response = await apiFetch('/api/scripts');
                   if (!response.ok) {
                     throw new Error('HTTP ' + response.status);
                   }
@@ -398,6 +462,38 @@ public final class HttpBridge {
                 }
               }
 
+              async function applyToken() {
+                var candidate = tokenInput.value;
+                if (candidate === '') {
+                  showAuthError('Enter a token.');
+                  tokenInput.focus();
+                  return;
+                }
+                authToken = candidate;
+                tokenInput.value = '';
+                authError.hidden = true;
+                authError.textContent = '';
+                var ok = await refreshHealth();
+                if (!ok) {
+                  showAuthError('Token was not accepted.');
+                  tokenInput.focus();
+                  return;
+                }
+                authSection.hidden = true;
+                await loadCommands();
+                await loadRoutines();
+                await refreshCommandLog();
+              }
+
+              tokenSubmit.addEventListener('click', function () {
+                applyToken();
+              });
+              tokenInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  applyToken();
+                }
+              });
               hexSend.addEventListener('click', function () {
                 sendFrame({ hex: hexInput.value.trim() }, 'raw hex');
               });
@@ -426,8 +522,10 @@ public final class HttpBridge {
     private final RobotSession session;
     private final String mode;
     private final PrintStream log;
+    private final PrintStream warning;
     private final CommandLog commandLog;
     private final Path scriptsDir;
+    private final String token;
     private final CountDownLatch stopped = new CountDownLatch(1);
     private long framesSent;
     private boolean started;
@@ -463,6 +561,37 @@ public final class HttpBridge {
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
                       CommandLog commandLog) throws IOException {
+        this(link, mode, port, log, scriptsDir, commandLog, null, log);
+    }
+
+    /**
+     * Creates a bridge on 127.0.0.1 with an optional command log and an
+     * optional shared-secret token. A null or empty token turns authentication
+     * off and the startup warning goes to the log stream.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, log);
+    }
+
+    /**
+     * Creates a bridge on 127.0.0.1 with an optional command log, an optional
+     * shared-secret token and a separate stream for the startup warning.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token, PrintStream warning) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning);
+    }
+
+    /**
+     * Creates a bridge on 127.0.0.1 with an explicit routines directory, an
+     * optional command log, an optional shared-secret token and a stream for
+     * the startup warning. A null command log turns logging off. A null or
+     * empty token turns authentication off. Relative paths are resolved against
+     * the current working directory. On failure, the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog, String token, PrintStream warning) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -474,6 +603,9 @@ public final class HttpBridge {
         }
         if (log == null) {
             throw new ProtocolException("log stream must not be null");
+        }
+        if (warning == null) {
+            throw new ProtocolException("warning stream must not be null");
         }
         if (scriptsDir == null) {
             throw new ProtocolException("scripts directory must not be null");
@@ -490,8 +622,10 @@ public final class HttpBridge {
         this.session = new RobotSession(link, commandLog);
         this.mode = mode;
         this.log = log;
+        this.warning = warning;
         this.commandLog = commandLog;
         this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
+        this.token = token == null || token.isEmpty() ? null : token;
         this.server.createContext("/", this::handle);
         this.server.setExecutor(null);
     }
@@ -548,6 +682,10 @@ public final class HttpBridge {
             return;
         }
         started = true;
+        if (token == null) {
+            warning.println("Warning: no --token or IDROID_TOKEN set; the bridge has no authentication.");
+            warning.flush();
+        }
         server.start();
         log.println("Listening on " + baseUrl());
         log.flush();
@@ -609,6 +747,9 @@ public final class HttpBridge {
             }
             return new Response(200, HTML_CONTENT_TYPE, pageHtml());
         }
+        if (token != null && path.startsWith("/api/") && !authorized(exchange)) {
+            return new Response(401, JSON_CONTENT_TYPE, errorJson("unauthorized"));
+        }
         if ("/api/health".equals(path)) {
             if (!"GET".equals(method)) {
                 return new Response(400, errorJson("wrong method for /api/health: " + method + "; expected GET"));
@@ -646,6 +787,28 @@ public final class HttpBridge {
             return handleRun(exchange);
         }
         return new Response(404, errorJson("not found: " + path));
+    }
+
+    private boolean authorized(HttpExchange exchange) {
+        String provided = exchange.getRequestHeaders().getFirst("X-Auth-Token");
+        return provided != null && tokensEqual(token, provided);
+    }
+
+    /** Compares two tokens as bytes in constant time without an early exit. */
+    static boolean tokensEqual(String expected, String provided) {
+        if (expected == null || provided == null) {
+            return false;
+        }
+        byte[] leftBytes = expected.getBytes(StandardCharsets.UTF_8);
+        byte[] rightBytes = provided.getBytes(StandardCharsets.UTF_8);
+        int max = Math.max(leftBytes.length, rightBytes.length);
+        int diff = leftBytes.length ^ rightBytes.length;
+        for (int i = 0; i < max; i++) {
+            int left = i < leftBytes.length ? leftBytes[i] & 0xFF : 0;
+            int right = i < rightBytes.length ? rightBytes[i] & 0xFF : 0;
+            diff |= left ^ right;
+        }
+        return diff == 0;
     }
 
     private Response handleSend(HttpExchange exchange) throws IOException {
