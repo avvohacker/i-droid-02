@@ -9,7 +9,9 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintStream;
 import java.net.HttpURLConnection;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -164,6 +166,14 @@ public final class ProtocolTest {
                 ProtocolTest::testCliServeNoTokenRuntime);
         test("CLI serve reads IDROID_TOKEN and lets --token override it",
                 ProtocolTest::testCliServeEnvToken);
+        test("CLI serve --host 127.0.0.1 and the default stay loopback and answer",
+                ProtocolTest::testCliServeHostLoopback);
+        test("CLI serve rejects bad --host values with exit code 2 and one stderr line",
+                ProtocolTest::testCliServeHostUsageErrors);
+        test("CLI serve refuses a non-loopback --host without a token and binds nothing",
+                ProtocolTest::testCliServeHostRefusedWithoutToken);
+        test("HTTP bridge host decision, warning, URL and client rule stay offline-testable",
+                ProtocolTest::testBridgeHostDecision);
         test("replay sends recorded bytes in log order", ProtocolTest::testReplaySendsInOrder);
         test("replay --from and --to select an inclusive matching range",
                 ProtocolTest::testReplayRange);
@@ -2466,6 +2476,151 @@ public final class ProtocolTest {
             equal(401, envWrong.status, "env token is rejected when --token is given");
         } finally {
             override.stop();
+        }
+    }
+
+    private static void testCliServeHostLoopback() {
+        ServeThread explicit = startServeThread("--host", "127.0.0.1");
+        int code = -1;
+        try {
+            int port = explicit.port;
+            check(explicit.out().contains("Listening on http://127.0.0.1:" + port),
+                    "explicit --host 127.0.0.1 startup line: " + explicit.out());
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "explicit --host 127.0.0.1 health status");
+            check(!explicit.err().contains("unencrypted"),
+                    "loopback bind must not print network warning: " + explicit.err());
+            check(!explicit.err().contains("local network"),
+                    "loopback bind must not print network warning: " + explicit.err());
+        } finally {
+            code = explicit.stop();
+        }
+        equal(0, code, "explicit --host 127.0.0.1 exit code");
+
+        ServeThread defaults = startServeThread();
+        int defaultCode = -1;
+        try {
+            check(defaults.out().contains("Listening on http://127.0.0.1:" + defaults.port),
+                    "default host startup line stays loopback: " + defaults.out());
+            HttpResult health = httpRequest(defaults.port, "GET", "/api/health", null);
+            equal(200, health.status, "default host health status");
+            check(!defaults.err().contains("unencrypted"),
+                    "default bind must not print network warning: " + defaults.err());
+        } finally {
+            defaultCode = defaults.stop();
+        }
+        equal(0, defaultCode, "default host exit code");
+    }
+
+    private static void testCliServeHostUsageErrors() {
+        Result missing = runCli("serve", "--host");
+        equal(2, missing.code, "serve missing host value exit code");
+        equal("", missing.out, "serve missing host value stdout");
+        check(singleLine(missing.err) && missing.err.contains("--host"),
+                "serve missing host value one-line stderr: " + missing.err);
+
+        Result empty = runCli("serve", "--host", "");
+        equal(2, empty.code, "serve empty host value exit code");
+        equal("", empty.out, "serve empty host value stdout");
+        check(singleLine(empty.err) && empty.err.contains("--host"),
+                "serve empty host value one-line stderr: " + empty.err);
+
+        Result spaces = runCli("serve", "--host", "127.0.0.1 extra");
+        equal(2, spaces.code, "serve host value with spaces exit code");
+        equal("", spaces.out, "serve host value with spaces stdout");
+        check(singleLine(spaces.err) && spaces.err.contains("--host"),
+                "serve host value with spaces one-line stderr: " + spaces.err);
+
+        Result unresolvable = runCli("serve", "--host", "bad..host");
+        equal(2, unresolvable.code, "serve unresolvable host value exit code");
+        equal("", unresolvable.out, "serve unresolvable host value stdout");
+        check(singleLine(unresolvable.err) && unresolvable.err.contains("--host"),
+                "serve unresolvable host value one-line stderr: " + unresolvable.err);
+
+        Result duplicate = runCli("serve", "--host", "127.0.0.1", "--host", "127.0.0.1");
+        equal(2, duplicate.code, "serve duplicate host exit code");
+        equal("", duplicate.out, "serve duplicate host stdout");
+        check(singleLine(duplicate.err) && duplicate.err.contains("--host given more than once"),
+                "serve duplicate host one-line stderr: " + duplicate.err);
+    }
+
+    private static void testCliServeHostRefusedWithoutToken() {
+        int port = freeLoopbackPort();
+        Result refused = runCli("serve", "--host", "192.0.2.10", "--port", String.valueOf(port));
+        equal(1, refused.code, "serve non-loopback without token exit code");
+        equal("", refused.out, "serve non-loopback without token stdout");
+        check(singleLine(refused.err), "serve non-loopback refusal one-line stderr: " + refused.err);
+        check(refused.err.contains("192.0.2.10") && refused.err.contains("needs a token"),
+                "serve non-loopback refusal names the address and token: " + refused.err);
+        check(!canReachLoopback(port), "serve non-loopback without token must not bind the port");
+
+        int serialPort = freeLoopbackPort();
+        Result beforeSerial = runCli("serve", "--host", "192.0.2.10", "--port", String.valueOf(serialPort),
+                "--serial", "/dev/idroid-missing-device");
+        equal(1, beforeSerial.code, "serve non-loopback refusal before serial open exit code");
+        check(beforeSerial.err.contains("needs a token") && !beforeSerial.err.contains("cannot open serial"),
+                "serve refuses before opening the serial device: " + beforeSerial.err);
+        check(!canReachLoopback(serialPort), "serve non-loopback refusal must not bind the serial port");
+    }
+
+    private static void testBridgeHostDecision() {
+        try {
+            InetAddress loopback = InetAddress.getByName("127.0.0.1");
+            InetAddress nonLoopback = InetAddress.getByName("192.0.2.10");
+            InetAddress wildcard = InetAddress.getByName("0.0.0.0");
+            check(HttpBridge.startRefusal(loopback, false) == null,
+                    "loopback bind needs no token");
+            check(HttpBridge.startRefusal(loopback, true) == null,
+                    "loopback bind allows a token");
+            check(HttpBridge.startRefusal(nonLoopback, true) == null,
+                    "non-loopback bind with a token is allowed");
+            String refusal = HttpBridge.startRefusal(nonLoopback, false);
+            check(refusal != null && refusal.contains("192.0.2.10") && refusal.contains("needs a token"),
+                    "non-loopback bind without token is refused: " + refusal);
+            String warning = HttpBridge.bindWarning(nonLoopback);
+            check(warning.contains("Warning:") && warning.contains("unencrypted")
+                    && warning.contains("local network") && warning.contains("security boundary"),
+                    "non-loopback startup warning names the risks: " + warning);
+            equal("http://127.0.0.1:8080", HttpBridge.formatBaseUrl(loopback, 8080), "loopback base URL");
+            equal("http://192.0.2.10:8080", HttpBridge.formatBaseUrl(nonLoopback, 8080),
+                    "non-loopback base URL names the phone address");
+            String ipv6 = HttpBridge.formatBaseUrl(InetAddress.getByName("::1"), 8080);
+            check(ipv6.startsWith("http://[") && ipv6.endsWith("]:8080"), "IPv6 base URL brackets: " + ipv6);
+            check(HttpBridge.clientAllowed(loopback, loopback, loopback),
+                    "loopback bind accepts loopback clients");
+            check(!HttpBridge.clientAllowed(loopback, loopback, nonLoopback),
+                    "loopback bind still refuses non-loopback clients");
+            check(HttpBridge.clientAllowed(nonLoopback, nonLoopback, nonLoopback),
+                    "non-loopback bind accepts clients on the bound interface");
+            check(!HttpBridge.clientAllowed(nonLoopback, loopback, nonLoopback),
+                    "non-loopback bind refuses a request on another local interface");
+            check(HttpBridge.clientAllowed(wildcard, nonLoopback, nonLoopback),
+                    "wildcard bind accepts a client on a local interface");
+            check(!HttpBridge.clientAllowed(loopback, loopback, null),
+                    "null client address is refused");
+        } catch (IOException e) {
+            throw new AssertionError("cannot resolve test address: " + e, e);
+        }
+    }
+
+    private static boolean singleLine(String text) {
+        return !text.isEmpty() && text.endsWith("\n") && text.indexOf('\n') == text.length() - 1;
+    }
+
+    private static int freeLoopbackPort() {
+        try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            return socket.getLocalPort();
+        } catch (IOException e) {
+            throw new AssertionError("cannot find a free loopback port: " + e, e);
+        }
+    }
+
+    private static boolean canReachLoopback(int port) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 250);
+            return true;
+        } catch (IOException e) {
+            return false;
         }
     }
 

@@ -272,8 +272,10 @@ Exit codes:
 
 - `0`: success.
 - `1`: invalid frame, invalid hexadecimal input, unknown command, refused write,
-  a stopped or malformed script run, or protocol or I/O error.
-- `2`: wrong command-line usage.
+  a stopped or malformed script run, serve bind or serial open failure, a
+  non-loopback `--host` without a token, or protocol or I/O error.
+- `2`: wrong command-line usage, including a missing, empty, space-containing
+  or unresolvable `--host`.
 
 Errors go to standard error and name the problem. For example:
 
@@ -343,8 +345,10 @@ robot. A real serial run has not been tested on hardware.
 
 ## Local HTTP bridge: `serve`
 
-`serve` starts a local HTTP server on `127.0.0.1` only, so a browser or a
-phone on the same machine can send commands without a serial terminal. It uses
+`serve` starts a local HTTP server on `127.0.0.1` by default, so a browser or
+a phone on the same machine can send commands without a serial terminal. With
+`--host <address>` and a token, a phone on the local network can open the
+page. It uses
 `com.sun.net.httpserver.HttpServer` from the JDK module `jdk.httpserver`; no
 external libraries are needed. Without `--serial` it uses the offline
 simulator (`SimulatedLink`). With `--serial <device>` it uses that serial
@@ -353,8 +357,9 @@ requirement as `send --port`.
 
 An optional shared-secret token turns on the `X-Auth-Token` check on every
 `/api/` request. Pass `--token <value>` or set the environment variable
-`IDROID_TOKEN`; `--token` wins when both are set. Without either the bridge
-stays open as before and prints one warning line at startup. With a token, a
+`IDROID_TOKEN`; `--token` wins when both are set. On loopback, without either
+the bridge stays open as before and prints one warning line at startup; a
+non-loopback `--host` requires a token and refuses to bind without one. With a token, a
 missing or wrong `X-Auth-Token` header gets HTTP 401 with
 `{"error":"unauthorized"}` and sends nothing. `GET /` stays open, and the
 page asks for the token in a password-type field when an API call gets 401.
@@ -366,12 +371,14 @@ java -cp build/classes idroid.control.Main serve
 java -cp build/classes idroid.control.Main serve --port 8080
 java -cp build/classes idroid.control.Main serve --port 8080 --serial /dev/rfcomm0
 java -cp build/classes idroid.control.Main serve --port 8080 --token my-token
+java -cp build/classes idroid.control.Main serve --port 8080 --host 192.168.1.10 --token my-token
 ```
 
 `--port <tcp-port>` sets the TCP port (default `8080`; `0` asks the operating
-system for a free port and prints the actual port). `--serial <device>` selects
-the serial device instead of the simulator. The server prints the listening
-address at start and one line per request:
+system for a free port and prints the actual port). `--host <address>` sets the
+bind address (default `127.0.0.1`); see the `--host` subsection below.
+`--serial <device>` selects the serial device instead of the simulator. The
+server prints the listening address at start and one line per request:
 
 ```text
 Listening on http://127.0.0.1:8080
@@ -390,10 +397,46 @@ the link. API responses are JSON (JavaScript Object Notation) with
 `Content-Type: application/json`; `GET /` returns the HTML page with
 `Content-Type: text/html; charset=utf-8`.
 
+### Reach the page from a phone with `--host`
+
+`serve` binds to `127.0.0.1` by default. `--host <address>` chooses another
+address, for example the PC's local network address:
+
+```sh
+java -cp build/classes idroid.control.Main serve --host 192.168.1.10 --port 8080 --token my-token
+```
+
+The value must resolve through `InetAddress.getByName`. A missing or empty
+value, a value with spaces, or an address that cannot be resolved is a usage
+error: one line on stderr, exit code 2, before any socket is bound.
+`--host 127.0.0.1` (explicit or the default) keeps the loopback-only
+behaviour, including HTTP 403 for non-loopback clients. When bound to a
+non-loopback address, the server accepts clients that arrive on that interface
+and prints a startup line naming the address a phone can open, for example
+`Listening on http://192.168.1.10:8080`. A non-loopback bind also prints one
+warning line: the token travels unencrypted on the local network, and the
+bridge is still not a security boundary.
+
+Fail closed: a resolved address that is not a loopback address and no token
+configured (`--token` or `IDROID_TOKEN`) is refused with one line on stderr
+saying that address needs a token, exit code 1, and no socket is bound. With a
+non-loopback address, configure a token; the token check stays on every
+`/api/` request as described above. Exit code 1 also covers bind and serial
+open failures; exit code 2 covers wrong usage, including bad `--host` values.
+
+Untested: no test or real run binds a non-loopback address, needs root, or
+opens the page from a real phone; the non-loopback client-acceptance check and
+the non-loopback warning are tested only through the start-decision and
+client-rule helpers without binding a real interface. The network path between
+a phone and a PC, firewall rules, and the token warning display on a phone are
+untested.
+
 ### The page: `GET /`
 
-Open `http://127.0.0.1:8080/` in a browser on the same machine after starting
-`serve`. If `--port` uses another port, open the address the server prints.
+Open the address the server prints (`http://127.0.0.1:8080/` by default) in a
+browser on the same machine after starting `serve`. With a non-loopback
+`--host` and a token, open the printed address from a phone on the local
+network.
 This is a plain test surface, not a finished product. The page is one
 self-contained HTML (Hypertext Markup Language) document: all CSS (Cascading
 Style Sheets) and JavaScript are inline, and it loads no external resource,
@@ -441,11 +484,14 @@ What each control does:
 - The layout is one column with large tap targets for a narrow phone screen.
   The page works with no network access beyond the local bridge.
 
-The page is local only. The server binds to `127.0.0.1` only. The token is
-optional: without `--token` or `IDROID_TOKEN` any local process or user on the
-same machine can send commands while the server runs. Any local process can
-read the environment variable `IDROID_TOKEN`, and the token is not protection
-against a local attacker with the same user account; it is not a security
+By default the page is local only. The server binds to `127.0.0.1` only unless
+`--host` asks for another address; a non-loopback `--host` needs a token. On
+loopback the token is optional: without `--token` or `IDROID_TOKEN` any local
+process or user on the same machine can send commands while the server runs.
+Any local process can read the environment variable `IDROID_TOKEN`, and the
+token is not protection against a local attacker with the same user account;
+it is not a security boundary. On a non-loopback bind the token travels
+unencrypted on the local network and the bridge is still not a security
 boundary. Do not expose the page or the bridge through a proxy, tunnel or port
 forward. Without `--serial`,
 the page sends to the offline simulator; with `--serial`, the same
@@ -650,14 +696,20 @@ Exact output:
 
 ### Security and scope
 
-- The server binds to `127.0.0.1` only. It refuses requests whose remote
-  address is not the loopback interface with HTTP 403.
-- Authentication is an optional shared-secret token with `--token <value>` or
-  `IDROID_TOKEN`; without it any local process or user on the same machine can
-  send commands while the server runs. With a token, every API request needs
-  `X-Auth-Token` and a missing or wrong header gets HTTP 401. Any local process
-  can read `IDROID_TOKEN`, and the token is not protection against a local
-  attacker with the same user account.
+- By default the server binds to `127.0.0.1` only and refuses requests whose
+  remote address is not the loopback interface with HTTP 403. `--host <address>`
+  can bind another address; a non-loopback address requires a token and accepts
+  clients arriving on that interface. With `--host 127.0.0.1` or the default,
+  the loopback-only rule is unchanged.
+- Authentication is a shared-secret token with `--token <value>` or
+  `IDROID_TOKEN`; it is optional on loopback, and required for a non-loopback
+  `--host`. On loopback without it any local process or user on the same
+  machine can send commands while the server runs. With a token, every API
+  request needs `X-Auth-Token` and a missing or wrong header gets HTTP 401.
+  Any local process can read `IDROID_TOKEN`, and the token is not protection
+  against a local attacker with the same user account. On a non-loopback bind
+  the token travels unencrypted on the local network and the bridge is still
+  not a security boundary.
 - The routine endpoints read only regular files inside the local `scripts/`
   folder. The client supplies a file name, never a path.
 - The bridge is a local convenience, not a security boundary. Do not expose it
@@ -667,8 +719,10 @@ Exact output:
   robot. With `--serial`, the same real-hardware caveats as `send` apply: the
   serial device must already be paired and bound, and the bridge has not been
   tried on real hardware.
-- `serve` runs until stopped (Ctrl+C). A bind failure or serial open failure
-  exits with code 1; wrong usage exits with code 2.
+- `serve` runs until stopped (Ctrl+C). A bind failure, serial open failure or
+  a non-loopback `--host` without a token exits with code 1; wrong usage,
+  including a missing, empty, space-containing or unresolvable `--host`, exits
+  with code 2.
 
 ## Tests
 
@@ -680,7 +734,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 77 checks. It covers the eight commands and their
+The test runner has 81 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -697,8 +751,13 @@ before the next frame with `stopped:true`, send and run blocked while halted
 with no log line, resume making send work again, halt with nothing running,
 the new endpoints with token auth, and the HTML page at `GET /` with 200,
 `text/html; charset=utf-8`, no `http://` or `https://` in the body, and the
-log, routines, hex, STOP and Resume ids used by the inline script). No test
-opens a serial device or contacts a real robot.
+log, routines, hex, STOP and Resume ids used by the inline script). The host
+option tests check that `--host 127.0.0.1` and the default start and answer on
+loopback, that bad `--host` values exit with code 2 and one stderr line, that
+a non-loopback `--host` without a token exits with code 1 and binds nothing,
+and the start decision, warning, URL and client rule helpers offline without
+binding a non-loopback interface. No test opens a serial device, binds a
+non-loopback address, needs root or contacts a real robot.
 
 ## Layout
 

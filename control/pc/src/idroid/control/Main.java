@@ -2,6 +2,8 @@ package idroid.control;
 
 import java.io.IOException;
 import java.io.PrintStream;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
@@ -22,7 +24,8 @@ public final class Main {
                     + "  send <command>          send one write through the simulator or --port, and read the reply\n"
                     + "  run <script-file> [--keep-going] [--port <device>] [--log <file>]\n"
                     + "                          send each command or raw hex frame in a script, one per line\n"
-                    + "  serve [--port <tcp-port>] [--serial <device>] [--log <file>] [--token <value>]  start the local HTTP bridge on 127.0.0.1\n"
+                    + "  serve [--port <tcp-port>] [--host <address>] [--serial <device>] [--log <file>] [--token <value>]\n"
+                    + "                          start the local HTTP bridge (default host 127.0.0.1; another host needs a token)\n"
                     + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
                     + "Examples:\n"
@@ -43,6 +46,7 @@ public final class Main {
                     + "  serve --port 8080 --serial /dev/rfcomm0\n"
                     + "  serve --port 8080 --log control-log.jsonl\n"
                     + "  serve --port 8080 --token my-token\n"
+                    + "  serve --port 8080 --host 192.168.1.10 --token my-token\n"
                     + "  replay --log control-log.jsonl\n"
                     + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
                     + "  replay --log control-log.jsonl --dry-run\n";
@@ -553,10 +557,12 @@ public final class Main {
 
     private static int runServeMode(String[] args, PrintStream out, PrintStream err) {
         int tcpPort = HttpBridge.DEFAULT_PORT;
+        String hostArg = HttpBridge.LOOPBACK_ADDRESS;
         String serial = null;
         String logFile = null;
         String tokenArg = null;
         boolean portSeen = false;
+        boolean hostSeen = false;
         boolean tokenSeen = false;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
@@ -585,6 +591,25 @@ public final class Main {
                     return 2;
                 }
                 portSeen = true;
+            } else if ("--host".equals(arg)) {
+                if (hostSeen) {
+                    err.println("Error: --host given more than once.");
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --host needs an address, for example: --host 127.0.0.1");
+                    return 2;
+                }
+                hostArg = args[++i];
+                if (hostArg.isEmpty() || hostArg.startsWith("--")) {
+                    err.println("Error: --host needs a non-empty address, for example: --host 127.0.0.1");
+                    return 2;
+                }
+                if (containsWhitespace(hostArg)) {
+                    err.println("Error: --host must not contain spaces: " + hostArg);
+                    return 2;
+                }
+                hostSeen = true;
             } else if ("--serial".equals(arg)) {
                 if (serial != null) {
                     err.println("Error: --serial given more than once.");
@@ -647,12 +672,24 @@ public final class Main {
                 return 2;
             }
         }
+        InetAddress bindAddress;
+        try {
+            bindAddress = InetAddress.getByName(hostArg);
+        } catch (UnknownHostException e) {
+            err.println("Error: --host cannot resolve " + hostArg + ": " + e.getMessage());
+            return 2;
+        }
         String token = tokenArg;
         if (!tokenSeen) {
             String envToken = System.getenv("IDROID_TOKEN");
             if (envToken != null && !envToken.isEmpty()) {
                 token = envToken;
             }
+        }
+        String refusal = HttpBridge.startRefusal(bindAddress, token != null);
+        if (refusal != null) {
+            err.println(refusal);
+            return 1;
         }
         CommandLog commandLog = null;
         if (logFile != null) {
@@ -678,9 +715,9 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress);
         } catch (IOException e) {
-            err.println("Error: cannot start HTTP server on " + HttpBridge.LOOPBACK_ADDRESS
+            err.println("Error: cannot start HTTP server on " + bindAddress.getHostAddress()
                     + ":" + tcpPort + ": " + e.getMessage());
             return 1;
         }
@@ -694,6 +731,15 @@ public final class Main {
             bridge.stop();
             return 0;
         }
+    }
+
+    private static boolean containsWhitespace(String value) {
+        for (int i = 0; i < value.length(); i++) {
+            if (Character.isWhitespace(value.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void printUsage(PrintStream err) {

@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -26,18 +27,20 @@ import java.util.concurrent.Executors;
 /**
  * Local HTTP bridge for a {@link RobotSession}.
  *
- * <p>The server binds to 127.0.0.1 only and uses only the JDK module
- * {@code jdk.httpserver}. It uses a cached worker pool so halt, resume, health
- * and the read-only endpoints answer while a routine runs. Link operations
- * are still serialized, so two requests never interleave on the link.</p>
+ * <p>The server binds to 127.0.0.1 by default and uses only the JDK module
+ * {@code jdk.httpserver}. A non-loopback bind address needs a token and fails
+ * closed without one. It uses a cached worker pool so halt, resume, health and
+ * the read-only endpoints answer while a routine runs. Link operations are
+ * still serialized, so two requests never interleave on the link.</p>
  *
  * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
  * JavaScript and no external resources. API responses use
  * {@code Content-Type: application/json}: {@code GET /api/health},
  * {@code GET /api/commands}, {@code GET /api/scripts}, {@code GET /api/log},
  * {@code POST /api/send}, {@code POST /api/run}, {@code POST /api/halt} and
- * {@code POST /api/resume}. Requests from a non-loopback address get HTTP
- * 403. Bad JSON, an unknown command, a frame that is not three bytes, a bad
+ * {@code POST /api/resume}. While bound to loopback, requests from a
+ * non-loopback address get HTTP 403; a non-loopback bind accepts clients that
+ * arrive on that interface. Bad JSON, an unknown command, a frame that is not three bytes, a bad
  * routine name, a bad delay, a bad log limit and a wrong method get HTTP 400
  * with an error object and send no frame. {@code GET /api/log} answers HTTP
  * 404 when no command log is configured. {@code POST /api/halt} enters the
@@ -48,9 +51,10 @@ import java.util.concurrent.Executors;
  * must carry it in the {@code X-Auth-Token} header or gets HTTP 401 with
  * {@code {"error":"unauthorized"}}. {@code GET /} never needs the token.</p>
  *
- * <p>The token is optional and is not a security boundary: the bridge is a
- * local convenience, and any local process can read the environment variable
- * {@code IDROID_TOKEN}.</p>
+ * <p>The token is optional on loopback and required for a non-loopback bind.
+ * It is not a security boundary: the bridge is a local convenience, any local
+ * process can read the environment variable {@code IDROID_TOKEN}, and on a
+ * non-loopback bind the token travels unencrypted on the local network.</p>
  */
 public final class HttpBridge {
     public static final int DEFAULT_PORT = 8080;
@@ -111,14 +115,14 @@ public final class HttpBridge {
             <p id='halt-banner' class='halt-banner' role='alert' hidden>Bridge halted. Commands, routines and raw hex are blocked. Tap Resume twice to re-arm the bridge.</p>
             </div>
             <h1>i-Droid 02 control bridge</h1>
-            <p class='note'>Test surface for local use only. The bridge listens on 127.0.0.1 only.</p>
+            <p class='note'>Test surface for local use only. By default the bridge listens on 127.0.0.1 only; a non-loopback address needs a token.</p>
             <section>
             <h2>Emergency stop</h2>
             <p class='note'>STOP halts the bridge and asks a running routine to stop before its next frame. It cannot recall a frame already written to the link. While halted, commands, routines and raw hex are blocked until Resume is confirmed twice. For a moving robot, the emergency stop is still the power switch.</p>
             </section>
             <section>
             <h2>Access and token</h2>
-            <p class='note'>The token is optional. Any local process can read the environment variable IDROID_TOKEN. It is not protection against a local attacker with the same user account.</p>
+            <p class='note'>The token is optional on loopback only; a non-loopback address needs it. Any local process can read the environment variable IDROID_TOKEN. It is not protection against a local attacker with the same user account.</p>
             </section>
             <section id='auth-section' hidden>
             <h2>Access token</h2>
@@ -610,6 +614,7 @@ public final class HttpBridge {
             """;
 
     private final HttpServer server;
+    private final InetAddress bindAddress;
     private final Link link;
     private final RobotSession session;
     private final String mode;
@@ -682,6 +687,17 @@ public final class HttpBridge {
     }
 
     /**
+     * Creates a bridge bound to the given resolved address with an optional
+     * command log, an optional shared-secret token and a separate stream for
+     * the startup warnings. A non-loopback address without a token is refused
+     * before any socket is bound and the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token, PrintStream warning, InetAddress bindAddress) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning, bindAddress);
+    }
+
+    /**
      * Creates a bridge on 127.0.0.1 with an explicit routines directory, an
      * optional command log, an optional shared-secret token and a stream for
      * the startup warning. A null command log turns logging off. A null or
@@ -690,6 +706,20 @@ public final class HttpBridge {
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
                       CommandLog commandLog, String token, PrintStream warning) throws IOException {
+        this(link, mode, port, log, scriptsDir, commandLog, token, warning, loopbackBindAddress());
+    }
+
+    /**
+     * Creates a bridge bound to the given resolved address with an explicit
+     * routines directory, an optional command log, an optional shared-secret
+     * token and a stream for startup warnings. A non-loopback address without
+     * a token is refused before any socket is bound and the supplied link is
+     * closed. Relative paths are resolved against the current working
+     * directory. On failure, the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog, String token, PrintStream warning,
+                      InetAddress bindAddress) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -708,14 +738,24 @@ public final class HttpBridge {
         if (scriptsDir == null) {
             throw new ProtocolException("scripts directory must not be null");
         }
+        if (bindAddress == null) {
+            throw new ProtocolException("bind address must not be null");
+        }
+        String normalizedToken = token == null || token.isEmpty() ? null : token;
+        String refusal = startRefusal(bindAddress, normalizedToken != null);
+        if (refusal != null) {
+            link.close();
+            throw new ProtocolException(refusal);
+        }
         HttpServer created;
         try {
-            created = HttpServer.create(new InetSocketAddress(LOOPBACK_ADDRESS, port), 0);
+            created = HttpServer.create(new InetSocketAddress(bindAddress, port), 0);
         } catch (IOException | RuntimeException e) {
             link.close();
             throw e;
         }
         this.server = created;
+        this.bindAddress = bindAddress;
         this.link = link;
         this.session = new RobotSession(link, commandLog);
         this.mode = mode;
@@ -723,7 +763,7 @@ public final class HttpBridge {
         this.warning = warning;
         this.commandLog = commandLog;
         this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
-        this.token = token == null || token.isEmpty() ? null : token;
+        this.token = normalizedToken;
         this.executor = Executors.newCachedThreadPool(runnable -> {
             Thread thread = new Thread(runnable, "idroid-http-bridge");
             thread.setDaemon(true);
@@ -766,6 +806,64 @@ public final class HttpBridge {
         return cwd.resolve("scripts").normalize();
     }
 
+    private static InetAddress loopbackBindAddress() {
+        try {
+            return InetAddress.getByName(LOOPBACK_ADDRESS);
+        } catch (UnknownHostException e) {
+            throw new IllegalStateException("cannot resolve loopback address " + LOOPBACK_ADDRESS, e);
+        }
+    }
+
+    /**
+     * Returns null when the bridge may bind to the resolved address, or one
+     * stderr error line when a non-loopback address has no token. This is the
+     * single fail-closed start decision and does not touch any socket.
+     */
+    static String startRefusal(InetAddress address, boolean hasToken) {
+        if (address == null) {
+            return "Error: --host address must not be null.";
+        }
+        if (address.isLoopbackAddress() || hasToken) {
+            return null;
+        }
+        return "Error: --host " + address.getHostAddress()
+                + " is not a loopback address and needs a token; use --token or IDROID_TOKEN, or bind 127.0.0.1.";
+    }
+
+    /** Returns the one startup warning line for a non-loopback bind address. */
+    static String bindWarning(InetAddress address) {
+        return "Warning: non-loopback bind at " + address.getHostAddress()
+                + ": the token travels unencrypted on the local network, and the bridge is still not a security boundary.";
+    }
+
+    /** Formats the base URL for a resolved bind address and port. */
+    static String formatBaseUrl(InetAddress address, int port) {
+        String host = address.getHostAddress();
+        if (host.indexOf(':') >= 0) {
+            host = "[" + host + "]";
+        }
+        return "http://" + host + ":" + port;
+    }
+
+    /**
+     * Returns whether a request may reach the bridge: loopback bind accepts
+     * only loopback clients; a specific non-loopback bind accepts requests
+     * whose local address is that bound interface; a wildcard bind accepts
+     * requests on any interface. This does not touch any socket.
+     */
+    static boolean clientAllowed(InetAddress boundAddress, InetAddress localAddress, InetAddress remoteAddress) {
+        if (boundAddress == null || remoteAddress == null) {
+            return false;
+        }
+        if (boundAddress.isLoopbackAddress()) {
+            return remoteAddress.isLoopbackAddress();
+        }
+        if (boundAddress.isAnyLocalAddress()) {
+            return true;
+        }
+        return localAddress != null && localAddress.equals(boundAddress);
+    }
+
     /** Returns the bound TCP port, including an ephemeral port chosen for port 0. */
     public int port() {
         return server.getAddress().getPort();
@@ -773,7 +871,7 @@ public final class HttpBridge {
 
     /** Returns the base URL, for example http://127.0.0.1:8080. */
     public String baseUrl() {
-        return "http://" + LOOPBACK_ADDRESS + ":" + port();
+        return formatBaseUrl(bindAddress, port());
     }
 
     /** Starts serving and prints the listening address once. */
@@ -787,6 +885,10 @@ public final class HttpBridge {
         started = true;
         if (token == null) {
             warning.println("Warning: no --token or IDROID_TOKEN set; the bridge has no authentication.");
+            warning.flush();
+        }
+        if (!bindAddress.isLoopbackAddress()) {
+            warning.println(bindWarning(bindAddress));
             warning.flush();
         }
         server.start();
@@ -842,8 +944,12 @@ public final class HttpBridge {
 
     private Response route(HttpExchange exchange, String method, String path) throws IOException {
         InetAddress remote = exchange.getRemoteAddress().getAddress();
-        if (remote == null || !remote.isLoopbackAddress()) {
-            return new Response(403, errorJson("requests must come from the loopback interface"));
+        InetAddress local = exchange.getLocalAddress().getAddress();
+        if (!clientAllowed(bindAddress, local, remote)) {
+            String message = bindAddress.isLoopbackAddress()
+                    ? "requests must come from the loopback interface"
+                    : "requests must arrive on the bound interface";
+            return new Response(403, errorJson(message));
         }
         if ("/".equals(path)) {
             if (!"GET".equals(method)) {
