@@ -487,6 +487,7 @@ GET /api/commands -> 200
 GET /api/scripts -> 200
 POST /api/send -> 200
 POST /api/run -> 200
+POST /api/reconnect -> 200
 ```
 
 The server uses a worker thread pool so `/api/halt`, `/api/resume`,
@@ -556,6 +557,12 @@ What each control does:
   dark red the page already uses for errors), then the closing count line
   `Doctor: N ok, N warn, N fail`. If the request fails, it shows the HTTP
   status, for example `HTTP 401`.
+- Next to `Check environment` is a `Reconnect` button that calls
+  `POST /api/reconnect` with the same token handling. The button is disabled
+  while the request is in flight. One status line shows `Reconnecting...`, then
+  `Reconnect: connected` on success or
+  `Reconnect failed: HTTP <status> <error>` on failure, and health refreshes
+  afterwards. The rest of the page stays usable if reconnect fails.
 - A full-width STOP button stays visible at the top. One tap calls
   `POST /api/halt`. While the bridge is halted the page shows that state
   clearly and greys out the command, routine and hex controls. A Resume button
@@ -763,15 +770,53 @@ Exact output:
 `POST /api/resume` takes no body, clears the halted state and answers HTTP 200.
 Nothing else re-arms the bridge: only `/api/resume` clears the halted state.
 
-While halted, `POST /api/send` and `POST /api/run` answer HTTP 409 with
-`{"error":"halted"}`, send no frame and write no command-log line.
-`GET /api/health`, `GET /api/doctor`, `GET /api/commands`, `GET /api/scripts`, `GET /api/log` and
-`GET /` keep working. When a token is configured, both endpoints require
-`X-Auth-Token` like the other `/api/` endpoints and answer HTTP 401 without
-it.
+While halted, `POST /api/send`, `POST /api/run` and `POST /api/reconnect`
+answer HTTP 409 with `{"error":"halted"}`, send no frame and write no
+command-log line. `GET /api/health`, `GET /api/doctor`, `GET /api/commands`,
+`GET /api/scripts`, `GET /api/log` and `GET /` keep working. When a token is
+configured, these endpoints require `X-Auth-Token` like the other `/api/`
+endpoints and answer HTTP 401 without it.
 
 The emergency stop only blocks future frames from the bridge. A panic stop of
 a moving robot is still the power switch.
+
+### `POST /api/reconnect`
+
+Close the current link and open it again on the same device path and timeout
+the server started with:
+
+```sh
+curl -s -X POST http://127.0.0.1:8080/api/reconnect
+```
+
+Exact output:
+
+```json
+{"connected":true}
+```
+
+`POST /api/reconnect` takes no body. It holds the same link lock as send and
+run, closes the current link, opens a new one and swaps it into the session, so
+commands sent after a reconnect go out on the new link. In simulator mode it
+opens a fresh `SimulatedLink`. With `--serial`, it calls
+`StreamLink.openSerial` with the `--serial` path and `--timeout-ms` value the
+server started with; if no serial path is configured, it fails. No sleep loops
+or polling are used, and `RobotSession.write` stays synchronized.
+
+Status codes:
+
+- HTTP 200 with `{"connected":true}` when the new link opens.
+- HTTP 502 with `{"connected":false,"error":"..."}` when opening the link
+  fails. The old link stays closed, the error text names the cause, the server
+  keeps running and writes no stack trace. Read-only endpoints and the page
+  keep answering, while `POST /api/send` returns HTTP 500 with an error object
+  on the closed link until a later reconnect succeeds.
+- HTTP 409 with `{"error":"halted"}` while the bridge is halted, like
+  `/api/send`.
+- HTTP 400 with `{"error":"..."}` on a wrong method.
+- HTTP 401 with `{"error":"unauthorized"}` when a token is configured and
+  `X-Auth-Token` is missing or wrong, and HTTP 403 for a non-loopback client on
+  a loopback bind, like every `/api/` route.
 
 ### `POST /api/send`
 
@@ -864,7 +909,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 102 checks. It covers the eight commands and their
+The test runner has 107 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -879,8 +924,8 @@ routine listing and run, unknown routine, bad routine name, bad routine JSON,
 bad `delayMs`, clean stop, halt during a slow fake-link routine stopping
 before the next frame with `stopped:true`, send and run blocked while halted
 with no log line, resume making send work again, halt with nothing running,
-the new endpoints with token auth, and the HTML page at `GET /` with 200,
-`text/html; charset=utf-8`, no `http://` or `https://` in the body, and the log, routines, hex, STOP, Resume and environment panel ids used by the inline script, and that the page references `/api/doctor` and styles the doctor status lines). The host
+the `POST /api/reconnect` endpoint with token auth, and the HTML page at `GET /` with 200,
+`text/html; charset=utf-8`, no `http://` or `https://` in the body, and the log, routines, hex, STOP, Resume, environment panel and reconnect button/status ids used by the inline script, and that the page references `/api/doctor` and `/api/reconnect`, disables the Reconnect button while its request is in flight, and styles the doctor status lines). The reconnect tests check that `RobotSession.swapLink` sends later writes to the new link while `write` stays synchronized, that simulator reconnect returns HTTP 200 with `{"connected":true}`, closes the old link and sends later commands on the new one, that a missing temporary serial path returns HTTP 502 with `{"connected":false,"error":"..."}`, names the path, writes no stack trace, keeps health and commands answering, makes send fail on the closed link and succeeds on a retry after the path is recreated, that reconnect while halted returns HTTP 409 `{"error":"halted"}` and works after resume, and that the endpoint answers HTTP 401 without the right token and HTTP 200 with it. The host
 option tests check that `--host 127.0.0.1` and the default start and answer on
 loopback, that bad `--host` values exit with code 2 and one stderr line, that
 a non-loopback `--host` without a token exits with code 1 and binds nothing,
@@ -906,6 +951,8 @@ code 2), `doctor --json` single-line JSON with the same exit codes (including
 tokenless loopback bridge (200, `application/json; charset=utf-8`, six checks,
 `SELF` line) and with a token (401 without the header, 200 with it). No test opens a real serial
 device, binds a non-loopback address, needs root or contacts a real robot.
+Reconnect is tested only with the simulator and a temporary regular file, not
+on a real RFCOMM device.
 
 ## Layout
 

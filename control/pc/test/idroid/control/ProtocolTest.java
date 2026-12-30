@@ -226,6 +226,16 @@ public final class ProtocolTest {
                 ProtocolTest::testPortProbeState);
         test("HTTP bridge /api/doctor returns JSON and follows token auth",
                 ProtocolTest::testBridgeDoctorEndpoint);
+        test("RobotSession swaps link at runtime and sends later writes to the new link",
+                ProtocolTest::testRobotSessionSwapLink);
+        test("HTTP bridge reconnect with simulator succeeds and later sends work",
+                ProtocolTest::testBridgeReconnectSimulator);
+        test("HTTP bridge reconnect failure returns 502 and keeps the server usable",
+                ProtocolTest::testBridgeReconnectFailure);
+        test("HTTP bridge reconnect while halted returns 409",
+                ProtocolTest::testBridgeReconnectHalted);
+        test("HTTP bridge reconnect endpoint needs the token",
+                ProtocolTest::testBridgeReconnectToken);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1342,6 +1352,8 @@ public final class ProtocolTest {
             check(page.body.contains("/api/run"), "page must reference /api/run");
             check(page.body.contains("/api/doctor"), "page must reference /api/doctor");
             check(page.body.contains("Check environment"), "page must carry the environment button label");
+            check(page.body.contains("/api/reconnect"), "page must reference /api/reconnect");
+            check(page.body.contains(">Reconnect</button>"), "page must carry the Reconnect button label");
             HttpResult wrongMethod = httpRequest(port, "POST", "/", "{}");
             equal(400, wrongMethod.status, "page wrong method status");
         } finally {
@@ -1377,6 +1389,22 @@ public final class ProtocolTest {
                     "page script must use the doctor checks id");
             check(page.body.contains("getElementById('doctor-summary')"),
                     "page script must use the doctor summary id");
+            check(page.body.contains("<button id='reconnect-button'"),
+                    "page must carry the reconnect button id");
+            check(page.body.contains("<p id='reconnect-status'"),
+                    "page must carry the reconnect status id");
+            check(page.body.contains("getElementById('reconnect-button')"),
+                    "page script must use the reconnect button id");
+            check(page.body.contains("getElementById('reconnect-status')"),
+                    "page script must use the reconnect status id");
+            check(page.body.contains("apiFetch('/api/reconnect'"),
+                    "page script must call /api/reconnect");
+            check(page.body.contains("reconnectButton.disabled = true"),
+                    "page must disable Reconnect while the request is in flight");
+            check(page.body.contains("reconnectButton.disabled = false"),
+                    "page must re-enable Reconnect after the request");
+            check(page.body.contains("Reconnect: connected"),
+                    "page must show the reconnect success status line");
             check(page.body.contains(".doctor-fail"), "page must style FAIL doctor lines");
             check(page.body.contains(".doctor-warn"), "page must style WARN doctor lines");
             check(page.body.contains("doctorError.textContent = 'HTTP ' + response.status"),
@@ -2258,7 +2286,8 @@ public final class ProtocolTest {
                     {"POST", "/api/send", "{\"command\":\"GO_FORWARD\"}"},
                     {"POST", "/api/run", "{\"name\":\"demo.txt\",\"delayMs\":0}"},
                     {"POST", "/api/halt", null},
-                    {"POST", "/api/resume", null}
+                    {"POST", "/api/resume", null},
+                    {"POST", "/api/reconnect", null}
             };
             for (String[] endpoint : endpoints) {
                 HttpResult missing = httpRequest(port, endpoint[0], endpoint[1], endpoint[2]);
@@ -4337,6 +4366,172 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testRobotSessionSwapLink() {
+        RecordingLink first = new RecordingLink();
+        RecordingLink second = new RecordingLink();
+        RobotSession session = new RobotSession(first);
+        try {
+            session.write(CommandCatalog.requireByName("GO_FORWARD").frame());
+            equal(1, first.frames().size(), "first link receives the initial write");
+            check(!first.isClosed(), "first link starts open");
+            session.swapLink(second);
+            check(!second.isClosed(), "swapLink keeps the new link open");
+            session.write(CommandCatalog.requireByName("STAND_UP").frame());
+            equal(1, first.frames().size(), "old link receives no write after the swap");
+            equal(1, second.frames().size(), "new link receives the write after the swap");
+            equal("13 49 04", Hex.format(second.frames().get(0)), "new link frame bytes");
+            session.closeLink();
+            check(second.isClosed(), "closeLink closes the current link");
+        } finally {
+            first.close();
+            second.close();
+        }
+    }
+
+    private static void testBridgeReconnectSimulator() {
+        RecordingLink first = new RecordingLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(first, log, null);
+        try {
+            int port = bridge.port();
+            HttpResult before = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+            equal(200, before.status, "send before reconnect status");
+            equal(1, first.frames().size(), "old link received the send before reconnect");
+            HttpResult reconnect = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(200, reconnect.status, "reconnect simulator status");
+            equal("application/json", reconnect.contentType, "reconnect simulator content type");
+            equal("{\"connected\":true}", reconnect.body, "reconnect simulator body");
+            check(first.isClosed(), "reconnect closes the old link");
+            HttpResult after = httpRequest(port, "POST", "/api/send", "{\"command\":\"STAND_UP\"}");
+            equal(200, after.status, "send after reconnect status");
+            equal("{\"sent\":\"13 49 04\",\"reply\":\"21\",\"status\":\"ok\"}", after.body,
+                    "send after reconnect body");
+            equal(1, first.frames().size(), "old link receives no write after reconnect");
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "health after reconnect status");
+            check(health.body.contains("\"main\":2"), "health counts both sends after reconnect: " + health.body);
+            HttpResult wrongMethod = httpRequest(port, "GET", "/api/reconnect", null);
+            equal(400, wrongMethod.status, "reconnect wrong method status");
+            check(wrongMethod.body.contains("wrong method for /api/reconnect"),
+                    "reconnect wrong method body: " + wrongMethod.body);
+            String logs = logBytes.toString(StandardCharsets.UTF_8);
+            check(logs.contains("POST /api/reconnect -> 200"), "request log records reconnect: " + logs);
+        } finally {
+            bridge.stop();
+            first.close();
+        }
+    }
+
+    private static void testBridgeReconnectFailure() {
+        Path dir = null;
+        StreamLink initial = null;
+        HttpBridge bridge = null;
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        try {
+            dir = Files.createTempDirectory("idroid-reconnect-fail-");
+            Path device = dir.resolve("rfcomm-gone");
+            Files.writeString(device, "", StandardCharsets.UTF_8);
+            initial = StreamLink.openSerial(device.toString(), 50L);
+            bridge = new HttpBridge(initial, HttpBridge.MODE_SERIAL, 0, log, null, null, log,
+                    InetAddress.getByName("127.0.0.1"), 50L, device.toString());
+            bridge.start();
+            int port = bridge.port();
+            Files.delete(device);
+            HttpResult failed = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(502, failed.status, "reconnect failure status");
+            equal("application/json", failed.contentType, "reconnect failure content type");
+            check(failed.body.startsWith("{\"connected\":false,\"error\":\""),
+                    "reconnect failure body: " + failed.body);
+            check(failed.body.contains("rfcomm-gone"),
+                    "reconnect failure error names the device path: " + failed.body);
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal(200, health.status, "health after failed reconnect status");
+            check(health.body.contains("\"mode\":\"serial\""), "health after failed reconnect mode: " + health.body);
+            HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
+            equal(200, commands.status, "commands after failed reconnect status");
+            HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+            equal(500, send.status, "send after failed reconnect status");
+            check(send.body.startsWith("{\"error\":\""), "send after failed reconnect error body: " + send.body);
+            Files.writeString(device, "", StandardCharsets.UTF_8);
+            HttpResult retry = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(200, retry.status, "reconnect retry status");
+            equal("{\"connected\":true}", retry.body, "reconnect retry body");
+            String logs = logBytes.toString(StandardCharsets.UTF_8);
+            check(!logs.contains("Exception"), "failed reconnect must not log a stack trace: " + logs);
+            check(!logs.contains("\tat "), "failed reconnect must not log stack frames: " + logs);
+            check(logs.contains("POST /api/reconnect -> 502"), "request log records 502: " + logs);
+        } catch (IOException e) {
+            throw new AssertionError("bridge reconnect failure test I/O failed: " + e, e);
+        } finally {
+            if (bridge != null) {
+                bridge.stop();
+            }
+            if (initial != null) {
+                initial.close();
+            }
+            deleteTree(dir);
+        }
+    }
+
+    private static void testBridgeReconnectHalted() {
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            int port = bridge.port();
+            HttpResult halt = httpRequest(port, "POST", "/api/halt", null);
+            equal(200, halt.status, "halt before reconnect status");
+            HttpResult blocked = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(409, blocked.status, "reconnect while halted status");
+            equal("application/json", blocked.contentType, "reconnect while halted content type");
+            equal("{\"error\":\"halted\"}", blocked.body, "reconnect while halted body");
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            check(health.body.contains("\"halted\":true"), "halted remains true after 409: " + health.body);
+            HttpResult resume = httpRequest(port, "POST", "/api/resume", null);
+            equal(200, resume.status, "resume before reconnect status");
+            HttpResult reconnect = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(200, reconnect.status, "reconnect after resume status");
+            equal("{\"connected\":true}", reconnect.body, "reconnect after resume body");
+            HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
+            equal(200, send.status, "send after resume and reconnect status");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
+                    "send after resume and reconnect body");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
+    private static void testBridgeReconnectToken() {
+        String token = "reconnect-secret";
+        SimulatedLink simulator = new SimulatedLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log, null, token);
+        try {
+            int port = bridge.port();
+            HttpResult missing = httpRequest(port, "POST", "/api/reconnect", null);
+            equal(401, missing.status, "reconnect missing token status");
+            equal("application/json", missing.contentType, "reconnect missing token content type");
+            equal("{\"error\":\"unauthorized\"}", missing.body, "reconnect missing token body");
+            HttpResult wrong = httpRequest(port, "POST", "/api/reconnect", null, "wrong-token");
+            equal(401, wrong.status, "reconnect wrong token status");
+            equal("{\"error\":\"unauthorized\"}", wrong.body, "reconnect wrong token body");
+            HttpResult authorized = httpRequest(port, "POST", "/api/reconnect", null, token);
+            equal(200, authorized.status, "reconnect authorized status");
+            equal("application/json", authorized.contentType, "reconnect authorized content type");
+            equal("{\"connected\":true}", authorized.body, "reconnect authorized body");
+            HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}", token);
+            equal(200, send.status, "send after authorized reconnect status");
+            equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
+                    "send after authorized reconnect body");
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+    }
+
     private static void test(String name, Runnable body) {
         try {
             body.run();
@@ -4399,6 +4594,7 @@ public final class ProtocolTest {
     private static final class RecordingLink implements Link {
         private final SimulatedLink simulator = new SimulatedLink();
         private final List<byte[]> frames = new ArrayList<>();
+        private boolean closed;
 
         @Override
         public byte[] exchange(byte[] frame) throws IOException {
@@ -4408,6 +4604,7 @@ public final class ProtocolTest {
 
         @Override
         public void close() {
+            closed = true;
             simulator.close();
         }
 
@@ -4417,6 +4614,10 @@ public final class ProtocolTest {
 
         List<byte[]> frames() {
             return frames;
+        }
+
+        boolean isClosed() {
+            return closed;
         }
     }
 

@@ -39,16 +39,17 @@ import java.util.concurrent.Executors;
  * {@code Content-Type: application/json; charset=utf-8}. The endpoints are
  * {@code GET /api/health}, {@code GET /api/doctor}, {@code GET /api/commands},
  * {@code GET /api/scripts}, {@code GET /api/log}, {@code POST /api/send},
- * {@code POST /api/run}, {@code POST /api/halt} and {@code POST /api/resume}.
- * While bound to loopback, requests from a
+ * {@code POST /api/run}, {@code POST /api/halt}, {@code POST /api/resume} and
+ * {@code POST /api/reconnect}. While bound to loopback, requests from a
  * non-loopback address get HTTP 403; a non-loopback bind accepts clients that
  * arrive on that interface. Bad JSON, an unknown command, a frame that is not three bytes, a bad
  * routine name, a bad delay, a bad log limit and a wrong method get HTTP 400
  * with an error object and send no frame. {@code GET /api/log} answers HTTP
  * 404 when no command log is configured. {@code POST /api/halt} enters the
  * halted state and asks a running routine to stop before its next frame;
- * while halted {@code POST /api/send} and {@code POST /api/run} answer HTTP
- * 409 with {@code {"error":"halted"}}. Only {@code POST /api/resume} clears
+ * while halted {@code POST /api/send}, {@code POST /api/run} and
+ * {@code POST /api/reconnect} answer HTTP 409 with {@code {"error":"halted"}}.
+ * Only {@code POST /api/resume} clears
  * the halted state. When a token is configured, every {@code /api/} request
  * must carry it in the {@code X-Auth-Token} header or gets HTTP 401 with
  * {@code {"error":"unauthorized"}}. {@code GET /} never needs the token.</p>
@@ -94,7 +95,7 @@ public final class HttpBridge {
             h1 { font-size: 1.3rem; margin: 0.25rem 0 0.5rem; }
             h2 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
             .note { color: #333; font-size: 0.9rem; }
-            .status { margin: 0.25rem 0; padding: 0.6rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; font-weight: 700; }
+            .status { margin: 0.25rem 0; padding: 0.6rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; font-weight: 700; overflow-wrap: anywhere; }
             .commands { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
             button { display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.75rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font: inherit; cursor: pointer; }
             button:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -118,6 +119,7 @@ public final class HttpBridge {
             .doctor-ok { color: #111; }
             .doctor-warn { background: #fff3cd; color: #111; font-weight: 700; }
             .doctor-fail { background: #ffe5e5; color: #9b0000; font-weight: 700; }
+            .button-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.5rem; }
             .log-head { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1.25rem; }
             .log-head h2 { margin: 0; }
             .log { list-style: none; margin: 0.5rem 0 0; padding: 0; border: 1px solid #777; border-radius: 0.35rem; background: #fff; min-height: 4rem; font-family: monospace; }
@@ -158,8 +160,12 @@ public final class HttpBridge {
             </section>
             <section>
             <h2>Environment</h2>
-            <p class='note'>Check the local Java runtime, platform, device path, bridge port, token and build artifact.</p>
+            <p class='note'>Check the local Java runtime, platform, device path, bridge port, token and build artifact, or reopen the robot link without restarting the server.</p>
+            <div class='button-row'>
             <button id='doctor-button' type='button' class='secondary'>Check environment</button>
+            <button id='reconnect-button' type='button' class='secondary'>Reconnect</button>
+            </div>
+            <p id='reconnect-status' class='status' role='status' aria-live='polite' hidden></p>
             <p id='doctor-error' class='error' role='alert' hidden></p>
             <ul id='doctor-checks' class='doctor-list' aria-live='polite' aria-label='Environment checks'></ul>
             <p id='doctor-summary' class='status' role='status' aria-live='polite' hidden></p>
@@ -221,6 +227,8 @@ public final class HttpBridge {
               var doctorError = document.getElementById('doctor-error');
               var doctorChecks = document.getElementById('doctor-checks');
               var doctorSummary = document.getElementById('doctor-summary');
+              var reconnectButton = document.getElementById('reconnect-button');
+              var reconnectStatus = document.getElementById('reconnect-status');
               var authToken = '';
               var commandButtons = [];
               var routineButtons = [];
@@ -353,6 +361,36 @@ public final class HttpBridge {
                   doctorSummary.hidden = true;
                   doctorError.hidden = false;
                   doctorError.textContent = 'Doctor error: ' + err.message;
+                }
+              }
+
+              async function reconnectLink() {
+                if (reconnectButton.disabled) {
+                  return;
+                }
+                reconnectButton.disabled = true;
+                reconnectStatus.hidden = false;
+                reconnectStatus.textContent = 'Reconnecting...';
+                try {
+                  var response = await apiFetch('/api/reconnect', { method: 'POST' });
+                  var text = await response.text();
+                  var data = null;
+                  try {
+                    data = JSON.parse(text);
+                  } catch (parseError) {
+                    data = null;
+                  }
+                  if (response.ok && data && data.connected === true) {
+                    reconnectStatus.textContent = 'Reconnect: connected';
+                  } else {
+                    var errorMessage = data && data.error ? data.error : 'request failed';
+                    reconnectStatus.textContent = 'Reconnect failed: HTTP ' + response.status + ' ' + errorMessage;
+                  }
+                  await refreshHealth();
+                } catch (err) {
+                  reconnectStatus.textContent = 'Reconnect failed: ' + err.message;
+                } finally {
+                  reconnectButton.disabled = false;
                 }
               }
 
@@ -668,6 +706,9 @@ public final class HttpBridge {
               doctorButton.addEventListener('click', function () {
                 refreshDoctor();
               });
+              reconnectButton.addEventListener('click', function () {
+                reconnectLink();
+              });
 
               refreshHealth();
               loadCommands();
@@ -684,7 +725,6 @@ public final class HttpBridge {
 
     private final HttpServer server;
     private final InetAddress bindAddress;
-    private final Link link;
     private final RobotSession session;
     private final String mode;
     private final long timeoutMillis;
@@ -890,7 +930,6 @@ public final class HttpBridge {
         }
         this.server = created;
         this.bindAddress = bindAddress;
-        this.link = link;
         this.session = new RobotSession(link, commandLog);
         this.mode = mode;
         this.timeoutMillis = timeoutMillis;
@@ -1043,7 +1082,7 @@ public final class HttpBridge {
                 if (started) {
                     server.stop(0);
                 }
-                link.close();
+                session.closeLink();
             }
         }
         if (signal) {
@@ -1108,6 +1147,12 @@ public final class HttpBridge {
                 return new Response(400, errorJson("wrong method for /api/resume: " + method + "; expected POST"));
             }
             return handleResume();
+        }
+        if ("/api/reconnect".equals(path)) {
+            if (!"POST".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/reconnect: " + method + "; expected POST"));
+            }
+            return handleReconnect();
         }
         if ("/api/health".equals(path)) {
             if (!"GET".equals(method)) {
@@ -1191,6 +1236,37 @@ public final class HttpBridge {
             halted = false;
         }
         return new Response(200, "{\"status\":\"ok\"}");
+    }
+
+    private Response handleReconnect() {
+        synchronized (linkLock) {
+            if (isHalted()) {
+                return haltedConflict();
+            }
+            Link replacement;
+            try {
+                session.closeLink();
+                replacement = openReconnectLink();
+            } catch (IOException | RuntimeException e) {
+                String message = e.getMessage();
+                if (message == null || message.isEmpty()) {
+                    message = e.getClass().getSimpleName();
+                }
+                return new Response(502, "{\"connected\":false,\"error\":" + quote(message) + "}");
+            }
+            session.swapLink(replacement);
+            return new Response(200, "{\"connected\":true}");
+        }
+    }
+
+    private Link openReconnectLink() throws IOException {
+        if (MODE_SERIAL.equals(mode)) {
+            if (devicePath == null) {
+                throw new ProtocolException("no serial device path configured");
+            }
+            return StreamLink.openSerial(devicePath, timeoutMillis);
+        }
+        return new SimulatedLink();
     }
 
     private boolean isHalted() {

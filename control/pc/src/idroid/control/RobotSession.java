@@ -8,7 +8,7 @@ import java.util.Locale;
  * InternalWrite1 frame and decodes the single reply frame.
  */
 public final class RobotSession {
-    private final Link link;
+    private Link link;
     private final CommandLog commandLog;
     private long writes;
     private long okReplies;
@@ -26,6 +26,23 @@ public final class RobotSession {
         }
         this.link = link;
         this.commandLog = commandLog;
+    }
+
+    /**
+     * Swaps the link used by later writes. The caller closes the old link when
+     * needed. This method and write() are synchronized, so an exchange cannot
+     * interleave with the swap.
+     */
+    public synchronized void swapLink(Link newLink) {
+        if (newLink == null) {
+            throw new ProtocolException("link must not be null");
+        }
+        this.link = newLink;
+    }
+
+    /** Closes the current link. Safe to call more than once. */
+    public synchronized void closeLink() {
+        link.close();
     }
 
     /**
