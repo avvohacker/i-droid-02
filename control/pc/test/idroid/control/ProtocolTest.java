@@ -214,6 +214,18 @@ public final class ProtocolTest {
                 ProtocolTest::testCliDoctorMissingDevicePath);
         test("CLI doctor rejects bad usage with usage and exit code 2",
                 ProtocolTest::testCliDoctorUsageErrors);
+        test("Doctor.toJson clean report gives ordered checks and counts",
+                ProtocolTest::testDoctorJsonCleanReport);
+        test("Doctor.toJson escapes quote, backslash and control characters",
+                ProtocolTest::testDoctorJsonEscaping);
+        test("Doctor.toJson never contains the token value",
+                ProtocolTest::testDoctorJsonTokenNotPrinted);
+        test("CLI doctor --json prints one JSON line and keeps exit codes",
+                ProtocolTest::testCliDoctorJson);
+        test("PortProbe default state reports FREE and OCCUPIED and SELF prints held line",
+                ProtocolTest::testPortProbeState);
+        test("HTTP bridge /api/doctor returns JSON and follows token auth",
+                ProtocolTest::testBridgeDoctorEndpoint);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -1328,6 +1340,8 @@ public final class ProtocolTest {
             check(!page.body.contains("url("), "page must not contain CSS url()");
             check(page.body.contains("/api/scripts"), "page must reference /api/scripts");
             check(page.body.contains("/api/run"), "page must reference /api/run");
+            check(page.body.contains("/api/doctor"), "page must reference /api/doctor");
+            check(page.body.contains("Check environment"), "page must carry the environment button label");
             HttpResult wrongMethod = httpRequest(port, "POST", "/", "{}");
             equal(400, wrongMethod.status, "page wrong method status");
         } finally {
@@ -1353,6 +1367,20 @@ public final class ProtocolTest {
             check(page.body.contains("<div id='routines'"), "page must carry the routines container id");
             check(page.body.contains("getElementById('routines')"),
                     "page script must use the routines container id");
+            check(page.body.contains("<button id='doctor-button'"), "page must carry the doctor button id");
+            check(page.body.contains("<ul id='doctor-checks'"), "page must carry the doctor checks id");
+            check(page.body.contains("<p id='doctor-summary'"), "page must carry the doctor summary id");
+            check(page.body.contains("<p id='doctor-error'"), "page must carry the doctor error id");
+            check(page.body.contains("getElementById('doctor-button')"),
+                    "page script must use the doctor button id");
+            check(page.body.contains("getElementById('doctor-checks')"),
+                    "page script must use the doctor checks id");
+            check(page.body.contains("getElementById('doctor-summary')"),
+                    "page script must use the doctor summary id");
+            check(page.body.contains(".doctor-fail"), "page must style FAIL doctor lines");
+            check(page.body.contains(".doctor-warn"), "page must style WARN doctor lines");
+            check(page.body.contains("doctorError.textContent = 'HTTP ' + response.status"),
+                    "page script must show the HTTP status on doctor failure");
         } finally {
             bridge.stop();
             simulator.close();
@@ -2223,6 +2251,7 @@ public final class ProtocolTest {
             check(!page.body.contains(token), "page source must not contain the token");
             String[][] endpoints = {
                     {"GET", "/api/health", null},
+                    {"GET", "/api/doctor", null},
                     {"GET", "/api/commands", null},
                     {"GET", "/api/scripts", null},
                     {"GET", "/api/log", null},
@@ -3700,6 +3729,158 @@ public final class ProtocolTest {
         return out.toString();
     }
 
+    private static void checkValidJson(String text, String what) {
+        int[] pos = {0};
+        parseJsonValue(text, pos, what);
+        skipJsonWhitespace(text, pos);
+        check(pos[0] == text.length(), what + " has trailing characters at " + pos[0] + ": " + text);
+    }
+
+    private static void skipJsonWhitespace(String text, int[] pos) {
+        while (pos[0] < text.length()) {
+            char c = text.charAt(pos[0]);
+            if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+                pos[0]++;
+            } else {
+                break;
+            }
+        }
+    }
+
+    private static void parseJsonValue(String text, int[] pos, String what) {
+        skipJsonWhitespace(text, pos);
+        check(pos[0] < text.length(), what + " unexpected end of JSON");
+        char c = text.charAt(pos[0]);
+        if (c == '{') {
+            pos[0]++;
+            skipJsonWhitespace(text, pos);
+            if (pos[0] < text.length() && text.charAt(pos[0]) == '}') {
+                pos[0]++;
+                return;
+            }
+            while (true) {
+                skipJsonWhitespace(text, pos);
+                parseJsonString(text, pos, what);
+                skipJsonWhitespace(text, pos);
+                check(pos[0] < text.length() && text.charAt(pos[0]) == ':',
+                        what + " expected ':' in JSON object");
+                pos[0]++;
+                parseJsonValue(text, pos, what);
+                skipJsonWhitespace(text, pos);
+                check(pos[0] < text.length(), what + " unterminated JSON object");
+                char next = text.charAt(pos[0]++);
+                if (next == '}') {
+                    return;
+                }
+                check(next == ',', what + " expected ',' or '}' in JSON object at " + (pos[0] - 1));
+            }
+        } else if (c == '[') {
+            pos[0]++;
+            skipJsonWhitespace(text, pos);
+            if (pos[0] < text.length() && text.charAt(pos[0]) == ']') {
+                pos[0]++;
+                return;
+            }
+            while (true) {
+                parseJsonValue(text, pos, what);
+                skipJsonWhitespace(text, pos);
+                check(pos[0] < text.length(), what + " unterminated JSON array");
+                char next = text.charAt(pos[0]++);
+                if (next == ']') {
+                    return;
+                }
+                check(next == ',', what + " expected ',' or ']' in JSON array at " + (pos[0] - 1));
+            }
+        } else if (c == '"') {
+            parseJsonString(text, pos, what);
+        } else if (c == '-' || (c >= '0' && c <= '9')) {
+            int start = pos[0];
+            if (text.charAt(pos[0]) == '-') {
+                pos[0]++;
+            }
+            check(pos[0] < text.length() && Character.isDigit(text.charAt(pos[0])),
+                    what + " bad JSON number at " + start);
+            if (text.charAt(pos[0]) == '0') {
+                pos[0]++;
+            } else {
+                while (pos[0] < text.length() && Character.isDigit(text.charAt(pos[0]))) {
+                    pos[0]++;
+                }
+            }
+            if (pos[0] < text.length() && text.charAt(pos[0]) == '.') {
+                pos[0]++;
+                check(pos[0] < text.length() && Character.isDigit(text.charAt(pos[0])),
+                        what + " bad JSON fraction");
+                while (pos[0] < text.length() && Character.isDigit(text.charAt(pos[0]))) {
+                    pos[0]++;
+                }
+            }
+            if (pos[0] < text.length() && (text.charAt(pos[0]) == 'e' || text.charAt(pos[0]) == 'E')) {
+                pos[0]++;
+                if (pos[0] < text.length() && (text.charAt(pos[0]) == '+' || text.charAt(pos[0]) == '-')) {
+                    pos[0]++;
+                }
+                check(pos[0] < text.length() && Character.isDigit(text.charAt(pos[0])),
+                        what + " bad JSON exponent");
+                while (pos[0] < text.length() && Character.isDigit(text.charAt(pos[0]))) {
+                    pos[0]++;
+                }
+            }
+        } else if (text.startsWith("true", pos[0])) {
+            pos[0] += 4;
+        } else if (text.startsWith("false", pos[0])) {
+            pos[0] += 5;
+        } else if (text.startsWith("null", pos[0])) {
+            pos[0] += 4;
+        } else {
+            throw new AssertionError(what + " invalid JSON value at " + pos[0] + ": " + text);
+        }
+    }
+
+    private static void parseJsonString(String text, int[] pos, String what) {
+        check(pos[0] < text.length() && text.charAt(pos[0]) == '"',
+                what + " expected JSON string at " + pos[0]);
+        pos[0]++;
+        while (pos[0] < text.length()) {
+            char c = text.charAt(pos[0]++);
+            if (c == '"') {
+                return;
+            }
+            if (c < 0x20) {
+                throw new AssertionError(what + " raw control character in JSON string at " + (pos[0] - 1));
+            }
+            if (c == '\\') {
+                check(pos[0] < text.length(), what + " unterminated JSON escape");
+                char e = text.charAt(pos[0]++);
+                if (e == '"' || e == '\\' || e == '/' || e == 'b' || e == 'f' || e == 'n'
+                        || e == 'r' || e == 't') {
+                    continue;
+                }
+                if (e == 'u') {
+                    for (int i = 0; i < 4; i++) {
+                        check(pos[0] < text.length(), what + " short JSON unicode escape");
+                        char h = text.charAt(pos[0]++);
+                        boolean hex = (h >= '0' && h <= '9') || (h >= 'a' && h <= 'f')
+                                || (h >= 'A' && h <= 'F');
+                        check(hex, what + " bad JSON unicode escape digit: " + h);
+                    }
+                    continue;
+                }
+                throw new AssertionError(what + " bad JSON escape: " + e);
+            }
+        }
+        throw new AssertionError(what + " unterminated JSON string");
+    }
+
+    private static void checkOneLineJson(String output, String what) {
+        check(output.endsWith("\n"), what + " must end with one newline: " + output);
+        check(output.indexOf('\n') == output.length() - 1, what + " must be one line: " + output);
+        check(!output.contains("\r"), what + " must not contain CR: " + output);
+        String json = output.substring(0, output.length() - 1);
+        check(json.startsWith("{") && json.endsWith("}"), what + " must be one JSON object: " + json);
+        checkValidJson(json, what);
+    }
+
     private static void testDoctorCleanEnvironment() {
         Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
                 "17", "Linux", "amd64", "not-printed-token", true, true));
@@ -3938,6 +4119,222 @@ public final class ProtocolTest {
         equal(2, positional.code, "doctor positional argument exit code");
         equal("", positional.out, "doctor positional argument stdout");
         check(positional.err.contains("Usage:"), "doctor positional argument prints usage: " + positional.err);
+    }
+
+    private static void testDoctorJsonCleanReport() {
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, true));
+        String expected = "{\"exitCode\":0,\"ok\":6,\"warn\":0,\"fail\":0,\"checks\":["
+                + "{\"name\":\"java\",\"status\":\"OK\",\"detail\":\"Java runtime: 17\"},"
+                + "{\"name\":\"platform\",\"status\":\"OK\",\"detail\":\"Platform: Linux amd64\"},"
+                + "{\"name\":\"device\",\"status\":\"OK\",\"detail\":\"device path found: /dev/rfcomm0\"},"
+                + "{\"name\":\"bridge_port\",\"status\":\"OK\",\"detail\":\"bridge port: 127.0.0.1:8080 is free\"},"
+                + "{\"name\":\"token\",\"status\":\"OK\",\"detail\":\"token set\"},"
+                + "{\"name\":\"jar\",\"status\":\"OK\",\"detail\":\"build artifact: control/pc/build/idroid-control.jar exists\"}"
+                + "]}";
+        String json = Doctor.toJson(report);
+        equal(expected, json, "clean doctor JSON");
+        equal(6, report.okCount(), "clean report ok count matches JSON");
+        equal(0, report.warnCount(), "clean report warn count matches JSON");
+        equal(0, report.failCount(), "clean report fail count matches JSON");
+        check(!json.contains("\n"), "doctor JSON must be one line");
+        checkValidJson(json, "clean doctor JSON");
+    }
+
+    private static void testDoctorJsonEscaping() {
+        String detail = "bad \"quote\" and \\ slash tab\tend";
+        Doctor.Report report = new Doctor.Report(List.of(
+                new Doctor.Result("device", Doctor.Status.WARN, detail)));
+        String tabEscape = "\\" + "u0009";
+        String expected = "{\"exitCode\":0,\"ok\":0,\"warn\":1,\"fail\":0,\"checks\":["
+                + "{\"name\":\"device\",\"status\":\"WARN\",\"detail\":\"bad \\\"quote\\\" and \\\\ slash tab"
+                + tabEscape + "end\"}]}";
+        String json = Doctor.toJson(report);
+        equal(expected, json, "escaped doctor JSON");
+        checkValidJson(json, "escaped doctor JSON");
+    }
+
+    private static void testDoctorJsonTokenNotPrinted() {
+        String secret = "s3cr3t-IDROID-token-json-88";
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", secret, true, true));
+        String json = Doctor.toJson(report);
+        check(json.contains("\"name\":\"token\",\"status\":\"OK\",\"detail\":\"token set\""),
+                "doctor JSON must report token set without the value: " + json);
+        check(!json.contains(secret), "doctor JSON must not contain the token value: " + json);
+        check(!json.contains("s3cr3t"), "doctor JSON must not contain any token part: " + json);
+        check(!json.contains("token-json-88"), "doctor JSON must not contain any token part: " + json);
+        checkValidJson(json, "doctor token JSON");
+    }
+
+    private static void testCliDoctorJson() {
+        Result plain = runCli("doctor");
+        Result json = runCli("doctor", "--json");
+        equal(plain.code, json.code, "doctor --json keeps the plain exit code");
+        equal(0, json.code, "doctor --json clean exit code");
+        equal("", json.err, "doctor --json stderr");
+        checkOneLineJson(json.out, "doctor --json");
+        check(json.out.startsWith("{\"exitCode\":0,\"ok\":"), "doctor --json exitCode field: " + json.out);
+        check(json.out.contains("\"checks\":["), "doctor --json checks array: " + json.out);
+        equal(6, countOccurrences(json.out, "\"name\":\""), "doctor --json six checks");
+        check(plain.out.contains("Doctor: "), "plain doctor still prints summary: " + plain.out);
+        check(!json.out.contains("Doctor: "), "doctor --json must not print summary");
+        for (String line : plain.out.split("\\R")) {
+            check(!line.startsWith("{\"exitCode\":"), "plain doctor must not print JSON: " + plain.out);
+        }
+
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-json-");
+            Path missing = dir.resolve("rfcomm-missing");
+            Result missingPlain = runCli("doctor", "--port", missing.toString());
+            Result missingJson = runCli("doctor", "--json", "--port", missing.toString());
+            Result missingJsonAfter = runCli("doctor", "--port", missing.toString(), "--json");
+            equal(1, missingPlain.code, "plain missing path exit code");
+            equal(1, missingJson.code, "doctor --json missing path exit code");
+            equal(missingPlain.code, missingJson.code, "doctor --json keeps missing path exit code");
+            equal(1, missingJsonAfter.code, "doctor --port ... --json exit code");
+            equal("", missingJson.err, "doctor --json missing path stderr");
+            checkOneLineJson(missingJson.out, "doctor --json missing path");
+            check(missingJson.out.startsWith("{\"exitCode\":1,"),
+                    "doctor --json missing path exitCode: " + missingJson.out);
+            check(missingJson.out.contains("\"name\":\"device\",\"status\":\"FAIL\""),
+                    "doctor --json missing path device FAIL: " + missingJson.out);
+            check(missingJson.out.contains(missing.toString()), "doctor --json names missing path: " + missingJson.out);
+            checkOneLineJson(missingJsonAfter.out, "doctor --port missing --json");
+            equal(missingJson.out, missingJsonAfter.out, "doctor --json option order must not change output");
+        } catch (IOException e) {
+            throw new AssertionError("CLI doctor JSON temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+
+        Result bogusPlain = runCli("doctor", "--bogus");
+        Result bogusJson = runCli("doctor", "--json", "--bogus");
+        equal(2, bogusPlain.code, "plain bogus exit code");
+        equal(2, bogusJson.code, "doctor --json --bogus exit code");
+        equal("", bogusJson.out, "doctor --json --bogus stdout must be empty");
+        check(bogusJson.err.contains("Usage:"), "doctor --json --bogus prints usage: " + bogusJson.err);
+        check(bogusJson.err.contains("doctor [--port <device>] [--json]"),
+                "doctor --json usage names doctor mode: " + bogusJson.err);
+        Result duplicate = runCli("doctor", "--json", "--json");
+        equal(2, duplicate.code, "doctor repeated --json exit code");
+        equal("", duplicate.out, "doctor repeated --json stdout");
+    }
+
+    private static void testPortProbeState() {
+        Doctor.PortProbe free = () -> true;
+        Doctor.PortProbe occupied = () -> false;
+        equal(Doctor.PortProbe.PortState.FREE, free.state(), "canBind true default state");
+        equal(Doctor.PortProbe.PortState.OCCUPIED, occupied.state(), "canBind false default state");
+        Doctor.PortProbe self = new Doctor.PortProbe() {
+            @Override
+            public boolean canBind() {
+                return false;
+            }
+
+            @Override
+            public Doctor.PortProbe.PortState state() {
+                return Doctor.PortProbe.PortState.SELF;
+            }
+        };
+        equal(Doctor.PortProbe.PortState.SELF, self.state(), "overridden SELF state");
+        Doctor.Report report = Doctor.run(new Doctor.Environment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, self));
+        equal(0, report.exitCode(), "SELF probe exit code");
+        equal("OK bridge port: held by this server", report.results().get(3).line(), "SELF probe line");
+        equal("Doctor: 6 ok, 0 warn, 0 fail", report.summary(), "SELF probe summary");
+        Doctor.Report freeReport = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, true));
+        equal("OK bridge port: 127.0.0.1:8080 is free", freeReport.results().get(3).line(),
+                "default FREE probe line unchanged");
+        Doctor.Report occupiedReport = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, false));
+        equal("WARN bridge port: 127.0.0.1:8080 is already bound (another program holds it)",
+                occupiedReport.results().get(3).line(), "default OCCUPIED probe line unchanged");
+    }
+
+    private static void testBridgeDoctorEndpoint() {
+        SimulatedLink simulator = new SimulatedLink();
+        ByteArrayOutputStream logBytes = new ByteArrayOutputStream();
+        PrintStream log = new PrintStream(logBytes, true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(simulator, log);
+        try {
+            HttpResult doctor = httpRequest(bridge.port(), "GET", "/api/doctor", null);
+            equal(200, doctor.status, "bridge doctor status");
+            equal("application/json; charset=utf-8", doctor.contentType, "bridge doctor content type");
+            check(!doctor.body.contains("\n") && !doctor.body.contains("\r"),
+                    "bridge doctor body must be one line");
+            checkValidJson(doctor.body, "bridge doctor body");
+            check(doctor.body.startsWith("{\"exitCode\":"), "bridge doctor exitCode field: " + doctor.body);
+            equal(6, countOccurrences(doctor.body, "\"name\":\""), "bridge doctor six checks");
+            check(doctor.body.contains("\"name\":\"bridge_port\",\"status\":\"OK\",\"detail\":\"bridge port: held by this server\""),
+                    "bridge doctor SELF port line: " + doctor.body);
+            check(doctor.body.contains("\"name\":\"java\","), "bridge doctor java check present");
+            check(doctor.body.contains("\"name\":\"platform\","), "bridge doctor platform check present");
+            check(doctor.body.contains("\"name\":\"device\","), "bridge doctor device check present");
+            check(doctor.body.contains("\"name\":\"token\","), "bridge doctor token check present");
+            check(doctor.body.contains("\"name\":\"jar\","), "bridge doctor jar check present");
+            check(doctor.body.contains("\"detail\":\"token unset\""),
+                    "bridge doctor reports token unset without token: " + doctor.body);
+            HttpResult wrongMethod = httpRequest(bridge.port(), "POST", "/api/doctor", "{}");
+            equal(400, wrongMethod.status, "bridge doctor wrong method status");
+            check(wrongMethod.body.contains("wrong method for /api/doctor"),
+                    "bridge doctor wrong method body: " + wrongMethod.body);
+        } finally {
+            bridge.stop();
+            simulator.close();
+        }
+
+        String token = "doctor-secret-token-99";
+        SimulatedLink tokenSimulator = new SimulatedLink();
+        PrintStream tokenLog = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge tokenBridge = startBridge(tokenSimulator, tokenLog, null, token);
+        try {
+            HttpResult missing = httpRequest(tokenBridge.port(), "GET", "/api/doctor", null);
+            equal(401, missing.status, "bridge doctor missing token status");
+            equal("{\"error\":\"unauthorized\"}", missing.body, "bridge doctor missing token body");
+            HttpResult wrong = httpRequest(tokenBridge.port(), "GET", "/api/doctor", null, "wrong-token");
+            equal(401, wrong.status, "bridge doctor wrong token status");
+            HttpResult authorized = httpRequest(tokenBridge.port(), "GET", "/api/doctor", null, token);
+            equal(200, authorized.status, "bridge doctor authorized status");
+            equal("application/json; charset=utf-8", authorized.contentType,
+                    "bridge doctor authorized content type");
+            checkValidJson(authorized.body, "bridge doctor authorized body");
+            equal(6, countOccurrences(authorized.body, "\"name\":\""), "bridge doctor authorized six checks");
+            check(authorized.body.contains("\"name\":\"token\",\"status\":\"OK\",\"detail\":\"token set\""),
+                    "bridge doctor reports token set: " + authorized.body);
+            check(!authorized.body.contains(token), "bridge doctor JSON must not contain token value");
+        } finally {
+            tokenBridge.stop();
+            tokenSimulator.close();
+        }
+
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-bridge-");
+            Path device = dir.resolve("rfcomm-test");
+            Files.writeString(device, "", StandardCharsets.UTF_8);
+            SimulatedLink pathSimulator = new SimulatedLink();
+            PrintStream pathLog = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+            HttpBridge pathBridge = new HttpBridge(pathSimulator, HttpBridge.MODE_SIMULATOR, 0, pathLog,
+                    null, null, pathLog, InetAddress.getByName("127.0.0.1"), 2000L, device.toString());
+            pathBridge.start();
+            try {
+                HttpResult explicit = httpRequest(pathBridge.port(), "GET", "/api/doctor", null);
+                equal(200, explicit.status, "bridge doctor explicit path status");
+                check(explicit.body.contains("\"name\":\"device\",\"status\":\"OK\",\"detail\":\"device path: "
+                                + device + " is readable and writable\""),
+                        "bridge doctor uses the started device path: " + explicit.body);
+            } finally {
+                pathBridge.stop();
+                pathSimulator.close();
+            }
+        } catch (IOException e) {
+            throw new AssertionError("bridge doctor temp path I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
     }
 
     private static void test(String name, Runnable body) {

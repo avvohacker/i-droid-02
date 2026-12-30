@@ -126,10 +126,12 @@ the operating system driver and on the robot being paired and in range.
 
 ### Doctor check: `doctor`
 
-`doctor [--port <device>]` checks the local setup before a real attempt. It
+`doctor [--port <device>] [--json]` checks the local setup before a real attempt. It
 prints one line per check, prefixed `OK`, `WARN` or `FAIL`, then the closing
-line `Doctor: N ok, N warn, N fail`. Exit code 0 means no check failed, 1 means
-at least one check failed, and 2 means wrong command-line usage.
+line `Doctor: N ok, N warn, N fail`. With `--json`, it prints only one compact
+JSON object on a single line (no plain lines and no summary), keeps the same
+exit code, and still works with `--port <device>`. Exit code 0 means no check
+failed, 1 means at least one check failed, and 2 means wrong command-line usage.
 
 Checks, in order:
 
@@ -146,7 +148,9 @@ Checks, in order:
 4. Bridge port: probes `127.0.0.1:8080` by opening and closing one
    `ServerSocket`. A free port is `OK`; a bound port is
    `WARN bridge port: 127.0.0.1:8080 is already bound (another program holds it)`,
-   not `FAIL`.
+   not `FAIL`. Inside a running bridge server the port is held by that server,
+   so the probe reports `SELF` and the line is
+   `OK bridge port: held by this server`.
 5. Token environment: prints `OK token set` or `WARN token unset` for
    `IDROID_TOKEN`. It never prints the value or any part of it.
 6. Build artifact: checks that `control/pc/build/idroid-control.jar` exists,
@@ -176,6 +180,25 @@ WARN token unset
 OK build artifact: control/pc/build/idroid-control.jar exists
 Doctor: 4 ok, 2 warn, 0 fail
 ```
+
+With `--json` (also combined with `--port <device>`), `doctor` prints only one
+compact JSON object on a single line, with no plain lines and no summary, and
+keeps the same exit code. The keys appear in this order: `exitCode`, `ok`,
+`warn`, `fail`, `checks`; each check is `{"name":...,"status":...,"detail":...}`
+in run order with names `java`, `platform`, `device`, `bridge_port`, `token` and
+`jar`. The shape is:
+`{"exitCode":0,"ok":4,"warn":2,"fail":0,"checks":[{"name":"java","status":"OK","detail":"Java runtime: 17"},...]}`
+A full example line from a Linux machine with no bound RFCOMM device and no
+token:
+
+```json
+{"exitCode":0,"ok":4,"warn":2,"fail":0,"checks":[{"name":"java","status":"OK","detail":"Java runtime: 17"},{"name":"platform","status":"OK","detail":"Platform: Linux amd64"},{"name":"device","status":"WARN","detail":"no device path found; bind the RFCOMM channel first or pass --port"},{"name":"bridge_port","status":"OK","detail":"bridge port: 127.0.0.1:8080 is free"},{"name":"token","status":"WARN","detail":"token unset"},{"name":"jar","status":"OK","detail":"build artifact: control/pc/build/idroid-control.jar exists"}]}
+```
+
+The token check never prints the value or any part of it, in JSON too. String
+escaping covers only `"` as `\"`, `\` as `\\` and control characters below
+0x20 as `\u00XX` (uppercase hex digits); no spaces are added and there is no
+trailing comma.
 
 ### Offline simulator
 
@@ -459,6 +482,7 @@ server prints the listening address at start and one line per request:
 Listening on http://127.0.0.1:8080
 GET / -> 200
 GET /api/health -> 200
+GET /api/doctor -> 200
 GET /api/commands -> 200
 GET /api/scripts -> 200
 POST /api/send -> 200
@@ -469,7 +493,8 @@ The server uses a worker thread pool so `/api/halt`, `/api/resume`,
 `/api/health` and the read-only endpoints answer while a routine runs. Link
 operations are still serialized with a lock, so two writes never interleave on
 the link. API responses are JSON (JavaScript Object Notation) with
-`Content-Type: application/json`; `GET /` returns the HTML page with
+`Content-Type: application/json`, except `GET /api/doctor`, which uses
+`Content-Type: application/json; charset=utf-8`; `GET /` returns the HTML page with
 `Content-Type: text/html; charset=utf-8`.
 
 ### Reach the page from a phone with `--host`
@@ -524,6 +549,13 @@ What each control does:
   running routine when there is one. It refreshes after every send or routine
   run and is polled about once per second, so a halt started in another tab
   appears on the page.
+- The Environment panel has a `Check environment` button that calls
+  `GET /api/doctor` with the same in-memory token handling as the other calls.
+  It shows one line per check with the status in front (`OK` normal, `WARN` on
+  the pale yellow the page already uses for Resume, `FAIL` on the pale red and
+  dark red the page already uses for errors), then the closing count line
+  `Doctor: N ok, N warn, N fail`. If the request fails, it shows the HTTP
+  status, for example `HTTP 401`.
 - A full-width STOP button stays visible at the top. One tap calls
   `POST /api/halt`. While the bridge is halted the page shows that state
   clearly and greys out the command, routine and hex controls. A Resume button
@@ -592,6 +624,26 @@ name of the routine currently running, or `null` when no routine is running.
 `timeoutMs` is the configured reply deadline in milliseconds (`--timeout-ms`,
 default `2000`). With the offline simulator the value is accepted and stored
 and reported here even though the simulator answers at once.
+
+### `GET /api/doctor`
+
+```sh
+curl -s http://127.0.0.1:8080/api/doctor
+```
+
+This endpoint uses the same token header and loopback rules as the other
+`/api/` endpoints. It answers HTTP 200 with
+`Content-Type: application/json; charset=utf-8` and the body from
+`Doctor.toJson`: `exitCode`, `ok`, `warn`, `fail` and an ordered `checks` array
+of `{name,status,detail}` objects with names `java`, `platform`, `device`,
+`bridge_port`, `token` and `jar`. Values come from the running machine and
+bridge: Java runtime, OS name and architecture, the device path given with
+`--serial` or the discovered candidates when there is none, whether a token is
+set (never its value), whether `control/pc/build/idroid-control.jar` exists,
+and the bridge port. Because the server holds its own port, the port check in
+this endpoint prints `OK bridge port: held by this server` instead of probing a
+new bind. The doctor mode cannot prove a real RFCOMM link works; it only shows
+that the path and permissions look right.
 
 ### `GET /api/commands`
 
@@ -713,7 +765,7 @@ Nothing else re-arms the bridge: only `/api/resume` clears the halted state.
 
 While halted, `POST /api/send` and `POST /api/run` answer HTTP 409 with
 `{"error":"halted"}`, send no frame and write no command-log line.
-`GET /api/health`, `GET /api/commands`, `GET /api/scripts`, `GET /api/log` and
+`GET /api/health`, `GET /api/doctor`, `GET /api/commands`, `GET /api/scripts`, `GET /api/log` and
 `GET /` keep working. When a token is configured, both endpoints require
 `X-Auth-Token` like the other `/api/` endpoints and answer HTTP 401 without
 it.
@@ -812,7 +864,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 96 checks. It covers the eight commands and their
+The test runner has 102 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -828,8 +880,7 @@ bad `delayMs`, clean stop, halt during a slow fake-link routine stopping
 before the next frame with `stopped:true`, send and run blocked while halted
 with no log line, resume making send work again, halt with nothing running,
 the new endpoints with token auth, and the HTML page at `GET /` with 200,
-`text/html; charset=utf-8`, no `http://` or `https://` in the body, and the
-log, routines, hex, STOP and Resume ids used by the inline script). The host
+`text/html; charset=utf-8`, no `http://` or `https://` in the body, and the log, routines, hex, STOP, Resume and environment panel ids used by the inline script, and that the page references `/api/doctor` and styles the doctor status lines). The host
 option tests check that `--host 127.0.0.1` and the default start and answer on
 loopback, that bad `--host` values exit with code 2 and one stderr line, that
 a non-loopback `--host` without a token exits with code 1 and binds nothing,
@@ -846,8 +897,14 @@ a clean environment (all `OK`, exit code 0), missing, unreadable, directory
 and unwritable device paths (`FAIL`, exit code 1, with the failing property
 named), the no-candidate `WARN` line, an occupied bridge port (`WARN`, exit
 code 0), summary count agreement, that a set token value never appears in
-output, and the CLI `doctor --port <missing>` (`FAIL`, exit code 1) and
-`doctor --bogus` (usage, exit code 2) paths. No test opens a real serial
+output or JSON, `Doctor.toJson` clean order and counts, quote/backslash/tab
+escaping, the default `PortProbe.state()` values and the `SELF` line
+`OK bridge port: held by this server` with exit code 0, the CLI
+`doctor --port <missing>` (`FAIL`, exit code 1), `doctor --bogus` (usage, exit
+code 2), `doctor --json` single-line JSON with the same exit codes (including
+`--json --port <missing>` and `--json --bogus`), and `GET /api/doctor` on a
+tokenless loopback bridge (200, `application/json; charset=utf-8`, six checks,
+`SELF` line) and with a token (401 without the header, 200 with it). No test opens a real serial
 device, binds a non-loopback address, needs root or contacts a real robot.
 
 ## Layout

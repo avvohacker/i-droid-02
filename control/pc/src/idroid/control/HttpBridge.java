@@ -35,10 +35,12 @@ import java.util.concurrent.Executors;
  *
  * <p>{@code GET /} serves one self-contained HTML page with inline CSS and
  * JavaScript and no external resources. API responses use
- * {@code Content-Type: application/json}: {@code GET /api/health},
- * {@code GET /api/commands}, {@code GET /api/scripts}, {@code GET /api/log},
- * {@code POST /api/send}, {@code POST /api/run}, {@code POST /api/halt} and
- * {@code POST /api/resume}. While bound to loopback, requests from a
+ * {@code Content-Type: application/json}; {@code GET /api/doctor} uses
+ * {@code Content-Type: application/json; charset=utf-8}. The endpoints are
+ * {@code GET /api/health}, {@code GET /api/doctor}, {@code GET /api/commands},
+ * {@code GET /api/scripts}, {@code GET /api/log}, {@code POST /api/send},
+ * {@code POST /api/run}, {@code POST /api/halt} and {@code POST /api/resume}.
+ * While bound to loopback, requests from a
  * non-loopback address get HTTP 403; a non-loopback bind accepts clients that
  * arrive on that interface. Bad JSON, an unknown command, a frame that is not three bytes, a bad
  * routine name, a bad delay, a bad log limit and a wrong method get HTTP 400
@@ -62,7 +64,19 @@ public final class HttpBridge {
     public static final String MODE_SIMULATOR = "simulator";
     public static final String MODE_SERIAL = "serial";
     private static final String JSON_CONTENT_TYPE = "application/json";
+    private static final String DOCTOR_CONTENT_TYPE = "application/json; charset=utf-8";
     private static final String HTML_CONTENT_TYPE = "text/html; charset=utf-8";
+    private static final Doctor.PortProbe BRIDGE_PORT_PROBE = new Doctor.PortProbe() {
+        @Override
+        public boolean canBind() {
+            return false;
+        }
+
+        @Override
+        public Doctor.PortProbe.PortState state() {
+            return Doctor.PortProbe.PortState.SELF;
+        }
+    };
     private static final long DEFAULT_ROUTINE_DELAY_MS = 300;
     private static final long MIN_ROUTINE_DELAY_MS = 0;
     private static final long MAX_ROUTINE_DELAY_MS = 5000;
@@ -98,6 +112,12 @@ public final class HttpBridge {
             label { display: block; margin: 0.25rem 0; font-weight: 700; }
             #hex-frame, #auth-token { display: block; width: 100%; min-height: 3rem; margin: 0.25rem 0 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid #333; border-radius: 0.35rem; background: #fff; color: #111; font-family: monospace; font-size: 1rem; }
             .error { color: #9b0000; font-weight: 700; }
+            .doctor-list { list-style: none; margin: 0.5rem 0 0; padding: 0; border: 1px solid #777; border-radius: 0.35rem; background: #fff; }
+            .doctor-list li { padding: 0.5rem 0.65rem; border-bottom: 1px solid #ccc; font-family: monospace; font-size: 0.9rem; overflow-wrap: anywhere; }
+            .doctor-list li:last-child { border-bottom: 0; }
+            .doctor-ok { color: #111; }
+            .doctor-warn { background: #fff3cd; color: #111; font-weight: 700; }
+            .doctor-fail { background: #ffe5e5; color: #9b0000; font-weight: 700; }
             .log-head { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1.25rem; }
             .log-head h2 { margin: 0; }
             .log { list-style: none; margin: 0.5rem 0 0; padding: 0; border: 1px solid #777; border-radius: 0.35rem; background: #fff; min-height: 4rem; font-family: monospace; }
@@ -135,6 +155,14 @@ public final class HttpBridge {
             <section>
             <h2>Status</h2>
             <p id='status' class='status' role='status' aria-live='polite'>Loading bridge status...</p>
+            </section>
+            <section>
+            <h2>Environment</h2>
+            <p class='note'>Check the local Java runtime, platform, device path, bridge port, token and build artifact.</p>
+            <button id='doctor-button' type='button' class='secondary'>Check environment</button>
+            <p id='doctor-error' class='error' role='alert' hidden></p>
+            <ul id='doctor-checks' class='doctor-list' aria-live='polite' aria-label='Environment checks'></ul>
+            <p id='doctor-summary' class='status' role='status' aria-live='polite' hidden></p>
             </section>
             <section>
             <h2>Commands</h2>
@@ -189,6 +217,10 @@ public final class HttpBridge {
               var stopButton = document.getElementById('stop-button');
               var resumeButton = document.getElementById('resume-button');
               var haltBanner = document.getElementById('halt-banner');
+              var doctorButton = document.getElementById('doctor-button');
+              var doctorError = document.getElementById('doctor-error');
+              var doctorChecks = document.getElementById('doctor-checks');
+              var doctorSummary = document.getElementById('doctor-summary');
               var authToken = '';
               var commandButtons = [];
               var routineButtons = [];
@@ -288,6 +320,39 @@ public final class HttpBridge {
                 } catch (err) {
                   statusEl.textContent = 'Health error: ' + err.message;
                   return false;
+                }
+              }
+
+              async function refreshDoctor() {
+                doctorError.hidden = true;
+                doctorError.textContent = '';
+                try {
+                  var response = await apiFetch('/api/doctor');
+                  if (!response.ok) {
+                    doctorChecks.textContent = '';
+                    doctorSummary.hidden = true;
+                    doctorError.hidden = false;
+                    doctorError.textContent = 'HTTP ' + response.status;
+                    return;
+                  }
+                  var data = await response.json();
+                  var checks = Array.isArray(data.checks) ? data.checks : [];
+                  doctorChecks.textContent = '';
+                  for (var i = 0; i < checks.length; i++) {
+                    var entry = checks[i] || {};
+                    var status = String(entry.status || '');
+                    var item = document.createElement('li');
+                    item.className = status === 'FAIL' ? 'doctor-fail' : (status === 'WARN' ? 'doctor-warn' : 'doctor-ok');
+                    item.textContent = status + ' ' + String(entry.detail || '');
+                    doctorChecks.appendChild(item);
+                  }
+                  doctorSummary.textContent = 'Doctor: ' + data.ok + ' ok, ' + data.warn + ' warn, ' + data.fail + ' fail';
+                  doctorSummary.hidden = false;
+                } catch (err) {
+                  doctorChecks.textContent = '';
+                  doctorSummary.hidden = true;
+                  doctorError.hidden = false;
+                  doctorError.textContent = 'Doctor error: ' + err.message;
                 }
               }
 
@@ -536,6 +601,7 @@ public final class HttpBridge {
                 await loadCommands();
                 await loadRoutines();
                 await refreshCommandLog();
+                await refreshDoctor();
               }
 
               async function emergencyStop() {
@@ -599,6 +665,9 @@ public final class HttpBridge {
               clearButton.addEventListener('click', function () {
                 logEl.textContent = '';
               });
+              doctorButton.addEventListener('click', function () {
+                refreshDoctor();
+              });
 
               refreshHealth();
               loadCommands();
@@ -623,6 +692,7 @@ public final class HttpBridge {
     private final PrintStream warning;
     private final CommandLog commandLog;
     private final Path scriptsDir;
+    private final String devicePath;
     private final String token;
     private final ExecutorService executor;
     private final Object stateLock = new Object();
@@ -709,7 +779,22 @@ public final class HttpBridge {
                       String token, PrintStream warning, InetAddress bindAddress,
                       long timeoutMillis) throws IOException {
         this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning, bindAddress,
-                timeoutMillis);
+                timeoutMillis, null);
+    }
+
+    /**
+     * Creates a bridge bound to the given resolved address with an optional
+     * command log, an optional shared-secret token, a separate stream for the
+     * startup warnings, the configured reply deadline reported by
+     * {@code GET /api/health}, and the serial device path the server was
+     * started with. The device path is used only by {@code GET /api/doctor};
+     * null means no explicit serial device was given.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token, PrintStream warning, InetAddress bindAddress,
+                      long timeoutMillis, String devicePath) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning, bindAddress,
+                timeoutMillis, devicePath);
     }
 
     /**
@@ -751,6 +836,20 @@ public final class HttpBridge {
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
                       CommandLog commandLog, String token, PrintStream warning,
                       InetAddress bindAddress, long timeoutMillis) throws IOException {
+        this(link, mode, port, log, scriptsDir, commandLog, token, warning, bindAddress,
+                timeoutMillis, null);
+    }
+
+    /**
+     * Creates a bridge bound to the given resolved address with an explicit
+     * routines directory, an optional command log, an optional shared-secret
+     * token, a stream for startup warnings, the configured reply deadline
+     * reported by {@code GET /api/health}, and the serial device path the
+     * server was started with for {@code GET /api/doctor}.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog, String token, PrintStream warning,
+                      InetAddress bindAddress, long timeoutMillis, String devicePath) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -799,6 +898,7 @@ public final class HttpBridge {
         this.warning = warning;
         this.commandLog = commandLog;
         this.scriptsDir = scriptsDir.toAbsolutePath().normalize();
+        this.devicePath = devicePath == null || devicePath.isEmpty() ? null : devicePath;
         this.token = normalizedToken;
         this.executor = Executors.newCachedThreadPool(runnable -> {
             Thread thread = new Thread(runnable, "idroid-http-bridge");
@@ -818,7 +918,8 @@ public final class HttpBridge {
     public static HttpBridge serial(String devicePath, int port, PrintStream log) throws IOException {
         StreamLink serialLink = StreamLink.openSerial(devicePath);
         try {
-            return new HttpBridge(serialLink, MODE_SERIAL, port, log);
+            return new HttpBridge(serialLink, MODE_SERIAL, port, log, null, null, log,
+                    loopbackBindAddress(), StreamLink.DEFAULT_TIMEOUT_MILLIS, devicePath);
         } catch (IOException | RuntimeException e) {
             serialLink.close();
             throw e;
@@ -1013,6 +1114,12 @@ public final class HttpBridge {
                 return new Response(400, errorJson("wrong method for /api/health: " + method + "; expected GET"));
             }
             return new Response(200, healthJson());
+        }
+        if ("/api/doctor".equals(path)) {
+            if (!"GET".equals(method)) {
+                return new Response(400, errorJson("wrong method for /api/doctor: " + method + "; expected GET"));
+            }
+            return handleDoctor();
         }
         if ("/api/commands".equals(path)) {
             if (!"GET".equals(method)) {
@@ -1435,6 +1542,17 @@ public final class HttpBridge {
             quoted.add(quote(name));
         }
         return "[" + String.join(",", quoted) + "]";
+    }
+
+    private Response handleDoctor() {
+        String osName = System.getProperty("os.name", "");
+        String osArchitecture = System.getProperty("os.arch", "");
+        String javaVersion = System.getProperty("java.specification.version", "");
+        List<String> candidates = devicePath == null ? Main.findDeviceCandidates(osName) : List.of();
+        Doctor.Environment environment = new Doctor.Environment(
+                devicePath, candidates, javaVersion, osName, osArchitecture,
+                token == null ? null : "set", Main.buildArtifactExists(), BRIDGE_PORT_PROBE);
+        return new Response(200, DOCTOR_CONTENT_TYPE, Doctor.toJson(Doctor.run(environment)));
     }
 
     private String healthJson() {

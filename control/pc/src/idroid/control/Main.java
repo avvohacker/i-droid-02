@@ -34,8 +34,9 @@ public final class Main {
                     + "                          start the local HTTP bridge (default host 127.0.0.1; another host needs a token)\n"
                     + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>] [--timeout-ms <ms>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
-                    + "  doctor [--port <device>]\n"
+                    + "  doctor [--port <device>] [--json]\n"
                     + "                          check the Java runtime, platform, device path, bridge port, token and jar\n"
+                    + "                          (--json prints one JSON object and no plain lines or summary)\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -59,7 +60,8 @@ public final class Main {
                     + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
                     + "  replay --log control-log.jsonl --dry-run\n"
                     + "  doctor\n"
-                    + "  doctor --port /dev/rfcomm0\n";
+                    + "  doctor --port /dev/rfcomm0\n"
+                    + "  doctor --json\n";
 
     private Main() {
     }
@@ -812,7 +814,7 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress, timeout);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress, timeout, serial);
         } catch (IOException e) {
             err.println("Error: cannot start HTTP server on " + bindAddress.getHostAddress()
                     + ":" + tcpPort + ": " + e.getMessage());
@@ -832,6 +834,7 @@ public final class Main {
 
     private static int runDoctorMode(String[] args, PrintStream out, PrintStream err) {
         String port = null;
+        boolean json = false;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--port".equals(arg)) {
@@ -851,6 +854,13 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--json".equals(arg)) {
+                if (json) {
+                    err.println("Error: --json given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                json = true;
             } else if (arg.startsWith("--")) {
                 err.println("Error: unknown doctor option: " + arg);
                 printUsage(err);
@@ -862,10 +872,14 @@ public final class Main {
             }
         }
         Doctor.Report report = Doctor.run(realDoctorEnvironment(port));
-        for (Doctor.Result result : report.results()) {
-            out.println(result.line());
+        if (json) {
+            out.println(Doctor.toJson(report));
+        } else {
+            for (Doctor.Result result : report.results()) {
+                out.println(result.line());
+            }
+            out.println(report.summary());
         }
-        out.println(report.summary());
         return report.exitCode();
     }
 
@@ -879,7 +893,7 @@ public final class Main {
                 token, buildArtifactExists(), Main::canBindBridgePort);
     }
 
-    private static List<String> findDeviceCandidates(String osName) {
+    static List<String> findDeviceCandidates(String osName) {
         List<String> found = new ArrayList<>();
         Path dev = Path.of("/dev");
         if (!Files.isDirectory(dev)) {
@@ -903,7 +917,7 @@ public final class Main {
         return found;
     }
 
-    private static boolean buildArtifactExists() {
+    static boolean buildArtifactExists() {
         if (Files.exists(Path.of("control", "pc", "build", "idroid-control.jar"))) {
             return true;
         }
