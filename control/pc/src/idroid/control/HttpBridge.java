@@ -618,6 +618,7 @@ public final class HttpBridge {
     private final Link link;
     private final RobotSession session;
     private final String mode;
+    private final long timeoutMillis;
     private final PrintStream log;
     private final PrintStream warning;
     private final CommandLog commandLog;
@@ -698,6 +699,20 @@ public final class HttpBridge {
     }
 
     /**
+     * Creates a bridge bound to the given resolved address with an optional
+     * command log, an optional shared-secret token, a separate stream for the
+     * startup warnings and the configured reply deadline reported by
+     * {@code GET /api/health}. A non-loopback address without a token is
+     * refused before any socket is bound and the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token, PrintStream warning, InetAddress bindAddress,
+                      long timeoutMillis) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning, bindAddress,
+                timeoutMillis);
+    }
+
+    /**
      * Creates a bridge on 127.0.0.1 with an explicit routines directory, an
      * optional command log, an optional shared-secret token and a stream for
      * the startup warning. A null command log turns logging off. A null or
@@ -720,6 +735,22 @@ public final class HttpBridge {
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
                       CommandLog commandLog, String token, PrintStream warning,
                       InetAddress bindAddress) throws IOException {
+        this(link, mode, port, log, scriptsDir, commandLog, token, warning, bindAddress,
+                StreamLink.DEFAULT_TIMEOUT_MILLIS);
+    }
+
+    /**
+     * Creates a bridge bound to the given resolved address with an explicit
+     * routines directory, an optional command log, an optional shared-secret
+     * token, a stream for startup warnings and the configured reply deadline
+     * reported by {@code GET /api/health}. A non-loopback address without a
+     * token is refused before any socket is bound and the supplied link is
+     * closed. Relative paths are resolved against the current working
+     * directory. On failure, the supplied link is closed.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog, String token, PrintStream warning,
+                      InetAddress bindAddress, long timeoutMillis) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -741,6 +772,10 @@ public final class HttpBridge {
         if (bindAddress == null) {
             throw new ProtocolException("bind address must not be null");
         }
+        if (timeoutMillis < 1L || timeoutMillis > 60000L) {
+            link.close();
+            throw new ProtocolException("timeout must be between 1 and 60000 ms: " + timeoutMillis);
+        }
         String normalizedToken = token == null || token.isEmpty() ? null : token;
         String refusal = startRefusal(bindAddress, normalizedToken != null);
         if (refusal != null) {
@@ -759,6 +794,7 @@ public final class HttpBridge {
         this.link = link;
         this.session = new RobotSession(link, commandLog);
         this.mode = mode;
+        this.timeoutMillis = timeoutMillis;
         this.log = log;
         this.warning = warning;
         this.commandLog = commandLog;
@@ -1410,7 +1446,8 @@ public final class HttpBridge {
         }
         return "{\"ok\":true,\"mode\":" + quote(mode) + ",\"main\":" + framesSent
                 + ",\"halted\":" + isHalted
-                + ",\"running\":" + (running == null ? "null" : quote(running)) + "}";
+                + ",\"running\":" + (running == null ? "null" : quote(running))
+                + ",\"timeoutMs\":" + timeoutMillis + "}";
     }
 
     private String commandsJson() {

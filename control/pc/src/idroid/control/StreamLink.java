@@ -11,10 +11,12 @@ import java.util.concurrent.TimeUnit;
 /**
  * {@link Link} over plain {@link InputStream} and {@link OutputStream}.
  *
- * <p>The default read deadline is 2000 ms. A frame is written and flushed, then
- * the link waits until one reply byte arrives or the deadline passes. On
- * timeout it throws {@link LinkTimeoutException} (a {@link ProtocolException})
- * naming the bytes sent and the milliseconds waited.</p>
+ * <p>The default read deadline is 2000 ms; the constructor and the
+ * {@link #openSerial(String, long)} overload accept another deadline. A frame
+ * is written and flushed, then the link waits until one reply byte arrives or
+ * the deadline passes. On timeout it throws {@link LinkTimeoutException} (a
+ * {@link ProtocolException}) naming the bytes sent and the configured
+ * milliseconds waited.</p>
  *
  * <p>Extra bytes rule: if one read returns more than one byte, byte 0 is the
  * reply for this exchange and the remaining bytes stay in an internal pending
@@ -65,6 +67,21 @@ public final class StreamLink implements Link {
      * output stream fails, the input stream is closed.</p>
      */
     public static StreamLink openSerial(String devicePath) throws IOException {
+        return openSerial(devicePath, DEFAULT_TIMEOUT_MILLIS);
+    }
+
+    /**
+     * Opens a serial device path as a stream link with the given read deadline
+     * in milliseconds.
+     *
+     * <p>The same pairing and binding requirement applies as for the
+     * single-argument overload. This method only opens the device path with
+     * {@link FileInputStream} and {@link FileOutputStream}; it does not pair,
+     * configure, or connect Bluetooth itself. If opening the output stream
+     * fails or the deadline is rejected, the already opened streams are
+     * closed.</p>
+     */
+    public static StreamLink openSerial(String devicePath, long timeoutMillis) throws IOException {
         if (devicePath == null || devicePath.isEmpty()) {
             throw new ProtocolException("serial device path must not be empty");
         }
@@ -80,7 +97,21 @@ public final class StreamLink implements Link {
             }
             throw e;
         }
-        return new StreamLink(input, output);
+        try {
+            return new StreamLink(input, output, timeoutMillis);
+        } catch (RuntimeException e) {
+            try {
+                input.close();
+            } catch (IOException ignored) {
+                // Closing streams after a rejected deadline is best effort.
+            }
+            try {
+                output.close();
+            } catch (IOException ignored) {
+                // Closing streams after a rejected deadline is best effort.
+            }
+            throw e;
+        }
     }
 
     @Override

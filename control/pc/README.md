@@ -109,10 +109,12 @@ Limits:
 
 - The serial device path is the only Bluetooth integration. It depends on
 the operating system driver and on the robot being paired and in range.
-- One exchange sends one frame and reads one reply frame. The read deadline
-  is 2000 ms by default (`StreamLink.DEFAULT_TIMEOUT_MILLIS`). On timeout the
-  exchange fails with a `ProtocolException` naming the bytes sent and the
-  milliseconds waited.
+- One exchange sends one frame and reads one reply frame. The reply deadline
+  is 2000 ms by default (`StreamLink.DEFAULT_TIMEOUT_MILLIS`) and can be set
+  with `--timeout-ms <milliseconds>` from 1 to 60000 inclusive on `send`, `run`,
+  `replay` and `serve`. On timeout the exchange fails with a
+  `LinkTimeoutException` (a `ProtocolException`) naming the bytes sent and the
+  configured milliseconds waited.
 - Exchanges are strictly serialised: one write in flight at a time. A reply
   carries no address and no register, so the PC cannot match a late reply to
   a write. `RobotSession.write` and `StreamLink.exchange` are `synchronized`.
@@ -134,6 +136,9 @@ normal behaviour resumes.
 Caveat: this simulator encodes our reading of the protocol and has never been
 compared with a real robot.
 
+With the offline simulator the option is accepted and stored but changes
+nothing, because the simulator answers at once.
+
 `send` examples, from `control/pc` after compiling:
 
 ```sh
@@ -141,6 +146,7 @@ java -cp build/classes idroid.control.Main send encode:STAND_UP
 java -cp build/classes idroid.control.Main send hex:13 49 04
 java -cp build/classes idroid.control.Main send hex:13 49 04 --fail
 java -cp build/classes idroid.control.Main send hex:13 49 04 --port /dev/rfcomm0
+java -cp build/classes idroid.control.Main send hex:13 49 04 --port /dev/rfcomm0 --timeout-ms 500
 ```
 
 Real output of `send encode:STAND_UP` (exit code 0):
@@ -189,9 +195,13 @@ Simulator caveat: This simulator encodes our reading of the protocol and has nev
 With `--port`, output has the same shape and the transport line reads
 `Transport: serial device <path> (must already be paired and bound by the operating system)`.
 `--fail` is rejected with exit code 2 when used together with `--port`.
+`--timeout-ms <milliseconds>` sets the reply deadline on the serial link
+(default 2000, range 1 to 60000 inclusive). A missing, empty, non-numeric,
+out-of-range or repeated value is a usage error: one stderr line naming the
+option and the accepted range, exit code 2, nothing sent and no socket bound.
 
 Exit codes for `send`: 0 accepted, 1 refused or protocol or I/O error, 2 wrong
-command-line usage.
+command-line usage, including a bad `--timeout-ms` value.
 
 ## Commands
 
@@ -275,7 +285,8 @@ Exit codes:
   a stopped or malformed script run, serve bind or serial open failure, a
   non-loopback `--host` without a token, or protocol or I/O error.
 - `2`: wrong command-line usage, including a missing, empty, space-containing
-  or unresolvable `--host`.
+  or unresolvable `--host`, or a missing, empty, non-numeric, out-of-range or
+  repeated `--timeout-ms`.
 
 Errors go to standard error and name the problem. For example:
 
@@ -287,8 +298,12 @@ Error: frame too short: InternalWrite1 needs exactly 3 bytes, got 2 (13 41)
 
 `run` plays a plain-text script through the same `RobotSession`/`Link` loop as
 `send`. Without `--port` it uses the offline simulator (`SimulatedLink`). With
-`--port <path>` it uses `StreamLink.openSerial(path)`, with the same pairing
-and binding requirement as `send`.
+`--port <path>` it uses `StreamLink.openSerial(path, timeoutMillis)`, with the
+same pairing and binding requirement as `send`. `--timeout-ms <milliseconds>`
+sets the reply deadline for every exchange in the run (default 2000, range 1
+to 60000 inclusive). A bad value is a usage error: one stderr line naming the
+option and the accepted range, exit code 2, before the script is read and
+before any link is opened.
 
 Script format, one entry per line:
 
@@ -337,6 +352,7 @@ Against a paired serial device, with or without `--keep-going`:
 ```sh
 java -cp build/classes idroid.control.Main run script.txt --port /dev/rfcomm0
 java -cp build/classes idroid.control.Main run script.txt --keep-going --port /dev/rfcomm0
+java -cp build/classes idroid.control.Main run script.txt --port /dev/rfcomm0 --timeout-ms 500
 ```
 
 The simulator caveat applies to every run without `--port`: this simulator
@@ -352,8 +368,8 @@ page. It uses
 `com.sun.net.httpserver.HttpServer` from the JDK module `jdk.httpserver`; no
 external libraries are needed. Without `--serial` it uses the offline
 simulator (`SimulatedLink`). With `--serial <device>` it uses that serial
-device through `StreamLink.openSerial`, with the same pairing and binding
-requirement as `send --port`.
+device through `StreamLink.openSerial` with the configured `--timeout-ms`
+deadline, with the same pairing and binding requirement as `send --port`.
 
 An optional shared-secret token turns on the `X-Auth-Token` check on every
 `/api/` request. Pass `--token <value>` or set the environment variable
@@ -369,6 +385,7 @@ From `control/pc` after compiling:
 ```sh
 java -cp build/classes idroid.control.Main serve
 java -cp build/classes idroid.control.Main serve --port 8080
+java -cp build/classes idroid.control.Main serve --port 8080 --timeout-ms 500
 java -cp build/classes idroid.control.Main serve --port 8080 --serial /dev/rfcomm0
 java -cp build/classes idroid.control.Main serve --port 8080 --token my-token
 java -cp build/classes idroid.control.Main serve --port 8080 --host 192.168.1.10 --token my-token
@@ -377,7 +394,11 @@ java -cp build/classes idroid.control.Main serve --port 8080 --host 192.168.1.10
 `--port <tcp-port>` sets the TCP port (default `8080`; `0` asks the operating
 system for a free port and prints the actual port). `--host <address>` sets the
 bind address (default `127.0.0.1`); see the `--host` subsection below.
-`--serial <device>` selects the serial device instead of the simulator. The
+`--serial <device>` selects the serial device instead of the simulator.
+`--timeout-ms <milliseconds>` sets the reply deadline for the serial link
+(default 2000, range 1 to 60000 inclusive) and is reported by `GET /api/health`
+as `timeoutMs`. A bad value is a usage error: one stderr line naming the
+option and the accepted range, exit code 2, and no socket is bound. The
 server prints the listening address at start and one line per request:
 
 ```text
@@ -506,7 +527,7 @@ curl -s http://127.0.0.1:8080/api/health
 Exact output on a fresh simulator server:
 
 ```json
-{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null}
+{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000}
 ```
 
 `mode` is `simulator` or `serial`. `main` is the number of valid frames the
@@ -514,6 +535,9 @@ bridge has sent since it started; it goes up for each send the bridge
 attempts, including an `err` or `timeout` reply, and for each frame sent by a
 routine run. `halted` is `true` while the bridge is halted. `running` is the
 name of the routine currently running, or `null` when no routine is running.
+`timeoutMs` is the configured reply deadline in milliseconds (`--timeout-ms`,
+default `2000`). With the offline simulator the value is accepted and stored
+and reported here even though the simulator answers at once.
 
 ### `GET /api/commands`
 
@@ -721,8 +745,8 @@ Exact output:
   tried on real hardware.
 - `serve` runs until stopped (Ctrl+C). A bind failure, serial open failure or
   a non-loopback `--host` without a token exits with code 1; wrong usage,
-  including a missing, empty, space-containing or unresolvable `--host`, exits
-  with code 2.
+  including a missing, empty, space-containing or unresolvable `--host` or a
+  bad `--timeout-ms` value, exits with code 2.
 
 ## Tests
 
@@ -734,7 +758,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 81 checks. It covers the eight commands and their
+The test runner has 85 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -756,8 +780,16 @@ option tests check that `--host 127.0.0.1` and the default start and answer on
 loopback, that bad `--host` values exit with code 2 and one stderr line, that
 a non-loopback `--host` without a token exits with code 1 and binds nothing,
 and the start decision, warning, URL and client rule helpers offline without
-binding a non-loopback interface. No test opens a serial device, binds a
-non-loopback address, needs root or contacts a real robot.
+binding a non-loopback interface. The timeout option tests check that
+`--timeout-ms` accepts 1, 1500 and 60000 in `send`, `run`, `replay` and
+`serve`, that `/api/health` reports the configured `timeoutMs`, that bad
+values (not a whole number, decimal, huge, 0, negative, above 60000, empty,
+missing and repeated) exit with code 2 and one stderr line with no output and
+no bound port, that `StreamLink.openSerial(path, timeout)` keeps the deadline
+on a temporary file, and that a slow in-memory reply throws
+`LinkTimeoutException` naming the configured deadline. No test opens a real
+serial device, binds a non-loopback address, needs root or contacts a real
+robot.
 
 ## Layout
 

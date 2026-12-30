@@ -16,17 +16,20 @@ import java.util.Optional;
 
 /** Command-line entry point for encoding commands and decoding InternalWrite1 and reply frames. */
 public final class Main {
+    private static final long MIN_TIMEOUT_MILLIS = 1L;
+    private static final long MAX_TIMEOUT_MILLIS = 60000L;
     private static final String USAGE =
             "Usage:\n"
                     + "  encode <command-name>   show the frame bytes and confidence of a documented command\n"
                     + "  decode <hex bytes>      explain an InternalWrite1 frame field by field\n"
                     + "  reply <hex bytes>       explain an InternalWriteOk or InternalWriteErr reply frame\n"
-                    + "  send <command>          send one write through the simulator or --port, and read the reply\n"
-                    + "  run <script-file> [--keep-going] [--port <device>] [--log <file>]\n"
+                    + "  send <command> [--port <device>] [--timeout-ms <ms>] [--fail]\n"
+                    + "                          send one write through the simulator or --port, and read the reply\n"
+                    + "  run <script-file> [--keep-going] [--port <device>] [--log <file>] [--timeout-ms <ms>]\n"
                     + "                          send each command or raw hex frame in a script, one per line\n"
-                    + "  serve [--port <tcp-port>] [--host <address>] [--serial <device>] [--log <file>] [--token <value>]\n"
+                    + "  serve [--port <tcp-port>] [--host <address>] [--serial <device>] [--log <file>] [--token <value>] [--timeout-ms <ms>]\n"
                     + "                          start the local HTTP bridge (default host 127.0.0.1; another host needs a token)\n"
-                    + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>]\n"
+                    + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>] [--timeout-ms <ms>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
@@ -166,6 +169,7 @@ public final class Main {
         }
         String port = null;
         boolean fail = false;
+        Long timeoutMillis = null;
         for (int i = 2; i < args.length; i++) {
             String arg = args[i];
             if ("--port".equals(arg)) {
@@ -185,6 +189,25 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--timeout-ms".equals(arg)) {
+                if (timeoutMillis != null) {
+                    err.println(timeoutError("given more than once"));
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty()) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                long parsed = parseTimeoutMillis(value, err);
+                if (parsed == 0L) {
+                    return 2;
+                }
+                timeoutMillis = parsed;
             } else if ("--fail".equals(arg)) {
                 fail = true;
             } else if (arg.startsWith("--")) {
@@ -204,6 +227,7 @@ public final class Main {
             printUsage(err);
             return 2;
         }
+        long timeout = timeoutMillis == null ? StreamLink.DEFAULT_TIMEOUT_MILLIS : timeoutMillis;
         InternalWrite1 frame;
         String commandName;
         try {
@@ -226,7 +250,7 @@ public final class Main {
         Link link;
         if (port != null) {
             try {
-                link = StreamLink.openSerial(port);
+                link = StreamLink.openSerial(port, timeout);
             } catch (IOException e) {
                 err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
                 return 1;
@@ -256,6 +280,7 @@ public final class Main {
         String port = null;
         String logFile = null;
         boolean keepGoing = false;
+        Long timeoutMillis = null;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--keep-going".equals(arg)) {
@@ -294,6 +319,25 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--timeout-ms".equals(arg)) {
+                if (timeoutMillis != null) {
+                    err.println(timeoutError("given more than once"));
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty()) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                long parsed = parseTimeoutMillis(value, err);
+                if (parsed == 0L) {
+                    return 2;
+                }
+                timeoutMillis = parsed;
             } else if (arg.startsWith("--")) {
                 err.println("Error: unknown run option: " + arg);
                 printUsage(err);
@@ -311,6 +355,7 @@ public final class Main {
             printUsage(err);
             return 2;
         }
+        long timeout = timeoutMillis == null ? StreamLink.DEFAULT_TIMEOUT_MILLIS : timeoutMillis;
         List<String> lines;
         try {
             lines = Files.readAllLines(Path.of(file), StandardCharsets.UTF_8);
@@ -331,7 +376,7 @@ public final class Main {
         Link link;
         if (port != null) {
             try {
-                link = StreamLink.openSerial(port);
+                link = StreamLink.openSerial(port, timeout);
             } catch (IOException e) {
                 err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
                 return 1;
@@ -356,6 +401,7 @@ public final class Main {
         Long delayMs = null;
         boolean dryRun = false;
         boolean keepGoing = false;
+        Long timeoutMillis = null;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--dry-run".equals(arg)) {
@@ -396,6 +442,25 @@ public final class Main {
                     printUsage(err);
                     return 2;
                 }
+            } else if ("--timeout-ms".equals(arg)) {
+                if (timeoutMillis != null) {
+                    err.println(timeoutError("given more than once"));
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty()) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                long parsed = parseTimeoutMillis(value, err);
+                if (parsed == 0L) {
+                    return 2;
+                }
+                timeoutMillis = parsed;
             } else if ("--from".equals(arg)) {
                 if (from != null) {
                     err.println("Error: --from given more than once.");
@@ -508,6 +573,7 @@ public final class Main {
             printUsage(err);
             return 2;
         }
+        long timeout = timeoutMillis == null ? StreamLink.DEFAULT_TIMEOUT_MILLIS : timeoutMillis;
         List<String> lines;
         try {
             lines = Files.readAllLines(Path.of(logFile), StandardCharsets.UTF_8);
@@ -537,7 +603,7 @@ public final class Main {
         Link link;
         if (port != null) {
             try {
-                link = StreamLink.openSerial(port);
+                link = StreamLink.openSerial(port, timeout);
             } catch (IOException e) {
                 err.println("Error: cannot open serial device " + port + ": " + e.getMessage());
                 return 1;
@@ -564,6 +630,7 @@ public final class Main {
         boolean portSeen = false;
         boolean hostSeen = false;
         boolean tokenSeen = false;
+        Long timeoutMillis = null;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--port".equals(arg)) {
@@ -610,6 +677,25 @@ public final class Main {
                     return 2;
                 }
                 hostSeen = true;
+            } else if ("--timeout-ms".equals(arg)) {
+                if (timeoutMillis != null) {
+                    err.println(timeoutError("given more than once"));
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty()) {
+                    err.println(timeoutError("needs a whole number value"));
+                    return 2;
+                }
+                long parsed = parseTimeoutMillis(value, err);
+                if (parsed == 0L) {
+                    return 2;
+                }
+                timeoutMillis = parsed;
             } else if ("--serial".equals(arg)) {
                 if (serial != null) {
                     err.println("Error: --serial given more than once.");
@@ -672,6 +758,7 @@ public final class Main {
                 return 2;
             }
         }
+        long timeout = timeoutMillis == null ? StreamLink.DEFAULT_TIMEOUT_MILLIS : timeoutMillis;
         InetAddress bindAddress;
         try {
             bindAddress = InetAddress.getByName(hostArg);
@@ -704,7 +791,7 @@ public final class Main {
         Link link;
         if (serial != null) {
             try {
-                link = StreamLink.openSerial(serial);
+                link = StreamLink.openSerial(serial, timeout);
             } catch (IOException e) {
                 err.println("Error: cannot open serial device " + serial + ": " + e.getMessage());
                 return 1;
@@ -715,7 +802,7 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress, timeout);
         } catch (IOException e) {
             err.println("Error: cannot start HTTP server on " + bindAddress.getHostAddress()
                     + ":" + tcpPort + ": " + e.getMessage());
@@ -731,6 +818,25 @@ public final class Main {
             bridge.stop();
             return 0;
         }
+    }
+
+    private static long parseTimeoutMillis(String value, PrintStream err) {
+        long parsed;
+        try {
+            parsed = Long.parseLong(value);
+        } catch (NumberFormatException e) {
+            err.println(timeoutError("must be a whole number, got: " + value));
+            return 0L;
+        }
+        if (parsed < MIN_TIMEOUT_MILLIS || parsed > MAX_TIMEOUT_MILLIS) {
+            err.println(timeoutError("out of range, got: " + parsed));
+            return 0L;
+        }
+        return parsed;
+    }
+
+    private static String timeoutError(String detail) {
+        return "Error: --timeout-ms " + detail + "; accepted range is 1 to 60000.";
     }
 
     private static boolean containsWhitespace(String value) {
