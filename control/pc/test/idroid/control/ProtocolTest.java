@@ -19,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFilePermission;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -194,6 +195,25 @@ public final class ProtocolTest {
         test("replay --delay-ms pauses between commands", ProtocolTest::testReplayDelay);
         test("replay rejects bad options, missing files and out-of-range bounds",
                 ProtocolTest::testReplayCliErrors);
+        test("doctor clean environment reports six OK lines and exits 0",
+                ProtocolTest::testDoctorCleanEnvironment);
+        test("doctor missing device path fails naming existence",
+                ProtocolTest::testDoctorMissingDevicePath);
+        test("doctor unreadable device path fails naming readability",
+                ProtocolTest::testDoctorUnreadableDevicePath);
+        test("doctor directory device path fails naming directory",
+                ProtocolTest::testDoctorDirectoryDevicePath);
+        test("doctor unwritable device path fails naming writability",
+                ProtocolTest::testDoctorUnwritableDevicePath);
+        test("doctor without --port warns when no candidate exists",
+                ProtocolTest::testDoctorNoCandidates);
+        test("doctor token value never appears in output", ProtocolTest::testDoctorTokenNotPrinted);
+        test("doctor occupied bridge port warns and still exits 0", ProtocolTest::testDoctorOccupiedPort);
+        test("doctor summary counts match result statuses", ProtocolTest::testDoctorSummaryCounts);
+        test("CLI doctor --port missing path prints FAIL and exits 1",
+                ProtocolTest::testCliDoctorMissingDevicePath);
+        test("CLI doctor rejects bad usage with usage and exit code 2",
+                ProtocolTest::testCliDoctorUsageErrors);
 
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
@@ -3662,6 +3682,262 @@ public final class ProtocolTest {
         err.flush();
         return new Result(code, outBytes.toString(StandardCharsets.UTF_8),
                 errBytes.toString(StandardCharsets.UTF_8));
+    }
+
+    private static Doctor.Environment doctorEnvironment(String devicePath, List<String> candidates,
+                                                       String javaVersion, String osName, String osArchitecture,
+                                                       String tokenValue, boolean jarExists, boolean portFree) {
+        return new Doctor.Environment(devicePath, candidates, javaVersion, osName, osArchitecture,
+                tokenValue, jarExists, () -> portFree);
+    }
+
+    private static String doctorOutput(Doctor.Report report) {
+        StringBuilder out = new StringBuilder();
+        for (Doctor.Result result : report.results()) {
+            out.append(result.line()).append('\n');
+        }
+        out.append(report.summary()).append('\n');
+        return out.toString();
+    }
+
+    private static void testDoctorCleanEnvironment() {
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, true));
+        equal(6, report.results().size(), "doctor check count");
+        equal(0, report.exitCode(), "clean doctor exit code");
+        equal("Doctor: 6 ok, 0 warn, 0 fail", report.summary(), "clean doctor summary");
+        equal("OK Java runtime: 17", report.results().get(0).line(), "doctor Java line");
+        equal("OK Platform: Linux amd64", report.results().get(1).line(), "doctor platform line");
+        equal("OK device path found: /dev/rfcomm0", report.results().get(2).line(), "doctor device line");
+        equal("OK bridge port: 127.0.0.1:8080 is free", report.results().get(3).line(), "doctor port line");
+        equal("OK token set", report.results().get(4).line(), "doctor token line");
+        equal("OK build artifact: control/pc/build/idroid-control.jar exists",
+                report.results().get(5).line(), "doctor jar line");
+        for (Doctor.Result result : report.results()) {
+            check(result.line().startsWith("OK "), "clean doctor result must be OK: " + result.line());
+        }
+    }
+
+    private static void testDoctorMissingDevicePath() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-missing-");
+            Path missing = dir.resolve("rfcomm-missing");
+            Doctor.Report report = Doctor.run(doctorEnvironment(missing.toString(), List.of(),
+                    "17", "Linux", "amd64", null, true, true));
+            equal(1, report.exitCode(), "missing device exit code");
+            Doctor.Result device = report.results().get(2);
+            equal(Doctor.Status.FAIL, device.status(), "missing device status");
+            check(device.line().contains("device path"), "missing device names device path: " + device.line());
+            check(device.line().contains("does not exist"), "missing device names existence: " + device.line());
+            check(device.line().contains(missing.toString()), "missing device names the path: " + device.line());
+        } catch (IOException e) {
+            throw new AssertionError("doctor missing path temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testDoctorUnreadableDevicePath() {
+        Path dir = null;
+        Path file = null;
+        Set<PosixFilePermission> original = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-unreadable-");
+            file = dir.resolve("rfcomm0");
+            Files.writeString(file, "", StandardCharsets.UTF_8);
+            original = Files.getPosixFilePermissions(file);
+            Files.setPosixFilePermissions(file, Set.of());
+            check(!Files.isReadable(file), "test needs a non-root user to make the path unreadable");
+            Doctor.Report report = Doctor.run(doctorEnvironment(file.toString(), List.of(),
+                    "17", "Linux", "amd64", null, true, true));
+            equal(1, report.exitCode(), "unreadable device exit code");
+            Doctor.Result device = report.results().get(2);
+            equal(Doctor.Status.FAIL, device.status(), "unreadable device status");
+            check(device.line().contains("not readable"), "unreadable device names readability: " + device.line());
+            check(device.line().contains(file.toString()), "unreadable device names the path: " + device.line());
+        } catch (IOException e) {
+            throw new AssertionError("doctor unreadable path temp I/O failed: " + e, e);
+        } finally {
+            if (file != null && original != null) {
+                try {
+                    Files.setPosixFilePermissions(file, original);
+                } catch (IOException ignored) {
+                    // Best-effort restore before cleanup.
+                }
+            }
+            deleteTree(dir);
+        }
+    }
+
+    private static void testDoctorDirectoryDevicePath() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-directory-");
+            Doctor.Report report = Doctor.run(doctorEnvironment(dir.toString(), List.of(),
+                    "17", "Linux", "amd64", null, true, true));
+            equal(1, report.exitCode(), "directory device exit code");
+            Doctor.Result device = report.results().get(2);
+            equal(Doctor.Status.FAIL, device.status(), "directory device status");
+            check(device.line().contains("is a directory"), "directory device names directory: " + device.line());
+            check(device.line().contains(dir.toString()), "directory device names the path: " + device.line());
+        } catch (IOException e) {
+            throw new AssertionError("doctor directory path temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testDoctorUnwritableDevicePath() {
+        Path dir = null;
+        Path file = null;
+        Set<PosixFilePermission> original = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-unwritable-");
+            file = dir.resolve("rfcomm0");
+            Files.writeString(file, "", StandardCharsets.UTF_8);
+            original = Files.getPosixFilePermissions(file);
+            Files.setPosixFilePermissions(file, Set.of(PosixFilePermission.OWNER_READ));
+            check(Files.isReadable(file), "read-only device path must remain readable");
+            check(!Files.isWritable(file), "test needs a non-root user to make the path unwritable");
+            Doctor.Report report = Doctor.run(doctorEnvironment(file.toString(), List.of(),
+                    "17", "Linux", "amd64", null, true, true));
+            equal(1, report.exitCode(), "unwritable device exit code");
+            Doctor.Result device = report.results().get(2);
+            equal(Doctor.Status.FAIL, device.status(), "unwritable device status");
+            check(device.line().contains("not writable"), "unwritable device names writability: " + device.line());
+            check(device.line().contains(file.toString()), "unwritable device names the path: " + device.line());
+        } catch (IOException e) {
+            throw new AssertionError("doctor unwritable path temp I/O failed: " + e, e);
+        } finally {
+            if (file != null && original != null) {
+                try {
+                    Files.setPosixFilePermissions(file, original);
+                } catch (IOException ignored) {
+                    // Best-effort restore before cleanup.
+                }
+            }
+            deleteTree(dir);
+        }
+    }
+
+    private static void testDoctorNoCandidates() {
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of(),
+                "17", "Linux", "amd64", "not-printed-token", true, true));
+        equal(0, report.exitCode(), "no candidates exit code");
+        equal("WARN no device path found; bind the RFCOMM channel first or pass --port",
+                report.results().get(2).line(), "no candidates warning line");
+        equal("Doctor: 5 ok, 1 warn, 0 fail", report.summary(), "no candidates summary");
+    }
+
+    private static void testDoctorTokenNotPrinted() {
+        String secret = "s3cr3t-IDROID-token-value-42";
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", secret, true, true));
+        String output = doctorOutput(report);
+        check(output.contains("OK token set"), "token set line present: " + output);
+        check(!output.contains(secret), "doctor output must not contain the token value: " + output);
+        check(!output.contains("s3cr3t"), "doctor output must not contain any part of the token value: " + output);
+        check(!output.contains("token-value-42"), "doctor output must not contain any part of the token value: " + output);
+    }
+
+    private static void testDoctorOccupiedPort() {
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of("/dev/rfcomm0"),
+                "17", "Linux", "amd64", "not-printed-token", true, false));
+        equal(0, report.exitCode(), "occupied port exit code");
+        equal("WARN bridge port: 127.0.0.1:8080 is already bound (another program holds it)",
+                report.results().get(3).line(), "occupied port warning line");
+        equal("Doctor: 5 ok, 1 warn, 0 fail", report.summary(), "occupied port summary");
+    }
+
+    private static void testDoctorSummaryCounts() {
+        Doctor.Report report = Doctor.run(doctorEnvironment(null, List.of(),
+                "11", "Linux", "amd64", null, false, false));
+        String[] expected = {
+                "FAIL Java runtime: 11 is below 17",
+                "OK Platform: Linux amd64",
+                "WARN no device path found; bind the RFCOMM channel first or pass --port",
+                "WARN bridge port: 127.0.0.1:8080 is already bound (another program holds it)",
+                "WARN token unset",
+                "WARN build artifact: control/pc/build/idroid-control.jar not found; run bash tools/build_control.sh"
+        };
+        equal(expected.length, report.results().size(), "doctor summary check count");
+        int ok = 0;
+        int warn = 0;
+        int fail = 0;
+        for (int i = 0; i < expected.length; i++) {
+            Doctor.Result result = report.results().get(i);
+            equal(expected[i], result.line(), "doctor ordered line " + i);
+            if (result.status() == Doctor.Status.OK) {
+                ok++;
+            } else if (result.status() == Doctor.Status.WARN) {
+                warn++;
+            } else if (result.status() == Doctor.Status.FAIL) {
+                fail++;
+            }
+        }
+        equal(ok, report.okCount(), "doctor ok count");
+        equal(warn, report.warnCount(), "doctor warn count");
+        equal(fail, report.failCount(), "doctor fail count");
+        equal("Doctor: " + ok + " ok, " + warn + " warn, " + fail + " fail",
+                report.summary(), "doctor summary line");
+        equal(1, report.exitCode(), "doctor mixed exit code");
+    }
+
+    private static void testCliDoctorMissingDevicePath() {
+        Path dir = null;
+        try {
+            dir = Files.createTempDirectory("idroid-doctor-cli-");
+            Path missing = dir.resolve("rfcomm-missing");
+            Result result = runCli("doctor", "--port", missing.toString());
+            equal(1, result.code, "CLI doctor missing path exit code");
+            equal("", result.err, "CLI doctor missing path stderr");
+            String[] lines = result.out.split("\\R");
+            equal(7, lines.length, "CLI doctor output line count");
+            for (int i = 0; i < 6; i++) {
+                check(lines[i].startsWith("OK ") || lines[i].startsWith("WARN ")
+                        || lines[i].startsWith("FAIL "), "CLI doctor result prefix: " + lines[i]);
+            }
+            check(lines[2].startsWith("FAIL device path: "), "CLI doctor FAIL device line: " + lines[2]);
+            check(lines[2].contains(missing.toString()), "CLI doctor names missing path: " + lines[2]);
+            check(lines[2].contains("does not exist"), "CLI doctor names existence: " + lines[2]);
+            check(lines[6].startsWith("Doctor: "), "CLI doctor summary line last: " + lines[6]);
+        } catch (IOException e) {
+            throw new AssertionError("CLI doctor temp I/O failed: " + e, e);
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    private static void testCliDoctorUsageErrors() {
+        Result bogus = runCli("doctor", "--bogus");
+        equal(2, bogus.code, "doctor --bogus exit code");
+        equal("", bogus.out, "doctor --bogus stdout");
+        check(bogus.err.contains("Usage:"), "doctor --bogus prints usage: " + bogus.err);
+        check(bogus.err.contains("doctor [--port <device>]"), "doctor usage names doctor mode: " + bogus.err);
+
+        Result missingValue = runCli("doctor", "--port");
+        equal(2, missingValue.code, "doctor --port without value exit code");
+        equal("", missingValue.out, "doctor --port without value stdout");
+        check(missingValue.err.contains("--port needs a device path"),
+                "doctor missing port value names option: " + missingValue.err);
+        check(missingValue.err.contains("Usage:"), "doctor missing port value prints usage: " + missingValue.err);
+
+        Result emptyValue = runCli("doctor", "--port", "");
+        equal(2, emptyValue.code, "doctor empty --port exit code");
+        equal("", emptyValue.out, "doctor empty --port stdout");
+        check(emptyValue.err.contains("Usage:"), "doctor empty --port prints usage: " + emptyValue.err);
+
+        Result duplicate = runCli("doctor", "--port", "/dev/rfcomm0", "--port", "/dev/rfcomm1");
+        equal(2, duplicate.code, "doctor repeated --port exit code");
+        equal("", duplicate.out, "doctor repeated --port stdout");
+        check(duplicate.err.contains("given more than once"),
+                "doctor repeated --port names duplicate: " + duplicate.err);
+
+        Result positional = runCli("doctor", "extra");
+        equal(2, positional.code, "doctor positional argument exit code");
+        equal("", positional.out, "doctor positional argument stdout");
+        check(positional.err.contains("Usage:"), "doctor positional argument prints usage: " + positional.err);
     }
 
     private static void test(String name, Runnable body) {

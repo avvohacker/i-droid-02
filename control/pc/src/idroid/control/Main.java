@@ -3,8 +3,11 @@ package idroid.control;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
@@ -31,6 +34,8 @@ public final class Main {
                     + "                          start the local HTTP bridge (default host 127.0.0.1; another host needs a token)\n"
                     + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>] [--timeout-ms <ms>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
+                    + "  doctor [--port <device>]\n"
+                    + "                          check the Java runtime, platform, device path, bridge port, token and jar\n"
                     + "Examples:\n"
                     + "  encode GO_FORWARD\n"
                     + "  decode 13 41 01\n"
@@ -52,7 +57,9 @@ public final class Main {
                     + "  serve --port 8080 --host 192.168.1.10 --token my-token\n"
                     + "  replay --log control-log.jsonl\n"
                     + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
-                    + "  replay --log control-log.jsonl --dry-run\n";
+                    + "  replay --log control-log.jsonl --dry-run\n"
+                    + "  doctor\n"
+                    + "  doctor --port /dev/rfcomm0\n";
 
     private Main() {
     }
@@ -132,8 +139,11 @@ public final class Main {
         if ("serve".equals(mode)) {
             return runServeMode(args, out, err);
         }
+        if ("doctor".equals(mode)) {
+            return runDoctorMode(args, out, err);
+        }
         err.println("Error: unknown mode: " + mode
-                + " (expected encode, decode, reply, send, run, replay, or serve)");
+                + " (expected encode, decode, reply, send, run, replay, serve, or doctor)");
         printUsage(err);
         return 2;
     }
@@ -817,6 +827,98 @@ public final class Main {
             Thread.currentThread().interrupt();
             bridge.stop();
             return 0;
+        }
+    }
+
+    private static int runDoctorMode(String[] args, PrintStream out, PrintStream err) {
+        String port = null;
+        for (int i = 1; i < args.length; i++) {
+            String arg = args[i];
+            if ("--port".equals(arg)) {
+                if (port != null) {
+                    err.println("Error: --port given more than once.");
+                    printUsage(err);
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+                port = args[++i];
+                if (port.isEmpty() || port.startsWith("--")) {
+                    err.println("Error: --port needs a device path, for example: --port /dev/rfcomm0");
+                    printUsage(err);
+                    return 2;
+                }
+            } else if (arg.startsWith("--")) {
+                err.println("Error: unknown doctor option: " + arg);
+                printUsage(err);
+                return 2;
+            } else {
+                err.println("Error: doctor takes no positional arguments, got: " + arg);
+                printUsage(err);
+                return 2;
+            }
+        }
+        Doctor.Report report = Doctor.run(realDoctorEnvironment(port));
+        for (Doctor.Result result : report.results()) {
+            out.println(result.line());
+        }
+        out.println(report.summary());
+        return report.exitCode();
+    }
+
+    private static Doctor.Environment realDoctorEnvironment(String port) {
+        String osName = System.getProperty("os.name", "");
+        String osArchitecture = System.getProperty("os.arch", "");
+        String javaVersion = System.getProperty("java.specification.version", "");
+        String token = System.getenv("IDROID_TOKEN");
+        List<String> candidates = port == null ? findDeviceCandidates(osName) : List.of();
+        return new Doctor.Environment(port, candidates, javaVersion, osName, osArchitecture,
+                token, buildArtifactExists(), Main::canBindBridgePort);
+    }
+
+    private static List<String> findDeviceCandidates(String osName) {
+        List<String> found = new ArrayList<>();
+        Path dev = Path.of("/dev");
+        if (!Files.isDirectory(dev)) {
+            return found;
+        }
+        boolean macOS = osName != null && osName.toLowerCase(Locale.ROOT).contains("mac");
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(dev)) {
+            for (Path entry : entries) {
+                String name = entry.getFileName().toString();
+                String lower = name.toLowerCase(Locale.ROOT);
+                boolean rfcomm = name.startsWith("rfcomm");
+                boolean macTty = macOS && name.startsWith("tty.") && lower.contains("rfcomm");
+                if (rfcomm || macTty) {
+                    found.add(entry.toString());
+                }
+            }
+        } catch (IOException | SecurityException e) {
+            return found;
+        }
+        found.sort(String::compareTo);
+        return found;
+    }
+
+    private static boolean buildArtifactExists() {
+        if (Files.exists(Path.of("control", "pc", "build", "idroid-control.jar"))) {
+            return true;
+        }
+        // When run from control/pc (the documented classpath commands), the
+        // same jar is at build/idroid-control.jar.
+        return Files.exists(Path.of("build", "idroid-control.jar"));
+    }
+
+    private static boolean canBindBridgePort() {
+        try (ServerSocket socket = new ServerSocket()) {
+            socket.bind(new InetSocketAddress(
+                    InetAddress.getByName(HttpBridge.LOOPBACK_ADDRESS), HttpBridge.DEFAULT_PORT));
+            return true;
+        } catch (IOException | SecurityException e) {
+            return false;
         }
     }
 

@@ -124,6 +124,59 @@ the operating system driver and on the robot being paired and in range.
 - The link does not check that the robot is an i-Droid 01 or that the other
   end understands chunk type 19.
 
+### Doctor check: `doctor`
+
+`doctor [--port <device>]` checks the local setup before a real attempt. It
+prints one line per check, prefixed `OK`, `WARN` or `FAIL`, then the closing
+line `Doctor: N ok, N warn, N fail`. Exit code 0 means no check failed, 1 means
+at least one check failed, and 2 means wrong command-line usage.
+
+Checks, in order:
+
+1. Java runtime: reports `java.specification.version`; `OK` at 17 or above,
+   `FAIL` below 17.
+2. Platform: reports `os.name` and `os.arch` as `OK`.
+3. Device path: with `--port`, the exact path must exist, must not be a
+   directory, and must be readable and writable (`Files.exists`,
+   `Files.isDirectory`, `Files.isReadable`, `Files.isWritable`); the first
+   failing property is a `FAIL`. Without `--port`, it lists existing
+   `/dev/rfcomm*` entries and, on macOS, existing `/dev/tty.*` entries whose
+   name contains `rfcomm` as `OK`. When none exists it prints
+   `WARN no device path found; bind the RFCOMM channel first or pass --port`.
+4. Bridge port: probes `127.0.0.1:8080` by opening and closing one
+   `ServerSocket`. A free port is `OK`; a bound port is
+   `WARN bridge port: 127.0.0.1:8080 is already bound (another program holds it)`,
+   not `FAIL`.
+5. Token environment: prints `OK token set` or `WARN token unset` for
+   `IDROID_TOKEN`. It never prints the value or any part of it.
+6. Build artifact: checks that `control/pc/build/idroid-control.jar` exists,
+   as `OK`, or `WARN` with the build command when it is missing.
+
+The doctor mode cannot prove a real RFCOMM (Radio Frequency Communication)
+link works; it only shows that the path and permissions look right. It does
+not pair Bluetooth, open a device stream, send a frame, or check that the
+robot is in range.
+
+Example commands, from `control/pc` after compiling:
+
+```sh
+java -cp build/classes idroid.control.Main doctor
+java -cp build/classes idroid.control.Main doctor --port /dev/rfcomm0
+```
+
+Real output of `doctor` on a Linux machine with no bound RFCOMM device and no
+`IDROID_TOKEN` set (exit code 0):
+
+```text
+OK Java runtime: 17
+OK Platform: Linux amd64
+WARN no device path found; bind the RFCOMM channel first or pass --port
+OK bridge port: 127.0.0.1:8080 is free
+WARN token unset
+OK build artifact: control/pc/build/idroid-control.jar exists
+Doctor: 4 ok, 2 warn, 0 fail
+```
+
 ### Offline simulator
 
 Without `--port`, `send` and `run` use `SimulatedLink`, a deterministic fake
@@ -283,10 +336,11 @@ Exit codes:
 - `0`: success.
 - `1`: invalid frame, invalid hexadecimal input, unknown command, refused write,
   a stopped or malformed script run, serve bind or serial open failure, a
-  non-loopback `--host` without a token, or protocol or I/O error.
+  non-loopback `--host` without a token, a `doctor` check failure, or protocol
+  or I/O error.
 - `2`: wrong command-line usage, including a missing, empty, space-containing
-  or unresolvable `--host`, or a missing, empty, non-numeric, out-of-range or
-  repeated `--timeout-ms`.
+  or unresolvable `--host`, a missing, empty, non-numeric, out-of-range or
+  repeated `--timeout-ms`, or bad `doctor` usage.
 
 Errors go to standard error and name the problem. For example:
 
@@ -758,7 +812,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 85 checks. It covers the eight commands and their
+The test runner has 96 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -787,9 +841,14 @@ values (not a whole number, decimal, huge, 0, negative, above 60000, empty,
 missing and repeated) exit with code 2 and one stderr line with no output and
 no bound port, that `StreamLink.openSerial(path, timeout)` keeps the deadline
 on a temporary file, and that a slow in-memory reply throws
-`LinkTimeoutException` naming the configured deadline. No test opens a real
-serial device, binds a non-loopback address, needs root or contacts a real
-robot.
+`LinkTimeoutException` naming the configured deadline. The doctor tests check
+a clean environment (all `OK`, exit code 0), missing, unreadable, directory
+and unwritable device paths (`FAIL`, exit code 1, with the failing property
+named), the no-candidate `WARN` line, an occupied bridge port (`WARN`, exit
+code 0), summary count agreement, that a set token value never appears in
+output, and the CLI `doctor --port <missing>` (`FAIL`, exit code 1) and
+`doctor --bogus` (usage, exit code 2) paths. No test opens a real serial
+device, binds a non-loopback address, needs root or contacts a real robot.
 
 ## Layout
 
@@ -797,7 +856,7 @@ robot.
 scripts/demo.txt        example routine played by serve and POST /api/run
 control/pc/
   README.md
-  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, HTTP bridge, session, CLI
+  src/idroid/control/   protocol model, command catalog, hex parser, link, simulator, script runner, HTTP bridge, session, doctor checks, CLI
   test/idroid/control/  dependency-free test runner
 ```
 
