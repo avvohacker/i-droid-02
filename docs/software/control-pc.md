@@ -220,12 +220,11 @@ non-loopback address, configure a token; the token check stays on every
 `/api/` request as described above. Exit code 1 also covers bind and serial
 open failures; exit code 2 covers wrong usage, including bad `--host` values.
 
-Untested: no test or real run binds a non-loopback address, needs root, or
-opens the page from a real phone; the non-loopback client-acceptance check and
-the non-loopback warning are tested only through the start-decision and
-client-rule helpers without binding a real interface. The network path between
-a phone and a PC, firewall rules, and the token warning display on a phone are
-untested.
+`tools/check_host_smoke.sh` binds the built jar to a real non-loopback IPv4
+address and to IPv6 loopback `::1`, and checks the token rule there. No test
+or real run needs root or opens the page from a real phone. The network path
+between a phone and a PC, firewall rules, a real phone, and the token warning
+display on a phone are untested.
 
 ### 3. Use the offline simulator
 
@@ -349,6 +348,39 @@ work in the built jar. It does not prove real RFCOMM over Bluetooth, a real
 `/dev/tty.*` device on macOS, real robot timing, or real hardware failure
 behavior; no real serial adapter or robot was used.
 
+### 8. Host smoke test
+
+From the repository root, `bash tools/check_host_smoke.sh` starts the built jar
+on a real network address and checks the token rule there. It needs JDK 17 and
+`curl`. If the jar is missing, the script builds it with
+`bash tools/build_control.sh`; when `java` or `curl` is missing it prints one
+`OK skip` line and exits 0. When no non-loopback IPv4 address is available it
+prints one `OK skip` line naming that reason and exits 0.
+
+The script picks the first usable non-loopback IPv4 address from
+`hostname -I` (falling back to `ip -4 addr`). It starts
+`java -jar control/pc/build/idroid-control.jar serve --host <address> --port 0 --token <random> --log <temporary file>`
+in the background, reads the printed `Listening on http://...:PORT` line, and
+uses an ephemeral port. `--log` turns on the command log. For the IPv4 address
+and again for IPv6 loopback `::1` when available, it checks: `GET /api/health`
+with no token gives HTTP 401; `GET /api/health` with the right `X-Auth-Token`
+gives HTTP 200; `GET /` without a token gives HTTP 200; and
+`GET /api/commands` with the token gives HTTP 200. Without any `--token` (and
+with `IDROID_TOKEN` unset) the same `--host <address>` must exit 1 with the
+refusal line and no listening line. `--host not-an-address` must exit 2 with
+the resolution error. If IPv6 `::1` is unavailable, one `OK skip` line says so.
+
+The script prints one `OK` line per check, ends with
+`Host smoke: 12 ok, 0 failed` when IPv6 is available (7 checks without it),
+and stops on the first failure with the command, the expected result, the
+actual result and the captured output. An exit trap kills any server it
+started and removes the temporary directory and log. The host smoke test
+proves that the built jar binds a real non-loopback IPv4 address and IPv6
+loopback `::1`, enforces the token on those bindings, refuses a non-loopback
+bind without a token with exit 1, and rejects an unresolvable host with exit
+2. It does not prove the network path from a real phone on the same network,
+firewall rules, a real Bluetooth adapter, or macOS behavior.
+
 ## What has NOT been tried on a real robot
 
 Nothing in `control/pc` has been tested on real hardware. Every statement below comes only from the fascicoli, from our reading of them, or from the offline simulator and the tests. The tool has never sent a frame to a real robot, and no real robot has ever sent a reply to it.
@@ -363,7 +395,7 @@ Nothing in `control/pc` has been tested on real hardware. Every statement below 
 - The script runner: `run`, `--keep-going`, `--port`, `--log`, the script file format, its timeout handling, and the cooperative stop flag. `run` is tested only with `SimulatedLink` and in-memory `StreamLink` streams. No test or real run has sent a script to a real robot. Stopping on a real Err or timeout, continuing after one with `--keep-going`, running a script over a real RFCOMM device, and the routine pause and stop timing on real hardware are untested on hardware; the offline test checks only that a stop during a 2000 ms senza fonte pause finishes well under one second.
 - The log replayer: `replay`, `ReplayRunner`, `--from`, `--to`, `--delay-ms`, `--dry-run`, `--keep-going`, `--port` and `--timeout-ms`. It is tested offline with `SimulatedLink`, a recording `Link`, temporary log files and loopback-only or absent serial paths. No replay has run against a real robot or a real RFCOMM device, no real serial timeout or real robot reply has been replayed, and `--port` was checked only for a missing device path and for `--dry-run` not opening it.
 - The command log: `CommandLog`, `--log`, `GET /api/log` and the page section. They are tested offline with `SimulatedLink`, temporary files and loopback HTTP. A real robot session log, two processes writing the same log file at once, log rotation or truncation while `serve` runs, a full disk, and permission failures other than an unwritable path are untested; no real browser or phone has displayed the page command log section.
-- The HTTP bridge and its page: `serve`, `--port`, `--host`, `--serial`, `--timeout-ms`, `--log`, `--token`, `IDROID_TOKEN`, `X-Auth-Token`, HTTP 401, the API endpoints including `GET /api/log`, `GET /api/doctor`, `POST /api/halt`, `POST /api/resume`, `POST /api/reconnect`, `GET /`, their JSON and HTML output, the request log, HTTP 400 on bad input and HTTP 403 on a non-loopback client. The bridge is tested in-process with `SimulatedLink`, a slow fake link and a temporary regular file through `StreamLink` on a loopback ephemeral port, and `tools/check_bridge_smoke.sh` starts the built jar with `serve --port 0 --token ... --log <temporary file>` and sends real HTTP requests over loopback to the simulator-backed bridge. The page tests fetch the HTML over loopback and check its markup and ids; no test renders the page in a real browser or on a phone, clicks the environment panel button, clicks Reconnect, clicks STOP or Resume, watches the health poll, or makes the page send to a real robot. Reconnect is tested only with the simulator and a temporary regular file, not on a real RFCOMM device; no test proves that a real link is restored or that its configured deadline is used on hardware after reconnect. `GET /api/doctor` is tested only with the simulator and an explicit temporary device path, not on a real RFCOMM device, and the doctor mode still cannot prove a real RFCOMM link works; it only shows that the path and permissions look right. The routine buttons, routine log lines, `/api/scripts` and `/api/run` are tested only against `scripts/demo.txt` with the simulator; the page routine buttons are not clicked in a browser. The emergency stop during a routine is tested with a slow fake link only, not with a real serial link or a real robot, so how quickly a stop reaches real hardware and whether the robot stops moving are untested; the panic stop for a moving robot is still the power switch. No test or real run has started `serve --serial` on a real RFCOMM device, sent commands through the bridge to a real robot, or exercised the `/api/send` timeout response through the bridge. `GET /api/health` reports `timeoutMs` in the loopback simulator tests; a configured deadline on a real serial link through `serve --serial` is untested. The 403 branch for a non-loopback client on a loopback bind is checked only through the client-rule helper, and no test sends a real non-loopback client because that would need a non-loopback interface. By default the bridge is loopback only; `--host` can bind a non-loopback address only with a token. No test or real run binds a non-loopback address, needs root, or opens the page from a real phone; the non-loopback start decision, warning line and startup URL are checked only through helper methods without binding a real interface. The token is optional on loopback only and is not a security boundary; on a non-loopback bind it travels unencrypted on the local network. The token prompt and retry flow in the page script were not exercised in a real browser, the token in page memory, URL and page source was checked only in static HTML tests, and the timing of the token comparison was not measured against an attacker. Any local process can read `IDROID_TOKEN`, and a local attacker with the same user account can read the token or the page memory.
+- The HTTP bridge and its page: `serve`, `--port`, `--host`, `--serial`, `--timeout-ms`, `--log`, `--token`, `IDROID_TOKEN`, `X-Auth-Token`, HTTP 401, the API endpoints including `GET /api/log`, `GET /api/doctor`, `POST /api/halt`, `POST /api/resume`, `POST /api/reconnect`, `GET /`, their JSON and HTML output, the request log, HTTP 400 on bad input and HTTP 403 on a non-loopback client. The bridge is tested in-process with `SimulatedLink`, a slow fake link and a temporary regular file through `StreamLink` on a loopback ephemeral port, and `tools/check_bridge_smoke.sh` starts the built jar with `serve --port 0 --token ... --log <temporary file>` and sends real HTTP requests over loopback to the simulator-backed bridge. The page tests fetch the HTML over loopback and check its markup and ids; no test renders the page in a real browser or on a phone, clicks the environment panel button, clicks Reconnect, clicks STOP or Resume, watches the health poll, or makes the page send to a real robot. Reconnect is tested only with the simulator and a temporary regular file, not on a real RFCOMM device; no test proves that a real link is restored or that its configured deadline is used on hardware after reconnect. `GET /api/doctor` is tested only with the simulator and an explicit temporary device path, not on a real RFCOMM device, and the doctor mode still cannot prove a real RFCOMM link works; it only shows that the path and permissions look right. The routine buttons, routine log lines, `/api/scripts` and `/api/run` are tested only against `scripts/demo.txt` with the simulator; the page routine buttons are not clicked in a browser. The emergency stop during a routine is tested with a slow fake link only, not with a real serial link or a real robot, so how quickly a stop reaches real hardware and whether the robot stops moving are untested; the panic stop for a moving robot is still the power switch. No test or real run has started `serve --serial` on a real RFCOMM device, sent commands through the bridge to a real robot, or exercised the `/api/send` timeout response through the bridge. `GET /api/health` reports `timeoutMs` in the loopback simulator tests; a configured deadline on a real serial link through `serve --serial` is untested. The 403 branch for a non-loopback client on a loopback bind is checked only through the client-rule helper; no test sends a request from a second host or a real phone. By default the bridge is loopback only; `--host` can bind a non-loopback address only with a token. `tools/check_host_smoke.sh` starts the built jar on a real non-loopback IPv4 address and on IPv6 loopback `::1`, checks the token rule and endpoints there, and checks the no-token refusal and bad-host usage error. No test or real run needs root, opens the page from a real phone, or proves the network path between a phone and a PC, firewall rules, or the token warning display on a phone. The token is optional on loopback only and is not a security boundary; on a non-loopback bind it travels unencrypted on the local network. The token prompt and retry flow in the page script were not exercised in a real browser, the token in page memory, URL and page source was checked only in static HTML tests, and the timing of the token comparison was not measured against an attacker. Any local process can read `IDROID_TOKEN`, and a local attacker with the same user account can read the token or the page memory.
 - What a real robot does when it receives these frames: whether it accepts chunk type 19, whether it answers with type 20 or 21, how long it takes, what happens on a malformed or partial reply, and whether a register write has the expected effect. All of this is unknown to us.
 - Safety on real hardware. A write can change a register on a module, and we do not know the effect on a real robot. The tool has no hardware safety checks. Treat it as untested on hardware and do not run it against a robot without your own bench checks.
 

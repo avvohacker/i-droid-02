@@ -525,12 +525,11 @@ non-loopback address, configure a token; the token check stays on every
 `/api/` request as described above. Exit code 1 also covers bind and serial
 open failures; exit code 2 covers wrong usage, including bad `--host` values.
 
-Untested: no test or real run binds a non-loopback address, needs root, or
-opens the page from a real phone; the non-loopback client-acceptance check and
-the non-loopback warning are tested only through the start-decision and
-client-rule helpers without binding a real interface. The network path between
-a phone and a PC, firewall rules, and the token warning display on a phone are
-untested.
+`bash tools/check_host_smoke.sh` binds the built jar to a real non-loopback
+IPv4 address and to IPv6 loopback `::1`, and checks the token rule there. No
+test or real run needs root or opens the page from a real phone. The network
+path between a phone and a PC, firewall rules, a real phone, and the token
+warning display on a phone are untested.
 
 ### The page: `GET /`
 
@@ -996,6 +995,42 @@ work in the built jar. It does not prove real RFCOMM over Bluetooth, a real
 `/dev/tty.*` device on macOS, real robot timing, or real hardware failure
 behavior; no real serial adapter or robot was used.
 
+## Host smoke test
+
+`bash tools/check_host_smoke.sh` starts the built jar on a real network
+address and checks the token rule there. It needs JDK 17 and `curl`. If the jar
+is missing, the script builds it with `bash tools/build_control.sh`. When
+`java` or `curl` is missing, it prints one `OK skip` line and exits 0; when no
+non-loopback IPv4 address is available, it prints one `OK skip` line naming
+that reason and exits 0. Run it from the repository root (or any directory):
+
+```sh
+bash tools/check_host_smoke.sh
+```
+
+The script picks the first usable non-loopback IPv4 address from
+`hostname -I` (falling back to `ip -4 addr`). It starts
+`java -jar control/pc/build/idroid-control.jar serve --host <address> --port 0 --token <random> --log <temporary file>`,
+reads the printed `Listening on http://...:PORT` line, and uses an ephemeral
+port. `--log` turns on the command log. For the IPv4 address and again for
+IPv6 loopback `::1` when available, it checks: `GET /api/health` with no token
+gives HTTP 401; `GET /api/health` with the right `X-Auth-Token` gives HTTP 200;
+`GET /` without a token gives HTTP 200; and `GET /api/commands` with the token
+gives HTTP 200. Without any `--token` (and with `IDROID_TOKEN` unset) the same
+`--host <address>` must exit 1 with the refusal line and no listening line.
+`--host not-an-address` must exit 2 with the resolution error. If IPv6 `::1` is
+unavailable, one `OK skip` line says so. The script prints one `OK` line per
+check, ends with `Host smoke: 12 ok, 0 failed` when IPv6 is available (7 checks
+without it), and stops on the first failure with the command, the expected
+result, the actual result and the captured output. An exit trap kills any
+server it started and removes the temporary directory and log.
+
+The host smoke test proves that the built jar binds a real non-loopback IPv4
+address and IPv6 loopback `::1`, enforces the token on those bindings, refuses
+a non-loopback bind without a token with exit 1, and rejects an unresolvable
+host with exit 2. It does not prove the network path from a real phone on the
+same network, firewall rules, a real Bluetooth adapter, or macOS behavior.
+
 ## Tests
 
 From `control/pc`:
@@ -1027,7 +1062,8 @@ option tests check that `--host 127.0.0.1` and the default start and answer on
 loopback, that bad `--host` values exit with code 2 and one stderr line, that
 a non-loopback `--host` without a token exits with code 1 and binds nothing,
 and the start decision, warning, URL and client rule helpers offline without
-binding a non-loopback interface. The timeout option tests check that
+binding a non-loopback interface; `tools/check_host_smoke.sh` covers real
+non-loopback IPv4 and IPv6 loopback bindings. The timeout option tests check that
 `--timeout-ms` accepts 1, 1500 and 60000 in `send`, `run`, `replay` and
 `serve`, that `/api/health` reports the configured `timeoutMs`, that bad
 values (not a whole number, decimal, huge, 0, negative, above 60000, empty,
@@ -1046,13 +1082,15 @@ escaping, the default `PortProbe.state()` values and the `SELF` line
 code 2), `doctor --json` single-line JSON with the same exit codes (including
 `--json --port <missing>` and `--json --bogus`), and `GET /api/doctor` on a
 tokenless loopback bridge (200, `application/json; charset=utf-8`, six checks,
-`SELF` line) and with a token (401 without the header, 200 with it). No test opens a real RFCOMM
-or serial hardware device, binds a non-loopback address, needs root or
-contacts a real robot. The serial smoke test opens a Linux pseudo-terminal
-device node (`/dev/pts/...`) from the current user; it does not use real
-RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter or a real robot. Reconnect is
-tested only with the simulator and a temporary regular file, not on a real
-RFCOMM device.
+`SELF` line) and with a token (401 without the header, 200 with it). No test
+opens a real RFCOMM or serial hardware device, needs root or contacts a real
+robot. The Java tests do not bind a non-loopback address; the serial smoke test
+opens a Linux pseudo-terminal device node (`/dev/pts/...`) from the current
+user, and the host smoke test binds a real non-loopback IPv4 address and IPv6
+loopback `::1` from the current user. Neither smoke test uses real RFCOMM,
+macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
+Reconnect is tested only with the simulator and a temporary regular file, not
+on a real RFCOMM device.
 
 ## Layout
 
