@@ -949,6 +949,53 @@ loopback HTTP with the token, and answers with the simulator. It does not open
 a real serial device or RFCOMM link, contact a real robot, bind a non-loopback
 address or drive a real browser or phone.
 
+## Serial smoke test
+
+`bash tools/check_serial_smoke.sh` tests the built jar's `send` path against a
+real operating-system device node, with no serial hardware. It needs Python 3
+and JDK 17. When `python3` or `java` is missing, it prints one `OK skip` line
+and exits 0. Run it from the repository root (or any directory):
+
+```sh
+bash tools/check_serial_smoke.sh
+```
+
+The script runs `bash tools/build_control.sh` and uses
+`control/pc/build/idroid-control.jar`. A Python helper uses the standard `pty`
+module to create a pseudo-terminal pair, prints the slave path from
+`os.ttyname(slave_fd)` (for example `/dev/pts/3`), and keeps both ends open.
+It plays a fake robot: it reads the 3-byte `InternalWrite1` frame (ChunkType
+19 decimal, hex `0x13`), checks that the frame is `13 41 01` (`GO_FORWARD`),
+and in `reply` mode answers after a short delay with the single byte `0x15`
+(`InternalWriteOk`, 21); in `silent` mode it reads the frame and never answers.
+The CLI `send` mode uses the existing `encode:<command>` and `--port <device>`
+options; `--serial` is a `serve` option only.
+
+The script prints one `OK` line per check, ends with
+`Serial smoke: 4 ok, 0 failed`, and stops on the first failure with the
+command, the expected result, the actual result and the output. An exit trap
+always stops the Python helper with `kill` and `wait` and removes the temporary
+directory. The 4 checks cover:
+
+- `send encode:GO_FORWARD --port <pty> --timeout-ms 3000`: exit 0 with
+  `Bytes sent: 13 41 01`, `Reply frame: 15` and `Reply: InternalWriteOk`
+  against the reply-mode fake robot.
+- The pty path is a character device node readable and writable by the current
+  user, and `send` opens it without `sudo`.
+- `send encode:GO_FORWARD --port <pty> --timeout-ms 500`: non-zero exit with
+  `timeout: no reply after waiting 500 ms; sent 13 41 01` against the silent
+  fake robot, finishing under 5 seconds.
+- `send encode:GO_FORWARD --port /nonexistent/device`: non-zero exit with
+  `Error: cannot open serial device /nonexistent/device: ...` and no stack
+  trace.
+
+The serial smoke test proves that `StreamLink.openSerial` opens a real
+operating-system character device node from the current user, writes a frame
+and reads the reply byte, and that the timeout deadline and missing-path error
+work in the built jar. It does not prove real RFCOMM over Bluetooth, a real
+`/dev/tty.*` device on macOS, real robot timing, or real hardware failure
+behavior; no real serial adapter or robot was used.
+
 ## Tests
 
 From `control/pc`:
@@ -999,10 +1046,13 @@ escaping, the default `PortProbe.state()` values and the `SELF` line
 code 2), `doctor --json` single-line JSON with the same exit codes (including
 `--json --port <missing>` and `--json --bogus`), and `GET /api/doctor` on a
 tokenless loopback bridge (200, `application/json; charset=utf-8`, six checks,
-`SELF` line) and with a token (401 without the header, 200 with it). No test opens a real serial
-device, binds a non-loopback address, needs root or contacts a real robot.
-Reconnect is tested only with the simulator and a temporary regular file, not
-on a real RFCOMM device.
+`SELF` line) and with a token (401 without the header, 200 with it). No test opens a real RFCOMM
+or serial hardware device, binds a non-loopback address, needs root or
+contacts a real robot. The serial smoke test opens a Linux pseudo-terminal
+device node (`/dev/pts/...`) from the current user; it does not use real
+RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter or a real robot. Reconnect is
+tested only with the simulator and a temporary regular file, not on a real
+RFCOMM device.
 
 ## Layout
 
