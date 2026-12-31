@@ -899,6 +899,56 @@ Exact output:
   including a missing, empty, space-containing or unresolvable `--host` or a
   bad `--timeout-ms` value, exits with code 2.
 
+## HTTP bridge smoke test
+
+`bash tools/check_bridge_smoke.sh` starts the built jar and talks real HTTP to
+its bridge. It needs only JDK 17 and `curl`. When `curl` or `java` is missing,
+it prints one `OK skip` line and exits 0. Run it from the repository root (or
+any directory):
+
+```sh
+bash tools/check_bridge_smoke.sh
+```
+
+The script runs `bash tools/build_control.sh` and uses
+`control/pc/build/idroid-control.jar`. It starts
+`java -jar control/pc/build/idroid-control.jar serve --port 0 --token smoke-token-123 --log <temporary file>`
+in the background with stdout and stderr in a temporary directory, polls the
+`Listening on http://127.0.0.1:PORT` line at most 100 times at 100 ms
+intervals, and stops with the captured output if the line never appears. It
+uses an ephemeral port on `127.0.0.1` only. `--log` turns on the command log so
+`GET /api/log?limit=2` can return the two successful writes; without `--log`
+the bridge answers HTTP 404 with `{"error":"command log is off"}`.
+
+Each request uses `curl -s -o body -w '%{http_code}'`. The script prints one
+`OK` line per check, ends with `Smoke: 14 ok, 0 failed`, and stops on the first
+failure with the request, the expected result, the actual HTTP code and the
+actual body. It always stops the server in an exit trap with `kill` and `wait`
+and removes the temporary directory. The 14 checks cover:
+
+- `GET /api/health` with no token and with a wrong token: HTTP 401 with
+  `{"error":"unauthorized"}` both times.
+- `GET /api/health` with `X-Auth-Token: smoke-token-123`: HTTP 200 with the
+  health JSON (`ok`, `mode`, `main`, `halted`, `running`, `timeoutMs`).
+- `POST /api/send` with `{"command":"GO_FORWARD"}` and the token: HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}`, the `InternalWriteOk`
+  reply from the offline simulator.
+- `GET /api/commands`: HTTP 200 and the list contains `GO_FORWARD`.
+- `POST /api/halt`: HTTP 200; `POST /api/send` with `{"hex":"13 49 04"}` while
+  halted: HTTP 409 with `{"error":"halted"}`; `POST /api/resume`: HTTP 200;
+  `POST /api/send` with the same frame again: HTTP 200.
+- `POST /api/reconnect`: HTTP 200 with `{"connected":true}`.
+- `GET /api/doctor`: HTTP 200 and a `checks` key.
+- `GET /` with no token: HTTP 200 and the page markup.
+- `POST /api/send` with the malformed frame `{"hex":"13 41"}`: HTTP 400 with
+  `{"error":"frame too short: InternalWrite1 needs exactly 3 bytes, got 2 (13 41)"}`.
+- `GET /api/log?limit=2` after the writes: HTTP 200 and the two entries.
+
+The smoke test proves that the built jar starts, serves the bridge over real
+loopback HTTP with the token, and answers with the simulator. It does not open
+a real serial device or RFCOMM link, contact a real robot, bind a non-loopback
+address or drive a real browser or phone.
+
 ## Tests
 
 From `control/pc`:

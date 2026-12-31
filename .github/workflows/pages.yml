@@ -109,6 +109,9 @@ jobs:
       - name: Check control/pc build script
         run: bash tools/build_control.sh
 
+      - name: Check control/pc HTTP smoke test
+        run: bash tools/check_bridge_smoke.sh
+
       - name: Check protocol docs
         run: python3 tools/check_protocol_docs.py
 
