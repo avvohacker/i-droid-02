@@ -49,7 +49,10 @@ import java.util.concurrent.Executors;
  * halted state and asks a running routine to stop before its next frame;
  * while halted {@code POST /api/send}, {@code POST /api/run} and
  * {@code POST /api/reconnect} answer HTTP 409 with {@code {"error":"halted"}}.
- * Only {@code POST /api/resume} clears
+ * A second {@code POST /api/run} while a routine is running answers HTTP 409
+ * with {@code {"error":"routine already running: <name>"}} and sends no
+ * frame, because two scripts writing to one serial link at once would
+ * interleave frames. Only {@code POST /api/resume} clears
  * the halted state. When a token is configured, every {@code /api/} request
  * must carry it in the {@code X-Auth-Token} header or gets HTTP 401 with
  * {@code {"error":"unauthorized"}}. {@code GET /} never needs the token.</p>
@@ -1279,6 +1282,14 @@ public final class HttpBridge {
         return new Response(409, errorJson("halted"));
     }
 
+    private static Response routineRunningConflict(String runningName) {
+        String message = "routine already running";
+        if (runningName != null && !runningName.isEmpty()) {
+            message += ": " + runningName;
+        }
+        return new Response(409, errorJson(message));
+    }
+
     private Response handleSend(HttpExchange exchange) throws IOException {
         if (isHalted()) {
             return haltedConflict();
@@ -1337,8 +1348,13 @@ public final class HttpBridge {
     }
 
     private Response handleRun(HttpExchange exchange) throws IOException {
-        if (isHalted()) {
-            return haltedConflict();
+        synchronized (stateLock) {
+            if (halted) {
+                return haltedConflict();
+            }
+            if (runningRoutine != null || activeStop != null) {
+                return routineRunningConflict(runningRoutine);
+            }
         }
         String body;
         try (InputStream in = exchange.getRequestBody()) {
@@ -1396,15 +1412,23 @@ public final class HttpBridge {
         }
         PrintStream sink = new PrintStream(OutputStream.nullOutputStream(), false, StandardCharsets.UTF_8);
         ScriptRunner.StopFlag stopFlag = new ScriptRunner.StopFlag();
-        synchronized (linkLock) {
-            synchronized (stateLock) {
-                if (halted) {
-                    return haltedConflict();
-                }
-                runningRoutine = name;
-                activeStop = stopFlag;
+        synchronized (stateLock) {
+            if (halted) {
+                return haltedConflict();
             }
+            if (runningRoutine != null || activeStop != null) {
+                return routineRunningConflict(runningRoutine);
+            }
+            runningRoutine = name;
+            activeStop = stopFlag;
+        }
+        synchronized (linkLock) {
             try {
+                synchronized (stateLock) {
+                    if (halted) {
+                        return haltedConflict();
+                    }
+                }
                 ScriptRunner.Result result;
                 try {
                     result = ScriptRunner.runLines(lines, session, false, sink, sink, delayMs, stopFlag);

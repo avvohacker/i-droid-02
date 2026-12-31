@@ -125,6 +125,8 @@ public final class ProtocolTest {
                 ProtocolTest::testBridgePageIds);
         test("HTTP bridge halt during a routine stops before the next frame",
                 ProtocolTest::testBridgeHaltDuringRoutine);
+        test("HTTP bridge rejects a second run while one is running with 409",
+                ProtocolTest::testBridgeRunConcurrent);
         test("HTTP bridge halted state blocks send and run without a log line",
                 ProtocolTest::testBridgeHaltedBlocksSendAndRun);
         test("HTTP bridge page carries STOP and Resume controls",
@@ -1494,6 +1496,69 @@ public final class ProtocolTest {
             equal(200, send.status, "send after resume status");
             equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
                     "send after resume body");
+        } finally {
+            slow.releaseFirst();
+            if (runThread != null) {
+                joinQuietly(runThread, 5000L);
+            }
+            bridge.stop();
+            slow.close();
+        }
+    }
+
+    private static void testBridgeRunConcurrent() {
+        SlowLink slow = new SlowLink();
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        HttpBridge bridge = startBridge(slow, log, null);
+        Thread runThread = null;
+        final HttpResult[] runResult = new HttpResult[1];
+        final Throwable[] runError = new Throwable[1];
+        try {
+            int port = bridge.port();
+            runThread = new Thread(() -> {
+                try {
+                    runResult[0] = httpRequest(port, "POST", "/api/run",
+                            "{\"name\":\"demo.txt\",\"delayMs\":0}");
+                } catch (Throwable error) {
+                    runError[0] = error;
+                }
+            }, "idroid-concurrent-run-test");
+            runThread.setDaemon(true);
+            runThread.start();
+            boolean reachedSlowLink;
+            try {
+                reachedSlowLink = slow.firstFrameStarted.await(5L, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError("interrupted while waiting for the slow link", e);
+            }
+            check(reachedSlowLink, "first routine did not reach the slow link");
+
+            HttpResult second = httpRequest(port, "POST", "/api/run",
+                    "{\"name\":\"demo.txt\",\"delayMs\":0}");
+            equal(409, second.status, "second run status");
+            equal("application/json", second.contentType, "second run content type");
+            equal("{\"error\":\"routine already running: demo.txt\"}", second.body,
+                    "second run body");
+            equal(1, slow.frames().size(), "second run must send no frame");
+
+            HttpResult health = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\",\"timeoutMs\":2000}",
+                    health.body, "health while first routine still runs");
+
+            slow.releaseFirst();
+            joinQuietly(runThread, 5000L);
+            check(!runThread.isAlive(), "first routine did not finish after release");
+            check(runError[0] == null, "first routine request failed: " + runError[0]);
+            check(runResult[0] != null, "first routine gave no result");
+            equal(200, runResult[0].status, "first routine status");
+            equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":4,\"failed\":0,\"status\":\"ok\"}",
+                    runResult[0].body, "first routine body");
+            equal(4, slow.frames().size(), "only the first routine sends its four frames");
+
+            HttpResult after = httpRequest(port, "GET", "/api/health", null);
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null,\"timeoutMs\":2000}",
+                    after.body, "health after first routine finishes");
         } finally {
             slow.releaseFirst();
             if (runThread != null) {

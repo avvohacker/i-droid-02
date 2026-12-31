@@ -734,6 +734,16 @@ stops with no reply error; `status` is `ok` when the run finishes cleanly and
 response keeps these fields and adds `"stopped":true`; a frame already being
 written finishes normally and is not interrupted.
 
+Only one routine can run at a time. A second `POST /api/run` that arrives while
+a routine is running answers HTTP 409 with
+`{"error":"routine already running: <name>"}`, where `<name>` is the routine
+that is already running, and sends no frame. The bridge checks the running
+slot before it waits for the link lock, so the second request is refused
+immediately instead of queueing behind the first. Two scripts writing to one
+serial link at once would interleave frames on the wire, so the bridge refuses
+the second routine. The routine holds the link lock for its whole run, and the
+first routine finishes normally with its response unchanged.
+
 ### `POST /api/halt` and `POST /api/resume`
 
 Halt the bridge and ask a running routine to stop before its next frame:
@@ -867,6 +877,25 @@ Exact output:
 ```json
 {"error":"unknown command: NOPE; available commands: GO_FORWARD, STAND_UP, SIT_DOWN, HEAD_PAN_LEFT, HEAD_PAN_RIGHT, HEAD_TILT_UP, HEAD_TILT_DOWN, ARM_MOVE"}
 ```
+
+### `GET /api/log`
+
+Read the command log (requires `--log <file>` at startup):
+
+```sh
+curl -s 'http://127.0.0.1:8080/api/log?limit=5'
+```
+
+Without `limit`, the endpoint returns the last 50 entries as a JSON array.
+`limit` must be a non-negative integer; `limit=0` returns HTTP 200 with `[]`.
+A negative value or any other value that is not a non-negative integer returns
+HTTP 400 with `{"error":"limit must be a non-negative integer"}`. A value
+above 500 is clamped to 500, so `limit=501` returns HTTP 200 with at most the
+last 500 entries. A repeated `limit` returns HTTP 400 with
+`{"error":"limit given more than once"}`. A missing log file returns `[]`. If
+no log is configured, `GET /api/log` answers HTTP 404 with
+`{"error":"command log is off"}`. Each array element is one JSON object from
+the command log in file order; a bad `limit` sends nothing.
 
 ### Security and scope
 
@@ -1031,6 +1060,60 @@ a non-loopback bind without a token with exit 1, and rejects an unresolvable
 host with exit 2. It does not prove the network path from a real phone on the
 same network, firewall rules, a real Bluetooth adapter, or macOS behavior.
 
+## Concurrency smoke test
+
+`bash tools/check_concurrency_smoke.sh` starts the built jar and sends
+overlapping HTTP requests. It needs JDK 17 and `curl`. When `java` or `curl` is
+missing, it prints one `OK skip` line and exits 0. Run it from the repository
+root (or any directory):
+
+```sh
+bash tools/check_concurrency_smoke.sh
+```
+
+The script runs `bash tools/build_control.sh` and uses
+`control/pc/build/idroid-control.jar`. It starts
+`java -jar control/pc/build/idroid-control.jar serve --host 127.0.0.1 --port 0 --token <random> --log <temporary file>`.
+It uses `scripts/demo.txt` with `delayMs` 1000 (three pauses of one second) so
+a run stays busy long enough for a second request and for a halt. It prints
+one `OK` line per check, ends with `Concurrency smoke: 21 ok, 0 failed`, and
+stops on the first failure with the command, the expected result, the actual
+result and the output. An exit trap always kills the server with `kill` and
+`wait` and removes the temporary directory and log. The 21 checks cover:
+
+- `serve` starts on `127.0.0.1` with an ephemeral port, a token and `--log`.
+- While the first `POST /api/run` is in flight, a second `POST /api/run`
+  answers HTTP 409 with `{"error":"routine already running: demo.txt"}`.
+  The first run then completes with all four frames, and the log has exactly
+  its four entries; the refused run wrote no frame.
+- `POST /api/halt` during a running routine answers HTTP 200, and the run's own
+  response reports `"stopped":true` with `"status":"failed"` before all
+  four frames. The log shows that the halted run stopped before writing all
+  four frames.
+- `GET /api/health` while halted reports `"halted":true` and `"running":null`.
+  `POST /api/send` and `POST /api/run` while halted answer HTTP 409 with
+  `{"error":"halted"}` and write no log entry. `POST /api/resume` answers
+  HTTP 200, health reports `"halted":false`, and the next `POST /api/run`
+  completes all four frames.
+- Eight simultaneous `POST /api/send` requests for the eight catalog commands
+  all answer HTTP 200 with the simulator reply `"reply":"21"`. `GET /api/log`
+  then has exactly eight new entries; each entry is valid JSON with the exact
+  3-byte frame, reply `"15"`, no interleaving or truncation, and the eight
+  timestamps are in nondecreasing order.
+- With 510 extra valid JSON Lines entries appended to the temporary log,
+  `GET /api/log?limit=0` returns HTTP 200 with `[]`,
+  `GET /api/log?limit=-1` returns HTTP 400 with
+  `{"error":"limit must be a non-negative integer"}`, and
+  `GET /api/log?limit=501` returns HTTP 200 clamped to the last 500 entries.
+
+The concurrency smoke test proves that the built jar refuses a second routine
+on the same link, stops a routine on halt and runs again after resume,
+serialises eight simultaneous sends without interleaving or truncating log
+entries, and matches the documented `/api/log` limit answers on loopback. It
+uses the offline simulator only; it does not open a real serial device or
+RFCOMM link, contact a real robot, or prove concurrent behaviour on real
+hardware.
+
 ## Tests
 
 From `control/pc`:
@@ -1041,7 +1124,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 107 checks. It covers the eight commands and their
+The test runner has 108 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -1053,7 +1136,10 @@ local HTTP bridge on a loopback ephemeral port with the simulator (`serve`
 usage, health including `halted` and `running`, command list, send by command
 and hex, unknown command, two-byte hex, robot Err, bad JSON, wrong methods,
 routine listing and run, unknown routine, bad routine name, bad routine JSON,
-bad `delayMs`, clean stop, halt during a slow fake-link routine stopping
+bad `delayMs`, a second `POST /api/run` while a slow fake-link routine runs
+returning HTTP 409 with `{"error":"routine already running: demo.txt"}` with
+health still naming the first routine and the first run finishing all four
+frames, clean stop, halt during a slow fake-link routine stopping
 before the next frame with `stopped:true`, send and run blocked while halted
 with no log line, resume making send work again, halt with nothing running,
 the `POST /api/reconnect` endpoint with token auth, and the HTML page at `GET /` with 200,
@@ -1087,8 +1173,9 @@ opens a real RFCOMM or serial hardware device, needs root or contacts a real
 robot. The Java tests do not bind a non-loopback address; the serial smoke test
 opens a Linux pseudo-terminal device node (`/dev/pts/...`) from the current
 user, and the host smoke test binds a real non-loopback IPv4 address and IPv6
-loopback `::1` from the current user. Neither smoke test uses real RFCOMM,
-macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
+loopback `::1` from the current user. The concurrency smoke test uses the
+built jar on loopback with the simulator. None of the smoke tests uses real
+RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
 Reconnect is tested only with the simulator and a temporary regular file, not
 on a real RFCOMM device.
 

@@ -64,7 +64,7 @@ python3 -m venv .venv
 # Windows PowerShell: .venv\Scripts\python -m pip install -r requirements.txt
 bundle install                                          # needs Ruby 3.3.4 (.ruby-version)
 bundle exec jekyll build --source docs --destination _site --baseurl /i-droid-02
-python3 tools/check_all.sh                              # all 53 checks from the workflow locally
+python3 tools/check_all.sh                              # all 54 checks from the workflow locally
 ```
 
 Activate the environment (`source .venv/bin/activate`, or `.venv\Scripts\Activate.ps1`
