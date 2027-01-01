@@ -18,7 +18,10 @@
 #   - Wrong-token GET /api/health requests every 300 ms (HTTP 401) do not keep
 #     the run alive; it still stops by the watchdog.
 #   - With no --watchdog-ms option (default 0), the same long run completes
-#     and health reports watchdogMs 0 and watchdogArmed false.
+#     and health reports watchdogMs 0, watchdogArmed false and keepaliveMs 0.
+#   - At --watchdog-ms 500 and 1000, health reports keepaliveMs 166 and 333,
+#     pings at that reported interval let the run finish, and no pings stop
+#     the same run with stopped:true and stopReason:watchdog.
 #
 # Every curl uses --max-time 5 so no request can hang. It prints one OK line
 # per check and finishes with `Watchdog smoke: N ok, 0 failed`. The exit trap
@@ -327,8 +330,8 @@ echo "== Watchdog on =="
 start_server "watchdog ${WATCHDOG_MS} ms" --watchdog-ms "$WATCHDOG_MS"
 
 request GET /api/health token
-assert_exact "GET /api/health on the idle watchdog server reports watchdogMs 1000 and watchdogArmed false" \
-    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false}"
+assert_exact "GET /api/health on the idle watchdog server reports watchdogMs 1000, watchdogArmed false and keepaliveMs 333" \
+    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false,\"keepaliveMs\":333}"
 
 start_run "{\"name\":\"demo.txt\",\"delayMs\":${RUN_DELAY_MS}}"
 wait_run
@@ -336,8 +339,8 @@ check_run_response "POST /api/run with no further request stops by the watchdog 
     "$WATCHDOG_STOP_BODY" "no requests after the run started"
 
 request GET /api/health token
-assert_exact "GET /api/health after the watchdog stop returns 200, halted false, running null and watchdogArmed false" \
-    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false}"
+assert_exact "GET /api/health after the watchdog stop returns 200, halted false, running null, watchdogArmed false and keepaliveMs 333" \
+    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false,\"keepaliveMs\":333}"
 
 request POST /api/send token '{"command":"GO_FORWARD"}'
 assert_exact "POST /api/send after the watchdog stop works, so halt is not left set" \
@@ -361,6 +364,7 @@ while kill -0 "$RUN_PID" 2>/dev/null; do
     KEEPALIVE_LAST_BODY="$ACTUAL_BODY"
     if printf '%s' "$ACTUAL_BODY" | grep -Fq -- "\"watchdogMs\":${WATCHDOG_MS}" \
         && printf '%s' "$ACTUAL_BODY" | grep -Fq -- '"watchdogArmed":true' \
+        && printf '%s' "$ACTUAL_BODY" | grep -Fq -- '"keepaliveMs":333' \
         && printf '%s' "$ACTUAL_BODY" | grep -Fq -- '"running":"demo.txt"'; then
         KEEPALIVE_ARMED_SEEN=1
         KEEPALIVE_ARMED_BODY="$ACTUAL_BODY"
@@ -374,12 +378,12 @@ check_run_response "POST /api/run with GET /api/health every 300 ms completes an
 LAST_COMMAND="curl -sS --noproxy '*' --max-time 5 -o <body> -w '%{http_code}' -X GET -H 'X-Auth-Token: <token>' $BASE_URL/api/health"
 if [[ "$KEEPALIVE_ARMED_SEEN" -ne 1 ]]; then
     LAST_OUTPUT="last health body: $KEEPALIVE_LAST_BODY"
-    fail "GET /api/health while the keepalive run is in progress reports watchdogMs 1000 and watchdogArmed true" \
-        "HTTP 200 with \"watchdogMs\":1000, \"watchdogArmed\":true and \"running\":\"demo.txt\"" \
+    fail "GET /api/health while the keepalive run is in progress reports watchdogMs 1000, watchdogArmed true and keepaliveMs 333" \
+        "HTTP 200 with \"watchdogMs\":1000, \"watchdogArmed\":true, \"keepaliveMs\":333 and \"running\":\"demo.txt\"" \
         "never observed while the run was active"
 fi
-ok_proof "GET /api/health while the keepalive run is in progress reports watchdogMs 1000 and watchdogArmed true" \
-    "HTTP 200 with \"watchdogMs\":1000, \"watchdogArmed\":true and \"running\":\"demo.txt\"" \
+ok_proof "GET /api/health while the keepalive run is in progress reports watchdogMs 1000, watchdogArmed true and keepaliveMs 333" \
+    "HTTP 200 with \"watchdogMs\":1000, \"watchdogArmed\":true, \"keepaliveMs\":333 and \"running\":\"demo.txt\"" \
     "HTTP 200 $KEEPALIVE_ARMED_BODY"
 
 echo
@@ -402,8 +406,8 @@ check_run_response "POST /api/run with wrong-token health requests every 300 ms 
     "$WATCHDOG_STOP_BODY" "$UNAUTHORIZED_PINGS HTTP 401 health pings every 300 ms"
 
 request GET /api/health token
-assert_exact "GET /api/health after the 401 run returns 200, halted false, running null and watchdogArmed false" \
-    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":7,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false}"
+assert_exact "GET /api/health after the 401 run returns 200, halted false, running null, watchdogArmed false and keepaliveMs 333" \
+    200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":7,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${WATCHDOG_MS},\"watchdogArmed\":false,\"keepaliveMs\":333}"
 
 echo
 echo "== Watchdog off by default =="
@@ -411,13 +415,57 @@ stop_server
 start_server "watchdog off by default"
 
 request GET /api/health token
-assert_exact "GET /api/health with no --watchdog-ms reports watchdogMs 0 and watchdogArmed false" \
-    200 '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false}'
+assert_exact "GET /api/health with no --watchdog-ms reports watchdogMs 0, watchdogArmed false and keepaliveMs 0" \
+    200 '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false,"keepaliveMs":0}'
 
 start_run "{\"name\":\"demo.txt\",\"delayMs\":${RUN_DELAY_MS}}"
 wait_run
 check_run_response "POST /api/run with the watchdog off completes the same long run" \
     "$COMPLETE_BODY" "no --watchdog-ms option, no requests during the run"
+
+check_keepalive_interval() {
+    local watchdog_ms="$1"
+    local expected_keepalive_ms="$2"
+    local keepalive_interval_ms
+    local keepalive_pings
+    echo
+    echo "== Keepalive from health at watchdog ${watchdog_ms} ms =="
+    start_server "watchdog ${watchdog_ms} ms keepalive" --watchdog-ms "$watchdog_ms"
+    request GET /api/health token
+    assert_exact "GET /api/health with --watchdog-ms ${watchdog_ms} reports watchdogMs ${watchdog_ms}, watchdogArmed false and keepaliveMs ${expected_keepalive_ms}" \
+        200 "{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":${watchdog_ms},\"watchdogArmed\":false,\"keepaliveMs\":${expected_keepalive_ms}}"
+    keepalive_interval_ms="$(printf '%s' "$ACTUAL_BODY" | python3 -c 'import json, sys; print(json.load(sys.stdin)["keepaliveMs"])' 2>/dev/null || echo 0)"
+    if [[ "$keepalive_interval_ms" != "$expected_keepalive_ms" ]]; then
+        LAST_COMMAND="GET /api/health on the ${watchdog_ms} ms server"
+        LAST_OUTPUT="$ACTUAL_BODY"
+        fail "GET /api/health reports keepaliveMs ${expected_keepalive_ms} for watchdog ${watchdog_ms} ms" \
+            "keepaliveMs ${expected_keepalive_ms}" "keepaliveMs ${keepalive_interval_ms}"
+    fi
+
+    start_run "{\"name\":\"demo.txt\",\"delayMs\":${RUN_DELAY_MS}}"
+    keepalive_pings=0
+    while kill -0 "$RUN_PID" 2>/dev/null; do
+        request GET /api/health token
+        if [[ "$ACTUAL_CODE" != "200" ]]; then
+            prepare_http_failure_output
+            fail "GET /api/health at keepaliveMs ${keepalive_interval_ms} during the ${watchdog_ms} ms run returns HTTP 200" \
+                "HTTP 200 with health JSON" "HTTP $ACTUAL_CODE"
+        fi
+        keepalive_pings=$((keepalive_pings + 1))
+        python3 -c "import time; time.sleep(${keepalive_interval_ms} / 1000.0)"
+    done
+    wait_run
+    check_run_response "POST /api/run with pings every reported keepaliveMs ${keepalive_interval_ms} at watchdog ${watchdog_ms} ms completes" \
+        "$COMPLETE_BODY" "$keepalive_pings health pings every ${keepalive_interval_ms} ms"
+
+    start_run "{\"name\":\"demo.txt\",\"delayMs\":${RUN_DELAY_MS}}"
+    wait_run
+    check_run_response "POST /api/run with no request at watchdog ${watchdog_ms} ms stops by the watchdog with stopReason watchdog" \
+        "$WATCHDOG_STOP_BODY" "no requests after the run started"
+}
+
+check_keepalive_interval 500 166
+check_keepalive_interval 1000 333
 
 echo
 echo "Watchdog smoke: $OK_COUNT ok, 0 failed"

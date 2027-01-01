@@ -8,12 +8,12 @@ title: Status
 ## Repository metrics
 
 - Markdown pages under `docs/`: 135.
-- Sections in the client-side search index: 1164.
+- Sections in the client-side search index: 1165.
 - Internal relative links checked: 1264; broken: 0.
 - Orphan pages (not linked from any Markdown file): 0.
 - Structured fascicolo cards: 75 of 75 (75-issues reading) (built from text read at the host site for 69 of them; 6 from held PDF copies).
 - Measurements with a numeric value, unit and page: 204.
-- Measures with source (fonte): 632; without source (senza fonte): 134.
+- Measures with source (fonte): 632; without source (senza fonte): 153.
 - Fascicoli covered: 75 of 75 (75-issues reading) (6 held in copy; 69 read from the host site).
 
 ## Done

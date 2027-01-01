@@ -54,8 +54,9 @@ import java.util.concurrent.Executors;
  * arrived for N milliseconds; the run response then adds
  * {@code "stopReason":"watchdog"}, while the halted state stays clear so a
  * later send still works. {@code GET /api/health} reports the configured
- * {@code watchdogMs} and whether the timer is currently armed
- * ({@code watchdogArmed}).
+ * {@code watchdogMs}, whether the timer is currently armed
+ * ({@code watchdogArmed}) and the page keepalive interval
+ * ({@code keepaliveMs}, 0 when the guard is off).
  * A second {@code POST /api/run} while a routine is running answers HTTP 409
  * with {@code {"error":"routine already running: <name>"}} and sends no
  * frame, because two scripts writing to one serial link at once would
@@ -248,6 +249,7 @@ public final class HttpBridge {
               var routinePending = false;
               var lastHealthRunning = false;
               var watchdogMs = 0;
+              var keepaliveMs = 0;
               var keepaliveTimer = null;
               var keepaliveDelay = 0;
               var healthPollTimer = null;
@@ -337,11 +339,11 @@ public final class HttpBridge {
               }
 
               function updateKeepalive() {
-                var active = watchdogMs > 0 && (routinePending || lastHealthRunning);
+                var active = keepaliveMs > 0 && (routinePending || lastHealthRunning);
                 if (!active) {
                   stopKeepalive();
                 } else {
-                  var delay = Math.max(1000, Math.floor(watchdogMs / 3));
+                  var delay = keepaliveMs;
                   if (keepaliveTimer === null || keepaliveDelay !== delay) {
                     stopKeepalive();
                     keepaliveDelay = delay;
@@ -372,6 +374,8 @@ public final class HttpBridge {
                   var halted = health.halted === true;
                   applyHaltedState(halted);
                   watchdogMs = typeof health.watchdogMs === 'number' ? health.watchdogMs : 0;
+                  keepaliveMs = typeof health.keepaliveMs === 'number' && health.keepaliveMs > 0
+                    ? health.keepaliveMs : 0;
                   lastHealthRunning = health.running !== null && health.running !== undefined;
                   updateKeepalive();
                   var running = health.running ? ' | Running: ' + health.running : '';
@@ -795,6 +799,7 @@ public final class HttpBridge {
     private final String token;
     private final ExecutorService executor;
     private final long watchdogMillis;
+    private final long keepaliveMillis;
     private final Object stateLock = new Object();
     private final Object linkLock = new Object();
     private final CountDownLatch stopped = new CountDownLatch(1);
@@ -1031,6 +1036,7 @@ public final class HttpBridge {
         this.mode = mode;
         this.timeoutMillis = timeoutMillis;
         this.watchdogMillis = watchdogMillis;
+        this.keepaliveMillis = keepaliveMillis(watchdogMillis);
         this.lastApiActivityNanos = System.nanoTime();
         this.log = log;
         this.warning = warning;
@@ -1337,6 +1343,17 @@ public final class HttpBridge {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    /**
+     * Returns the page keepalive interval for a watchdog value: 0 when the
+     * guard is off, otherwise one third of the guard with a 50 ms minimum.
+     */
+    static long keepaliveMillis(long watchdogMillis) {
+        if (watchdogMillis <= 0L) {
+            return 0L;
+        }
+        return Math.max(50L, watchdogMillis / 3L);
     }
 
     /** Compares two tokens as bytes in constant time without an early exit. */
@@ -1831,7 +1848,8 @@ public final class HttpBridge {
                 + ",\"running\":" + (running == null ? "null" : quote(running))
                 + ",\"timeoutMs\":" + timeoutMillis
                 + ",\"watchdogMs\":" + watchdogMillis
-                + ",\"watchdogArmed\":" + armed + "}";
+                + ",\"watchdogArmed\":" + armed
+                + ",\"keepaliveMs\":" + keepaliveMillis + "}";
     }
 
     private String commandsJson() {

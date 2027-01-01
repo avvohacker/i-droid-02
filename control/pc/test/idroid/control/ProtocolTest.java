@@ -197,6 +197,8 @@ public final class ProtocolTest {
                 ProtocolTest::testWatchdogOffByDefault);
         test("HTTP bridge page carries the watchdog keepalive logic",
                 ProtocolTest::testWatchdogPage);
+        test("HTTP bridge keepalive interval is one third of the watchdog with a 50 ms floor",
+                ProtocolTest::testWatchdogKeepaliveMillis);
         test("replay sends recorded bytes in log order", ProtocolTest::testReplaySendsInOrder);
         test("replay --from and --to select an inclusive matching range",
                 ProtocolTest::testReplayRange);
@@ -1182,7 +1184,7 @@ public final class ProtocolTest {
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "health status");
             equal("application/json", health.contentType, "health content type");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body, "health body");
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body, "health body");
             String logs = logBytes.toString(StandardCharsets.UTF_8);
             check(logs.contains("Listening on http://127.0.0.1:" + port),
                     "listening log: " + logs);
@@ -1226,7 +1228,7 @@ public final class ProtocolTest {
                     hexSend.body, "hex send body");
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after two sends");
         } finally {
             bridge.stop();
@@ -1247,7 +1249,7 @@ public final class ProtocolTest {
             check(result.body.contains("unknown command: NOT_A_COMMAND"),
                     "unknown command error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after rejected command");
         } finally {
             bridge.stop();
@@ -1267,7 +1269,7 @@ public final class ProtocolTest {
             check(result.body.startsWith("{\"error\":"), "short hex error body: " + result.body);
             check(result.body.contains("too short"), "short hex error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after short hex");
         } finally {
             bridge.stop();
@@ -1288,7 +1290,7 @@ public final class ProtocolTest {
             equal("{\"sent\":\"13 49 04\",\"reply\":\"20\",\"status\":\"err\"}",
                     result.body, "robot err body");
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after robot err");
         } finally {
             bridge.stop();
@@ -1337,7 +1339,7 @@ public final class ProtocolTest {
             check(notFound.body.startsWith("{\"error\":"), "unknown path error body: " + notFound.body);
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after rejected requests");
         } finally {
             bridge.stop();
@@ -1459,7 +1461,7 @@ public final class ProtocolTest {
 
             HttpResult runningHealth = httpRequest(port, "GET", "/api/health", null);
             equal(200, runningHealth.status, "health while routine runs status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     runningHealth.body, "health while routine runs body");
 
             HttpResult halt = httpRequest(port, "POST", "/api/halt", null);
@@ -1469,7 +1471,7 @@ public final class ProtocolTest {
 
             HttpResult haltedHealth = httpRequest(port, "GET", "/api/health", null);
             equal(200, haltedHealth.status, "health during halted routine status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     haltedHealth.body, "health during halted routine body");
 
             HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
@@ -1495,14 +1497,14 @@ public final class ProtocolTest {
 
             HttpResult afterRun = httpRequest(port, "GET", "/api/health", null);
             equal(200, afterRun.status, "health after stopped routine status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     afterRun.body, "health after stopped routine body");
 
             HttpResult resume = httpRequest(port, "POST", "/api/resume", null);
             equal(200, resume.status, "resume status");
             equal("{\"status\":\"ok\"}", resume.body, "resume body");
             HttpResult resumedHealth = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     resumedHealth.body, "health after resume body");
             HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
             equal(200, send.status, "send after resume status");
@@ -1555,7 +1557,7 @@ public final class ProtocolTest {
             equal(1, slow.frames().size(), "second run must send no frame");
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":\"demo.txt\",\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     health.body, "health while first routine still runs");
 
             slow.releaseFirst();
@@ -1569,7 +1571,7 @@ public final class ProtocolTest {
             equal(4, slow.frames().size(), "only the first routine sends its four frames");
 
             HttpResult after = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     after.body, "health after first routine finishes");
         } finally {
             slow.releaseFirst();
@@ -1601,7 +1603,7 @@ public final class ProtocolTest {
 
                 HttpResult health = httpRequest(port, "GET", "/api/health", null);
                 equal(200, health.status, "health while halted status");
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                         health.body, "health while halted body");
                 HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
                 equal(200, commands.status, "commands while halted status");
@@ -1632,7 +1634,7 @@ public final class ProtocolTest {
                 check(!Files.exists(logFile) || Files.readAllLines(logFile, StandardCharsets.UTF_8).isEmpty(),
                         "halted send and run must not write a log file line");
                 HttpResult stillHalted = httpRequest(port, "GET", "/api/health", null);
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                         stillHalted.body, "GET requests must not re-arm the bridge");
 
                 HttpResult resume = httpRequest(port, "POST", "/api/resume", null);
@@ -1640,7 +1642,7 @@ public final class ProtocolTest {
                 equal("application/json", resume.contentType, "resume content type");
                 equal("{\"status\":\"ok\"}", resume.body, "resume body");
                 HttpResult resumed = httpRequest(port, "GET", "/api/health", null);
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                         resumed.body, "health after resume");
 
                 HttpResult sendOk = httpRequest(port, "POST", "/api/send",
@@ -1652,7 +1654,7 @@ public final class ProtocolTest {
                 equal(1, Files.readAllLines(logFile, StandardCharsets.UTF_8).size(),
                         "resumed send writes one log file line");
                 HttpResult afterSend = httpRequest(port, "GET", "/api/health", null);
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                         afterSend.body, "health after resumed send");
             } finally {
                 bridge.stop();
@@ -1716,7 +1718,7 @@ public final class ProtocolTest {
                     run.body, "run body");
 
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":4,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after run");
         } finally {
             bridge.stop();
@@ -1737,7 +1739,7 @@ public final class ProtocolTest {
             check(result.body.contains("unknown routine: missing.txt"),
                     "unknown routine error message: " + result.body);
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after unknown routine");
         } finally {
             bridge.stop();
@@ -1762,7 +1764,7 @@ public final class ProtocolTest {
                         "bad routine name error message for " + name + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after bad routine names");
         } finally {
             bridge.stop();
@@ -1785,7 +1787,7 @@ public final class ProtocolTest {
                         "bad run JSON error body for " + body + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after bad run JSON");
         } finally {
             bridge.stop();
@@ -1815,7 +1817,7 @@ public final class ProtocolTest {
                         "bad delayMs error message for " + body + ": " + result.body);
             }
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "health main count after bad delayMs");
         } finally {
             bridge.stop();
@@ -2324,7 +2326,7 @@ public final class ProtocolTest {
             int port = bridge.port();
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "no-token health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "no-token health body");
             HttpResult commands = httpRequest(port, "GET", "/api/commands", null);
             equal(200, commands.status, "no-token commands status");
@@ -2382,7 +2384,7 @@ public final class ProtocolTest {
             }
             HttpResult stillZero = httpRequest(port, "GET", "/api/health", null, token);
             equal(200, stillZero.status, "health with token status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", stillZero.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", stillZero.body,
                     "unauthorized requests must not send frames");
             HttpResult commands = httpRequest(port, "GET", "/api/commands", null, token);
             equal(200, commands.status, "commands with token status");
@@ -2404,7 +2406,7 @@ public final class ProtocolTest {
             equal("{\"name\":\"demo.txt\",\"frames\":4,\"sent\":4,\"failed\":0,\"status\":\"ok\"}",
                     run.body, "run with token body");
             HttpResult after = httpRequest(port, "GET", "/api/health", null, token);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":5,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", after.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":5,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", after.body,
                     "health after authorized sends");
             HttpResult wrongMethod = httpRequest(port, "GET", "/api/send", null);
             equal(401, wrongMethod.status, "wrong method without token gets 401 first");
@@ -2430,7 +2432,7 @@ public final class ProtocolTest {
             equal(401, noResume.status, "resume without token status");
             equal("{\"error\":\"unauthorized\"}", noResume.body, "resume without token body");
             HttpResult healthBefore = httpRequest(port, "GET", "/api/health", null, token);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     healthBefore.body, "unauthorized halt must not halt");
 
             HttpResult halt = httpRequest(port, "POST", "/api/halt", null, token);
@@ -2450,14 +2452,14 @@ public final class ProtocolTest {
             HttpResult wrongResume = httpRequest(port, "POST", "/api/resume", null, "wrong-token");
             equal(401, wrongResume.status, "resume with wrong token status");
             HttpResult stillHalted = httpRequest(port, "GET", "/api/health", null, token);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":true,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     stillHalted.body, "wrong token resume must not re-arm");
 
             HttpResult resume = httpRequest(port, "POST", "/api/resume", null, token);
             equal(200, resume.status, "authorized resume status");
             equal("{\"status\":\"ok\"}", resume.body, "authorized resume body");
             HttpResult healthAfter = httpRequest(port, "GET", "/api/health", null, token);
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}",
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                     healthAfter.body, "authorized resume clears halted");
             HttpResult send = httpRequest(port, "POST", "/api/send",
                     "{\"command\":\"GO_FORWARD\"}", token);
@@ -2499,7 +2501,7 @@ public final class ProtocolTest {
                 check(!Files.exists(logFile) || Files.readAllLines(logFile, StandardCharsets.UTF_8).isEmpty(),
                         "401 must not write a line to the log file");
                 HttpResult health = httpRequest(port, "GET", "/api/health", null, token);
-                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+                equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                         "401 must not send frames");
                 HttpResult emptyLog = httpRequest(port, "GET", "/api/log", null, token);
                 equal(200, emptyLog.status, "authorized log status");
@@ -2581,7 +2583,7 @@ public final class ProtocolTest {
             equal(401, wrong.status, "CLI token wrong header status");
             HttpResult ok = httpRequest(port, "GET", "/api/health", null, "cli-secret");
             equal(200, ok.status, "CLI token correct header status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", ok.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", ok.body,
                     "CLI token health body");
             check(!serve.out().contains("Warning:"), "token set must not warn on stdout: " + serve.out());
             check(!serve.err().contains("Warning:"), "token set must not warn on stderr: " + serve.err());
@@ -2598,7 +2600,7 @@ public final class ProtocolTest {
             int port = serve.port;
             HttpResult health = httpRequest(port, "GET", "/api/health", null);
             equal(200, health.status, "no-token CLI health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", health.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", health.body,
                     "no-token CLI health body");
             HttpResult page = httpRequest(port, "GET", "/", null);
             equal(200, page.status, "no-token CLI page status");
@@ -2623,7 +2625,7 @@ public final class ProtocolTest {
             equal(401, missing.status, "env token missing header status");
             HttpResult ok = httpRequest(envOnly.port, "GET", "/api/health", null, "env-secret");
             equal(200, ok.status, "env token health status");
-            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false}", ok.body,
+            equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}", ok.body,
                     "env token health body");
         } finally {
             envOnly.stop();
@@ -2888,7 +2890,7 @@ public final class ProtocolTest {
                     equal(200, health.status, "serve --timeout-ms " + value + " health status");
                     equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,"
                             + "\"running\":null,\"timeoutMs\":" + value
-                            + ",\"watchdogMs\":0,\"watchdogArmed\":false}",
+                            + ",\"watchdogMs\":0,\"watchdogArmed\":false,\"keepaliveMs\":0}",
                             health.body, "serve --timeout-ms " + value + " health body");
                 } finally {
                     serveCode = serve.stop();
@@ -2963,8 +2965,30 @@ public final class ProtocolTest {
         }
     }
 
+    private static void testWatchdogKeepaliveMillis() {
+        long[][] cases = {
+                {0L, 0L},
+                {1L, 50L},
+                {149L, 50L},
+                {150L, 50L},
+                {151L, 50L},
+                {999L, 333L},
+                {1000L, 333L},
+                {1001L, 333L},
+                {2000L, 666L},
+                {3000L, 1000L},
+                {600000L, 200000L}
+        };
+        for (long[] item : cases) {
+            equal(item[1], HttpBridge.keepaliveMillis(item[0]),
+                    "keepaliveMs for watchdog " + item[0]);
+        }
+    }
+
     private static void testWatchdogCliUsage() {
         for (String value : new String[] {"0", "1000", "600000"}) {
+            String expectedKeepalive = "0".equals(value) ? "0"
+                    : ("1000".equals(value) ? "333" : "200000");
             ServeThread serve = startServeThread("--watchdog-ms", value);
             int serveCode = -1;
             try {
@@ -2972,7 +2996,7 @@ public final class ProtocolTest {
                 equal(200, health.status, "serve --watchdog-ms " + value + " health status");
                 equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,"
                         + "\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":" + value
-                        + ",\"watchdogArmed\":false}",
+                        + ",\"watchdogArmed\":false,\"keepaliveMs\":" + expectedKeepalive + "}",
                         health.body, "serve --watchdog-ms " + value + " health body");
             } finally {
                 serveCode = serve.stop();
@@ -3054,7 +3078,7 @@ public final class ProtocolTest {
             equal(200, health.status, "health after watchdog stop status");
             equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,"
                     + "\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":500,"
-                    + "\"watchdogArmed\":false}", health.body, "health after watchdog stop body");
+                    + "\"watchdogArmed\":false,\"keepaliveMs\":166}", health.body, "health after watchdog stop body");
             HttpResult send = httpRequest(port, "POST", "/api/send", "{\"command\":\"GO_FORWARD\"}");
             equal(200, send.status, "send after watchdog stop status");
             equal("{\"sent\":\"13 41 01\",\"reply\":\"21\",\"status\":\"ok\"}", send.body,
@@ -3108,6 +3132,7 @@ public final class ProtocolTest {
                 equal(200, health.status, "health while watchdog keepalive run status");
                 if (health.body.contains("\"watchdogMs\":1000")
                         && health.body.contains("\"watchdogArmed\":true")
+                        && health.body.contains("\"keepaliveMs\":333")
                         && health.body.contains("\"running\":\"watch.txt\"")) {
                     sawArmed = true;
                     armedBody = health.body;
@@ -3131,7 +3156,7 @@ public final class ProtocolTest {
             equal(200, after.status, "health after watchdog keepalive run status");
             equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":2,\"halted\":false,"
                     + "\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":1000,"
-                    + "\"watchdogArmed\":false}", after.body, "health after watchdog keepalive run body");
+                    + "\"watchdogArmed\":false,\"keepaliveMs\":333}", after.body, "health after watchdog keepalive run body");
         } catch (IOException e) {
             throw new AssertionError("watchdog keepalive temp I/O failed: " + e, e);
         } finally {
@@ -3204,7 +3229,7 @@ public final class ProtocolTest {
             equal(200, health.status, "health after watchdog 401 run status");
             equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":1,\"halted\":false,"
                     + "\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":500,"
-                    + "\"watchdogArmed\":false}", health.body, "health after watchdog 401 run body");
+                    + "\"watchdogArmed\":false,\"keepaliveMs\":166}", health.body, "health after watchdog 401 run body");
         } catch (IOException e) {
             throw new AssertionError("watchdog 401 temp I/O failed: " + e, e);
         } finally {
@@ -3234,7 +3259,7 @@ public final class ProtocolTest {
             equal(200, idle.status, "default health status");
             equal("{\"ok\":true,\"mode\":\"simulator\",\"main\":0,\"halted\":false,"
                     + "\"running\":null,\"timeoutMs\":2000,\"watchdogMs\":0,"
-                    + "\"watchdogArmed\":false}", idle.body, "default health shows watchdog off");
+                    + "\"watchdogArmed\":false,\"keepaliveMs\":0}", idle.body, "default health shows watchdog off");
             runThread = new Thread(() -> {
                 try {
                     runResult[0] = httpRequest(port, "POST", "/api/run",
@@ -3255,6 +3280,8 @@ public final class ProtocolTest {
                             "watchdog-off health value: " + active.body);
                     check(active.body.contains("\"watchdogArmed\":false"),
                             "watchdog-off health armed: " + active.body);
+                    check(active.body.contains("\"keepaliveMs\":0"),
+                            "watchdog-off health keepalive: " + active.body);
                     sawRunning = true;
                     break;
                 }
@@ -3290,8 +3317,12 @@ public final class ProtocolTest {
             HttpResult page = httpRequest(bridge.port(), "GET", "/", null);
             equal(200, page.status, "watchdog page status");
             check(page.body.contains("watchdogMs"), "page reads watchdogMs from health");
-            check(page.body.contains("Math.max(1000, Math.floor(watchdogMs / 3))"),
-                    "page keepalive interval is one third of the guard with a 1000 ms floor");
+            check(page.body.contains("health.keepaliveMs"),
+                    "page reads keepaliveMs from health");
+            check(page.body.contains("var delay = keepaliveMs;"),
+                    "page uses the keepaliveMs value from health as its interval");
+            check(!page.body.contains("Math.max(1000"),
+                    "page does not compute the keepalive interval itself");
             check(page.body.contains("routinePending"),
                     "page tracks a routine run in progress");
             check(page.body.contains("clearInterval(keepaliveTimer)"),

@@ -387,7 +387,7 @@ run_token_checks() {
 
     request GET /api/health token
     check_http "GET /api/health on $BASE_URL with X-Auth-Token returns 200 and the eight health keys" 200 \
-        '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false}'
+        '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false,"keepaliveMs":0}'
 
     request GET / none
     check_http "GET / on $BASE_URL without a token returns 200 and the page markup" 200 \

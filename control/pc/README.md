@@ -489,7 +489,15 @@ reports `"stopped":true` and `"stopReason":"watchdog"`, the server stays
 alive, the link stays open and the halted state is not set, so a later
 `POST /api/send` still works. An HTTP 401 response does not count as activity
 and does not reset the timer. No run in progress means no timer. `GET
-/api/health` reports `watchdogMs` and `watchdogArmed`. The server prints the
+/api/health` reports `watchdogMs`, `watchdogArmed` and `keepaliveMs`.
+`keepaliveMs` is computed once in Java: `0` when the guard is off, otherwise
+`max(50, watchdogMs / 3)` with integer division. For `watchdogMs >= 3000` this
+keeps the earlier one-third interval; values below 150 ms use the 50 ms
+minimum. The page reads `keepaliveMs` from health and does not compute the
+interval itself. With the built jar, the old fixed 1000 ms page interval
+failed to keep a 500 ms guard run alive, and at 1000 ms it was only just
+inside the guard; the Java value gives 166 ms for 500 ms and 333 ms for
+1000 ms. The server prints the
 listening address at start and one line per request:
 
 ```text
@@ -564,9 +572,9 @@ What each control does:
   run and is polled about once per second, so a halt started in another tab
   appears on the page. With `--watchdog-ms` above 0, during a run the page
   stops that one-second poll and sends a keepalive `GET /api/health` every
-  `max(1000, floor(watchdogMs / 3))` milliseconds, then stops the pings when
-  the run ends. With the guard off, the page keeps its one-second poll as
-  before.
+  `keepaliveMs` milliseconds reported by the server (`0` when the guard is off;
+  otherwise `max(50, watchdogMs / 3)`), then stops the pings when the run ends.
+  With the guard off, the page keeps its one-second poll as before.
 - The Environment panel has a `Check environment` button that calls
   `GET /api/doctor` with the same in-memory token handling as the other calls.
   It shows one line per check with the status in front (`OK` normal, `WARN` on
@@ -637,7 +645,7 @@ curl -s http://127.0.0.1:8080/api/health
 Exact output on a fresh simulator server:
 
 ```json
-{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false}
+{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false,"keepaliveMs":0}
 ```
 
 `mode` is `simulator` or `serial`. `main` is the number of valid frames the
@@ -651,6 +659,10 @@ and reported here even though the simulator answers at once. `watchdogMs` is
 the configured idle guard value in milliseconds (`--watchdog-ms`, default `0`
 for off). `watchdogArmed` is `true` only while a routine run is in progress
 with the guard on; it is `false` when no run is active or the guard is off.
+`keepaliveMs` is the page keepalive interval in milliseconds computed by the
+server: `0` when the guard is off, otherwise `max(50, watchdogMs / 3)` with
+integer division (for example `500` gives `166`, `1000` gives `333`, `2000`
+gives `666`, `3000` gives `1000` and `600000` gives `200000`).
 
 ### `GET /api/doctor`
 
@@ -960,7 +972,7 @@ the command log in file order; a bad `limit` sends nothing.
 - `serve` runs until stopped (Ctrl+C). A bind failure, serial open failure or
   a non-loopback `--host` without a token exits with code 1; wrong usage,
   including a missing, empty, space-containing or unresolvable `--host` or a
-  bad `--timeout-ms` value, exits with code 2.
+  bad `--timeout-ms` or `--watchdog-ms` value, exits with code 2.
 
 ## HTTP bridge smoke test
 
@@ -993,7 +1005,7 @@ and removes the temporary directory. The 14 checks cover:
   `{"error":"unauthorized"}` both times.
 - `GET /api/health` with `X-Auth-Token: smoke-token-123`: HTTP 200 with the
   health JSON (`ok`, `mode`, `main`, `halted`, `running`, `timeoutMs`,
-  `watchdogMs`, `watchdogArmed`).
+  `watchdogMs`, `watchdogArmed`, `keepaliveMs`).
 - `POST /api/send` with `{"command":"GO_FORWARD"}` and the token: HTTP 200 with
   `{"sent":"13 41 01","reply":"21","status":"ok"}`, the `InternalWriteOk`
   reply from the offline simulator.
@@ -1248,39 +1260,56 @@ bash tools/check_watchdog_smoke.sh
 
 The script runs `bash tools/build_control.sh` and uses
 `control/pc/build/idroid-control.jar`. It starts
-`java -jar control/pc/build/idroid-control.jar serve --host 127.0.0.1 --port 0 --token <random> --watchdog-ms 1000`
-and uses `scripts/demo.txt` with `delayMs` 1250 (three pauses of 1250 ms).
-Every `curl` call uses `--max-time 5`. It prints one `OK` line per check, ends
-with `Watchdog smoke: 10 ok, 0 failed`, and stops on the first failure with
-the command, the expected result, the actual result and the output. An exit
-trap kills any background `curl` and the server with `kill` and `wait` and
-removes the temporary directory and log. The 10 checks cover:
+`java -jar control/pc/build/idroid-control.jar serve --host 127.0.0.1 --port 0 --token <random> --watchdog-ms 1000`,
+and also starts fresh servers with `--watchdog-ms 500` and `--watchdog-ms 1000`
+for the reported keepalive interval checks. It uses `scripts/demo.txt` with
+`delayMs` 1250 (three pauses of 1250 ms). Every `curl` call uses `--max-time 5`.
+It prints one `OK` line per check, ends with `Watchdog smoke: 16 ok, 0 failed`,
+and stops on the first failure with the command, the expected result, the
+actual result and the output. An exit trap kills any background `curl` and the
+server with `kill` and `wait` and removes the temporary directory and log. The
+16 checks cover:
 
 - `GET /api/health` on the idle watchdog server answers HTTP 200 with
-  `"watchdogMs":1000` and `"watchdogArmed":false`.
+  `"watchdogMs":1000`, `"watchdogArmed":false` and `"keepaliveMs":333`.
 - A `POST /api/run` with no further request is stopped by the guard in bounded
   time (observed about 1020 ms) and answers HTTP 200 with exactly
   `{"name":"demo.txt","frames":4,"sent":1,"failed":1,"status":"failed","stopped":true,"stopReason":"watchdog"}`.
 - `GET /api/health` after that stop answers HTTP 200 with `"main":1`,
-  `"halted":false`, `"running":null`, `"watchdogMs":1000` and
-  `"watchdogArmed":false`, so the server stays alive and the timer is disarmed.
+  `"halted":false`, `"running":null`, `"watchdogMs":1000`,
+  `"watchdogArmed":false` and `"keepaliveMs":333`, so the server stays alive
+  and the timer is disarmed.
 - `POST /api/send` after the guard stop answers HTTP 200 with
   `{"sent":"13 41 01","reply":"21","status":"ok"}`, so halt is not left set.
 - A `POST /api/run` with `GET /api/health` every 300 ms completes with HTTP 200
   and `{"name":"demo.txt","frames":4,"sent":4,"failed":0,"status":"ok"}`
   (not stopped), observed in about 4.0 s.
 - A `GET /api/health` while that run is in progress answers HTTP 200 with
-  `"watchdogMs":1000`, `"watchdogArmed":true` and `"running":"demo.txt"`.
+  `"watchdogMs":1000`, `"watchdogArmed":true`, `"keepaliveMs":333` and
+  `"running":"demo.txt"`.
 - A `POST /api/run` with wrong-token `GET /api/health` requests every 300 ms
   (HTTP 401 each) still stops by the guard with HTTP 200 and the same stopped
   body as the silent run.
 - `GET /api/health` after that 401 run answers HTTP 200 with `"main":7`,
-  `"halted":false`, `"running":null` and `"watchdogArmed":false`.
+  `"halted":false`, `"running":null`, `"watchdogArmed":false` and
+  `"keepaliveMs":333`.
 - With no `--watchdog-ms` option, `GET /api/health` answers HTTP 200 with
-  `"watchdogMs":0` and `"watchdogArmed":false`.
+  `"watchdogMs":0`, `"watchdogArmed":false` and `"keepaliveMs":0`.
 - With the guard off, the same `POST /api/run` completes with HTTP 200 and
   `{"name":"demo.txt","frames":4,"sent":4,"failed":0,"status":"ok"}`,
   observed in about 3.8 s.
+- On a `--watchdog-ms 500` server, `GET /api/health` answers HTTP 200 with
+  `"watchdogMs":500`, `"watchdogArmed":false` and `"keepaliveMs":166`.
+- On the `--watchdog-ms 500` server, authenticated pings every reported
+  `keepaliveMs` (166 ms) complete the run with HTTP 200 and `status: ok`.
+- On the `--watchdog-ms 500` server, a run with no request stops with
+  `"stopped":true` and `"stopReason":"watchdog"`.
+- On a `--watchdog-ms 1000` server, `GET /api/health` answers HTTP 200 with
+  `"watchdogMs":1000`, `"watchdogArmed":false` and `"keepaliveMs":333`.
+- On the `--watchdog-ms 1000` server, authenticated pings every reported
+  `keepaliveMs` (333 ms) complete the run with HTTP 200 and `status: ok`.
+- On the `--watchdog-ms 1000` server, a run with no request stops with
+  `"stopped":true` and `"stopReason":"watchdog"`.
 
 The watchdog smoke test proves the option and JSON behaviour with the built jar
 over loopback HTTP and the offline simulator. It does not open a real serial
@@ -1298,7 +1327,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 114 checks. It covers the eight commands and their
+The test runner has 115 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -1334,13 +1363,15 @@ on a temporary file, and that a slow in-memory reply throws
 check that `--watchdog-ms` accepts 0, 1000 and 600000, that a non-numeric,
 decimal, huge, negative, above-600000, empty, missing or repeated value exits
 with code 2 and one stderr line naming the option and range with no output and
-no bound port, that `GET /api/health` reports `watchdogMs` and
-`watchdogArmed` by default and during a run, that a routine with no further
+no bound port, that `GET /api/health` reports `watchdogMs`, `watchdogArmed`
+and `keepaliveMs` by default and during a run, that a routine with no further
 request stops by the watchdog with `"stopped":true` and
 `"stopReason":"watchdog"` and a later send still works, that authenticated
 health requests keep a longer run alive, that HTTP 401 responses do not reset
-the timer, and that the page sends keepalive health requests at
-`max(1000, floor(watchdogMs / 3))` while a routine is in flight. The doctor tests check
+the timer, that `HttpBridge.keepaliveMillis` returns the expected value at 0,
+1, 149, 150, 151, 999, 1000, 1001, 2000, 3000 and 600000, and that the page
+reads `keepaliveMs` from health and uses it without computing its own
+interval. The doctor tests check
 a clean environment (all `OK`, exit code 0), missing, unreadable, directory
 and unwritable device paths (`FAIL`, exit code 1, with the failing property
 named), the no-candidate `WARN` line, an occupied bridge port (`WARN`, exit
