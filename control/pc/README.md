@@ -363,7 +363,7 @@ Exit codes:
   or I/O error.
 - `2`: wrong command-line usage, including a missing, empty, space-containing
   or unresolvable `--host`, a missing, empty, non-numeric, out-of-range or
-  repeated `--timeout-ms`, or bad `doctor` usage.
+  repeated `--timeout-ms` or `--watchdog-ms`, or bad `doctor` usage.
 
 Errors go to standard error and name the problem. For example:
 
@@ -463,6 +463,7 @@ From `control/pc` after compiling:
 java -cp build/classes idroid.control.Main serve
 java -cp build/classes idroid.control.Main serve --port 8080
 java -cp build/classes idroid.control.Main serve --port 8080 --timeout-ms 500
+java -cp build/classes idroid.control.Main serve --port 8080 --watchdog-ms 30000
 java -cp build/classes idroid.control.Main serve --port 8080 --serial /dev/rfcomm0
 java -cp build/classes idroid.control.Main serve --port 8080 --token my-token
 java -cp build/classes idroid.control.Main serve --port 8080 --host 192.168.1.10 --token my-token
@@ -475,8 +476,21 @@ bind address (default `127.0.0.1`); see the `--host` subsection below.
 `--timeout-ms <milliseconds>` sets the reply deadline for the serial link
 (default 2000, range 1 to 60000 inclusive) and is reported by `GET /api/health`
 as `timeoutMs`. A bad value is a usage error: one stderr line naming the
-option and the accepted range, exit code 2, and no socket is bound. The
-server prints the listening address at start and one line per request:
+option and the accepted range, exit code 2, and no socket is bound.
+`--watchdog-ms <milliseconds>` is an opt-in idle guard on a running routine:
+default `0` (off), allowed range 0 to 600000 inclusive. A non-numeric,
+empty, missing, repeated or out-of-range value is a usage error: one stderr
+line naming the option and the accepted range, exit code 2, and no socket is
+bound. While a `POST /api/run` is in progress and the guard is on, the server
+measures the time since the last request that passed authentication on any
+`/api/*` endpoint. If that silence reaches `--watchdog-ms`, the run stops
+through the same cooperative stop flag as `POST /api/halt`; the run response
+reports `"stopped":true` and `"stopReason":"watchdog"`, the server stays
+alive, the link stays open and the halted state is not set, so a later
+`POST /api/send` still works. An HTTP 401 response does not count as activity
+and does not reset the timer. No run in progress means no timer. `GET
+/api/health` reports `watchdogMs` and `watchdogArmed`. The server prints the
+listening address at start and one line per request:
 
 ```text
 Listening on http://127.0.0.1:8080
@@ -548,7 +562,11 @@ What each control does:
   (`simulator` or `serial`), the frame count (`main`), the halted state and the
   running routine when there is one. It refreshes after every send or routine
   run and is polled about once per second, so a halt started in another tab
-  appears on the page.
+  appears on the page. With `--watchdog-ms` above 0, during a run the page
+  stops that one-second poll and sends a keepalive `GET /api/health` every
+  `max(1000, floor(watchdogMs / 3))` milliseconds, then stops the pings when
+  the run ends. With the guard off, the page keeps its one-second poll as
+  before.
 - The Environment panel has a `Check environment` button that calls
   `GET /api/doctor` with the same in-memory token handling as the other calls.
   It shows one line per check with the status in front (`OK` normal, `WARN` on
@@ -619,7 +637,7 @@ curl -s http://127.0.0.1:8080/api/health
 Exact output on a fresh simulator server:
 
 ```json
-{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000}
+{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false}
 ```
 
 `mode` is `simulator` or `serial`. `main` is the number of valid frames the
@@ -629,7 +647,10 @@ routine run. `halted` is `true` while the bridge is halted. `running` is the
 name of the routine currently running, or `null` when no routine is running.
 `timeoutMs` is the configured reply deadline in milliseconds (`--timeout-ms`,
 default `2000`). With the offline simulator the value is accepted and stored
-and reported here even though the simulator answers at once.
+and reported here even though the simulator answers at once. `watchdogMs` is
+the configured idle guard value in milliseconds (`--watchdog-ms`, default `0`
+for off). `watchdogArmed` is `true` only while a routine run is in progress
+with the guard on; it is `false` when no run is active or the guard is off.
 
 ### `GET /api/doctor`
 
@@ -732,7 +753,21 @@ stops with no reply error; `status` is `ok` when the run finishes cleanly and
 `failed`, because the bridge worked. `main` in `/api/health` goes up by
 `sent`. When `POST /api/halt` stops the routine before its next frame, the
 response keeps these fields and adds `"stopped":true`; a frame already being
-written finishes normally and is not interrupted.
+written finishes normally and is not interrupted. With `--watchdog-ms` on,
+when no authenticated `/api/*` request arrives for that long during the run,
+the guard stops it through the same cooperative stop flag and the response
+keeps the fields and adds both `"stopped":true` and
+`"stopReason":"watchdog"`. Observed HTTP 200 body for `scripts/demo.txt` with
+`delayMs` 1250 and `--watchdog-ms 1000`:
+
+```json
+{"name":"demo.txt","frames":4,"sent":1,"failed":1,"status":"failed","stopped":true,"stopReason":"watchdog"}
+```
+
+A manual halt does not add `stopReason`. After a guard stop the server stays
+alive, the link stays open and `halted` stays `false`, so `POST /api/send`
+answers HTTP 200. A request that arrives after the guard fired does not
+restart the stopped run.
 
 Only one routine can run at a time. A second `POST /api/run` that arrives while
 a routine is running answers HTTP 409 with
@@ -957,7 +992,8 @@ and removes the temporary directory. The 14 checks cover:
 - `GET /api/health` with no token and with a wrong token: HTTP 401 with
   `{"error":"unauthorized"}` both times.
 - `GET /api/health` with `X-Auth-Token: smoke-token-123`: HTTP 200 with the
-  health JSON (`ok`, `mode`, `main`, `halted`, `running`, `timeoutMs`).
+  health JSON (`ok`, `mode`, `main`, `halted`, `running`, `timeoutMs`,
+  `watchdogMs`, `watchdogArmed`).
 - `POST /api/send` with `{"command":"GO_FORWARD"}` and the token: HTTP 200 with
   `{"sent":"13 41 01","reply":"21","status":"ok"}`, the `InternalWriteOk`
   reply from the offline simulator.
@@ -1199,6 +1235,59 @@ uses the offline simulator only; it does not open a real serial device or
 RFCOMM link, contact a real robot, or prove concurrent behaviour on real
 hardware.
 
+## Watchdog smoke test
+
+`bash tools/check_watchdog_smoke.sh` tests the built jar's opt-in idle guard
+with real loopback HTTP. It needs Python 3, JDK 17 and `curl`. When
+`python3`, `java` or `curl` is missing, it prints one `OK skip` line and exits
+0. Run it from the repository root (or any directory):
+
+```sh
+bash tools/check_watchdog_smoke.sh
+```
+
+The script runs `bash tools/build_control.sh` and uses
+`control/pc/build/idroid-control.jar`. It starts
+`java -jar control/pc/build/idroid-control.jar serve --host 127.0.0.1 --port 0 --token <random> --watchdog-ms 1000`
+and uses `scripts/demo.txt` with `delayMs` 1250 (three pauses of 1250 ms).
+Every `curl` call uses `--max-time 5`. It prints one `OK` line per check, ends
+with `Watchdog smoke: 10 ok, 0 failed`, and stops on the first failure with
+the command, the expected result, the actual result and the output. An exit
+trap kills any background `curl` and the server with `kill` and `wait` and
+removes the temporary directory and log. The 10 checks cover:
+
+- `GET /api/health` on the idle watchdog server answers HTTP 200 with
+  `"watchdogMs":1000` and `"watchdogArmed":false`.
+- A `POST /api/run` with no further request is stopped by the guard in bounded
+  time (observed about 1020 ms) and answers HTTP 200 with exactly
+  `{"name":"demo.txt","frames":4,"sent":1,"failed":1,"status":"failed","stopped":true,"stopReason":"watchdog"}`.
+- `GET /api/health` after that stop answers HTTP 200 with `"main":1`,
+  `"halted":false`, `"running":null`, `"watchdogMs":1000` and
+  `"watchdogArmed":false`, so the server stays alive and the timer is disarmed.
+- `POST /api/send` after the guard stop answers HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}`, so halt is not left set.
+- A `POST /api/run` with `GET /api/health` every 300 ms completes with HTTP 200
+  and `{"name":"demo.txt","frames":4,"sent":4,"failed":0,"status":"ok"}`
+  (not stopped), observed in about 4.0 s.
+- A `GET /api/health` while that run is in progress answers HTTP 200 with
+  `"watchdogMs":1000`, `"watchdogArmed":true` and `"running":"demo.txt"`.
+- A `POST /api/run` with wrong-token `GET /api/health` requests every 300 ms
+  (HTTP 401 each) still stops by the guard with HTTP 200 and the same stopped
+  body as the silent run.
+- `GET /api/health` after that 401 run answers HTTP 200 with `"main":7`,
+  `"halted":false`, `"running":null` and `"watchdogArmed":false`.
+- With no `--watchdog-ms` option, `GET /api/health` answers HTTP 200 with
+  `"watchdogMs":0` and `"watchdogArmed":false`.
+- With the guard off, the same `POST /api/run` completes with HTTP 200 and
+  `{"name":"demo.txt","frames":4,"sent":4,"failed":0,"status":"ok"}`,
+  observed in about 3.8 s.
+
+The watchdog smoke test proves the option and JSON behaviour with the built jar
+over loopback HTTP and the offline simulator. It does not open a real serial
+link, drive a real browser or phone, simulate a lost Wi-Fi connection or real
+network path, or send to a real robot; the page keepalive script is checked
+only in the Java static HTML test.
+
 ## Tests
 
 From `control/pc`:
@@ -1209,7 +1298,7 @@ javac --release 17 -cp build/classes -d build/test-classes test/idroid/control/*
 java -cp build/classes:build/test-classes idroid.control.ProtocolTest
 ```
 
-The test runner has 108 checks. It covers the eight commands and their
+The test runner has 114 checks. It covers the eight commands and their
 confidence, register limits (0-31), address limits (0-6), a wrong type byte,
 frames that are too short or too long, the encode/decode round-trip,
 malformed command-line input, the `InternalWriteOk` and `InternalWriteErr`
@@ -1241,7 +1330,17 @@ values (not a whole number, decimal, huge, 0, negative, above 60000, empty,
 missing and repeated) exit with code 2 and one stderr line with no output and
 no bound port, that `StreamLink.openSerial(path, timeout)` keeps the deadline
 on a temporary file, and that a slow in-memory reply throws
-`LinkTimeoutException` naming the configured deadline. The doctor tests check
+`LinkTimeoutException` naming the configured deadline. The watchdog tests
+check that `--watchdog-ms` accepts 0, 1000 and 600000, that a non-numeric,
+decimal, huge, negative, above-600000, empty, missing or repeated value exits
+with code 2 and one stderr line naming the option and range with no output and
+no bound port, that `GET /api/health` reports `watchdogMs` and
+`watchdogArmed` by default and during a run, that a routine with no further
+request stops by the watchdog with `"stopped":true` and
+`"stopReason":"watchdog"` and a later send still works, that authenticated
+health requests keep a longer run alive, that HTTP 401 responses do not reset
+the timer, and that the page sends keepalive health requests at
+`max(1000, floor(watchdogMs / 3))` while a routine is in flight. The doctor tests check
 a clean environment (all `OK`, exit code 0), missing, unreadable, directory
 and unwritable device paths (`FAIL`, exit code 1, with the failing property
 named), the no-candidate `WARN` line, an occupied bridge port (`WARN`, exit
@@ -1259,7 +1358,11 @@ robot. The Java tests do not bind a non-loopback address; the serial smoke test
 opens a Linux pseudo-terminal device node (`/dev/pts/...`) from the current
 user, and the host smoke test binds a real non-loopback IPv4 address and IPv6
 loopback `::1` from the current user. The concurrency smoke test uses the
-built jar on loopback with the simulator. None of the smoke tests uses real
+built jar on loopback with the simulator. The watchdog smoke test uses the
+built jar on loopback with the simulator and does not open a real serial link,
+drive a real browser or phone, simulate a lost Wi-Fi connection or real
+network path, or send to a real robot; the page keepalive script is checked
+only in static HTML tests. None of the smoke tests uses real
 RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
 Reconnect is tested with the simulator, a temporary regular file and a Linux
 pseudo-terminal device node (`/dev/pts/...`), not on a real RFCOMM device.

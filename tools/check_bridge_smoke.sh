@@ -168,8 +168,8 @@ request GET /api/health wrong
 check "GET /api/health with a wrong token returns 401" 401 '{"error":"unauthorized"}'
 
 request GET /api/health token
-check "GET /api/health with the token returns 200 and the six health keys" 200 \
-    '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000}'
+check "GET /api/health with the token returns 200 and the eight health keys" 200 \
+    '{"ok":true,"mode":"simulator","main":0,"halted":false,"running":null,"timeoutMs":2000,"watchdogMs":0,"watchdogArmed":false}'
 
 request POST /api/send token '{"command":"GO_FORWARD"}'
 check "POST /api/send GO_FORWARD returns 200 and the simulator reply" 200 \

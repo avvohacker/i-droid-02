@@ -121,6 +121,9 @@ jobs:
       - name: Check control/pc concurrency smoke test
         run: bash tools/check_concurrency_smoke.sh
 
+      - name: Check control/pc watchdog smoke test
+        run: bash tools/check_watchdog_smoke.sh
+
       - name: Check protocol docs
         run: python3 tools/check_protocol_docs.py
 

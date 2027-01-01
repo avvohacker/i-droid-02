@@ -21,6 +21,8 @@ import java.util.Optional;
 public final class Main {
     private static final long MIN_TIMEOUT_MILLIS = 1L;
     private static final long MAX_TIMEOUT_MILLIS = 60000L;
+    private static final long MIN_WATCHDOG_MILLIS = 0L;
+    private static final long MAX_WATCHDOG_MILLIS = 600000L;
     private static final String USAGE =
             "Usage:\n"
                     + "  encode <command-name>   show the frame bytes and confidence of a documented command\n"
@@ -30,7 +32,7 @@ public final class Main {
                     + "                          send one write through the simulator or --port, and read the reply\n"
                     + "  run <script-file> [--keep-going] [--port <device>] [--log <file>] [--timeout-ms <ms>]\n"
                     + "                          send each command or raw hex frame in a script, one per line\n"
-                    + "  serve [--port <tcp-port>] [--host <address>] [--serial <device>] [--log <file>] [--token <value>] [--timeout-ms <ms>]\n"
+                    + "  serve [--port <tcp-port>] [--host <address>] [--serial <device>] [--log <file>] [--token <value>] [--timeout-ms <ms>] [--watchdog-ms <ms>]\n"
                     + "                          start the local HTTP bridge (default host 127.0.0.1; another host needs a token)\n"
                     + "  replay --log <file> [--from N] [--to N] [--delay-ms N] [--dry-run] [--keep-going] [--port <device>] [--timeout-ms <ms>]\n"
                     + "                          send the commands recorded in a JSON Lines command log again\n"
@@ -56,6 +58,7 @@ public final class Main {
                     + "  serve --port 8080 --log control-log.jsonl\n"
                     + "  serve --port 8080 --token my-token\n"
                     + "  serve --port 8080 --host 192.168.1.10 --token my-token\n"
+                    + "  serve --port 8080 --watchdog-ms 30000\n"
                     + "  replay --log control-log.jsonl\n"
                     + "  replay --log control-log.jsonl --from 2 --to 4 --delay-ms 300\n"
                     + "  replay --log control-log.jsonl --dry-run\n"
@@ -643,6 +646,7 @@ public final class Main {
         boolean hostSeen = false;
         boolean tokenSeen = false;
         Long timeoutMillis = null;
+        Long watchdogMillis = null;
         for (int i = 1; i < args.length; i++) {
             String arg = args[i];
             if ("--port".equals(arg)) {
@@ -708,6 +712,25 @@ public final class Main {
                     return 2;
                 }
                 timeoutMillis = parsed;
+            } else if ("--watchdog-ms".equals(arg)) {
+                if (watchdogMillis != null) {
+                    err.println(watchdogError("given more than once"));
+                    return 2;
+                }
+                if (i + 1 >= args.length) {
+                    err.println(watchdogError("needs a whole number value"));
+                    return 2;
+                }
+                String value = args[++i];
+                if (value.isEmpty()) {
+                    err.println(watchdogError("needs a whole number value"));
+                    return 2;
+                }
+                long parsed = parseWatchdogMillis(value, err);
+                if (parsed < 0L) {
+                    return 2;
+                }
+                watchdogMillis = parsed;
             } else if ("--serial".equals(arg)) {
                 if (serial != null) {
                     err.println("Error: --serial given more than once.");
@@ -771,6 +794,7 @@ public final class Main {
             }
         }
         long timeout = timeoutMillis == null ? StreamLink.DEFAULT_TIMEOUT_MILLIS : timeoutMillis;
+        long watchdog = watchdogMillis == null ? 0L : watchdogMillis;
         InetAddress bindAddress;
         try {
             bindAddress = InetAddress.getByName(hostArg);
@@ -814,7 +838,8 @@ public final class Main {
         HttpBridge bridge;
         try {
             bridge = new HttpBridge(link, serial == null ? HttpBridge.MODE_SIMULATOR
-                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress, timeout, serial);
+                    : HttpBridge.MODE_SERIAL, tcpPort, out, commandLog, token, err, bindAddress, timeout, serial,
+                    watchdog);
         } catch (IOException e) {
             err.println("Error: cannot start HTTP server on " + bindAddress.getHostAddress()
                     + ":" + tcpPort + ": " + e.getMessage());
@@ -953,6 +978,25 @@ public final class Main {
 
     private static String timeoutError(String detail) {
         return "Error: --timeout-ms " + detail + "; accepted range is 1 to 60000.";
+    }
+
+    private static long parseWatchdogMillis(String value, PrintStream err) {
+        long parsed;
+        try {
+            parsed = Long.parseLong(value);
+        } catch (NumberFormatException e) {
+            err.println(watchdogError("must be a whole number, got: " + value));
+            return -1L;
+        }
+        if (parsed < MIN_WATCHDOG_MILLIS || parsed > MAX_WATCHDOG_MILLIS) {
+            err.println(watchdogError("out of range, got: " + parsed));
+            return -1L;
+        }
+        return parsed;
+    }
+
+    private static String watchdogError(String detail) {
+        return "Error: --watchdog-ms " + detail + "; accepted range is 0 to 600000.";
     }
 
     private static boolean containsWhitespace(String value) {

@@ -49,6 +49,13 @@ import java.util.concurrent.Executors;
  * halted state and asks a running routine to stop before its next frame;
  * while halted {@code POST /api/send}, {@code POST /api/run} and
  * {@code POST /api/reconnect} answer HTTP 409 with {@code {"error":"halted"}}.
+ * With {@code --watchdog-ms N} (N > 0), a routine run also stops through the
+ * same cooperative stop flag when no authenticated {@code /api/} request has
+ * arrived for N milliseconds; the run response then adds
+ * {@code "stopReason":"watchdog"}, while the halted state stays clear so a
+ * later send still works. {@code GET /api/health} reports the configured
+ * {@code watchdogMs} and whether the timer is currently armed
+ * ({@code watchdogArmed}).
  * A second {@code POST /api/run} while a routine is running answers HTTP 409
  * with {@code {"error":"routine already running: <name>"}} and sends no
  * frame, because two scripts writing to one serial link at once would
@@ -238,6 +245,12 @@ public final class HttpBridge {
               var busy = false;
               var bridgeHalted = false;
               var resumeArmed = false;
+              var routinePending = false;
+              var lastHealthRunning = false;
+              var watchdogMs = 0;
+              var keepaliveTimer = null;
+              var keepaliveDelay = 0;
+              var healthPollTimer = null;
 
               function showTokenPrompt() {
                 var wasHidden = authSection.hidden;
@@ -315,6 +328,40 @@ public final class HttpBridge {
                 logEl.appendChild(item);
               }
 
+              function stopKeepalive() {
+                if (keepaliveTimer !== null) {
+                  clearInterval(keepaliveTimer);
+                  keepaliveTimer = null;
+                }
+                keepaliveDelay = 0;
+              }
+
+              function updateKeepalive() {
+                var active = watchdogMs > 0 && (routinePending || lastHealthRunning);
+                if (!active) {
+                  stopKeepalive();
+                } else {
+                  var delay = Math.max(1000, Math.floor(watchdogMs / 3));
+                  if (keepaliveTimer === null || keepaliveDelay !== delay) {
+                    stopKeepalive();
+                    keepaliveDelay = delay;
+                    keepaliveTimer = setInterval(function () {
+                      refreshHealth();
+                    }, delay);
+                  }
+                }
+                if (watchdogMs > 0) {
+                  if (healthPollTimer !== null) {
+                    clearInterval(healthPollTimer);
+                    healthPollTimer = null;
+                  }
+                } else if (healthPollTimer === null) {
+                  healthPollTimer = setInterval(function () {
+                    refreshHealth();
+                  }, 1000);
+                }
+              }
+
               async function refreshHealth() {
                 try {
                   var response = await apiFetch('/api/health');
@@ -324,12 +371,17 @@ public final class HttpBridge {
                   var health = await response.json();
                   var halted = health.halted === true;
                   applyHaltedState(halted);
+                  watchdogMs = typeof health.watchdogMs === 'number' ? health.watchdogMs : 0;
+                  lastHealthRunning = health.running !== null && health.running !== undefined;
+                  updateKeepalive();
                   var running = health.running ? ' | Running: ' + health.running : '';
                   statusEl.textContent = 'Mode: ' + health.mode + ' | Frames sent: ' + health.main
                     + (halted ? ' | HALTED' : '') + running;
                   return true;
                 } catch (err) {
                   statusEl.textContent = 'Health error: ' + err.message;
+                  lastHealthRunning = false;
+                  updateKeepalive();
                   return false;
                 }
               }
@@ -548,6 +600,8 @@ public final class HttpBridge {
                   return;
                 }
                 setBusy(true);
+                routinePending = true;
+                updateKeepalive();
                 try {
                   var response = await apiFetch('/api/run', {
                     method: 'POST',
@@ -572,9 +626,11 @@ public final class HttpBridge {
                 } catch (err) {
                   addRoutineLog(routineName, 'error: ' + err.message);
                 } finally {
+                  routinePending = false;
                   await refreshHealth();
                   await refreshCommandLog();
                   setBusy(false);
+                  updateKeepalive();
                 }
               }
 
@@ -713,13 +769,13 @@ public final class HttpBridge {
                 reconnectLink();
               });
 
+              healthPollTimer = setInterval(function () {
+                refreshHealth();
+              }, 1000);
               refreshHealth();
               loadCommands();
               loadRoutines();
               refreshCommandLog();
-              setInterval(function () {
-                refreshHealth();
-              }, 1000);
             })();
             </script>
             </body>
@@ -738,6 +794,7 @@ public final class HttpBridge {
     private final String devicePath;
     private final String token;
     private final ExecutorService executor;
+    private final long watchdogMillis;
     private final Object stateLock = new Object();
     private final Object linkLock = new Object();
     private final CountDownLatch stopped = new CountDownLatch(1);
@@ -747,6 +804,10 @@ public final class HttpBridge {
     private boolean halted;
     private String runningRoutine;
     private ScriptRunner.StopFlag activeStop;
+    private long lastApiActivityNanos;
+    private boolean watchdogArmed;
+    private boolean watchdogTriggered;
+    private Thread watchdogThread;
 
     /**
      * Creates a bridge on 127.0.0.1. Port 0 lets the operating system pick a
@@ -841,6 +902,19 @@ public final class HttpBridge {
     }
 
     /**
+     * Creates a bridge bound to the given resolved address with an optional
+     * command log, an optional shared-secret token, a separate stream for the
+     * startup warnings, the configured reply deadline, the serial device path
+     * and the opt-in idle watchdog in milliseconds.
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, CommandLog commandLog,
+                      String token, PrintStream warning, InetAddress bindAddress,
+                      long timeoutMillis, String devicePath, long watchdogMillis) throws IOException {
+        this(link, mode, port, log, defaultScriptsDir(), commandLog, token, warning, bindAddress,
+                timeoutMillis, devicePath, watchdogMillis);
+    }
+
+    /**
      * Creates a bridge on 127.0.0.1 with an explicit routines directory, an
      * optional command log, an optional shared-secret token and a stream for
      * the startup warning. A null command log turns logging off. A null or
@@ -888,11 +962,27 @@ public final class HttpBridge {
      * routines directory, an optional command log, an optional shared-secret
      * token, a stream for startup warnings, the configured reply deadline
      * reported by {@code GET /api/health}, and the serial device path the
-     * server was started with for {@code GET /api/doctor}.
+     * server was started with for {@code GET /api/doctor}. The idle watchdog
+     * is off (0 ms).
      */
     public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
                       CommandLog commandLog, String token, PrintStream warning,
                       InetAddress bindAddress, long timeoutMillis, String devicePath) throws IOException {
+        this(link, mode, port, log, scriptsDir, commandLog, token, warning, bindAddress,
+                timeoutMillis, devicePath, 0L);
+    }
+
+    /**
+     * Creates a bridge bound to the given resolved address with an explicit
+     * routines directory, an optional command log, an optional shared-secret
+     * token, a stream for startup warnings, the configured reply deadline,
+     * the serial device path for {@code GET /api/doctor}, and the opt-in idle
+     * watchdog in milliseconds (0 turns it off; 600000 is the maximum).
+     */
+    public HttpBridge(Link link, String mode, int port, PrintStream log, Path scriptsDir,
+                      CommandLog commandLog, String token, PrintStream warning,
+                      InetAddress bindAddress, long timeoutMillis, String devicePath,
+                      long watchdogMillis) throws IOException {
         if (link == null) {
             throw new ProtocolException("link must not be null");
         }
@@ -918,6 +1008,10 @@ public final class HttpBridge {
             link.close();
             throw new ProtocolException("timeout must be between 1 and 60000 ms: " + timeoutMillis);
         }
+        if (watchdogMillis < 0L || watchdogMillis > 600000L) {
+            link.close();
+            throw new ProtocolException("watchdog must be between 0 and 600000 ms: " + watchdogMillis);
+        }
         String normalizedToken = token == null || token.isEmpty() ? null : token;
         String refusal = startRefusal(bindAddress, normalizedToken != null);
         if (refusal != null) {
@@ -936,6 +1030,8 @@ public final class HttpBridge {
         this.session = new RobotSession(link, commandLog);
         this.mode = mode;
         this.timeoutMillis = timeoutMillis;
+        this.watchdogMillis = watchdogMillis;
+        this.lastApiActivityNanos = System.nanoTime();
         this.log = log;
         this.warning = warning;
         this.commandLog = commandLog;
@@ -1136,8 +1232,11 @@ public final class HttpBridge {
             }
             return new Response(200, HTML_CONTENT_TYPE, pageHtml());
         }
-        if (token != null && path.startsWith("/api/") && !authorized(exchange)) {
-            return new Response(401, JSON_CONTENT_TYPE, errorJson("unauthorized"));
+        if (path.startsWith("/api/")) {
+            if (token != null && !authorized(exchange)) {
+                return new Response(401, JSON_CONTENT_TYPE, errorJson("unauthorized"));
+            }
+            noteApiActivity();
         }
         if ("/api/halt".equals(path)) {
             if (!"POST".equals(method)) {
@@ -1205,6 +1304,39 @@ public final class HttpBridge {
     private boolean authorized(HttpExchange exchange) {
         String provided = exchange.getRequestHeaders().getFirst("X-Auth-Token");
         return provided != null && tokensEqual(token, provided);
+    }
+
+    private void noteApiActivity() {
+        synchronized (stateLock) {
+            lastApiActivityNanos = System.nanoTime();
+        }
+    }
+
+    private void watchRun(ScriptRunner.StopFlag stopFlag) {
+        long limitNanos = watchdogMillis * 1_000_000L;
+        try {
+            while (!stopFlag.isStopRequested()) {
+                long remainingNanos;
+                synchronized (stateLock) {
+                    if (activeStop != stopFlag || watchdogThread != Thread.currentThread()) {
+                        return;
+                    }
+                    long elapsed = System.nanoTime() - lastApiActivityNanos;
+                    remainingNanos = limitNanos - elapsed;
+                    if (remainingNanos <= 0L) {
+                        watchdogTriggered = true;
+                        watchdogArmed = false;
+                        activeStop.requestStop();
+                        return;
+                    }
+                }
+                long sleepMillis = Math.min(20L,
+                        Math.max(1L, (remainingNanos + 999_999L) / 1_000_000L));
+                Thread.sleep(sleepMillis);
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     /** Compares two tokens as bytes in constant time without an early exit. */
@@ -1412,6 +1544,7 @@ public final class HttpBridge {
         }
         PrintStream sink = new PrintStream(OutputStream.nullOutputStream(), false, StandardCharsets.UTF_8);
         ScriptRunner.StopFlag stopFlag = new ScriptRunner.StopFlag();
+        Thread guardThread = null;
         synchronized (stateLock) {
             if (halted) {
                 return haltedConflict();
@@ -1421,6 +1554,16 @@ public final class HttpBridge {
             }
             runningRoutine = name;
             activeStop = stopFlag;
+            watchdogTriggered = false;
+            if (watchdogMillis > 0L) {
+                guardThread = new Thread(() -> watchRun(stopFlag), "idroid-watchdog");
+                guardThread.setDaemon(true);
+                watchdogThread = guardThread;
+                watchdogArmed = true;
+            }
+        }
+        if (guardThread != null) {
+            guardThread.start();
         }
         synchronized (linkLock) {
             try {
@@ -1441,17 +1584,36 @@ public final class HttpBridge {
                     failed = 1;
                 }
                 String status = result.clean() ? "ok" : "failed";
+                boolean stoppedByWatchdog;
+                synchronized (stateLock) {
+                    stoppedByWatchdog = watchdogTriggered && result.stopRequested();
+                }
                 String stoppedField = result.stopRequested() ? ",\"stopped\":true" : "";
+                String reasonField = stoppedByWatchdog ? ",\"stopReason\":\"watchdog\"" : "";
                 return new Response(200, "{\"name\":" + quote(name)
                         + ",\"frames\":" + frames
                         + ",\"sent\":" + result.sent()
                         + ",\"failed\":" + failed
-                        + ",\"status\":" + quote(status) + stoppedField + "}");
+                        + ",\"status\":" + quote(status) + stoppedField + reasonField + "}");
             } finally {
+                if (guardThread != null) {
+                    guardThread.interrupt();
+                }
                 synchronized (stateLock) {
                     if (activeStop == stopFlag) {
                         activeStop = null;
                         runningRoutine = null;
+                    }
+                    if (watchdogThread == guardThread) {
+                        watchdogThread = null;
+                    }
+                    watchdogArmed = false;
+                }
+                if (guardThread != null) {
+                    try {
+                        guardThread.join(100L);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
                     }
                 }
             }
@@ -1658,14 +1820,18 @@ public final class HttpBridge {
     private String healthJson() {
         boolean isHalted;
         String running;
+        boolean armed;
         synchronized (stateLock) {
             isHalted = halted;
             running = runningRoutine;
+            armed = watchdogArmed;
         }
         return "{\"ok\":true,\"mode\":" + quote(mode) + ",\"main\":" + framesSent
                 + ",\"halted\":" + isHalted
                 + ",\"running\":" + (running == null ? "null" : quote(running))
-                + ",\"timeoutMs\":" + timeoutMillis + "}";
+                + ",\"timeoutMs\":" + timeoutMillis
+                + ",\"watchdogMs\":" + watchdogMillis
+                + ",\"watchdogArmed\":" + armed + "}";
     }
 
     private String commandsJson() {
