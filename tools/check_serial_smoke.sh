@@ -4,8 +4,8 @@
 # Usage (from any directory):
 #   bash tools/check_serial_smoke.sh
 #
-# Needs Python 3 (for the standard pty module) and JDK 17 (java, javac, jar).
-# It builds control/pc/build/idroid-control.jar with tools/build_control.sh,
+# Needs Python 3 (for the standard pty module), JDK 17 (java, javac, jar) and
+# curl. It builds control/pc/build/idroid-control.jar with tools/build_control.sh,
 # then lets a Python fake robot own the slave side of a pty pair. The fake
 # robot prints the slave device path, reads the 3-byte InternalWrite1 frame
 # (ChunkType 19, hex 0x13) and checks for GO_FORWARD (13 41 01). In reply mode
@@ -17,10 +17,22 @@
 # --serial belongs to serve, not send. The checks use the existing send
 # options exactly as Main prints them.
 #
+# Then the script starts `serve --serial <pty> --timeout-ms 500` against a
+# bridge-mode fake robot that stays on the same pty pair and switches between
+# reply and silent through a mode file. It proves:
+#   - POST /api/send reaches the fake robot over the real device node.
+#   - With the fake robot silent, POST /api/send times out.
+#   - POST /api/reconnect returns HTTP 200 with connected:true while the same
+#     path stays open; health still answers; the next send succeeds once the
+#     fake robot answers again.
+#   - POST /api/halt during a POST /api/run of scripts/demo.txt (delayMs 1000)
+#     stops the run before its next frame; health reports halted:true; a send
+#     while halted returns HTTP 409; resume lets the next send succeed.
+#
 # It prints one OK line per check and finishes with `Serial smoke: N ok, 0 failed`.
-# The Python helper is always stopped with kill and wait in an exit trap, and
-# the temporary directory is removed. When python3 or java is missing, it
-# prints one OK skip line and exits 0.
+# The Python helper, the HTTP server and any background request are stopped
+# with kill and wait in an exit trap, and the temporary directory is removed.
+# When python3, java or curl is missing, it prints one OK skip line and exits 0.
 
 set -eu
 
@@ -31,6 +43,10 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 if ! command -v java >/dev/null 2>&1; then
     echo "OK skip: java is missing; the serial smoke test needs JDK 17"
+    exit 0
+fi
+if ! command -v curl >/dev/null 2>&1; then
+    echo "OK skip: curl is missing; the serial smoke test needs curl"
     exit 0
 fi
 
@@ -45,16 +61,36 @@ SEND_SPEC="encode:GO_FORWARD"
 echo "== Build =="
 bash tools/build_control.sh
 
+TOKEN=""
+if command -v od >/dev/null 2>&1 && [[ -r /dev/urandom ]]; then
+    TOKEN="$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')"
+fi
+if [[ -z "$TOKEN" ]]; then
+    TOKEN="serial-smoke-$(date +%s)-$$-$RANDOM"
+fi
+
 TMP_DIR="$(mktemp -d)"
 HELPER_PID=""
+SERVER_PID=""
+RUN_PID=""
 FAKE_ROBOT="$TMP_DIR/fake_robot.py"
 HELPER_OUT="$TMP_DIR/helper.out"
 HELPER_ERR="$TMP_DIR/helper.err"
+SERVER_OUT="$TMP_DIR/serve.out"
+SERVER_ERR="$TMP_DIR/serve.err"
 CMD_OUT="$TMP_DIR/command.out"
+BODY_FILE="$TMP_DIR/body"
+MODE_FILE="$TMP_DIR/robot_mode"
+LOG_FILE="$TMP_DIR/command-log.jsonl"
+BASE_URL=""
 OK_COUNT=0
 LAST_COMMAND=""
 LAST_OUTPUT=""
 LAST_STATUS=""
+LAST_LOG_COUNT=0
+ACTUAL_CODE=""
+ACTUAL_BODY=""
+CURL_ERR=""
 PTY_PATH=""
 
 stop_helper() {
@@ -65,7 +101,25 @@ stop_helper() {
     fi
 }
 
+stop_server() {
+    if [[ -n "$SERVER_PID" ]]; then
+        kill "$SERVER_PID" 2>/dev/null || true
+        wait "$SERVER_PID" 2>/dev/null || true
+        SERVER_PID=""
+    fi
+}
+
+stop_run_client() {
+    if [[ -n "$RUN_PID" ]]; then
+        kill "$RUN_PID" 2>/dev/null || true
+        wait "$RUN_PID" 2>/dev/null || true
+        RUN_PID=""
+    fi
+}
+
 cleanup() {
+    stop_run_client
+    stop_server
     stop_helper
     if [[ -n "${TMP_DIR:-}" && -d "$TMP_DIR" ]]; then
         rm -rf "$TMP_DIR"
@@ -77,14 +131,22 @@ cat >"$FAKE_ROBOT" <<'PY'
 #!/usr/bin/env python3
 """Fake robot on the slave side of a pseudo-terminal pair.
 
-Usage: fake_robot.py reply|silent
+Usage:
+  fake_robot.py reply|silent
+  fake_robot.py bridge <mode-file>
 
 Prints the slave device path (for example /dev/pts/3), keeps the master and
-slave file descriptors open, reads one 3-byte InternalWrite1 frame (ChunkType
-19, hex 0x13), checks that it is 13 41 01 (GO_FORWARD), and then either
-replies with 0x15 (InternalWriteOk, 21) after a short delay or stays silent
-until killed. In both modes the process stays alive so the pty pair remains
-open for the caller.
+slave file descriptors open, reads 3-byte InternalWrite1 frames (ChunkType 19,
+hex 0x13), and replies with 0x15 (InternalWriteOk, 21).
+
+- reply: reads one GO_FORWARD frame (13 41 01), waits 0.1 s, writes 0x15, then
+  keeps the pair open until killed.
+- silent: reads one GO_FORWARD frame, never answers, and keeps the pair open
+  until killed.
+- bridge <mode-file>: stays on the same pty pair and reads 3-byte frames in a
+  loop. When <mode-file> contains "reply" it answers each frame with 0x15;
+  when it contains "silent" it reads the frame and does not answer. The caller
+  switches modes by rewriting the file; the device path never changes.
 """
 import os
 import pty
@@ -107,11 +169,54 @@ def read_exact(fd, count):
     return data
 
 
+def read_mode(mode_file):
+    with open(mode_file, "r", encoding="utf-8") as handle:
+        return handle.read().strip()
+
+
+def serve_bridge(master_fd, mode_file):
+    while True:
+        try:
+            frame = read_exact(master_fd, FRAME_LENGTH)
+        except (EOFError, OSError) as error:
+            print("fake robot failed to read a frame: %s" % (error,), file=sys.stderr, flush=True)
+            return 4
+        if frame[0] != 0x13:
+            print(
+                "fake robot expected an InternalWrite1 frame starting with 13, got %s"
+                % (frame.hex(" "),),
+                file=sys.stderr,
+                flush=True,
+            )
+            return 3
+        try:
+            mode = read_mode(mode_file)
+        except OSError as error:
+            print("fake robot cannot read %s: %s" % (mode_file, error), file=sys.stderr, flush=True)
+            return 6
+        if mode == "silent":
+            continue
+        if mode != "reply":
+            print("fake robot unknown mode %r in %s" % (mode, mode_file), file=sys.stderr, flush=True)
+            return 6
+        try:
+            os.write(master_fd, REPLY_OK)
+        except OSError as error:
+            print("fake robot failed to write the reply: %s" % (error,), file=sys.stderr, flush=True)
+            return 5
+
+
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ("reply", "silent"):
-        print("usage: fake_robot.py reply|silent", file=sys.stderr, flush=True)
+    bridge_mode = len(sys.argv) == 3 and sys.argv[1] == "bridge"
+    if bridge_mode:
+        mode = "bridge"
+        mode_file = sys.argv[2]
+    elif len(sys.argv) == 2 and sys.argv[1] in ("reply", "silent"):
+        mode = sys.argv[1]
+        mode_file = None
+    else:
+        print("usage: fake_robot.py reply|silent|bridge <mode-file>", file=sys.stderr, flush=True)
         return 2
-    mode = sys.argv[1]
 
     master_fd, slave_fd = pty.openpty()
     # Raw mode makes the single reply byte visible to the reader at once and
@@ -119,6 +224,9 @@ def main():
     tty.setraw(slave_fd)
     slave_path = os.ttyname(slave_fd)
     print(slave_path, flush=True)
+
+    if bridge_mode:
+        return serve_bridge(master_fd, mode_file)
 
     try:
         frame = read_exact(master_fd, FRAME_LENGTH)
@@ -151,6 +259,20 @@ if __name__ == "__main__":
     sys.exit(main())
 PY
 
+combined_output() {
+    local out_file="$1"
+    local err_file="$2"
+
+    if [[ -s "$out_file" ]]; then
+        printf '%s\n' '--- stdout ---'
+        cat "$out_file"
+    fi
+    if [[ -s "$err_file" ]]; then
+        printf '%s\n' '--- stderr ---'
+        cat "$err_file"
+    fi
+}
+
 fail() {
     local description="$1"
     local expected="$2"
@@ -169,6 +291,14 @@ fail() {
         echo "  fake robot stderr:" >&2
         cat "$HELPER_ERR" >&2
     fi
+    if [[ -n "${SERVER_OUT:-}" && -s "$SERVER_OUT" ]]; then
+        echo "  server stdout:" >&2
+        cat "$SERVER_OUT" >&2
+    fi
+    if [[ -n "${SERVER_ERR:-}" && -s "$SERVER_ERR" ]]; then
+        echo "  server stderr:" >&2
+        cat "$SERVER_ERR" >&2
+    fi
     echo "Serial smoke: $OK_COUNT ok, 1 failed" >&2
     exit 1
 }
@@ -185,12 +315,14 @@ run_jar() {
 
 start_helper() {
     local mode="$1"
+    shift
+    local -a helper_args=("$mode" "$@")
     stop_helper
     : >"$HELPER_OUT"
     : >"$HELPER_ERR"
-    LAST_COMMAND="python3 <fake_robot.py> $mode"
+    LAST_COMMAND="python3 <fake_robot.py> ${helper_args[*]}"
     LAST_OUTPUT=""
-    python3 "$FAKE_ROBOT" "$mode" >"$HELPER_OUT" 2>"$HELPER_ERR" &
+    python3 "$FAKE_ROBOT" "${helper_args[@]}" >"$HELPER_OUT" 2>"$HELPER_ERR" &
     HELPER_PID=$!
 
     local try
@@ -220,8 +352,150 @@ start_helper() {
     echo "PTY path: $PTY_PATH ($mode fake robot)"
 }
 
+start_server() {
+    stop_server
+    : >"$SERVER_OUT"
+    : >"$SERVER_ERR"
+    LAST_COMMAND="java -jar $JAR_FILE serve --host 127.0.0.1 --port 0 --serial $PTY_PATH --timeout-ms 500 --token <random> --log $LOG_FILE"
+    LAST_OUTPUT=""
+    java -jar "$JAR_FILE" serve --host 127.0.0.1 --port 0 --serial "$PTY_PATH" \
+        --timeout-ms 500 --token "$TOKEN" --log "$LOG_FILE" \
+        >"$SERVER_OUT" 2>"$SERVER_ERR" &
+    SERVER_PID=$!
+
+    local listen_line=""
+    local try
+    for ((try = 1; try <= 100; try++)); do
+        if [[ -s "$SERVER_OUT" ]]; then
+            listen_line="$(grep -m 1 '^Listening on http://127\.0\.0\.1:[0-9][0-9]*$' "$SERVER_OUT" || true)"
+            if [[ -n "$listen_line" ]]; then
+                break
+            fi
+        fi
+        if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+            break
+        fi
+        sleep 0.1
+    done
+    if [[ -z "$listen_line" ]]; then
+        LAST_OUTPUT="$(combined_output "$SERVER_OUT" "$SERVER_ERR")"
+        fail "serve starts on 127.0.0.1 over the serial device node" \
+            "the server stays running and prints Listening on http://127.0.0.1:<port>" \
+            "no usable Listening on line"
+    fi
+    BASE_URL="${listen_line#Listening on }"
+    local port="${BASE_URL##*:}"
+    if [[ ! "$port" =~ ^[0-9]+$ ]] || (( port < 1 || port > 65535 )); then
+        LAST_OUTPUT="$(combined_output "$SERVER_OUT" "$SERVER_ERR")"
+        fail "serve prints a usable ephemeral TCP port" \
+            "a Listening on URL with a TCP port from 1 to 65535" \
+            "line '$listen_line'"
+    fi
+    echo "Bridge on $BASE_URL with --serial $PTY_PATH ($(cat "$MODE_FILE") fake robot)"
+}
+
 now_ms() {
     python3 -c 'import time; print(int(time.time() * 1000))'
+}
+
+request() {
+    local method="$1"
+    local path="$2"
+    local data="${3:-}"
+    local curl_err="$TMP_DIR/request.err"
+    local -a curl_args=(-sS --noproxy '*' --max-time 15 -o "$BODY_FILE" -w '%{http_code}' -X "$method" -H "X-Auth-Token: $TOKEN")
+    if [[ -n "$data" ]]; then
+        curl_args+=(-H 'Content-Type: application/json' -d "$data")
+    fi
+    LAST_COMMAND="curl -sS --noproxy '*' --max-time 15 -o <body> -w '%{http_code}' -X $method -H 'X-Auth-Token: \$TOKEN'"
+    if [[ -n "$data" ]]; then
+        LAST_COMMAND="$LAST_COMMAND -H 'Content-Type: application/json' -d '$data'"
+    fi
+    LAST_COMMAND="$LAST_COMMAND $BASE_URL$path"
+
+    rm -f "$BODY_FILE" "$curl_err"
+    CURL_ERR=""
+    set +e
+    ACTUAL_CODE="$(curl "${curl_args[@]}" "$BASE_URL$path" 2>"$curl_err")"
+    local curl_status=$?
+    set -e
+    if [[ "$curl_status" -ne 0 ]]; then
+        ACTUAL_CODE="000"
+    fi
+    ACTUAL_BODY=""
+    if [[ -f "$BODY_FILE" ]]; then
+        ACTUAL_BODY="$(cat "$BODY_FILE")"
+    fi
+    if [[ -s "$curl_err" ]]; then
+        CURL_ERR="$(cat "$curl_err")"
+    fi
+}
+
+prepare_http_failure_output() {
+    LAST_OUTPUT="HTTP $ACTUAL_CODE"
+    if [[ -n "$ACTUAL_BODY" ]]; then
+        LAST_OUTPUT="$LAST_OUTPUT
+$ACTUAL_BODY"
+    fi
+    if [[ -n "$CURL_ERR" ]]; then
+        LAST_OUTPUT="$LAST_OUTPUT
+curl stderr: $CURL_ERR"
+    fi
+}
+
+ok_proof() {
+    local description="$1"
+    local expected="$2"
+    local actual="$3"
+    OK_COUNT=$((OK_COUNT + 1))
+    echo "OK $description"
+    echo "  command: $LAST_COMMAND"
+    echo "  expected: $expected"
+    echo "  actual: $actual"
+}
+
+assert_exact() {
+    local description="$1"
+    local expected_code="$2"
+    local expected_body="$3"
+    local expected_text="$4"
+    if [[ "$ACTUAL_CODE" != "$expected_code" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body $expected_text" "HTTP $ACTUAL_CODE"
+    fi
+    if [[ "$ACTUAL_BODY" != "$expected_body" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body $expected_text" "HTTP $ACTUAL_CODE with body $ACTUAL_BODY"
+    fi
+    ok_proof "$description" "HTTP $expected_code with $expected_text" "HTTP $ACTUAL_CODE $ACTUAL_BODY"
+}
+
+assert_contains() {
+    local description="$1"
+    local expected_code="$2"
+    local expected_text="$3"
+    shift 3
+    local pattern
+    if [[ "$ACTUAL_CODE" != "$expected_code" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body containing: $*" "HTTP $ACTUAL_CODE"
+    fi
+    for pattern in "$@"; do
+        if ! printf '%s' "$ACTUAL_BODY" | grep -Fq -- "$pattern"; then
+            prepare_http_failure_output
+            fail "$description" "HTTP $expected_code with body containing: $pattern" "HTTP $ACTUAL_CODE without the expected body text"
+        fi
+    done
+    ok_proof "$description" "HTTP $expected_code with $expected_text" "HTTP $ACTUAL_CODE $ACTUAL_BODY"
+}
+
+fetch_log_count() {
+    request GET /api/log
+    if [[ "$ACTUAL_CODE" != "200" ]]; then
+        prepare_http_failure_output
+        fail "GET /api/log returns HTTP 200" "HTTP 200 with a JSON array" "HTTP $ACTUAL_CODE"
+    fi
+    LAST_LOG_COUNT="$(printf '%s' "$ACTUAL_BODY" | grep -o '{[^{}]*}' | wc -l | tr -d ' ')"
 }
 
 echo
@@ -342,6 +616,180 @@ if printf '%s\n' "$LAST_OUTPUT" | grep -Fq -- "Exception" \
 fi
 OK_COUNT=$((OK_COUNT + 1))
 echo "OK send $SEND_SPEC --port /nonexistent/device exits $LAST_STATUS with a clear error and no stack trace"
+
+echo
+echo "== Reconnect over a real device node =="
+printf 'reply\n' >"$MODE_FILE"
+start_helper bridge "$MODE_FILE"
+start_server
+
+request POST /api/send '{"command":"GO_FORWARD"}'
+assert_exact "POST /api/send GO_FORWARD through serve --serial $PTY_PATH reaches the fake robot over the PTY" \
+    200 '{"sent":"13 41 01","reply":"21","status":"ok"}' \
+    '{"sent":"13 41 01","reply":"21","status":"ok"}'
+
+printf 'silent\n' >"$MODE_FILE"
+request POST /api/send '{"command":"GO_FORWARD"}'
+assert_exact "POST /api/send GO_FORWARD with the fake robot silent times out after 500 ms" \
+    200 '{"sent":"13 41 01","reply":"","status":"timeout"}' \
+    '{"sent":"13 41 01","reply":"","status":"timeout"}'
+
+request POST /api/reconnect
+assert_exact "POST /api/reconnect while the fake robot is silent returns 200 with connected true" \
+    200 '{"connected":true}' '{"connected":true}'
+
+request GET /api/health
+assert_contains "GET /api/health after reconnect shows the server stayed alive in serial mode" 200 \
+    '"ok":true, "mode":"serial" and "timeoutMs":500' \
+    '"ok":true' '"mode":"serial"' '"timeoutMs":500'
+
+LAST_COMMAND="test -c $PTY_PATH && kill -0 <fake robot pid> && test ! -s <helper stderr>"
+LAST_OUTPUT=""
+if [[ ! -c "$PTY_PATH" ]]; then
+    fail "the same PTY path stays a character device across reconnect" \
+        "character device $PTY_PATH" \
+        "path is missing or not a character device"
+fi
+if ! kill -0 "$HELPER_PID" 2>/dev/null; then
+    LAST_OUTPUT="$(cat "$HELPER_ERR")"
+    fail "the fake robot stays alive across reconnect" \
+        "helper still running" \
+        "helper exited"
+fi
+if [[ -s "$HELPER_ERR" ]]; then
+    LAST_OUTPUT="$(cat "$HELPER_ERR")"
+    fail "the fake robot reports no error across reconnect" \
+        "empty fake robot stderr" \
+        "fake robot wrote an error"
+fi
+ok_proof "the device path stays the same character device $PTY_PATH and the fake robot stays alive" \
+    "test -c $PTY_PATH, helper still running, empty helper stderr" \
+    "$PTY_PATH is a character device, helper pid $HELPER_PID is running, helper stderr is empty"
+
+printf 'reply\n' >"$MODE_FILE"
+request POST /api/send '{"command":"GO_FORWARD"}'
+assert_exact "POST /api/send GO_FORWARD after the fake robot resumes answering succeeds on the same device path" \
+    200 '{"sent":"13 41 01","reply":"21","status":"ok"}' \
+    '{"sent":"13 41 01","reply":"21","status":"ok"}'
+
+echo
+echo "== Halt during a real serial run =="
+fetch_log_count
+LOG_BEFORE_RUN="$LAST_LOG_COUNT"
+RUN_BODY="$TMP_DIR/run.body"
+RUN_CODE="$TMP_DIR/run.code"
+RUN_ERR="$TMP_DIR/run.err"
+RUN_COMMAND="curl -sS --noproxy '*' --max-time 15 -o <body> -w '%{http_code}' -X POST -H 'X-Auth-Token: \$TOKEN' -H 'Content-Type: application/json' -d '{\"name\":\"demo.txt\",\"delayMs\":1000}' $BASE_URL/api/run"
+LAST_COMMAND="$RUN_COMMAND"
+curl -sS --noproxy '*' --max-time 15 -o "$RUN_BODY" -w '%{http_code}' -X POST \
+    -H "X-Auth-Token: $TOKEN" -H 'Content-Type: application/json' \
+    -d '{"name":"demo.txt","delayMs":1000}' "$BASE_URL/api/run" \
+    >"$RUN_CODE" 2>"$RUN_ERR" &
+RUN_PID=$!
+
+RUN_RUNNING=0
+for ((try = 1; try <= 100; try++)); do
+    request GET /api/health
+    if [[ "$ACTUAL_CODE" == "200" && "$ACTUAL_BODY" == *'"running":"demo.txt"'* ]]; then
+        RUN_RUNNING=1
+        break
+    fi
+    if ! kill -0 "$RUN_PID" 2>/dev/null; then
+        break
+    fi
+    sleep 0.05
+done
+if [[ "$RUN_RUNNING" -ne 1 ]]; then
+    prepare_http_failure_output
+    fail "the POST /api/run on the serial device is in flight before halt arrives" \
+        "health shows \"running\":\"demo.txt\" while the run is active" \
+        "the run was not observed in flight"
+fi
+if ! kill -0 "$RUN_PID" 2>/dev/null; then
+    LAST_COMMAND="$RUN_COMMAND"
+    LAST_OUTPUT="curl exit output: $(cat "$RUN_CODE" 2>/dev/null || true) $(cat "$RUN_ERR" 2>/dev/null || true)"
+    fail "the POST /api/run on the serial device is still in flight when halt arrives" \
+        "the run request still running" \
+        "the run request finished too early"
+fi
+
+RUN_SAW_FRAME=0
+for ((try = 1; try <= 100; try++)); do
+    fetch_log_count
+    if (( LAST_LOG_COUNT > LOG_BEFORE_RUN )); then
+        RUN_SAW_FRAME=1
+        break
+    fi
+    if ! kill -0 "$RUN_PID" 2>/dev/null; then
+        break
+    fi
+    sleep 0.05
+done
+if [[ "$RUN_SAW_FRAME" -ne 1 ]]; then
+    LAST_COMMAND="GET $BASE_URL/api/log"
+    LAST_OUTPUT="$ACTUAL_BODY"
+    fail "the serial run sends its first frame before halt arrives" \
+        "more than $LOG_BEFORE_RUN log entries" \
+        "log count remained $LAST_LOG_COUNT"
+fi
+
+request POST /api/halt
+assert_exact "POST /api/halt during the running serial routine returns 200" \
+    200 '{"status":"halted"}' '{"status":"halted"}'
+
+set +e
+wait "$RUN_PID"
+RUN_WAIT=$?
+set -e
+RUN_PID=""
+RUN_HTTP_CODE="$(cat "$RUN_CODE" 2>/dev/null || true)"
+RUN_HTTP_BODY="$(cat "$RUN_BODY" 2>/dev/null || true)"
+RUN_HTTP_ERR="$(cat "$RUN_ERR" 2>/dev/null || true)"
+LAST_COMMAND="$RUN_COMMAND"
+if [[ "$RUN_WAIT" -ne 0 || "$RUN_HTTP_CODE" != "200" ]]; then
+    LAST_OUTPUT="curl exit $RUN_WAIT, HTTP $RUN_HTTP_CODE, body $RUN_HTTP_BODY, stderr $RUN_HTTP_ERR"
+    fail "the halted serial run answers HTTP 200" \
+        "curl exit 0 and HTTP 200" \
+        "curl exit $RUN_WAIT, HTTP $RUN_HTTP_CODE, body $RUN_HTTP_BODY"
+fi
+if [[ "$RUN_HTTP_BODY" != *'"stopped":true'* || "$RUN_HTTP_BODY" != *'"status":"failed"'* \
+    || "$RUN_HTTP_BODY" != *'"frames":4'* ]]; then
+    LAST_OUTPUT="HTTP $RUN_HTTP_CODE, body $RUN_HTTP_BODY"
+    fail "the halted serial run response reports the stop" \
+        "HTTP 200 with body containing \"stopped\":true, \"status\":\"failed\" and \"frames\":4" \
+        "body $RUN_HTTP_BODY"
+fi
+RUN_SENT="$(printf '%s' "$RUN_HTTP_BODY" | grep -o '"sent":[0-9]*' | head -n 1 | cut -d: -f2 || true)"
+if [[ ! "$RUN_SENT" =~ ^[0-9]+$ ]] || (( RUN_SENT < 1 || RUN_SENT > 3 )); then
+    LAST_OUTPUT="HTTP $RUN_HTTP_CODE, body $RUN_HTTP_BODY"
+    fail "the halted serial run stops before the next frame" \
+        "sent between 1 and 3 of the 4 frames" \
+        "sent '$RUN_SENT'"
+fi
+ok_proof "the halted serial run response reports the stop before all four frames" \
+    'HTTP 200 with "frames":4, "stopped":true, "status":"failed" and "sent" from 1 to 3' \
+    "HTTP $RUN_HTTP_CODE $RUN_HTTP_BODY"
+
+request GET /api/health
+assert_contains "GET /api/health after the halted serial run reports halted true" 200 \
+    '"halted":true and "running":null' \
+    '"halted":true' '"running":null'
+
+request POST /api/send '{"command":"GO_FORWARD"}'
+assert_exact "POST /api/send while the serial bridge is halted returns 409 with the halted error" \
+    409 '{"error":"halted"}' '{"error":"halted"}'
+
+request POST /api/resume
+assert_exact "POST /api/resume after the halted serial run returns 200" \
+    200 '{"status":"ok"}' '{"status":"ok"}'
+
+request POST /api/send '{"command":"GO_FORWARD"}'
+assert_exact "POST /api/send GO_FORWARD after resume succeeds over the same serial device" \
+    200 '{"sent":"13 41 01","reply":"21","status":"ok"}' \
+    '{"sent":"13 41 01","reply":"21","status":"ok"}'
+
+stop_server
+stop_helper
 
 echo
 echo "Serial smoke: $OK_COUNT ok, 0 failed"

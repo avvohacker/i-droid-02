@@ -6,7 +6,7 @@ title: PC control (Java)
 # PC control (Java)
 
 
-Measures on this page: 0 with source (fonte), 17 without source (senza fonte).
+Measures on this page: 0 with source (fonte), 18 without source (senza fonte).
 
 Source marks are generated from the measures register (`measures.json`); a measure marked fonte links to its register entry, and a measure without a register entry stays visible and is marked (senza fonte).
 
@@ -315,9 +315,9 @@ a non-loopback address or drive a real browser or phone.
 ### 7. Serial smoke test
 
 From the repository root, `bash tools/check_serial_smoke.sh` tests the built
-jar's `send` path against a real operating-system device node, with no serial
-hardware. It needs Python 3 and JDK 17; when `python3` or `java` is missing it
-prints one `OK skip` line and exits 0. The script runs
+jar against a real operating-system device node, with no serial hardware. It
+needs Python 3, JDK 17 and `curl`; when `python3`, `java` or `curl` is missing
+it prints one `OK skip` line and exits 0. The script runs
 `bash tools/build_control.sh` and uses `control/pc/build/idroid-control.jar`.
 
 A Python 3 helper uses the standard `pty` module (`pty.openpty()`) to create a
@@ -327,15 +327,22 @@ ends open. It plays the fake robot on the master side: it reads the 3-byte
 `InternalWrite1` frame (ChunkType 19 decimal, hex `0x13`), checks that the
 payload is `13 41 01` (`GO_FORWARD`), and in `reply` mode answers after a short
 delay with the single byte `0x15` (`InternalWriteOk`, 21); in `silent` mode it
-reads the frame and never answers. The CLI `send` mode uses the existing
-`encode:<command>` and `--port <device>` options; `--serial` is a `serve`
-option only.
+reads the frame and never answers. For the bridge proofs it has a second mode,
+`bridge <mode-file>`: it stays on the same pty pair and reads 3-byte frames in
+a loop, answering each with `0x15` while the mode file says `reply` and
+staying silent while it says `silent`. The CLI `send` mode uses the existing
+`encode:<command>` and `--port <device>` options; the bridge proofs use the
+existing `serve --host 127.0.0.1 --port 0 --serial <device> --timeout-ms 500 --token <random> --log <temporary file>`
+options and the existing `POST /api/run` `delayMs` option, with their current
+defaults. No option was added to `serve`, `send` or `run`.
 
 The script prints one `OK` line per check, ends with
-`Serial smoke: 4 ok, 0 failed`, and stops on the first failure with the
-command, the expected result, the actual result and the output. An exit trap
-always stops the Python helper with `kill` and `wait` and removes the temporary
-directory. The 4 checks cover:
+`Serial smoke: 16 ok, 0 failed`, and stops on the first failure with the
+command, the expected result, the actual result and the output. Each new
+bridge check also prints the command, expected result and actual result under
+its `OK` line. An exit trap always stops the background HTTP server, the Python
+helper and any background request with `kill` and `wait` and removes the
+temporary directory. The 16 checks cover the four `send` checks first:
 
 - `send encode:GO_FORWARD --port <pty> --timeout-ms 3000`: exit 0 with
   `Bytes sent: 13 41 01`, `Reply frame: 15` and `Reply: InternalWriteOk`
@@ -349,12 +356,46 @@ directory. The 4 checks cover:
   `Error: cannot open serial device /nonexistent/device: ...` and no stack
   trace.
 
+Then two bridge proofs run against the same pty pair while the server stays
+running on `127.0.0.1` with an ephemeral port:
+
+- Reconnect over a real device node. `POST /api/send {"command":"GO_FORWARD"}`
+  through `serve --serial <pty>` returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}`. With the fake robot
+  switched to `silent`, the next `POST /api/send` returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"","status":"timeout"}` after the 500 ms senza fonte
+  deadline. `POST /api/reconnect` returns HTTP 200 with
+  `{"connected":true}` and the server stays alive: `GET /api/health` returns
+  HTTP 200 with `"ok":true`, `"mode":"serial"` and `"timeoutMs":500`. The same
+  pty path stays a character device and the fake robot stays running with
+  empty stderr. After the fake robot switches back to `reply`, the next
+  `POST /api/send` returns HTTP 200 with `{"sent":"13 41 01","reply":"21","status":"ok"}`
+  on the same device path.
+- Halt during a real serial run. `POST /api/run` for `scripts/demo.txt` with
+  `delayMs` 1000 runs over the serial device. Once health reports
+  `"running":"demo.txt"` and the log shows the first answered frame,
+  `POST /api/halt` returns HTTP 200 with `{"status":"halted"}`. The run's own
+  HTTP 200 response keeps `"frames":4` and adds `"stopped":true` and
+  `"status":"failed"`, with `"sent"` from 1 to 3. `GET /api/health` returns
+  HTTP 200 with `"halted":true` and `"running":null`. `POST /api/send` while
+  halted returns HTTP 409 with `{"error":"halted"}`. `POST /api/resume`
+  returns HTTP 200 with `{"status":"ok"}`, and the next `POST /api/send`
+  returns HTTP 200 with `{"sent":"13 41 01","reply":"21","status":"ok"}` over
+  the same serial device.
+
 The serial smoke test proves that `StreamLink.openSerial` opens a real
 operating-system character device node from the current user, writes a frame
 and reads the reply byte, and that the timeout deadline and missing-path error
-work in the built jar. It does not prove real RFCOMM over Bluetooth, a real
-`/dev/tty.*` device on macOS, real robot timing, or real hardware failure
-behavior; no real serial adapter or robot was used.
+work in the built jar. With the real jar over the same pseudo-terminal device
+node and a loopback HTTP bridge, it also proves that `serve --serial` times
+out when the fake robot stops answering, that `POST /api/reconnect` reopens
+the same path and returns `{"connected":true}` while the server stays alive,
+that a later send works once the fake robot answers again, and that
+`POST /api/halt` during a real serial routine stops it with `"stopped":true`,
+health reports `"halted":true`, send is refused with HTTP 409 and resume lets
+the next send succeed. It does not prove real RFCOMM over Bluetooth, a real
+`/dev/tty.*` device on macOS, a real Bluetooth adapter, real robot timing, or
+real hardware failure behavior; no real serial adapter or robot was used.
 
 ### 8. Host smoke test
 
@@ -443,12 +484,12 @@ Nothing in `control/pc` has been tested on real hardware. Every statement below 
 - The eight commands and their bytes. The frames and confidence come from the command documents and our choices for values. The command output itself says that these commands have not been tested on a real robot.
 - The reply frames `InternalWriteOk` (21, `15`) and `InternalWriteErr` (20, `14`), their one-byte length, their direction and their meaning. They come from the Bluetooth chunk document. These frames have not been seen on a real robot. The rule that one reply can be paired with one write only through strict serialisation is our reading, not a documented fact; it has not been tested on hardware.
 - The `SimulatedLink` behaviour: Ok for address 0-6, Err above 6, rejection of other chunk types, and the forced error from `failNext()`. This simulator encodes our reading of the protocol and has never been compared with a real robot. `failNext()` is a test feature, not robot behaviour.
-- The serial transport: `StreamLink`, `StreamLink.openSerial`, the `--port` and `--timeout-ms` options, the Linux `rfcomm bind` command, `/dev/rfcomm0`, and the macOS `/dev/tty.*` path. The Java test runner exercises `StreamLink` over byte-array streams and a temporary file for `openSerial`; `tools/check_serial_smoke.sh` runs the built jar over a Linux pseudo-terminal slave device node (`/dev/pts/...`) against a fake robot on the master side, covering the reply and silent-timeout paths. No test opens a real RFCOMM device, a macOS `/dev/tty.*` device, or a Bluetooth adapter, and no test uses a real Bluetooth driver. The reply deadline (default 2000 ms senza fonte), its `--timeout-ms` range, the timeout message, serialisation and extra-byte buffering are tested with in-memory streams, a temporary file and the pseudo-terminal only; their behaviour on a real Bluetooth link, real robot timing and real hardware failure is untested. The `doctor` mode cannot prove a real RFCOMM link works; it only shows that the path and permissions look right.
+- The serial transport: `StreamLink`, `StreamLink.openSerial`, the `--port` and `--timeout-ms` options, the Linux `rfcomm bind` command, `/dev/rfcomm0`, and the macOS `/dev/tty.*` path. The Java test runner exercises `StreamLink` over byte-array streams and a temporary file for `openSerial`; `tools/check_serial_smoke.sh` runs the built jar over a Linux pseudo-terminal slave device node (`/dev/pts/...`) against a fake robot on the master side, covering the reply and silent-timeout paths of `send` and, through `serve --serial` on the same device node, the `/api/send` timeout, `POST /api/reconnect`, and halt and resume during a running routine. No test opens a real RFCOMM device, a macOS `/dev/tty.*` device, or a Bluetooth adapter, and no test uses a real Bluetooth driver. The reply deadline (default 2000 ms senza fonte), its `--timeout-ms` range, the timeout message, serialisation and extra-byte buffering are tested with in-memory streams, a temporary file and the pseudo-terminal only; their behaviour on a real Bluetooth link, real robot timing and real hardware failure is untested. The `doctor` mode cannot prove a real RFCOMM link works; it only shows that the path and permissions look right.
 - The `RobotSession` counters and its error handling. They are tested with the simulator, byte-array streams and fake `Link` objects only. They have not been tested with real replies from a real robot.
 - The script runner: `run`, `--keep-going`, `--port`, `--log`, the script file format, its timeout handling, and the cooperative stop flag. `run` is tested only with `SimulatedLink` and in-memory `StreamLink` streams. No test or real run has sent a script to a real robot. Stopping on a real Err or timeout, continuing after one with `--keep-going`, running a script over a real RFCOMM device, and the routine pause and stop timing on real hardware are untested on hardware; the offline test checks only that a stop during a 2000 ms senza fonte pause finishes well under one second.
 - The log replayer: `replay`, `ReplayRunner`, `--from`, `--to`, `--delay-ms`, `--dry-run`, `--keep-going`, `--port` and `--timeout-ms`. It is tested offline with `SimulatedLink`, a recording `Link`, temporary log files and loopback-only or absent serial paths. No replay has run against a real robot or a real RFCOMM device, no real serial timeout or real robot reply has been replayed, and `--port` was checked only for a missing device path and for `--dry-run` not opening it.
 - The command log: `CommandLog`, `--log`, `GET /api/log` and the page section. They are tested offline with `SimulatedLink`, temporary files and loopback HTTP. A real robot session log, two processes writing the same log file at once, log rotation or truncation while `serve` runs, a full disk, and permission failures other than an unwritable path are untested; no real browser or phone has displayed the page command log section.
-- The HTTP bridge and its page: `serve`, `--port`, `--host`, `--serial`, `--timeout-ms`, `--log`, `--token`, `IDROID_TOKEN`, `X-Auth-Token`, HTTP 401, the API endpoints including `GET /api/log`, `GET /api/doctor`, `POST /api/halt`, `POST /api/resume`, `POST /api/reconnect`, `GET /`, their JSON and HTML output, the request log, HTTP 400 on bad input and HTTP 403 on a non-loopback client. The bridge is tested in-process with `SimulatedLink`, a slow fake link and a temporary regular file through `StreamLink` on a loopback ephemeral port, and `tools/check_bridge_smoke.sh` starts the built jar with `serve --port 0 --token ... --log <temporary file>` and sends real HTTP requests over loopback to the simulator-backed bridge. The page tests fetch the HTML over loopback and check its markup and ids; no test renders the page in a real browser or on a phone, clicks the environment panel button, clicks Reconnect, clicks STOP or Resume, watches the health poll, or makes the page send to a real robot. Reconnect is tested only with the simulator and a temporary regular file, not on a real RFCOMM device; no test proves that a real link is restored or that its configured deadline is used on hardware after reconnect. `GET /api/doctor` is tested only with the simulator and an explicit temporary device path, not on a real RFCOMM device, and the doctor mode still cannot prove a real RFCOMM link works; it only shows that the path and permissions look right. The routine buttons, routine log lines, `/api/scripts` and `/api/run` are tested only against `scripts/demo.txt` with the simulator; the page routine buttons are not clicked in a browser. The emergency stop during a routine is tested with a slow fake link only, not with a real serial link or a real robot, so how quickly a stop reaches real hardware and whether the robot stops moving are untested; the panic stop for a moving robot is still the power switch. No test or real run has started `serve --serial` on a real RFCOMM device, sent commands through the bridge to a real robot, or exercised the `/api/send` timeout response through the bridge. `GET /api/health` reports `timeoutMs` in the loopback simulator tests; a configured deadline on a real serial link through `serve --serial` is untested. The 403 branch for a non-loopback client on a loopback bind is checked only through the client-rule helper; no test sends a request from a second host or a real phone. By default the bridge is loopback only; `--host` can bind a non-loopback address only with a token. `tools/check_host_smoke.sh` starts the built jar on a real non-loopback IPv4 address and on IPv6 loopback `::1`, checks the token rule and endpoints there, and checks the no-token refusal and bad-host usage error. `tools/check_concurrency_smoke.sh` starts the built jar on loopback with the simulator, checks the 409 refusal of a second routine, halt during a run followed by resume, 8 simultaneous sends and the `/api/log` limits, and does not prove concurrent access to a real serial link or a real robot. No test or real run needs root, opens the page from a real phone, or proves the network path between a phone and a PC, firewall rules, or the token warning display on a phone. The token is optional on loopback only and is not a security boundary; on a non-loopback bind it travels unencrypted on the local network. The token prompt and retry flow in the page script were not exercised in a real browser, the token in page memory, URL and page source was checked only in static HTML tests, and the timing of the token comparison was not measured against an attacker. Any local process can read `IDROID_TOKEN`, and a local attacker with the same user account can read the token or the page memory.
+- The HTTP bridge and its page: `serve`, `--port`, `--host`, `--serial`, `--timeout-ms`, `--log`, `--token`, `IDROID_TOKEN`, `X-Auth-Token`, HTTP 401, the API endpoints including `GET /api/log`, `GET /api/doctor`, `POST /api/halt`, `POST /api/resume`, `POST /api/reconnect`, `GET /`, their JSON and HTML output, the request log, HTTP 400 on bad input and HTTP 403 on a non-loopback client. The bridge is tested in-process with `SimulatedLink`, a slow fake link and a temporary regular file through `StreamLink` on a loopback ephemeral port, and `tools/check_bridge_smoke.sh` starts the built jar with `serve --port 0 --token ... --log <temporary file>` and sends real HTTP requests over loopback to the simulator-backed bridge. The page tests fetch the HTML over loopback and check its markup and ids; no test renders the page in a real browser or on a phone, clicks the environment panel button, clicks Reconnect, clicks STOP or Resume, watches the health poll, or makes the page send to a real robot. Reconnect is tested with the simulator, a temporary regular file and the Linux pseudo-terminal device node in `tools/check_serial_smoke.sh`, not on a real RFCOMM device; no test proves that a real RFCOMM link is restored or that its configured deadline is used on real hardware after reconnect. `GET /api/doctor` is tested only with the simulator and an explicit temporary device path, not on a real RFCOMM device, and the doctor mode still cannot prove a real RFCOMM link works; it only shows that the path and permissions look right. The routine buttons, routine log lines, `/api/scripts` and `/api/run` are tested against `scripts/demo.txt` with the simulator and over the pseudo-terminal device node through `serve --serial` in `tools/check_serial_smoke.sh`, not with a real robot; the page routine buttons are not clicked in a browser. The emergency stop during a routine is tested with a slow fake link and over the pseudo-terminal device node, not with a real RFCOMM link or a real robot, so how quickly a stop reaches real hardware and whether the robot stops moving are untested; the panic stop for a moving robot is still the power switch. No test or real run has started `serve --serial` on a real RFCOMM device, sent commands through the bridge to a real robot, or exercised the `/api/send` timeout response on a real serial link; `tools/check_serial_smoke.sh` exercises the timeout, reconnect and halt/resume paths only over the pseudo-terminal device node. `GET /api/health` reports `timeoutMs` in the loopback simulator tests and over the pseudo-terminal; a configured deadline on a real RFCOMM link through `serve --serial` is untested. The 403 branch for a non-loopback client on a loopback bind is checked only through the client-rule helper; no test sends a request from a second host or a real phone. By default the bridge is loopback only; `--host` can bind a non-loopback address only with a token. `tools/check_host_smoke.sh` starts the built jar on a real non-loopback IPv4 address and on IPv6 loopback `::1`, checks the token rule and endpoints there, and checks the no-token refusal and bad-host usage error. `tools/check_concurrency_smoke.sh` starts the built jar on loopback with the simulator, checks the 409 refusal of a second routine, halt during a run followed by resume, 8 simultaneous sends and the `/api/log` limits, and does not prove concurrent access to a real serial link or a real robot. No test or real run needs root, opens the page from a real phone, or proves the network path between a phone and a PC, firewall rules, or the token warning display on a phone. The token is optional on loopback only and is not a security boundary; on a non-loopback bind it travels unencrypted on the local network. The token prompt and retry flow in the page script were not exercised in a real browser, the token in page memory, URL and page source was checked only in static HTML tests, and the timing of the token comparison was not measured against an attacker. Any local process can read `IDROID_TOKEN`, and a local attacker with the same user account can read the token or the page memory.
 - What a real robot does when it receives these frames: whether it accepts chunk type 19, whether it answers with type 20 or 21, how long it takes, what happens on a malformed or partial reply, and whether a register write has the expected effect. All of this is unknown to us.
 - Safety on real hardware. A write can change a register on a module, and we do not know the effect on a real robot. The tool has no hardware safety checks. Treat it as untested on hardware and do not run it against a robot without your own bench checks.
 

@@ -979,10 +979,10 @@ address or drive a real browser or phone.
 
 ## Serial smoke test
 
-`bash tools/check_serial_smoke.sh` tests the built jar's `send` path against a
-real operating-system device node, with no serial hardware. It needs Python 3
-and JDK 17. When `python3` or `java` is missing, it prints one `OK skip` line
-and exits 0. Run it from the repository root (or any directory):
+`bash tools/check_serial_smoke.sh` tests the built jar against a real
+operating-system device node, with no serial hardware. It needs Python 3,
+JDK 17 and `curl`. When `python3`, `java` or `curl` is missing, it prints one
+`OK skip` line and exits 0. Run it from the repository root (or any directory):
 
 ```sh
 bash tools/check_serial_smoke.sh
@@ -996,14 +996,22 @@ It plays a fake robot: it reads the 3-byte `InternalWrite1` frame (ChunkType
 19 decimal, hex `0x13`), checks that the frame is `13 41 01` (`GO_FORWARD`),
 and in `reply` mode answers after a short delay with the single byte `0x15`
 (`InternalWriteOk`, 21); in `silent` mode it reads the frame and never answers.
-The CLI `send` mode uses the existing `encode:<command>` and `--port <device>`
-options; `--serial` is a `serve` option only.
+For the bridge proofs it has a `bridge <mode-file>` mode: it stays on the same
+pty pair and reads 3-byte frames in a loop, answering each with `0x15` while
+the mode file says `reply` and staying silent while it says `silent`. The CLI
+`send` mode uses the existing `encode:<command>` and `--port <device>` options;
+the bridge proofs use the existing `serve --serial <device>`, `--timeout-ms`,
+`--token`, `--port`, `--host` and `--log` options and the existing
+`POST /api/run` `delayMs` option, with their current defaults. No option was
+added to `serve`, `send` or `run`.
 
 The script prints one `OK` line per check, ends with
-`Serial smoke: 4 ok, 0 failed`, and stops on the first failure with the
-command, the expected result, the actual result and the output. An exit trap
-always stops the Python helper with `kill` and `wait` and removes the temporary
-directory. The 4 checks cover:
+`Serial smoke: 16 ok, 0 failed`, and stops on the first failure with the
+command, the expected result, the actual result and the output. The new bridge
+checks also print the command, expected result and actual result under each
+`OK` line. An exit trap always stops the background HTTP server, the Python
+helper and any background request with `kill` and `wait`, and removes the
+temporary directory. The 16 checks cover:
 
 - `send encode:GO_FORWARD --port <pty> --timeout-ms 3000`: exit 0 with
   `Bytes sent: 13 41 01`, `Reply frame: 15` and `Reply: InternalWriteOk`
@@ -1016,13 +1024,53 @@ directory. The 4 checks cover:
 - `send encode:GO_FORWARD --port /nonexistent/device`: non-zero exit with
   `Error: cannot open serial device /nonexistent/device: ...` and no stack
   trace.
+- `POST /api/send {"command":"GO_FORWARD"}` through
+  `serve --host 127.0.0.1 --port 0 --serial <pty> --timeout-ms 500 --token <random> --log <temporary file>`:
+  HTTP 200 with `{"sent":"13 41 01","reply":"21","status":"ok"}` from the
+  answering fake robot over the real device node.
+- With the fake robot switched to `silent`,
+  `POST /api/send {"command":"GO_FORWARD"}` returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"","status":"timeout"}` after the 500 ms
+  deadline.
+- `POST /api/reconnect` while the fake robot is silent returns HTTP 200 with
+  `{"connected":true}`.
+- `GET /api/health` after reconnect returns HTTP 200 and reports `"ok":true`,
+  `"mode":"serial"` and `"timeoutMs":500`, so the server stays alive.
+- The same pty path stays a character device, the fake robot stays running and
+  its stderr is empty across reconnect; the server is never restarted and the
+  device path never changes.
+- After the fake robot switches back to `reply`,
+  `POST /api/send {"command":"GO_FORWARD"}` returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}` on the same device path.
+- `POST /api/run` for `scripts/demo.txt` with `delayMs` 1000 starts over the
+  serial device; once health shows `"running":"demo.txt"` and the log has the
+  first answered frame, `POST /api/halt` returns HTTP 200 with
+  `{"status":"halted"}`.
+- The halted run's own HTTP 200 response keeps `"frames":4` and adds
+  `"stopped":true` and `"status":"failed"`, with `"sent"` between 1 and 3, so
+  the halt stopped the run before its next frame.
+- `GET /api/health` after the halted run returns HTTP 200 with `"halted":true`
+  and `"running":null`.
+- `POST /api/send {"command":"GO_FORWARD"}` while halted returns HTTP 409 with
+  `{"error":"halted"}` and sends no frame.
+- `POST /api/resume` returns HTTP 200 with `{"status":"ok"}`.
+- `POST /api/send {"command":"GO_FORWARD"}` after resume returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}` over the same serial
+  device.
 
 The serial smoke test proves that `StreamLink.openSerial` opens a real
 operating-system character device node from the current user, writes a frame
 and reads the reply byte, and that the timeout deadline and missing-path error
-work in the built jar. It does not prove real RFCOMM over Bluetooth, a real
-`/dev/tty.*` device on macOS, real robot timing, or real hardware failure
-behavior; no real serial adapter or robot was used.
+work in the built jar. It also proves, with the real jar over the same
+pseudo-terminal device node and a loopback HTTP bridge, that `serve --serial`
+times out when the fake robot stops answering, that `POST /api/reconnect`
+reopens the same path and returns `{"connected":true}` while the server stays
+alive, that a later send works once the fake robot answers again, and that
+`POST /api/halt` during a real serial routine stops it with `"stopped":true`,
+health reports `"halted":true`, send is refused with HTTP 409 and resume lets
+the next send succeed. It does not prove real RFCOMM over Bluetooth, a real
+`/dev/tty.*` device on macOS, a real Bluetooth adapter, real robot timing, or
+real hardware failure behavior; no real serial adapter or robot was used.
 
 ## Host smoke test
 
@@ -1176,8 +1224,8 @@ user, and the host smoke test binds a real non-loopback IPv4 address and IPv6
 loopback `::1` from the current user. The concurrency smoke test uses the
 built jar on loopback with the simulator. None of the smoke tests uses real
 RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
-Reconnect is tested only with the simulator and a temporary regular file, not
-on a real RFCOMM device.
+Reconnect is tested with the simulator, a temporary regular file and a Linux
+pseudo-terminal device node (`/dev/pts/...`), not on a real RFCOMM device.
 
 ## Layout
 
