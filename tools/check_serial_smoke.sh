@@ -29,6 +29,16 @@
 #     stops the run before its next frame; health reports halted:true; a send
 #     while halted returns HTTP 409; resume lets the next send succeed.
 #
+# Finally it starts a fresh serial server with the fake robot answering,
+# proves one baseline POST /api/send, then kills the fake robot so the PTY
+# node disappears while the server keeps running. With a 5 s hard limit on
+# each request it proves: POST /api/send returns HTTP 500 with a clean I/O
+# error (not a timeout) and the server survives; GET /api/health still
+# returns HTTP 200; POST /api/reconnect returns HTTP 502 with connected:false
+# naming the path; a following POST /api/send returns HTTP 500 with the
+# closed-link error; and the command log holds one well-formed JSON line per
+# failure.
+#
 # It prints one OK line per check and finishes with `Serial smoke: N ok, 0 failed`.
 # The Python helper, the HTTP server and any background request are stopped
 # with kill and wait in an exit trap, and the temporary directory is removed.
@@ -91,6 +101,7 @@ LAST_LOG_COUNT=0
 ACTUAL_CODE=""
 ACTUAL_BODY=""
 CURL_ERR=""
+LAST_ELAPSED_MS=0
 PTY_PATH=""
 
 stop_helper() {
@@ -402,12 +413,13 @@ request() {
     local method="$1"
     local path="$2"
     local data="${3:-}"
+    local max_time="${4:-15}"
     local curl_err="$TMP_DIR/request.err"
-    local -a curl_args=(-sS --noproxy '*' --max-time 15 -o "$BODY_FILE" -w '%{http_code}' -X "$method" -H "X-Auth-Token: $TOKEN")
+    local -a curl_args=(-sS --noproxy '*' --max-time "$max_time" -o "$BODY_FILE" -w '%{http_code}' -X "$method" -H "X-Auth-Token: $TOKEN")
     if [[ -n "$data" ]]; then
         curl_args+=(-H 'Content-Type: application/json' -d "$data")
     fi
-    LAST_COMMAND="curl -sS --noproxy '*' --max-time 15 -o <body> -w '%{http_code}' -X $method -H 'X-Auth-Token: \$TOKEN'"
+    LAST_COMMAND="curl -sS --noproxy '*' --max-time $max_time -o <body> -w '%{http_code}' -X $method -H 'X-Auth-Token: \$TOKEN'"
     if [[ -n "$data" ]]; then
         LAST_COMMAND="$LAST_COMMAND -H 'Content-Type: application/json' -d '$data'"
     fi
@@ -415,10 +427,14 @@ request() {
 
     rm -f "$BODY_FILE" "$curl_err"
     CURL_ERR=""
+    local start_ms end_ms
+    start_ms="$(now_ms)"
     set +e
     ACTUAL_CODE="$(curl "${curl_args[@]}" "$BASE_URL$path" 2>"$curl_err")"
     local curl_status=$?
     set -e
+    end_ms="$(now_ms)"
+    LAST_ELAPSED_MS=$((end_ms - start_ms))
     if [[ "$curl_status" -ne 0 ]]; then
         ACTUAL_CODE="000"
     fi
@@ -489,6 +505,56 @@ assert_contains() {
     ok_proof "$description" "HTTP $expected_code with $expected_text" "HTTP $ACTUAL_CODE $ACTUAL_BODY"
 }
 
+assert_timed_exact() {
+    local description="$1"
+    local max_ms="$2"
+    local expected_code="$3"
+    local expected_body="$4"
+    local expected_text="$5"
+    if [[ "$ACTUAL_CODE" != "$expected_code" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body $expected_text within ${max_ms} ms" "HTTP $ACTUAL_CODE"
+    fi
+    if [[ "$ACTUAL_BODY" != "$expected_body" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body $expected_text within ${max_ms} ms" "HTTP $ACTUAL_CODE with body $ACTUAL_BODY"
+    fi
+    if [[ "$LAST_ELAPSED_MS" -gt "$max_ms" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body $expected_text within ${max_ms} ms" \
+            "HTTP $ACTUAL_CODE $ACTUAL_BODY in ${LAST_ELAPSED_MS} ms"
+    fi
+    ok_proof "$description" "HTTP $expected_code with $expected_text within ${max_ms} ms" \
+        "HTTP $ACTUAL_CODE $ACTUAL_BODY in ${LAST_ELAPSED_MS} ms"
+}
+
+assert_timed_contains() {
+    local description="$1"
+    local max_ms="$2"
+    local expected_code="$3"
+    local expected_text="$4"
+    shift 4
+    local pattern
+    if [[ "$ACTUAL_CODE" != "$expected_code" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body containing: $* within ${max_ms} ms" "HTTP $ACTUAL_CODE"
+    fi
+    for pattern in "$@"; do
+        if ! printf '%s' "$ACTUAL_BODY" | grep -Fq -- "$pattern"; then
+            prepare_http_failure_output
+            fail "$description" "HTTP $expected_code with body containing: $pattern within ${max_ms} ms" \
+                "HTTP $ACTUAL_CODE without the expected body text"
+        fi
+    done
+    if [[ "$LAST_ELAPSED_MS" -gt "$max_ms" ]]; then
+        prepare_http_failure_output
+        fail "$description" "HTTP $expected_code with body containing: $* within ${max_ms} ms" \
+            "HTTP $ACTUAL_CODE $ACTUAL_BODY in ${LAST_ELAPSED_MS} ms"
+    fi
+    ok_proof "$description" "HTTP $expected_code with $expected_text within ${max_ms} ms" \
+        "HTTP $ACTUAL_CODE $ACTUAL_BODY in ${LAST_ELAPSED_MS} ms"
+}
+
 fetch_log_count() {
     request GET /api/log
     if [[ "$ACTUAL_CODE" != "200" ]]; then
@@ -496,6 +562,63 @@ fetch_log_count() {
         fail "GET /api/log returns HTTP 200" "HTTP 200 with a JSON array" "HTTP $ACTUAL_CODE"
     fi
     LAST_LOG_COUNT="$(printf '%s' "$ACTUAL_BODY" | grep -o '{[^{}]*}' | wc -l | tr -d ' ')"
+}
+
+validate_command_log() {
+    local log_file="$1"
+    local vanished_error="$2"
+    local closed_error="$3"
+    python3 - "$log_file" "$vanished_error" "$closed_error" <<'PY'
+import json
+import re
+import sys
+
+log_path, vanished_error, closed_error = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    with open(log_path, "r", encoding="utf-8") as handle:
+        text = handle.read()
+except OSError as error:
+    print("cannot read command log: %s" % (error,))
+    sys.exit(1)
+if not text.endswith("\n"):
+    print("command log does not end with a newline")
+    sys.exit(1)
+lines = text.splitlines()
+if len(lines) != 3:
+    print("expected 3 JSON lines, got %d" % len(lines))
+    sys.exit(1)
+timestamp_pattern = re.compile(
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$")
+entries = []
+for number, line in enumerate(lines, 1):
+    try:
+        entry = json.loads(line)
+    except ValueError as error:
+        print("line %d is not valid JSON: %s" % (number, error))
+        sys.exit(1)
+    if not isinstance(entry, dict):
+        print("line %d is not a JSON object" % number)
+        sys.exit(1)
+    timestamp = entry.get("timestamp")
+    if not isinstance(timestamp, str) or not timestamp_pattern.match(timestamp):
+        print("line %d has no valid UTC timestamp" % number)
+        sys.exit(1)
+    if entry.get("command") != "GO_FORWARD" or entry.get("bytes") != "134101":
+        print("line %d does not name GO_FORWARD with bytes 134101" % number)
+        sys.exit(1)
+    entries.append(entry)
+if entries[0].get("reply") != "15" or "error" in entries[0]:
+    print("first line is not the baseline reply 15")
+    sys.exit(1)
+if entries[1].get("error") != vanished_error or "reply" in entries[1]:
+    print("second line does not carry the vanished-device error: %r" % (entries[1].get("error"),))
+    sys.exit(1)
+if entries[2].get("error") != closed_error or "reply" in entries[2]:
+    print("third line does not carry the closed-link error: %r" % (entries[2].get("error"),))
+    sys.exit(1)
+print("3 physical lines, each one valid JSON object: reply 15, error %r, error %r"
+      % (entries[1]["error"], entries[2]["error"]))
+PY
 }
 
 echo
@@ -787,6 +910,97 @@ request POST /api/send '{"command":"GO_FORWARD"}'
 assert_exact "POST /api/send GO_FORWARD after resume succeeds over the same serial device" \
     200 '{"sent":"13 41 01","reply":"21","status":"ok"}' \
     '{"sent":"13 41 01","reply":"21","status":"ok"}'
+
+echo
+echo "== Device disappears under a running server =="
+rm -f "$LOG_FILE"
+printf 'reply\n' >"$MODE_FILE"
+start_helper bridge "$MODE_FILE"
+start_server
+
+VANISHED_ERROR="I/O error while sending command bytes 13 41 01: Input/output error"
+CLOSED_ERROR="link is closed; cannot send frame 13 41 01"
+
+request POST /api/send '{"command":"GO_FORWARD"}' 5
+assert_timed_exact "POST /api/send GO_FORWARD is the baseline on the fresh serial server" \
+    5000 200 '{"sent":"13 41 01","reply":"21","status":"ok"}' \
+    '{"sent":"13 41 01","reply":"21","status":"ok"}'
+
+DEAD_PTY="$PTY_PATH"
+DEAD_HELPER_PID="$HELPER_PID"
+LAST_COMMAND="kill <fake robot pid>; wait; test ! -e $DEAD_PTY; kill -0 <server pid>"
+LAST_OUTPUT=""
+stop_helper
+if kill -0 "$DEAD_HELPER_PID" 2>/dev/null; then
+    fail "the fake robot process is killed" \
+        "fake robot pid $DEAD_HELPER_PID no longer running" \
+        "fake robot process is still running"
+fi
+if [[ -e "$DEAD_PTY" ]]; then
+    fail "the PTY node $DEAD_PTY is gone after the fake robot exits" \
+        "test ! -e $DEAD_PTY" \
+        "PTY node still exists"
+fi
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    fail "the serial server stays alive while the device disappears" \
+        "server pid $SERVER_PID still running" \
+        "server process exited"
+fi
+ok_proof "the fake robot is killed, the PTY node $DEAD_PTY is gone and the server keeps running" \
+    "fake robot dead, test ! -e $DEAD_PTY, server pid still running" \
+    "fake robot pid $DEAD_HELPER_PID is gone, $DEAD_PTY does not exist, server pid $SERVER_PID is running"
+
+request POST /api/send '{"command":"GO_FORWARD"}' 5
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    LAST_OUTPUT="server pid $SERVER_PID exited after POST /api/send"
+    fail "POST /api/send after the device disappears does not kill the server" \
+        "HTTP 500 clean I/O error and the server process still running" \
+        "server process exited"
+fi
+assert_timed_exact "POST /api/send after the device disappears returns HTTP 500 with a clean I/O error, not a timeout" \
+    5000 500 "{\"error\":\"$VANISHED_ERROR\"}" \
+    "{\"error\":\"$VANISHED_ERROR\"}"
+
+request GET /api/health "" 5
+assert_timed_contains "GET /api/health after the vanished-device send answers HTTP 200 and reports the server alive" \
+    5000 200 '"ok":true, "mode":"serial", "halted":false, "running":null and "timeoutMs":500' \
+    '"ok":true' '"mode":"serial"' '"halted":false' '"running":null' '"timeoutMs":500'
+
+RECONNECT_BODY="{\"connected\":false,\"error\":\"$DEAD_PTY (No such file or directory)\"}"
+request POST /api/reconnect "" 5
+assert_timed_exact "POST /api/reconnect after the device disappears returns HTTP 502 with connected false and the path error" \
+    5000 502 "$RECONNECT_BODY" "$RECONNECT_BODY"
+
+request GET /api/health "" 5
+assert_timed_contains "GET /api/health after the failed reconnect answers HTTP 200 and reports the server still alive" \
+    5000 200 '"ok":true, "mode":"serial", "halted":false, "running":null and "timeoutMs":500' \
+    '"ok":true' '"mode":"serial"' '"halted":false' '"running":null' '"timeoutMs":500'
+
+request POST /api/send '{"command":"GO_FORWARD"}' 5
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    LAST_OUTPUT="server pid $SERVER_PID exited after POST /api/send"
+    fail "POST /api/send after the failed reconnect does not kill the server" \
+        "HTTP 500 closed-link error and the server process still running" \
+        "server process exited"
+fi
+assert_timed_exact "POST /api/send after the failed reconnect returns HTTP 500 with the documented closed-link error" \
+    5000 500 "{\"error\":\"$CLOSED_ERROR\"}" \
+    "{\"error\":\"$CLOSED_ERROR\"}"
+
+LAST_COMMAND="python3 <validate_command_log> $LOG_FILE"
+set +e
+LOG_CHECK_OUTPUT="$(validate_command_log "$LOG_FILE" "$VANISHED_ERROR" "$CLOSED_ERROR" 2>&1)"
+LOG_CHECK_STATUS=$?
+set -e
+if [[ "$LOG_CHECK_STATUS" -ne 0 ]]; then
+    LAST_OUTPUT="$LOG_CHECK_OUTPUT"
+    fail "the vanished-device failure and the closed-link failure each appear in the command log as one well-formed JSON line" \
+        "3 physical JSON lines: baseline reply 15, then error entries with \"$VANISHED_ERROR\" and \"$CLOSED_ERROR\"" \
+        "$LOG_CHECK_OUTPUT"
+fi
+ok_proof "the failed sends each appear in the command log as one well-formed JSON line" \
+    "3 physical JSON lines: baseline reply 15, then the vanished-device error and the closed-link error" \
+    "$LOG_CHECK_OUTPUT"
 
 stop_server
 stop_helper

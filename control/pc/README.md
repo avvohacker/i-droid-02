@@ -1006,12 +1006,12 @@ the bridge proofs use the existing `serve --serial <device>`, `--timeout-ms`,
 added to `serve`, `send` or `run`.
 
 The script prints one `OK` line per check, ends with
-`Serial smoke: 16 ok, 0 failed`, and stops on the first failure with the
-command, the expected result, the actual result and the output. The new bridge
+`Serial smoke: 24 ok, 0 failed`, and stops on the first failure with the
+command, the expected result, the actual result and the output. The bridge
 checks also print the command, expected result and actual result under each
 `OK` line. An exit trap always stops the background HTTP server, the Python
 helper and any background request with `kill` and `wait`, and removes the
-temporary directory. The 16 checks cover:
+temporary directory. The 24 checks cover:
 
 - `send encode:GO_FORWARD --port <pty> --timeout-ms 3000`: exit 0 with
   `Bytes sent: 13 41 01`, `Reply frame: 15` and `Reply: InternalWriteOk`
@@ -1057,6 +1057,34 @@ temporary directory. The 16 checks cover:
 - `POST /api/send {"command":"GO_FORWARD"}` after resume returns HTTP 200 with
   `{"sent":"13 41 01","reply":"21","status":"ok"}` over the same serial
   device.
+- Device disappearance, on a fresh serial server started with `--log`: one
+  baseline `POST /api/send {"command":"GO_FORWARD"}` returns HTTP 200 with
+  `{"sent":"13 41 01","reply":"21","status":"ok"}` well within the hard
+  `curl --max-time 5` limit and the 5000 ms elapsed check.
+- The fake robot process is killed, so its exit closes the pty master side and
+  the `/dev/pts/N` node no longer exists, while the same server process keeps
+  running (the server is not restarted).
+- `POST /api/send {"command":"GO_FORWARD"}` after the device disappears
+  returns HTTP 500 with
+  `{"error":"I/O error while sending command bytes 13 41 01: Input/output error"}`
+  in well under the 5000 ms limit. This is a clean I/O error, not a silent
+  timeout, and the server process stays alive.
+- `GET /api/health` after that failed send returns HTTP 200 with `"ok":true`,
+  `"mode":"serial"`, `"halted":false`, `"running":null` and `"timeoutMs":500`,
+  so the server is alive.
+- `POST /api/reconnect` returns HTTP 502 with
+  `{"connected":false,"error":"/dev/pts/N (No such file or directory)"}`, the
+  path that disappeared.
+- `GET /api/health` after the failed reconnect still returns HTTP 200 with the
+  same alive fields.
+- `POST /api/send {"command":"GO_FORWARD"}` after the failed reconnect returns
+  HTTP 500 with `{"error":"link is closed; cannot send frame 13 41 01"}` in
+  well under the 5000 ms limit, and the server stays alive.
+- The temporary `--log` file holds exactly three single-line JSON objects, one
+  per physical line: the baseline reply `15`, the vanished-device I/O error
+  and the closed-link error. The script parses each line with Python
+  `json.loads` and checks the UTC timestamp, command, bytes and error text, so
+  no line is broken or split.
 
 The serial smoke test proves that `StreamLink.openSerial` opens a real
 operating-system character device node from the current user, writes a frame
@@ -1068,9 +1096,18 @@ reopens the same path and returns `{"connected":true}` while the server stays
 alive, that a later send works once the fake robot answers again, and that
 `POST /api/halt` during a real serial routine stops it with `"stopped":true`,
 health reports `"halted":true`, send is refused with HTTP 409 and resume lets
-the next send succeed. It does not prove real RFCOMM over Bluetooth, a real
-`/dev/tty.*` device on macOS, a real Bluetooth adapter, real robot timing, or
-real hardware failure behavior; no real serial adapter or robot was used.
+the next send succeed. It also proves what happens when the device disappears
+under a running serial server: after the fake robot is killed and the pty node
+is gone, the next `POST /api/send` returns HTTP 500 with a clean I/O error
+(not a silent timeout) and leaves the server alive, `GET /api/health` still
+returns HTTP 200, `POST /api/reconnect` returns HTTP 502 with `connected:false`
+naming the missing path, a following `POST /api/send` returns HTTP 500 with
+the closed-link error, and each failed send appears in the `--log` file as one
+well-formed JSON line. It does not prove real RFCOMM over Bluetooth, a real
+`/dev/tty.*` device on macOS, a real Bluetooth adapter, a real pulled cable or
+crashed Bluetooth driver, removal of a real serial device on real drivers,
+real robot timing, or real hardware failure behavior; no real serial adapter
+or robot was used.
 
 ## Host smoke test
 
