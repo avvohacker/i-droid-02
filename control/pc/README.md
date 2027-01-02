@@ -1314,8 +1314,76 @@ server with `kill` and `wait` and removes the temporary directory and log. The
 The watchdog smoke test proves the option and JSON behaviour with the built jar
 over loopback HTTP and the offline simulator. It does not open a real serial
 link, drive a real browser or phone, simulate a lost Wi-Fi connection or real
-network path, or send to a real robot; the page keepalive script is checked
-only in the Java static HTML test.
+network path, or send to a real robot; the page keepalive script is also
+executed under Node.js with a fake page by the page JavaScript smoke test, not
+in a real browser.
+
+## Page JavaScript smoke test
+
+`bash tools/check_page_js_smoke.sh` runs the control page's inline JavaScript
+from the real served page under Node.js. It needs Node.js (checked first with
+`node --version`), Python 3, JDK 17 and `curl`. When `node`, `python3`, `java`
+or `curl` is missing, it prints one `OK skip` line and exits 0. Run it from the
+repository root (or any directory):
+
+```sh
+bash tools/check_page_js_smoke.sh
+```
+
+The script runs `bash tools/build_control.sh` and uses
+`control/pc/build/idroid-control.jar`. It starts
+`java -jar control/pc/build/idroid-control.jar serve --host 127.0.0.1 --port 0 --token <random> --log <temporary file>`,
+asks the operating system for an ephemeral port, fetches `GET /` with `curl`
+and the `X-Auth-Token` header, and extracts the inline `<script>` block from
+the served HTML into a temporary file. It fails loudly when `GET /` is not
+HTTP 200 or the HTML has no non-empty inline `<script>` block.
+
+The extracted script runs under `node` with a minimal fake page supplied inside
+the smoke script. `document.getElementById` and `document.querySelector` return
+stub elements that record their state, text, children, event listeners and
+clicks. A `fetch` stub records each request method, path, headers and body and
+returns JSON chosen per path. `setInterval` and `setTimeout` record their
+delays without firing. A `localStorage` stub records every write. The script
+prints one `OK` line per check, with command, expected and actual values, ends
+with `Page JS smoke: 7 ok, 0 failed`, and stops on the first failure. An exit
+trap kills and waits for the server and removes the temporary directory. The
+7 checks cover:
+
+- With health answering `keepaliveMs: 0` and `running: "demo.txt"`, the page
+  sets no keepalive timer.
+- With health answering `keepaliveMs: 666`, `watchdogMs: 2000` and
+  `running: "demo.txt"`, the page sets exactly one active timer at 666 ms.
+  This catches a regression to `max(1000, watchdogMs / 3)`, which would use
+  1000 ms.
+- Setting `#hex-frame` to `13 41 01` and clicking `#hex-send` issues
+  `POST /api/send` with the `X-Auth-Token` header and body
+  `{"hex":"13 41 01"}`.
+- Clicking `#stop-button` issues `POST /api/halt`.
+- The first click on `#resume-button` while halted issues no request and
+  changes its text to `Tap again to confirm Resume`.
+- The second click on `#resume-button` issues `POST /api/resume`.
+- The token never reaches `localStorage`; the stub records 0 writes.
+
+The forced-failure mode uses one deliberately wrong expected value (667 ms
+instead of 666 ms for the keepalive timer):
+
+```sh
+bash tools/check_page_js_smoke.sh --force-fail
+```
+
+It exits 1 with a clean `FAIL` block showing the command, expected and actual
+values, and the exit trap still kills and waits for the server and removes the
+temporary directory, leaving no orphan process. The workflow now enumerates
+56 checks, including `Check control/pc page JavaScript smoke test`.
+
+The page JavaScript smoke test proves that the inline script served by the real
+jar can be extracted and executed under Node.js with a fake page, and that the
+listed timers, requests, auth header, button states and storage writes happen.
+It does not prove behaviour in a real browser's DOM and event loop: no browser
+engine executes the page, no timer callback actually fires, no layout or CSS is
+rendered, and `fetch` returns stubbed JSON instead of real HTTP. It does not
+prove behaviour on a real phone, a real network, a lost Wi-Fi connection or a
+real robot.
 
 ## Tests
 
@@ -1392,9 +1460,11 @@ loopback `::1` from the current user. The concurrency smoke test uses the
 built jar on loopback with the simulator. The watchdog smoke test uses the
 built jar on loopback with the simulator and does not open a real serial link,
 drive a real browser or phone, simulate a lost Wi-Fi connection or real
-network path, or send to a real robot; the page keepalive script is checked
-only in static HTML tests. None of the smoke tests uses real
-RFCOMM, macOS `/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
+network path, or send to a real robot. The page JavaScript smoke test executes
+the inline page script under Node.js with a fake page, stubbed `fetch` and
+recorded timers, not in a real browser's DOM and event loop, on a real phone
+or over a real network. None of the smoke tests uses real RFCOMM, macOS
+`/dev/tty.*`, a Bluetooth adapter, a real robot or a real phone.
 Reconnect is tested with the simulator, a temporary regular file and a Linux
 pseudo-terminal device node (`/dev/pts/...`), not on a real RFCOMM device.
 
